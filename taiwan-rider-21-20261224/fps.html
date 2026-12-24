@@ -94,7 +94,7 @@ async function ride(edition) {
   for (;;) {
     await wait(200);
     let s = null; try { s = f.contentWindow.__RIDER_DEBUG__?.getState(); } catch { throw Error('第 ' + edition + ' 版無法在這台裝置啟動'); }
-    if (s?.mode === 'playing' && f.contentWindow.__ride && !f.contentWindow.riderBoot?.busy) break;
+    if (s?.mode === 'playing' && !s.warming && f.contentWindow.__ride && !f.contentWindow.riderBoot?.busy) break;
     if (performance.now() - t0 > 180000) throw Error('第 ' + edition + ' 版載入超過 3 分鐘');
   }
   const load = +((performance.now() - t0) / 1000).toFixed(1); data.load[edition] = load;
