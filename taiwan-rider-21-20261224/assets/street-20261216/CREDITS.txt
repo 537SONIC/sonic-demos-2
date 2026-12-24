@@ -1,0 +1,6 @@
+Grab3D · CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+https://grab3d.com/dl/dumpster/dumpster.glb
+https://grab3d.com/dl/dock-bollard/dock-bollard.glb
+https://grab3d.com/dl/cat/cat.glb
+https://grab3d.com/dl/dog/dog.glb
