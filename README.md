@@ -12,3 +12,4 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 
 | 資料夾 | 內容 | 主站介紹頁 |
 |---|---|---|
+| `excuse-me-20261224/` | 《借過》十二關第一人稱趕路限時遊戲，單一檔案約 5.4 MB。故事原型與原創想法 Fiona Tien，關卡設計與遊戲企畫 Sonic Wu | https://537sonic.cc/share/excuse-me-20261224/ |
