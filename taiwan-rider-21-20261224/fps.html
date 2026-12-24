@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>騎在台灣｜第 21 版流暢度量測</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b202b;color:#eef7f3;font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:6px 0;color:#c6dcd8}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{font:700 16px/1.3 inherit;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid #6fae9f;background:#143a3f;color:#eafaf4;cursor:pointer}
+button.main{background:#ffd051;border-color:#ffd051;color:#132630}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#stage{position:fixed;inset:0;background:#000;z-index:5}
+#stage iframe{width:100%;height:100%;border:0;display:block}
+#tag{position:fixed;z-index:6;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:#06161ed9;padding:6px 14px;border-radius:20px;font-size:14px;white-space:nowrap;pointer-events:none}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #2c4d55;padding:8px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:#9ee2cf;font-weight:600}
+.wrap{overflow-x:auto}
+pre{white-space:pre-wrap;word-break:break-word;background:#06161e;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace;user-select:all;-webkit-user-select:all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>騎在台灣｜第 21 版流暢度量測</h1>
+<p>遊戲會自動騎六個路段，每段約 16 秒，並記錄每秒畫面數（FPS）。量測期間請不要切換視窗，手機請保持亮屏。</p>
+<p>資料只留在這台裝置。量完後請按「複製結果」，再貼回對話。</p>
+<div class="go">
+<button class="main" id="one">量第 21 版（約 2 分鐘）</button>
+<button id="two">第 20 與 21 版都量（約 4 分鐘）</button>
+</div>
+<section id="out" hidden>
+<h2 id="state">結果</h2>
+<p id="device"></p>
+<div class="wrap"><table><thead><tr><th>路段</th><th>版本</th><th>FPS</th><th>最慢 5% 幀</th><th>減載</th><th>解析倍率</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>「減載」0 是完整畫質，1 到 3 代表遊戲為了維持流暢，已經降低後照鏡、陰影與倒影的更新頻率。</p>
+<button class="main" id="copy">複製結果</button>
+<pre id="raw"></pre>
+</section>
+</main>
+<div id="stage" hidden></div><div id="tag" hidden></div>
+<script>
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), wait = ms => new Promise(r => setTimeout(r, ms));
+const WARM = +(q.get('warm') || 5) * 1000, TIME = +(q.get('time') || 11) * 1000, KEY = 'rider21.fps';
+const sky = (minutes, o = {}) => {
+  const day = Math.sin((minutes - 372) / 720 * Math.PI), sm = (a, b, x) => { const s = Math.max(0, Math.min(1, (x - a) / (b - a))); return s * s * (3 - 2 * s); };
+  return { minutes, day, dark: sm(.085, -.22, day), dusk: sm(.43, .035, Math.abs(day)), cloud: o.rain ? 1 : .14, rain: 0, inside: 0, wet: o.rain ? 1 : 0, ...o };
+};
+// 里程、時刻與天候沿用第 21 版的效能場景。
+const places = [
+  ['逢甲夜市（雨夜）', 83060, sky(1230, { rain: 1 })],
+  ['龜山上學時段', 169330, sky(460)],
+  ['石碇隧道口', 2700, sky(560)],
+  ['池上稻田', 51900, sky(960)],
+  ['西螺大橋', 135990, sky(1040)],
+  ['淡江大橋', 176780, sky(1040)],
+];
+let data = null, lock = null;
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} };
+function gpu(w) {
+  try { const gl = w.__renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch { return ''; }
+}
+async function refresh() {
+  const t = []; await new Promise(done => { const f = n => { t.push(n); t.length < 40 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
+  const d = t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b); return Math.round(1000 / d[d.length >> 1]);
+}
+function sample(w, ms) {
+  return new Promise(done => {
+    const gaps = []; let first = 0, last = 0, hidden = false;
+    const f = now => {
+      if (document.hidden) hidden = true;
+      if (last) gaps.push(now - last); else first = now;
+      last = now;
+      if (now - first < ms) w.requestAnimationFrame(f); else {
+        gaps.sort((a, b) => a - b); const at = p => gaps[Math.min(gaps.length - 1, Math.floor(p * gaps.length))], total = gaps.reduce((a, b) => a + b, 0);
+        done({ fps: +(1000 * gaps.length / total).toFixed(1), p50: +at(.5).toFixed(1), p95: +at(.95).toFixed(1), worst: +gaps.at(-1).toFixed(1), frames: gaps.length, hidden });
+      }
+    };
+    w.requestAnimationFrame(f);
+  });
+}
+async function ride(edition) {
+  const f = document.createElement('iframe'), t0 = performance.now(); f.allow = 'autoplay; fullscreen; screen-wake-lock';
+  f.src = 'fps-ride' + edition + '.html?deck=ride&metrics=1&seed=20261216'; $('stage').replaceChildren(f);
+  const w = f.contentWindow;
+  for (;;) {
+    await wait(200);
+    let s = null; try { s = f.contentWindow.__RIDER_DEBUG__?.getState(); } catch { throw Error('第 ' + edition + ' 版無法在這台裝置啟動'); }
+    if (s?.mode === 'playing' && f.contentWindow.__ride && !f.contentWindow.riderBoot?.busy) break;
+    if (performance.now() - t0 > 180000) throw Error('第 ' + edition + ' 版載入超過 3 分鐘');
+  }
+  const load = +((performance.now() - t0) / 1000).toFixed(1); data.load[edition] = load;
+  if (!data.gpu) data.gpu = gpu(w);
+  for (const [name, d, light] of places) {
+    $('tag').textContent = '第 ' + edition + ' 版・' + name;
+    w.__ride.path.sunlight = () => ({ ...light }); w.__ride.checkpoint(d, 60, 11);
+    await wait(WARM);
+    const r = await sample(w, TIME), s = w.__RIDER_DEBUG__.getState();
+    data.rows.push({ name, edition, ...r, tier: s.loadTier, ratio: +s.pixelRatio.toFixed(2), calls: s.drawCalls, metres: Math.round(w.__ride.d - d) }); keep();
+  }
+}
+function show() {
+  $('out').hidden = false; $('rows').replaceChildren();
+  $('device').textContent = [data.gpu, data.screen, '螢幕更新率約 ' + data.hz + ' Hz', ...Object.entries(data.load).map(([k, v]) => '第 ' + k + ' 版載入 ' + v + ' 秒')].filter(Boolean).join('｜');
+  for (const r of data.rows) { const tr = document.createElement('tr'); for (const v of [r.name, r.edition, r.fps, r.p95 + ' ms', r.tier, r.ratio]) { const td = document.createElement('td'); td.textContent = v; tr.append(td); } $('rows').append(tr); }
+  $('state').textContent = data.error ? '量測中斷：' + data.error : data.done ? '結果' : '上次量測中途停止，以下是已完成的路段';
+  $('raw').textContent = JSON.stringify(data);
+}
+async function run(list) {
+  data = { at: new Date().toISOString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory ?? null,
+    screen: innerWidth + '×' + innerHeight + '，像素倍率 ' + devicePixelRatio, hz: await refresh(), gpu: '', load: {}, rows: [], done: false }; keep();
+  $('stage').hidden = $('tag').hidden = false; $('tag').textContent = '載入中';
+  try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  try { for (const e of list) await ride(e); data.done = true; } catch (e) { data.error = String(e.message || e); }
+  $('stage').replaceChildren(); $('stage').hidden = $('tag').hidden = true; lock?.release?.(); keep(); show();
+}
+$('one').onclick = () => run([21]);
+$('two').onclick = () => run([20, 21]);
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('raw').textContent); $('copy').textContent = '已複製'; }
+  catch { const s = getSelection(); s.selectAllChildren($('raw')); $('copy').textContent = '已選取，請手動複製'; }
+};
+try { data = JSON.parse(localStorage.getItem(KEY)); if (data) show(); } catch {}
+if (q.get('auto')) run(q.get('auto').split(',').map(Number));
+</script>
+</body>
+</html>
