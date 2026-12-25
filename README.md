@@ -17,3 +17,5 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 | `yzu-3d-v7-20261224/` | 元智大學 3D 模型館第七版，36 件模型、185 個視角。原檔 `YZU-3D-v7.html` 以 `index.html` 發布，約 52.6 MB，檢視器、模型與材質均已內嵌 | https://537sonic.cc/share/yzu-3d-v7-20261224/ |
 | `teaching-journey-run-2026-20261225/` | 《跑過一年》，2026 授課歷程動畫第二版，把 147 場課做成跨城市的立體跑道，約 4.2 MB。第一版《一年，147 場課》在 sonic-demos | https://537sonic.cc/share/teaching-journey-2026-20261225/ |
 | `yzu-plein-air-20261225/` | 元智寫生，3D 校園的油畫版。11 個取景、5 種光線，約 28.6 MB | https://537sonic.cc/works/campus-3d/ |
+| `gm769a-semester-review-20261225/` | 《讓生意運轉起來》，GM769A 新商業模式 2026 秋季課程回顧影片。19 個個案、25 幅世界名畫，12 分 40 秒，約 33 MB。需要 WebGL2 | https://537sonic.cc/share/gm769a-semester-review-20261225/ |
+| `gm769a-semester-review-antigravity-20261225/` | 《從方塊到圓滑》，同一門課的 AntiGravity 版本，3 分 58 秒，約 10 MB。畫面與配樂都放在同一個資料夾 | https://537sonic.cc/share/gm769a-semester-review-20261225/ |
