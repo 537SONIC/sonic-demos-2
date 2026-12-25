@@ -13,6 +13,7 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 | 資料夾 | 內容 | 主站介紹頁 |
 |---|---|---|
 | `excuse-me-20261224/` | 《借過》十二關第一人稱趕路限時遊戲，單一檔案約 10 MB。故事原型與原創想法 Fiona Tien，關卡設計與遊戲企畫 Sonic Wu | https://537sonic.cc/share/excuse-me-20261224/ |
+| `taiwan-rider-22-20261225/` | 《騎在台灣》第 22 版。更新夕照、田野雲影、隧道曝光及雨夜倒影，含兩版流暢度比較與連續 1 公里量測。 | https://537sonic.cc/share/taiwan-rider-20261121/ |
 | `taiwan-rider-21-20261224/` | 《騎在台灣》第 21 版，環島與六個關卡，約 27 MB。`fps.html` 是流暢度量測頁，結果只留在使用者的裝置。第 19、20 版仍在原處 | https://537sonic.cc/share/taiwan-rider-20261121/ |
 | `yzu-3d-v7-20261224/` | 元智大學 3D 模型館第七版，36 件模型、185 個視角。原檔 `YZU-3D-v7.html` 以 `index.html` 發布，約 52.6 MB，檢視器、模型與材質均已內嵌 | https://537sonic.cc/share/yzu-3d-v7-20261224/ |
 | `teaching-journey-run-2026-20261225/` | 《跑過一年》，2026 授課歷程動畫第二版，把 147 場課做成跨城市的立體跑道，約 4.2 MB。第一版《一年，147 場課》在 sonic-demos | https://537sonic.cc/share/teaching-journey-2026-20261225/ |
