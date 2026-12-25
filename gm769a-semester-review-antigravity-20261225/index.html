@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>從方塊到圓滑｜元智大學 EMBA GM769-A 新商業模式研究與實戰・1151 學期回顧</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1424'/%3E%3Crect x='13' y='13' width='38' height='38' rx='4' fill='none' stroke='%23e06a64' stroke-width='3' opacity='.65'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23f5ce7e' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2382d4d2'/%3E%3C/svg%3E">
+<meta name="description" content="元智大學管理學院 EMBA 1151 學期 GM769-A《新商業模式研究與實戰》全學期 16 週、19 個真實個案藝術回顧影片。從方塊的技術切割，走過流動的跨界思辨，回到圓滑運轉的組織運作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #f6f2e9;
+  --ink-dim: rgba(246, 242, 233, 0.84);
+  --ink-muted: rgba(246, 242, 233, 0.56);
+  --gold: #f4cd7d;
+  --teal: #8cd8d4;
+  --crimson: #de6b64;
+  --bg: #0b0e16;
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", Georgia, serif;
+  --sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+}
+canvas#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 自適應美術館遮罩：左側溫潤托底、右側完整保留實體畫作色澤與筆觸 */
+.scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(8, 12, 20, 0.90) 0%, rgba(8, 12, 20, 0.72) 38%, rgba(8, 12, 20, 0.14) 60%, rgba(8, 12, 20, 0.0) 74%),
+    linear-gradient(180deg, rgba(8, 12, 20, 0.36) 0%, rgba(8, 12, 20, 0) 18%, rgba(8, 12, 20, 0) 76%, rgba(8, 12, 20, 0.78) 100%);
+  transition: background 0.7s ease;
+}
+.scrim.mode-linen {
+  background:
+    linear-gradient(90deg, rgba(240, 236, 227, 0.86) 0%, rgba(240, 236, 227, 0.56) 36%, rgba(240, 236, 227, 0) 56%),
+    linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, rgba(24, 24, 24, 0) 78%, rgba(16, 18, 24, 0.74) 100%);
+}
+.scrim.mode-softdark {
+  background:
+    linear-gradient(90deg, rgba(10, 15, 24, 0.86) 0%, rgba(10, 15, 24, 0.64) 37%, rgba(10, 15, 24, 0.08) 58%, rgba(10, 15, 24, 0) 70%),
+    linear-gradient(180deg, rgba(10, 15, 24, 0.32) 0%, rgba(10, 15, 24, 0) 18%, rgba(10, 15, 24, 0) 76%, rgba(10, 15, 24, 0.78) 100%);
+}
+.scrim.mode-outro-veil {
+  background: radial-gradient(circle at 50% 48%, rgba(10, 16, 28, 0.36), rgba(8, 12, 22, 0.76));
+}
+
+/* 左緣十六週形變脊椎（方塊漸變為圓點的視覺時間刻度） */
+#week-spine {
+  position: fixed;
+  left: clamp(10px, 1.5vw, 24px);
+  top: 50%;
+  transform: translateY(-54%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#week-spine button {
+  appearance: none;
+  padding: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid rgba(246, 242, 233, 0.36);
+  background: rgba(12, 16, 28, 0.45);
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+#week-spine.on-linen button {
+  border-color: rgba(24, 28, 36, 0.38);
+  background: rgba(240, 236, 227, 0.65);
+}
+#week-spine button.passed {
+  background: rgba(244, 205, 125, 0.44);
+  border-color: rgba(244, 205, 125, 0.76);
+}
+#week-spine.on-linen button.passed {
+  background: rgba(164, 42, 62, 0.44);
+  border-color: rgba(164, 42, 62, 0.78);
+}
+#week-spine button.active {
+  transform: scale(1.52);
+  background: #f4cd7d;
+  border-color: #fffaf0;
+  box-shadow: 0 0 10px rgba(244, 205, 125, 0.72);
+}
+#week-spine.on-linen button.active {
+  background: #a42a3e;
+  border-color: #181c24;
+  box-shadow: 0 0 8px rgba(164, 42, 62, 0.45);
+}
+#week-spine button:hover {
+  transform: scale(1.45);
+  border-color: #fff;
+}
+
+/* 右上角：美術館式「形變羅盤」與藝術風格標牌 */
+#morph-hud {
+  position: fixed;
+  top: clamp(16px, 2.8vh, 28px);
+  right: clamp(18px, 3vw, 42px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 10px;
+  background: rgba(11, 15, 24, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 242, 233, 0.16);
+  border-radius: 12px;
+  pointer-events: none;
+}
+#morph-icon { width: 28px; height: 28px; flex: none; }
+.mh-text { display: flex; flex-direction: column; gap: 2px; text-align: right; }
+#morph-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); }
+#art-tag { font-size: 11.5px; color: var(--ink-dim); letter-spacing: 0.04em; }
+#tempo-tag { font-size: 10.5px; color: var(--teal); letter-spacing: 0.08em; }
+
+/* 左側／中央：階梯式編排之高階商管策展排版層 */
+.card-wrap {
+  position: fixed;
+  z-index: 4;
+  left: clamp(32px, 5vw, 78px);
+  top: clamp(56px, 11vh, 114px);
+  width: min(560px, 44vw);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.card-wrap.mode-title {
+  top: clamp(82px, 17vh, 160px);
+  width: min(650px, 56vw);
+}
+.card-wrap.mode-pillar {
+  top: clamp(92px, 20vh, 185px);
+  width: min(540px, 43vw);
+}
+.card-wrap.mode-outro {
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%) !important;
+  width: min(760px, 86vw);
+  text-align: center;
+  padding: 32px 40px;
+  background: rgba(10, 15, 26, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 205, 125, 0.28);
+  border-radius: 22px;
+}
+
+/* 淺色亞麻絹印專屬：美術館深墨排版（免黑霧遮擋、直接印於淺亞麻之上！） */
+.card-wrap.on-linen { color: #191d24; }
+.card-wrap.on-linen #c-eyebrow { color: #9c243a; text-shadow: none; }
+.card-wrap.on-linen #c-headline { color: #14181f; text-shadow: none; }
+.card-wrap.on-linen #c-question { color: #242b36; text-shadow: none; }
+.card-wrap.on-linen .beat-kicker { color: #8c5a18; }
+.card-wrap.on-linen #c-context { color: #262d38; text-shadow: none; }
+.card-wrap.on-linen .insight-box {
+  background: rgba(255, 253, 248, 0.78);
+  border-left-color: #9c243a;
+  box-shadow: 0 8px 24px rgba(24, 20, 14, 0.08);
+}
+.card-wrap.on-linen #c-insight { color: #14181f; text-shadow: none; }
+.card-wrap.on-linen #c-lens { color: #4e5664; }
+.card-wrap.on-linen .class-box {
+  background: rgba(255, 253, 248, 0.86);
+  border-color: rgba(156, 36, 58, 0.28);
+  color: #262d38;
+}
+.card-wrap.on-linen .class-box strong { color: #9c243a; }
+.card-wrap.on-linen .class-box p { color: #2a313c; }
+
+#c-eyebrow {
+  font-size: clamp(11.5px, 1.05vw, 13.5px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 10px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+#c-headline {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(28px, 3.4vw, 50px);
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  color: #fffdf8;
+  white-space: pre-line;
+  text-wrap: balance;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+}
+.mode-title #c-headline { font-size: clamp(36px, 4.5vw, 66px); }
+.mode-outro #c-headline { font-size: clamp(32px, 4.0vw, 56px); }
+.mode-pillar #c-headline { font-size: clamp(28px, 3.2vw, 46px); }
+
+#c-question {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(16px, 1.55vw, 22px);
+  line-height: 1.48;
+  color: rgba(252, 246, 234, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+#c-question:empty { display: none; }
+
+/* 階梯式敘事節拍：處境 → 洞察（話跟話之間自然銜接，由 60fps 時間軸精準驅動） */
+.beat {
+  will-change: opacity, transform;
+}
+.beat-context {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(246, 242, 233, 0.16);
+}
+.on-linen .beat-context { border-top-color: rgba(24, 28, 36, 0.16); }
+.beat-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--teal);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+#c-context {
+  margin: 0;
+  font-size: clamp(14px, 1.18vw, 16px);
+  line-height: 1.76;
+  color: rgba(244, 240, 232, 0.90);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+#c-context:empty { display: none; }
+.beat-context.empty { display: none; }
+
+.beat-insight {
+  margin-top: 16px;
+}
+.beat-insight.empty { display: none; }
+.insight-box {
+  padding: 13px 16px;
+  border-left: 3px solid var(--gold);
+  background: rgba(11, 16, 28, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 0 10px 10px 0;
+}
+#c-insight {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(15px, 1.32vw, 18.5px);
+  line-height: 1.62;
+  color: #fff6e2;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+#c-lens {
+  margin: 10px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+#c-lens:empty { display: none; }
+
+/* 可選雙層：元智週四夜課堂實境註記（僅於開啟「課堂記憶」時溫潤呈現） */
+.beat-class {
+  margin-top: 14px;
+  display: none;
+}
+body.show-class .beat-class.has-data {
+  display: block;
+}
+.class-box {
+  padding: 11px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(140, 216, 212, 0.28);
+  background: rgba(12, 22, 36, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.class-box strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+.class-box p {
+  margin: 0;
+  font-size: clamp(12.5px, 1.05vw, 14px);
+  line-height: 1.66;
+  color: rgba(242, 240, 235, 0.86);
+}
+
+#c-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+#c-stats:empty { display: none; }
+#c-stats span {
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(14, 21, 36, 0.72);
+  border: 1px solid rgba(244, 205, 125, 0.36);
+  color: var(--gold);
+  border-radius: 3px;
+}
+.mode-outro .beat-context { border-top: 0; padding-top: 4px; margin-top: 14px; }
+.mode-outro .beat-kicker { display: none; }
+.mode-outro #c-context { font-size: clamp(15px, 1.3vw, 18px); color: var(--ink-dim); }
+.mode-outro .insight-box { background: transparent; border-left: 0; padding: 6px 0 0; backdrop-filter: none; }
+.mode-outro #c-insight { font-size: clamp(14px, 1.15vw, 15.5px); font-family: var(--sans); font-weight: 500; color: var(--gold); letter-spacing: 0.1em; }
+
+/* 開場導覽覆蓋層 */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(11, 17, 32, 0.34), rgba(6, 9, 16, 0.78));
+  transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+#cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#cover.instant-hide { transition: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+.cover-box {
+  max-width: min(700px, 90vw);
+  text-align: center;
+  padding: clamp(28px, 4.8vw, 48px);
+  background: rgba(11, 16, 28, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 205, 125, 0.32);
+  border-radius: 20px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+.cover-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.cover-box h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(32px, 4.5vw, 54px);
+  line-height: 1.22;
+  color: #fffdf7;
+}
+.cover-box p {
+  margin: 16px auto 0;
+  max-width: 36em;
+  font-size: clamp(14.5px, 1.3vw, 16.5px);
+  line-height: 1.78;
+  color: var(--ink-dim);
+}
+.cover-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+#start-btn {
+  appearance: none;
+  border: 0;
+  padding: 15px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5ce7e, #e3a74d);
+  color: #131824;
+  font: 700 16px/1 var(--sans);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(244, 205, 125, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#start-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(244, 205, 125, 0.44); }
+#start-class-btn {
+  appearance: none;
+  border: 1px solid rgba(140, 216, 212, 0.48);
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: rgba(18, 32, 48, 0.72);
+  color: #e6f7f5;
+  font: 600 14.5px/1 var(--sans);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+#start-class-btn:hover { background: rgba(140, 216, 212, 0.18); border-color: var(--teal); }
+.cover-meta {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+/* 底部電影級播放控制列 */
+#ui-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 10px clamp(16px, 3.2vw, 44px) max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+  background: linear-gradient(180deg, rgba(10, 14, 22, 0), rgba(10, 14, 22, 0.90) 48%);
+  transition: opacity 0.45s ease;
+}
+#ui-bar.dim { opacity: 0.22; }
+#ui-bar:hover { opacity: 1; }
+
+#play-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: #fffaf0;
+  color: #101626;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+#play-btn svg { width: 19px; height: 19px; fill: currentColor; }
+#play-btn .ic-pause { display: none; }
+#play-btn.playing .ic-play { display: none; }
+#play-btn.playing .ic-pause { display: block; }
+
+.tl-col { min-width: 0; }
+#track { position: relative; height: 32px; cursor: pointer; touch-action: none; }
+#wave-cv { position: absolute; inset: 0 0 6px; width: 100%; height: 26px; display: block; pointer-events: none; }
+.rail {
+  position: absolute; left: 0; right: 0; bottom: 4px; height: 4px;
+  border-radius: 2px; background: rgba(255, 255, 255, 0.24); overflow: hidden;
+}
+#prog-fill {
+  height: 100%; width: 100%; transform-origin: 0 0; transform: scaleX(0);
+  background: linear-gradient(90deg, #de6b64 0%, #8cd8d4 52%, #f4cd7d 100%);
+}
+#prog-knob {
+  position: absolute; bottom: -2px; width: 15px; height: 15px; margin-left: -7.5px;
+  border-radius: 50%; background: #fffdf7; box-shadow: 0 0 0 4px rgba(244, 205, 125, 0.36);
+}
+#chapters {
+  display: flex; justify-content: space-between; gap: 4px; margin-top: 2px;
+  overflow-x: auto; scrollbar-width: none;
+}
+#chapters::-webkit-scrollbar { display: none; }
+#chapters button {
+  appearance: none; border: 0; background: none; color: var(--ink-muted);
+  font: 500 11.5px/1.4 var(--sans); padding: 2px 5px; cursor: pointer;
+  white-space: nowrap; border-radius: 4px; transition: color 0.2s, background 0.2s;
+}
+#chapters button:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+#chapters button.active { color: var(--gold); font-weight: 700; }
+
+.tools { display: flex; align-items: center; gap: 6px; }
+#time-text {
+  font: 600 12.5px/1 var(--mono); color: var(--ink-dim); margin-right: 4px;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tool-btn {
+  appearance: none; border: 1px solid rgba(246, 242, 233, 0.20);
+  background: rgba(15, 21, 34, 0.68); color: var(--ink);
+  font: 600 12px/1 var(--sans); height: 35px; padding: 0 11px;
+  border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  white-space: nowrap; transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.tool-btn:hover { background: rgba(244, 205, 125, 0.20); border-color: rgba(244, 205, 125, 0.5); }
+.tool-btn.active {
+  background: rgba(140, 216, 212, 0.22);
+  border-color: var(--teal);
+  color: #e8fbf9;
+}
+.tool-btn.muted { opacity: 0.55; }
+
+/* 雙欄式「全學期個案深度檔案館」（兼顧商管個案精要與完整課堂記憶！） */
+#atlas-modal {
+  border: 1px solid rgba(244, 205, 125, 0.30);
+  border-radius: 18px;
+  padding: 0;
+  width: min(1160px, 94vw);
+  height: min(820px, 88vh);
+  background: #0e1422;
+  color: var(--ink);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+#atlas-modal[open] { display: flex; flex-direction: column; }
+#atlas-modal::backdrop { background: rgba(5, 8, 15, 0.80); backdrop-filter: blur(8px); }
+.atlas-head {
+  flex: none;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px;
+  background: rgba(14, 20, 34, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.atlas-head h3 { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--gold); }
+.atlas-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+#atlas-close {
+  border: 1px solid rgba(255, 255, 255, 0.24); background: none; color: #fff;
+  padding: 7px 15px; border-radius: 8px; font: 600 13px var(--sans); cursor: pointer;
+}
+.atlas-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+}
+.atlas-nav {
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 12px;
+  background: rgba(9, 13, 24, 0.65);
+}
+.atlas-nav-item {
+  width: 100%;
+  appearance: none;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s;
+}
+.atlas-nav-item:hover { background: rgba(255, 255, 255, 0.07); }
+.atlas-nav-item.selected {
+  background: rgba(244, 205, 125, 0.12);
+  border-color: rgba(244, 205, 125, 0.55);
+}
+.ani-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--gold); font-weight: 700; }
+.ani-top span:last-child { color: var(--teal); font-weight: 500; }
+.atlas-nav-item strong { display: block; margin-top: 4px; font-family: var(--serif); font-size: 15px; color: #fff; }
+.atlas-nav-item small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-muted); }
+
+.atlas-detail {
+  overflow-y: auto;
+  padding: 24px 28px 30px;
+}
+.ad-hero {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.ad-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 205, 125, 0.25);
+}
+.ad-meta { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); }
+.ad-title { margin: 8px 0 6px; font-family: var(--serif); font-size: 28px; color: #fffdf8; }
+.ad-q { margin: 0; font-family: var(--serif); font-size: 17px; color: rgba(250, 244, 232, 0.90); line-height: 1.5; }
+.ad-jump {
+  margin-top: 14px;
+  appearance: none;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5ce7e, #e3a74d);
+  color: #121722;
+  font: 700 13px/1 var(--sans);
+  cursor: pointer;
+}
+.ad-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+.ad-panel {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.ad-panel.class-panel {
+  background: rgba(140, 216, 212, 0.06);
+  border-color: rgba(140, 216, 212, 0.24);
+}
+.ad-panel h4 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.ad-panel.class-panel h4 { color: var(--teal); }
+.ad-panel p { margin: 0 0 12px; font-size: 14px; line-height: 1.78; color: var(--ink-dim); }
+.ad-panel p:last-child { margin-bottom: 0; }
+.ad-insight-quote {
+  padding: 10px 13px;
+  border-left: 3px solid var(--gold);
+  background: rgba(244, 205, 125, 0.08);
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #fff6e0;
+  margin: 12px 0;
+}
+.ad-class-title { font-family: var(--serif); font-size: 16px; color: #fff; margin: 0 0 8px !important; }
+.ad-quote { font-family: var(--serif); color: var(--teal) !important; font-size: 14.5px !important; }
+.ad-pillars-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.ad-pillars-bar h5 { margin: 0 0 10px; font-size: 12.5px; letter-spacing: 0.12em; color: var(--gold); }
+.ad-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.pillar-chip {
+  text-align: left; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.10); background: rgba(255, 255, 255, 0.03);
+  color: var(--ink); cursor: pointer;
+}
+.pillar-chip:hover { border-color: var(--gold); background: rgba(244, 205, 125, 0.08); }
+.pillar-chip strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 3px; }
+.pillar-chip span { display: block; font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+
+@media (max-width: 960px) {
+  #week-spine { display: none; }
+  .card-wrap { left: 22px; width: calc(100vw - 44px); top: 72px; }
+  #morph-hud { top: 12px; right: 12px; padding: 6px 10px; }
+  #art-tag, #tempo-tag { display: none; }
+  #ui-bar { grid-template-columns: auto 1fr; }
+  .tl-col { grid-column: 1 / -1; grid-row: 1; }
+  .tools { justify-content: flex-end; flex-wrap: nowrap; }
+  #chapters { display: none; }
+  .atlas-shell { grid-template-columns: 1fr; }
+  .atlas-nav { max-height: 210px; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.10); }
+  .ad-hero, .ad-cols, .ad-pillars-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #ui-bar { gap: 6px 8px; padding-left: 12px; padding-right: 12px; }
+  #play-btn { width: 42px; height: 42px; }
+  .tool-btn { padding: 0 8px; height: 33px; font-size: 11.5px; }
+  #time-text { font-size: 11.5px; }
+  #fs-btn, #spd-btn { display: none; }
+}
+</style>
+</head>
+<body>
+  <canvas id="stage" aria-label="元智大學 EMBA 新商業模式研究與實戰全學期藝術回顧畫布"></canvas>
+  <div id="scrim" class="scrim"></div>
+  <nav id="week-spine" aria-label="十六週進度刻度"></nav>
+
+  <aside id="morph-hud" aria-label="視覺形變與藝術風格狀態">
+    <canvas id="morph-icon" width="56" height="56"></canvas>
+    <div class="mh-text">
+      <div id="morph-label">方塊・結構 0%</div>
+      <div id="art-tag">幾何色塊建築畫 × 蒙德里安 · 元智五館</div>
+      <div id="tempo-tag">慢板・建築序曲</div>
+    </div>
+  </aside>
+
+  <main id="card-wrap" class="card-wrap mode-title">
+    <div id="c-eyebrow"></div>
+    <h1 id="c-headline"></h1>
+    <p id="c-question"></p>
+
+    <div id="beat-context" class="beat beat-context">
+      <div class="beat-kicker" id="k-context">個案處境</div>
+      <p id="c-context"></p>
+    </div>
+
+    <div id="beat-insight" class="beat beat-insight">
+      <div class="insight-box">
+        <div class="beat-kicker" id="k-insight">核心洞察</div>
+        <p id="c-insight"></p>
+        <div id="c-lens"></div>
+      </div>
+    </div>
+
+    <div id="beat-class" class="beat beat-class">
+      <div class="class-box">
+        <strong id="c-class-head"></strong>
+        <p id="c-class-body"></p>
+      </div>
+    </div>
+
+    <div id="c-stats"></div>
+  </main>
+
+  <section id="cover" aria-label="開場導覽">
+    <div class="cover-box">
+      <div class="cover-kicker">元智大學管理學院 EMBA ｜ 1151 學期 GM769-A</div>
+      <h1>從方塊，到流動，<br>回到圓滑運轉的組織</h1>
+      <p>十六個週四夜晚、九國跨界視野、十四種產業、十九個百分百全新的真實個案。結合幾何建築、立體層影、異材質絹印拼貼、超現實油畫、靜水微光與印象派點描，完整回顧這門課的商業思辨與核心視角。</p>
+      <div class="cover-actions">
+        <button id="start-btn" type="button">▶ 展開十六週策展回顧（含原創配樂）</button>
+        <button id="start-class-btn" type="button">以「課堂實境記憶」視角播放</button>
+      </div>
+      <div class="cover-meta">全長 3 分 58 秒 ｜ 播放中可隨時切換「課堂記憶」層或開啟「個案檔案館」深入閱讀</div>
+    </div>
+  </section>
+
+  <footer id="ui-bar" aria-label="播放控制列">
+    <button id="play-btn" type="button" aria-label="播放">
+      <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <div class="tl-col">
+      <div id="track" role="slider" aria-label="播放進度">
+        <canvas id="wave-cv"></canvas>
+        <div class="rail"><div id="prog-fill"></div></div>
+        <div id="prog-knob"></div>
+      </div>
+      <nav id="chapters" aria-label="章節跳轉"></nav>
+    </div>
+    <div class="tools">
+      <span id="time-text">0:00 / 3:58</span>
+      <button id="class-btn" class="tool-btn" type="button" title="切換顯示 1151 班週四夜課堂實境註記">課堂記憶</button>
+      <button id="snd-btn" class="tool-btn" type="button"><span>配樂</span></button>
+      <button id="spd-btn" class="tool-btn" type="button">1×</button>
+      <button id="atlas-btn" class="tool-btn" type="button">個案檔案館</button>
+      <button id="fs-btn" class="tool-btn" type="button">全螢幕</button>
+    </div>
+  </footer>
+
+  <dialog id="atlas-modal" aria-label="全學期 16 週個案深度檔案館">
+    <div class="atlas-head">
+      <div>
+        <h3>1151 學期 GM769-A｜全學期個案深度檔案館</h3>
+        <p>左欄瀏覽十六週真實個案，右欄同時對照「商管個案精要」與「1151 班週四夜課堂實錄」，並可一鍵跳轉影片段落</p>
+      </div>
+      <button id="atlas-close" type="button">關閉</button>
+    </div>
+    <div class="atlas-shell">
+      <aside class="atlas-nav" id="atlas-nav"></aside>
+      <section class="atlas-detail" id="atlas-detail"></section>
+    </div>
+  </dialog>
+
+  <script src="course_data.js"></script>
+  <script src="audio_env.js"></script>
+  <script src="art_engines.js"></script>
+  <script src="film.js"></script>
+</body>
+</html>
