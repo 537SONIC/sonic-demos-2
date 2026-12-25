@@ -1,0 +1,4 @@
+Grab3D – Cozy Asian Street & Night Market Kit
+vending-machine-drinks-asian.glb · CC0-1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+Original SHA256 f16a3e42fbded891c7c0f20333c9b789fd70445940beb217495a9c6de185962a
+Game derivative: retopologized, resized textures, emissive bottles.
