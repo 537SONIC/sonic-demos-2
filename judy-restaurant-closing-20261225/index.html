@@ -104,6 +104,7 @@ var raf;function loop(){tick();raf=requestAnimationFrame(loop)}
 v.addEventListener("play",function(){cancelAnimationFrame(raf);loop()});v.addEventListener("pause",function(){cancelAnimationFrame(raf);tick()});
 v.addEventListener("seeked",tick);v.addEventListener("timeupdate",tick);
 var t0=parseFloat(q.get("t"));if(t0>0){v.addEventListener("loadedmetadata",function(){v.currentTime=t0+.01},{once:true});if(q.get("play")==="1")v.play().catch(function(){})}
+window.addEventListener("message",function(e){var t=e.source===parent&&e.data&&e.data.judyPlayerSeek;if(typeof t==="number"&&t>=0){v.currentTime=t+.01;v.play().catch(function(){})}});
 $("fs").onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
 document.addEventListener("fullscreenchange",function(){native=document.fullscreenElement===v;if(tracks.length)modes()});
 v.addEventListener("webkitbeginfullscreen",function(){native=true;modes()});v.addEventListener("webkitendfullscreen",function(){native=false;modes()});
