@@ -138,9 +138,9 @@ V+COM+LIT+`in vec3 w,nn,wl;in vec4 cc;flat in float mt;out vec4 o;void main(){ve
 propS:[V+COM+PROPV+`void main(){vec3 m;float vis;vec3 p=place(m,vis);gl_Position=vis>0.?uLVP*vec4(p,1.):vec4(2.,2.,2.,1.);}`,V+`void main(){}`],
 // 跑者：一個關節式人形，手腳擺動全部在著色器裡算
 man:[V+COM+ROT+`#define MAN 1
-`+`MANV`+`out vec3 w,nn;out vec3 cc;flat out float gw;void main(){vec3 m;vec3 p=pose(m);w=p;nn=m;vec3 col=c.rgb;if(c.a==1.)col*=K.rgb;else if(c.a==2.)col=mix(vec3(.02,.018,.02),vec3(.13,.06,.03),K.a);gw=c.a==3.?1.:0.;cc=col;gl_Position=J.x>0.?uVP*vec4(bend(p),1.):vec4(2.,2.,2.,1.);}`,
+`+`MANV`+`out vec3 w,nn;out vec3 cc;flat out float gw;void main(){vec3 m;vec3 p=pose(m);w=p;nn=m;vec3 col=c.rgb;if(c.a==1.)col*=K.rgb;else if(c.a==2.)col=mix(vec3(.02,.018,.02),vec3(.13,.06,.03),K.a);else if(c.a==4.){float q=fract(K.a*3.7)*3.;col=q>2.5?vec3(.60,.235,.093):mix(vec3(1.,.62,.36),vec3(.81,.41,.21),clamp(q-.9,0.,1.));}else if(c.a==5.)col=mix(vec3(.028,.06,.17),vec3(.075,.065,.06),step(.6,fract(K.a*5.3)));gw=c.a==3.?1.:0.;cc=col;gl_Position=J.x>0.?uVP*vec4(bend(p),1.):vec4(2.,2.,2.,1.);}`,
 V+COM+LIT+`in vec3 w,nn,cc;flat in float gw;out vec4 o;void main(){vec3 b=bend(w);float dist=length(b-uEye);if(dist<2.4&&h2(gl_FragCoord.xy)>smoothstep(1.,2.4,dist))discard;vec3 n=normalize(nn);if(!gl_FrontFacing)n=-n;
- vec3 L=lit(cc,n,shad(w,n));float rim=pow(1.-max(dot(normalize(uEye-b),n),0.),3.);L+=(uSunC*.25+uHor*.2)*rim*.55;L=mix(L,cc*1.3,gw);o=vec4(fogc(L,dist),1.);}`],
+ vec3 L=lit(cc,n,shad(w,n));float rim=pow(1.-max(dot(normalize(uEye-b),n),0.),3.);L+=(uSunC*.25+uHor*.2)*rim*.55;L+=cc*(uHor*.5+.5)*.24;L=mix(L,cc*1.3,gw);o=vec4(fogc(L,dist),1.);}`],
 manS:[V+COM+ROT+`MANV`+`void main(){vec3 m;vec3 p=pose(m);gl_Position=J.x>0.?uLVP*vec4(p,1.):vec4(2.,2.,2.,1.);}`,V+`void main(){}`],
 // 橫幅與路面大字
 sign:[V+COM+ROT+`layout(location=0)in vec2 a;layout(location=1)in vec4 I;layout(location=2)in vec4 J;layout(location=3)in vec4 U;out vec2 v;out vec3 w;flat out float fl;
@@ -172,17 +172,20 @@ void main(){vec2 c=v-.5;float r=length(c*vec2(uRes.x/uRes.y,1.));vec3 x=vec3(0.)
  x+=texture(uBloom,v).rgb*uBl;float a=atan(c.y,c.x);float f=floor(a*38.);float s=h(vec2(f,floor(uReal*15.)));float ln=step(.90,s)*smoothstep(.42+.3*fract(s*91.),1.05,r)*smoothstep(.5,.1,abs(fract(a*38.)-.5));x=mix(x,vec3(1.),ln*uSpd*.55);
  x*=1.-r*r*.16;x=mix(x,x/(1.+max(vec3(0.),x-.75)*.55),1.);float l=dot(x,vec3(.3,.6,.1));x=max(mix(vec3(l),x,1.12),0.);x=pow(x,vec3(1./2.2));x=mix(x,vec3(1.),uFlash);x+=(h(v*uRes+fract(uReal)*61.)-.5)*.018;o=vec4(x*uFade,1.);}`]
 };
-// 人形的關節：0 軀幹 1 頭 2/3 上臂 4/5 前臂 6/7 大腿 8/9 小腿 10 領帶
+// 人形的關節：0 軀幹 1 頭 2/3 上臂 4/5 前臂 6/7 大腿 8/9 小腿 11/12 腳掌
 const MANV=`layout(location=0)in vec3 a;layout(location=1)in vec3 n;layout(location=2)in vec4 c;layout(location=3)in float b;layout(location=4)in vec4 I;layout(location=5)in vec4 J;layout(location=6)in vec4 K;layout(location=7)in vec4 L;
 void rx(inout vec3 p,inout vec3 m,float piv,float an){mat2 R=r2(-an);vec2 q=vec2(p.y-piv,p.z);q=R*q;p.y=q.x+piv;p.z=q.y;m.yz=R*m.yz;}
 void rz(inout vec3 p,inout vec3 m,vec2 piv,float an){mat2 R=r2(an);p.xy=R*(p.xy-piv)+piv;m.xy=R*m.xy;}
-vec3 pose(out vec3 m){vec3 p=a;m=n;float ph=J.y,run=J.z,jp=J.w,ch=L.x;int k=int(b+.5);float sd=(k==3||k==5||k==7||k==9)?1.:0.;float s=sin(ph+sd*3.14159),cs=cos(ph+sd*3.14159);float X=sd>.5?-1.:1.;
- if(k>=6&&k<=9){float kn=mix(.05,.35+1.25*max(0.,cs),run);kn=mix(kn,sd>.5?1.5:.35,jp);if(k>=8)rx(p,m,.50,-kn);float th=mix(0.,.18+.85*s,run);th=mix(th,sd>.5?-.55:1.25,jp);rx(p,m,.92,th);}
- else if(k>=2&&k<=5){float el=mix(.15,1.55,run);el=mix(el,.4,max(jp,ch));if(k>=4)rx(p,m,1.13,el);float sh=mix(0.,-.95*s,run);sh=mix(sh,sd>.5?1.9:-.7,jp);rx(p,m,1.42,sh*(1.-ch));rz(p,m,vec2(X*.25,1.42),X*(mix(.12,.2,run)+ch*(2.55+.25*sin(ph*2.+L.y))));}
- else if(k==1){rx(p,m,1.5,-.10*run+.12*ch);}
- else if(k==10){rx(p,m,1.40,-(.9*run+.12*sin(ph*2.))*step(p.y,1.33)*.8);}
- if(k<6||k==10){rx(p,m,.92,-(.20*run));rz(p,m,vec2(0.,.92),0.);if(true){mat2 R=r2(.16*run*sin(ph));p.xz=R*p.xz;m.xz=R*m.xz;}}
- p.y+=run*(1.-jp)*.13*abs(cos(ph))+ch*.12*abs(sin(ph));mat2 R=r2(-I.w);p.xz=R*p.xz;m.xz=R*m.xz;return p*J.x+I.xyz;}
+vec3 pose(out vec3 m){vec3 p=a;m=n;float ph=J.y,run=J.z,jp=J.w,ch=L.x;int k=int(b+.5);
+ int vr=int(fract(b)*10.+.5);if(vr>0&&vr!=1+int(fract(K.a*7.31)*3.99)){return I.xyz;}
+ float sd=(k==3||k==5||k==7||k==9||k==12)?1.:0.;float s=sin(ph+sd*3.14159),cs=cos(ph+sd*3.14159);float X=sd>.5?-1.:1.;
+ if(k>=6&&k!=10){float kn=mix(.05,.05+1.5*max(0.,cs),run);kn=mix(kn,sd>.5?1.4:.35,jp);float th=mix(0.,.06+.80*s,run);th=mix(th,sd>.5?-.55:1.15,jp);
+  if(k>=11)rx(p,m,.131,-((th-kn)*.85-.15*step(0.,cs)*run));if(k>=8)rx(p,m,.49,-kn);rx(p,m,.818,th);}
+ else if(k>=2&&k<=5){float el=mix(.12,1.35,run);el=mix(el,.4,max(jp,ch));if(k>=4)rx(p,m,1.079,el);float sh=mix(0.,-.88*s,run);sh=mix(sh,sd>.5?1.9:-.7,jp);rx(p,m,1.417,sh*(1.-ch));rz(p,m,vec2(X*.3815,1.417),X*(.12+ch*(2.6+.2*sin(ph*2.+L.y))));}
+ else if(k==1){rx(p,m,1.58,.12*run+.12*ch);}
+ if(k<6){rx(p,m,.818,-(.22*run));mat2 R=r2(.14*run*sin(ph));p.xz=R*p.xz;m.xz=R*m.xz;}
+ // 兩腳跨開時身體降低，讓著地的腳貼住跑道
+ p.y+=run*(1.-jp)*(.818*(cos(.80*sin(ph))-1.)+.085*abs(cos(ph)))+ch*.12*abs(sin(ph));mat2 R=r2(-I.w);p.xz=R*p.xz;m.xz=R*m.xz;return p*J.x+I.xyz;}
 `;
 for(const k of['man','manS'])SH[k][0]=SH[k][0].replace('MANV',MANV);
 function makeGL(cv){
@@ -339,13 +342,40 @@ P.hay=b=>b.T(0,.7,0,b=>b.cyl(0,-.6,0,.7,.7,1.2,12,'#f0c04a'),0,0,1.5708).cyl(1.7
 const fan=(b)=>{b.fan=(p,q,r,k)=>{b._t(p,q,r,k);b._t(p,r,q,k)};b.palm=(x,z,h)=>{for(let i=0;i<4;i++)b.T(x+i*i*.05,i*h/4,z,b=>b.cyl(0,0,0,.2-.02*i,.17-.02*i,h/4+.05,7,WD));for(let i=0;i<7;i++)b.T(x+.5,h,z,b=>b.T(0,0,0,b=>b.box(0,-.05,1,.5,.08,2,GR,.5,1).T(0,0,1.9,b=>b.box(0,-.05,.7,.42,.08,1.5,GR,.4,1),0,.7),0,.25),i*.8976);b.sph(x+.5,h-.15,z,.35,.3,.35,WD,7,4);return b}};
 const mk=f=>{const b=B();b._t=(p,q,r,k)=>{const n=nfv(p,q,r);b._v(p,n,k);b._v(q,n,k);b._v(r,n,k)};fan(b);f(b);return b.out};
 const nfv=(a,b,c)=>{const u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]);return[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]};
-// 人形：每個部位帶關節編號
-const man=hero=>{const out={p:[],n:[],c:[],b:[]};const part=(k,f)=>{const q=mk(f);out.p.push(...q.p);out.n.push(...q.n);for(let i=0;i<q.n0;i++){out.c.push(q.c[i*4],q.c[i*4+1],q.c[i*4+2],q.c[i*4+3]>=10?1:q.c[i*4+3]);out.b.push(k)}};
- const SK='#f3c39c',PT=hero?'#2c3566':'#39406b',SH=hero?'#ffffff':'#f4f1ea',TOP=hero?'#24499c':'A',N=hero?12:8;
- part(0,b=>{b.box(0,.86,0,.40,.2,.26,PT).box(0,1.0,0,.40,.5,.27,TOP,1.18,1.05);b.cyl(0,1.46,0,.10,.09,.12,N,SK);if(hero){b.box(0,1.16,.146,.16,.34,.02,WH).box(0,1.12,.160,.055,.34,.02,RD);b.box(0,1.0,-.25,.40,.50,.22,GD,.85,.9).box(0,1.04,-.38,.28,.22,.06,'#e09a1a');for(const s of[-1,1])b.box(s*.15,1.02,.145,.055,.48,.02,'#e09a1a')}});
- part(1,b=>{b.sph(0,1.78,0,.265,.285,.265,SK,hero?18:10,hero?12:7);b.mat(2,b=>{b.sph(0,1.83,-.035,.292,.285,.282,'#101010',hero?18:10,hero?7:5,0,.50);if(!hero)b.sph(0,1.80,-.09,.275,.27,.235,'#101010',9,6)});if(!hero){for(const s of[-1,1])b.sph(s*.09,1.76,.25,.024,.036,.015,INK,6,4);b.T(0,1.70,.235,b=>b.tor(0,0,0,.06,.013,'#a8453a',3.6,5.82,5,3))}if(hero){b.mat(2,b=>b.sph(0,1.80,-.08,.28,.27,.245,'#101010',16,9));for(const s of[-1,1]){b.T(s*.105,1.775,.262,b=>b.tor(0,0,0,.078,.014,INK,0,6.28,16,5));b.sph(s*.105,1.77,.256,.02,.028,.012,INK,8,5);b.sph(s*.27,1.76,0,.05,.065,.04,SK,8,5)}b.box(0,1.775,.268,.06,.018,.018,INK);b.sph(0,1.715,.275,.028,.035,.03,'#eab088',8,5);b.T(0,1.665,.236,b=>b.tor(0,0,0,.062,.013,'#a8453a',3.5,5.92,8,4))}});
- for(const[s,u,f,t,l]of[[1,2,4,6,8],[-1,3,5,7,9]]){part(u,b=>b.sph(s*.27,1.42,0,.095,.09,.095,TOP,N,5).cyl(s*.28,1.12,0,.065,.085,.30,N,TOP));part(f,b=>b.cyl(s*.28,.90,0,.052,.066,.24,N,hero?TOP:SK).sph(s*.28,.85,0,.062,.072,.062,SK,N,5));part(t,b=>b.cyl(s*.105,.49,0,.082,.108,.44,N,PT));part(l,b=>b.cyl(s*.105,.09,0,.060,.082,.42,N,PT).box(s*.105,.0,.055,.125,.11,.30,SH,.85,.8).box(s*.105,-.012,.055,.135,.035,.32,hero?RD:'A'))}
- if(hero)part(10,b=>{b.tor(0,0,0,.001,.001,RD,0,.1,1,3);b.T(0,1.46,0,b=>b.tor(0,0,0,.135,.05,RD,0,6.28,14,6),0,1.5708);for(let i=0;i<4;i++)b.box(.05*(i%2?1:-1)*.6,1.0+i*.10-.12,-.17,.15,.11,.035,RD)});
+// 方塊人：造型與比例取自元智 3D 校園。老師是首頁的 SONIC 角色（sonic-avatar.js），
+// 跟跑的人採 rig.js 的人形骨架，髮色、膚色與髮型取自 life-people.js。單位沿用原作，再乘 VX 縮放。
+// 關節編號的小數位是髮型：1.1 只給第一種髮型的人，以此類推。
+const VX=.545;
+const man=hero=>{const out={p:[],n:[],c:[],b:[]};
+ const part=(k,f)=>{const q=mk(f);out.p.push(...q.p);out.n.push(...q.n);for(let i=0;i<q.n0;i++){const m=q.c[i*4+3];out.c.push(q.c[i*4],q.c[i*4+1],q.c[i*4+2],m>=10?1:m);out.b.push(k)}};
+ // 原作的方塊以中心定位，這裡換成底面定位；rz 是繞中心的傾斜
+ const bx=(b,[w,h,d],[x,y,z],k,rx=0,ry=0,rz=0)=>{const s=VX;if(rx||ry||rz)b.T(x*s,y*s,z*s,b=>b.box(0,-h*s/2,0,w*s,h*s,d*s,k),ry,rx,rz);else b.box(x*s,(y-h/2)*s,z*s,w*s,h*s,d*s,k)};
+ const SK=hero?'#f1c18e':'S',HR=hero?'#17120f':'H',HW=hero?'#2b2019':'H',PT=hero?'#2c3340':'T',TOP=hero?'#4b4f55':'A',TD='#3a3d42',SHOE='#23262c',SOLE='#f3efe4',EYE='#231a16',MO='#7c2a25',W='#fbf6ee';
+ // S 膚色、H 髮色、T 褲子：顏色由每個人自己的亂數決定
+ const M={S:4,H:2,T:5};const B=(b,s,p,k,...r)=>M[k]?b.mat(M[k],b=>bx(b,s,p,WH,...r)):bx(b,s,p,k,...r);
+ const hip=1.5,tor=1.6,hd=2.9;
+ part(0,b=>{B(b,[1,.2,.64],[0,hip+.05,0],PT);B(b,[1.12,1.12,.66],[0,tor+.58,0],TOP);B(b,[.32,.2,.3],[0,tor+1.22,0],SK);
+  if(hero){B(b,[1.02,.09,.66],[0,hip+.15,0],'#1b1b1d');B(b,[.14,.1,.04],[0,hip+.15,.34],'#c9ccd1');for(let i=-4;i<=4;i++)if(i)B(b,[.028,1.02,.02],[i*.12,tor+.56,.335],TD);B(b,[1.14,.08,.68],[0,tor+.04,0],TD);
+   B(b,[.15,.4,.03],[0,tor+.94,.34],'#5d6168');for(const y of[1.02,.86])B(b,[.06,.06,.03],[0,tor+y,.358],'#c9ccd1');B(b,[.58,.1,.5],[0,tor+1.15,0],TD);
+   B(b,[.92,1.02,.42],[0,tor+.56,-.54],GD);B(b,[.7,.42,.12],[0,tor+.34,-.80],'#e09a1a');B(b,[.94,.12,.44],[0,tor+.98,-.54],'#e09a1a');for(const s of[-1,1])B(b,[.13,1.08,.03],[s*.36,tor+.56,.345],'#e09a1a')}
+  else{B(b,[.44,.12,.03],[0,tor+1.08,.335],'#fff8ea');B(b,[.6,.13,.03],[0,tor+.62,.335],'#fff7de')}});
+ part(1,b=>{B(b,[1.04,.98,.94],[0,hd+.5,.02],SK);for(const s of[-1,1])B(b,[.1,.22,.18],[s*.54,hd+.44,0],SK);
+  for(const s of[-1,1]){const x=s*.23;if(hero){B(b,[.13,.05,.03],[x,hd+.59,.495],EYE);for(const q of[-1,1])B(b,[.06,.05,.03],[x+q*.085,hd+.56,.495],EYE);B(b,[.27,.065,.04],[x,hd+.73,.50],HR)}
+   else{B(b,[.12,.2,.03],[x,hd+.55,.495],EYE);B(b,[.045,.05,.02],[x+.03,hd+.6,.512],W)}
+   B(b,[.15,.07,.02],[s*.35,hd+.36,.495],'#f09a9a')}
+  B(b,[.13,.13,.1],[0,hd+.44,.53],hero?'#dba574':SK);B(b,[.36,.17,.03],[0,hd+.24,.495],MO);B(b,[.3,.05,.035],[0,hd+.305,.497],W);
+  if(hero){B(b,[.18,.05,.035],[0,hd+.19,.497],'#d9686b');B(b,[.94,.1,.86],[0,hd+.02,0],'#dba574');
+   B(b,[1.16,.3,1.06],[0,hd+1.06,0],HR);B(b,[1.16,1.02,.22],[0,hd+.55,-.48],HR);
+   for(const s of[-1,1]){B(b,[.18,.86,.9],[s*.6,hd+.58,-.02],HR);B(b,[.2,.3,.5],[s*.62,hd+.1,-.14],HR);B(b,[.22,.22,.3],[s*.7,hd+.2,-.3],HW,0,0,s*.5);B(b,[.2,.2,.26],[s*.68,hd+.62,-.36],HR,0,0,s*-.4)}
+   [[-.3,1.22,.07,.34],[.12,1.25,-.08,.38],[.38,1.18,.14,.3],[-.05,1.2,-.36,.36],[-.42,1.12,-.28,.3]].forEach(([x,y,z,s],i)=>B(b,[s,s*.7,s],[x,hd+y,z],i%2?HW:HR,i*.3,i*.7,i%2?.25:-.2));
+   B(b,[.52,.2,.14],[-.24,hd+.92,.48],HR);B(b,[.3,.16,.12],[.06,hd+.9,.5],HR);B(b,[.2,.24,.12],[.46,hd+.86,.47],HR);B(b,[.16,.12,.1],[-.47,hd+.82,.47],HW)}
+  else{B(b,[1.14,.34,1.06],[0,hd+1.0,-.02],HR);B(b,[1.13,.6,.23],[0,hd+.6,-.43],HR);for(const s of[-1,1])B(b,[.1,.3,.5],[s*.54,hd+.74,.1],HR)}});
+ if(!hero){part(1.1,b=>B(b,[.54,.24,.2],[-.28,hd+.83,.44],'H',0,0,.18));part(1.2,b=>B(b,[.52,.2,.44],[0,hd+.72,-.68],'H'));part(1.3,b=>{B(b,[1.1,.72,.34],[0,hd+.12,-.46],'H');for(const s of[-1,1])B(b,[.12,.62,.5],[s*.55,hd+.46,.1],'H')})}
+ for(const[s,u,f,t,l,a]of[[1,2,4,6,8,11],[-1,3,5,7,9,12]]){const X=s*.7,L=s*.26;
+  part(u,b=>{B(b,[.4,.46,.5],[X+s*.02,2.44,0],TOP);if(hero)B(b,[.42,.07,.52],[X+s*.02,2.23,0],TD);B(b,[.3,.26,.32],[X,2.1,0],SK)});
+  part(f,b=>{B(b,[.29,.4,.31],[X,1.8,0],SK);B(b,[.31,.26,.33],[X,1.46,0],SK);B(b,[.08,.16,.1],[X-s*.12,1.46,.19],SK);if(hero&&s>0){B(b,[.33,.1,.35],[X,1.65,0],'#1f3a73');B(b,[.06,.2,.2],[X+.17,1.65,0],'#f3f1ec');B(b,[.02,.13,.13],[X+.205,1.65,0],'#1d2229')}});
+  part(t,b=>B(b,[.44,.62,.48],[L,1.2,0],PT));part(l,b=>B(b,[.4,.66,.44],[L,.57,0],PT));
+  part(a,b=>{B(b,[.48,.2,.7],[L,.12,.1],SHOE);B(b,[.5,.07,.74],[L,.03,.1],SOLE);if(hero)B(b,[.3,.05,.2],[L,.22,.3],SOLE)})}
  return{p:new Float32Array(out.p),n:new Float32Array(out.n),c:new Float32Array(out.c),b:new Float32Array(out.b),n0:out.p.length/3}};
 return{P,mk,man}})();
 // ───── 聲音：配樂是預先生成的音檔，跟著時間軸播放 ─────
@@ -429,7 +459,7 @@ CK.forEach((k,i)=>{const a=(i-5.5)/5.5*1.12;put(k,Math.sin(a)*46,k==='online'?3:
 for(let i=0;i<34;i++){const a=(i-16.5)/16.5*1.3;put(i%3?'apt':'tower',Math.sin(a)*(62+i%4*5),0,ZP+6+Math.cos(a)*(50+i%4*4),a,1.3+rn(i,41)*.8,162.6+(i%8)*.08,FAR,rn(i,42),WALL[i%8],1)}
 // ───── 人群：上完一場課，多一個人跟著跑 ─────
 const back=i=>3+((i/7)|0)*1.42+(i%7%2)*.6,lane=i=>((i*3)%7-3)*1.12+(rn(i,50)-.5)*.3;
-EV.forEach((e,i)=>{e.bk=back(i);e.ln=lane(i);e.tj=tAt(e.z+e.bk);e.px=(i%2?-1:1)*(5.3+rn(i,51)*.5);e.pz=e.z+1.5+rn(i,52)*2;e.tj=tAt(e.pz+e.bk);e.sz=.92+rn(i,53)*.16});
+EV.forEach((e,i)=>{e.bk=back(i);e.ln=lane(i);e.tj=tAt(e.z+e.bk);e.px=(i%2?-1:1)*(5.3+rn(i,51)*.5);e.pz=e.z+1.5+rn(i,52)*2;e.tj=tAt(e.pz+e.bk);e.sz=.86+rn(i,53)*.15});
 const GF=[0,1,2,3].map(()=>[]);const GL=[[],[],[]];
 function layout(){const wide=asp>1;
  const blk=(g,key,n)=>{const cnt=Array(n).fill(0),at=Array(n).fill(0);EV.forEach(e=>cnt[key(e)]++);const col=wide?5:3,gw=wide?7.3:4.6,sp=wide?1.12:.95;GL[g]=cnt.map((c,k)=>({x:-(k-(n-1)/2)*gw,n:c}));
