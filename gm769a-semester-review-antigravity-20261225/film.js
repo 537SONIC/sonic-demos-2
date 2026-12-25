@@ -47,7 +47,7 @@
     { id: 'w01', act: 2, actLabel: '硬磚・拆解', t0: 25.0, t1: 32.0, morph0: 0.05, morph1: 0.11, tempo: '加速・清脆節奏', artTag: '層與影 3D 雕塑浮雕 · 出航', type: 'week', weekIdx: 0 },
     { id: 'w02', act: 2, actLabel: '硬磚・拆解', t0: 32.0, t1: 39.0, morph0: 0.11, morph1: 0.17, tempo: '加速・撥奏推進', artTag: '層與影 3D 雕塑浮雕 · 街角', type: 'week', weekIdx: 1 },
     { id: 'w03', act: 2, actLabel: '硬磚・拆解', t0: 39.0, t1: 46.5, morph0: 0.17, morph1: 0.23, tempo: '快板・弦樂疾行', artTag: '絹印拼貼風 · 異材質網點版畫', type: 'week', weekIdx: 2 },
-    { id: 'w04', act: 2, actLabel: '硬磚・拆解', t0: 46.5, t1: 54.0, morph0: 0.23, morph1: 0.28, tempo: '快板・張力收束', artTag: '層與影 3D 雕塑浮雕 · 對望', type: 'week', weekIdx: 3 },
+    { id: 'w04', act: 2, actLabel: '硬磚・拆解', t0: 46.5, t1: 54.0, morph0: 0.23, morph1: 0.28, tempo: '快板・張力漸收', artTag: '層與影 3D 雕塑浮雕 · 對望', type: 'week', weekIdx: 3 },
 
     // Act III [0:54 - 1:36] 放緩呼吸：W05–W07 規模與綜效叩問 → W08 保樂力加馬格利特靜思
     { id: 'w05', act: 3, actLabel: '融化・叩問', t0: 54.0, t1: 64.5, morph0: 0.28, morph1: 0.35, tempo: '中板・大提琴對話', artTag: '絹印拼貼風 · 淺色亞麻街區版畫', type: 'week', weekIdx: 4, scrimMode: 'linen' },
@@ -63,7 +63,7 @@
     { id: 'w11', act: 5, actLabel: '流動・跨界', t0: 121.0, t1: 131.0, morph0: 0.66, morph1: 0.71, tempo: '流動・剛柔轉化', artTag: '包浩斯幾何 × 流體油彩重構', type: 'week', weekIdx: 10 },
     { id: 'w12', act: 5, actLabel: '流動・跨界', t0: 131.0, t1: 141.0, morph0: 0.71, morph1: 0.75, tempo: '流動・透視供應鏈', artTag: '超現實主義油畫 · 夜港 X 光畫框', type: 'week', weekIdx: 11 },
     { id: 'w13', act: 5, actLabel: '靜水・邊界', t0: 141.0, t1: 155.0, morph0: 0.75, morph1: 0.79, tempo: '極靜・靜水深谷', artTag: '靜水畫法 · 孤帆與湖畔微光倒影', type: 'week', weekIdx: 12, heroPause: true, scrimMode: 'softdark' },
-    { id: 'w14', act: 5, actLabel: '流動・跨界', t0: 155.0, t1: 168.0, morph0: 0.79, morph1: 0.83, tempo: '轉強・長局博弈', artTag: '浮世繪和紙油彩 · 加州暮光電網', type: 'week', weekIdx: 13 },
+    { id: 'w14', act: 5, actLabel: '流動・跨界', t0: 155.0, t1: 168.0, morph0: 0.79, morph1: 0.83, tempo: '轉強・長局較勁', artTag: '浮世繪和紙油彩 · 加州暮光電網', type: 'week', weekIdx: 13 },
 
     // Act VI [2:48 - 3:20] 印象派綻放：W15 點描校園湖景 → W16 平安夜梵谷星夜 × 莫內睡蓮元智五六館
     { id: 'w15', act: 6, actLabel: '點描・星夜', t0: 168.0, t1: 181.0, morph0: 0.83, morph1: 0.89, tempo: '漸暖・印象派綻放', artTag: '點描筆觸油畫 · 元智校園湖景', type: 'week', weekIdx: 14, scrimMode: 'softdark' },
