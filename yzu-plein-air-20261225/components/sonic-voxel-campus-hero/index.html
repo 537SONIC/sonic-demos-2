@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>SONIC Voxel Campus Hero</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230668c8'/%3E%3Cpath d='M3 3h10v10H3z' fill='%23ff6a00'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap">
+    <link rel="stylesheet" href="styles.css?v=20261020a">
+    <link rel="stylesheet" href="home-t2.css?v=20261115a">
+    <script defer src="cjk-linebreak.js?v=20261018a"></script>
+    <link rel="stylesheet" href="./v9/explore.css">
+  </head>
+  <body>
+    <main class="voxel-hero" aria-labelledby="hero-title">
+      <canvas id="voxel-canvas" tabindex="0" aria-label="可自由探索的元智大學體素校園。拖曳畫面可旋轉，右鍵或雙指可平移，滾輪可縮放，雙擊地面可把鏡頭移過去。拖曳角色可把他放到校園各處；方向鍵或 WASD 也能讓他走動。點擊雙面看板可開啟對應作品分類；點一下角色，他會開心歡呼。"></canvas>
+
+      <!-- 3D 模式下不顯示大標題，讓畫面最大化；標題與簡介仍保留給螢幕閱讀器。 -->
+      <div class="visually-hidden">
+        <h1 id="hero-title">研究與實務並進，策略驅動影響力</h1>
+        <p>管理教育者、企業訓練課程設計者與企業顧問。把研究、教學與企業現場放在同一張地圖上，整理成可理解、可操作的策略與 AI 工作方法。</p>
+      </div>
+
+      <div class="home-card" aria-hidden="true">
+        <p class="k">SONIC｜Strategy / AI / Education</p>
+        <h2>吳相勲</h2>
+        <p>研究與實務並進，策略驅動影響力</p>
+      </div>
+
+      <p class="scene-clock" id="scene-clock" aria-live="polite" data-cjk-wrap="off">讀取台北時間與天氣中</p>
+
+      <div class="scene-hud">
+        <nav class="hud-links" aria-label="首頁主要連結">
+          <a href="https://537sonic.cc/#works" class="primary-link" target="_top">進入作品索引 <span aria-hidden="true">→</span></a>
+          <a href="https://537sonic.cc/#perspectives" target="_top">了解研究與方法 <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="hud-controls" role="group" aria-label="場景控制">
+          <label class="hud-field"><span>視角</span><select id="view-select" aria-label="切換鏡頭視角"></select></label>
+          <button id="pin-view" type="button">釘選視角</button>
+          <button id="follow-toggle" type="button" aria-pressed="false">跟著 SONIC</button>
+          <label class="hud-field"><span>情境</span><select id="scenario-select" aria-label="切換時段情境"></select></label>
+          <label class="hud-field"><span>天氣</span><select id="weather-select" aria-label="切換天氣"></select></label>
+          <label class="hud-field"><span>音樂</span><select id="music-select" aria-label="背景音樂（預設關閉）"></select></label>
+          <button id="motion-toggle" type="button" aria-pressed="true">暫停移動</button>
+          <button id="reset-view" type="button">重設視角</button>
+        </div>
+      </div>
+
+      <div class="scene-status" id="scene-status" role="status" data-cjk-wrap="off">角色正在七館東側</div>
+      <div class="scene-note" aria-hidden="true"><span></span>拖曳旋轉・右鍵平移・滾輪縮放・雙擊地面移過去</div>
+    </main>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./v9/vendor/three.module.min.js",
+          "three/addons/": "./v9/vendor/",
+          "./engine/campus-collision.js": "./engine/campus-collision.js?v=20261225-94",
+          "./engine/campus-life.js": "./engine/campus-life.js?v=20261225-94",
+          "./engine/campus-map.js": "./engine/campus-map.js?v=20261225-94",
+          "./engine/life-people.js": "./engine/life-people.js?v=20261225-94",
+          "./engine/navigation-ground.js": "./engine/navigation-ground.js?v=20261225-94",
+          "./engine/navigation-walk.js": "./engine/navigation-walk.js?v=20261225-94",
+          "./engine/walker-body.js": "./engine/walker-body.js?v=20261225-94",
+          "./engine/walker-nav.js": "./engine/walker-nav.js?v=20261225-94",
+          "./models/sonic-avatar.js": "./models/sonic-avatar.js?v=20261225-94",
+          "./v9/campus.js": "./v9/campus.js?v=20261225-94",
+          "./v9/explore.js": "./v9/explore.js?v=20261225-94",
+          "./v9/landscape-collision.js": "./v9/landscape-collision.js?v=20261225-94",
+          "./v9/horizon.js": "./v9/horizon.js?v=20261225-94",
+          "./v9/rim.js": "./v9/rim.js?v=20261225-94",
+          "./v9/edges.js": "./v9/edges.js?v=20261225-94",
+          "./v9/lighting.js": "./v9/lighting.js?v=20261225-94",
+          "./v9/spatial.js": "./v9/spatial.js?v=20261225-94",
+          "./v9/static-pass.js": "./v9/static-pass.js?v=20261225-94"
+        }
+      }
+    </script>
+    <script>
+      // 只預載使用者選擇的校園。載入完成前沿用原來的載入提示。
+      (()=>{
+        const q=new URLSearchParams(location.search);
+        const model=[q.get('quality'),q.get('model')].includes('master')?'master':'lite';
+        for (const file of [model+'.json','shared-textures.bin',model+'-textures.bin',model+'-terrain.bin',model+'-center.bin']){
+          const hint=document.createElement('link');
+          hint.rel='preload';hint.as='fetch';hint.crossOrigin='anonymous';
+          hint.href='./v9/data/'+file+'?v=20261225-94';
+          document.head.append(hint);
+        }
+      })();
+    </script>
+    <link rel="modulepreload" href="./v9/vendor/three.module.min.js">
+    <link rel="modulepreload" href="./v9/geo.js">
+    <link rel="modulepreload" href="./v9/campus.js?v=20261225-94">
+    <link rel="modulepreload" href="./v9/decoder.js">
+    <link rel="modulepreload" href="./v9/explore.js?v=20261225-94">
+    <link rel="modulepreload" href="./engine/campus-map.js?v=20261225-94">
+    <script type="module" src="hero-scene.js?v=20261225-94"></script>
+  </body>
+</html>

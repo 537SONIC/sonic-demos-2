@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant" class="on-easel">
+  <head>
+    <base href="./works/campus-3d/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>元智寫生｜3D 油畫校園</title>
+    <script>if(new URLSearchParams(location.search).has('atelier'))document.documentElement.classList.add('on-easel')</script>
+    <meta name="description" content="旋轉、縮放或平移鏡頭，看油彩筆觸沿著元智大學的建築、樹木與人物延伸。在 11 個取景地點切換晨光、午後和夜色。">
+    <link rel="canonical" href="https://demo2.537sonic.cc/yzu-plein-air-20261225/">
+    <meta property="og:title" content="元智寫生｜3D 油畫校園">
+    <meta property="og:description" content="旋轉、縮放或平移鏡頭，看油彩筆觸沿著元智大學的建築、樹木與人物延伸。在 11 個取景地點切換晨光、午後和夜色。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://demo2.537sonic.cc/yzu-plein-air-20261225/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230668c8'/%3E%3Cpath d='M3 3h10v10H3z' fill='%23ff6a00'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../../components/sonic-voxel-campus-hero/styles.css?v=20261020a">
+    <link rel="stylesheet" href="lab.css?v=20261225-paint">
+    <script defer src="../../components/sonic-voxel-campus-hero/cjk-linebreak.js?v=20261018a"></script>
+    <link rel="stylesheet" href="../../components/sonic-voxel-campus-hero/v9/explore.css">
+    <link rel="stylesheet" href="easel.css">
+  </head>
+  <body>
+    <main class="voxel-hero lab" aria-labelledby="lab-title">
+      <canvas id="voxel-canvas" tabindex="0" aria-label="可自由探索的元智大學油畫校園。拖曳畫面可旋轉，右鍵或雙指可平移，滾輪可縮放，雙擊地面可把鏡頭移過去。拖曳角色可把他放到校園各處；方向鍵或 WASD 也能讓角色走動。點一下角色會做出招牌動作並說一句話。"></canvas>
+
+      <header class="lab-top">
+        <a class="lab-back" href="https://537sonic.cc/works/">← 作品索引</a>
+        <h1 id="lab-title">元智寫生｜油畫校園</h1>
+        <p class="lab-sub">把校園和活動變立體：選一位角色出場，看看這座校園串接了哪些資料。</p>
+        <p class="scene-clock" id="scene-clock" aria-live="polite" data-cjk-wrap="off">讀取台北時間與天氣中</p>
+      </header>
+
+      <div class="lab-toggles">
+        <a class="to-classic" href="https://537sonic.cc/works/campus-3d/" target="_top" aria-label="切換至原版 3D 校園">原版 3D</a>
+        <button id="api-toggle" type="button" aria-expanded="false" aria-controls="api-panel">API 串接</button>
+      </div>
+
+      <section class="cast-panel" id="cast-panel" aria-label="選擇出場角色">
+        <div class="cast-top">
+          <h2 class="panel-title">出場角色<span>一次一位</span></h2>
+          <button class="cast-collapse" type="button" aria-label="收合成角色轉盤">收合</button>
+        </div>
+        <div class="cast-grid" role="group" aria-label="角色名單" data-cjk-wrap="off"></div>
+        <div class="cast-card" aria-live="polite"></div>
+      </section>
+
+      <!-- 角色轉盤：收合時只剩一個大圓；點大圓展開 12 個小圓點快速切換，再點中間打開完整角色面板。 -->
+      <div class="cast-dial" id="cast-dial" data-state="closed" data-cjk-wrap="off">
+        <div class="dial-backdrop" aria-hidden="true"></div>
+        <div class="dial-ring" role="group" aria-label="快速切換角色"></div>
+        <p class="dial-tip" aria-hidden="true">點小圓點換角色・點中間看介紹與動作</p>
+        <button class="dial-center" type="button" aria-expanded="false" aria-label="打開角色轉盤">
+          <span class="dial-face" aria-hidden="true"></span>
+          <span class="dial-name"></span>
+        </button>
+      </div>
+
+      <aside class="api-panel" id="api-panel" aria-label="這座校園串接的 API">
+        <div class="api-top">
+          <h2 class="panel-title">API 串接<span>即時狀態</span></h2>
+          <button class="api-close" type="button" aria-label="收起 API 面板">×</button>
+        </div>
+        <ul class="api-list"></ul>
+        <section class="api-howto" aria-label="怎麼把自己的校園或活動做成這樣">
+          <h3>把自己的校園或活動做成這樣</h3>
+          <ol>
+            <li><strong>先有一張地圖。</strong>這座校園從學校行政會議的配置圖抓建物座標，再用街景和空拍照片校正外觀。</li>
+            <li><strong>再放進角色和人潮。</strong>角色、學生、車流都依時段改變；換一位角色，同一座校園就有不同的故事。</li>
+            <li><strong>最後接上真實資料。</strong>天氣、時間、假日讓場景跟著現實變化；活動行事曆、場館人流、公車到站這類資料，也能用同樣方式接進來。</li>
+          </ol>
+        </section>
+      </aside>
+
+      <div class="speech-bubble" id="speech-bubble" hidden aria-live="polite"></div>
+
+      <div class="event-toast" id="event-toast" hidden role="status" aria-live="polite" data-cjk-wrap="off">
+        <p class="event-toast-kicker">校園突發事件</p>
+        <p class="event-toast-title"></p>
+        <p class="event-toast-text"></p>
+        <div class="event-toast-actions">
+          <button class="event-toast-go" type="button">前往看看</button>
+          <button class="event-toast-close" type="button" aria-label="關閉通知">×</button>
+        </div>
+      </div>
+
+      <div class="scene-hud">
+        <nav class="hud-links" aria-label="頁面連結">
+          <a href="https://537sonic.cc/works/" class="primary-link">作品索引 <span aria-hidden="true">→</span></a>
+          <a href="https://537sonic.cc/">回首頁 <span aria-hidden="true">→</span></a>
+        </nav>
+        <!-- 圓點選單：平常只有一排圓點；點了圓點，畫面中央才出現該項的選單。原生控制項保留在下方（視覺隱藏），場景程式照常讀寫。 -->
+        <div class="hud-dots" id="hud-dots" role="toolbar" aria-label="場景控制" data-cjk-wrap="off"></div>
+        <div class="hud-native visually-hidden" aria-hidden="true">
+          <select id="view-select" tabindex="-1"></select>
+          <button id="pin-view" type="button" tabindex="-1">釘選視角</button>
+          <button id="follow-toggle" type="button" aria-pressed="false" tabindex="-1">跟著角色</button>
+          <select id="size-select" tabindex="-1"></select>
+          <select id="scenario-select" tabindex="-1"></select>
+          <select id="weather-select" tabindex="-1"></select>
+          <select id="festival-select" tabindex="-1"></select>
+          <select id="event-select" tabindex="-1"></select>
+          <select id="music-select" tabindex="-1"></select>
+          <button id="motion-toggle" type="button" aria-pressed="true" tabindex="-1">暫停移動</button>
+          <button id="reset-view" type="button" tabindex="-1">重設視角</button>
+        </div>
+      </div>
+
+      <div class="menu-sheet" id="menu-sheet" hidden>
+        <div class="menu-backdrop"></div>
+        <section class="menu-card" role="dialog" aria-modal="true" aria-labelledby="menu-title" data-cjk-wrap="off">
+          <div class="menu-head">
+            <span class="menu-icon" aria-hidden="true"></span>
+            <h2 id="menu-title"></h2>
+            <button class="menu-close" type="button" aria-label="關閉選單">×</button>
+          </div>
+          <p class="menu-note"></p>
+          <div class="menu-options" role="radiogroup"></div>
+        </section>
+      </div>
+
+      <div class="scene-status" id="scene-status" role="status" data-cjk-wrap="off">角色正在七館東側</div>
+      <div class="scene-note" aria-hidden="true"><span></span>拖曳旋轉・右鍵平移・滾輪縮放・點角色互動</div>
+    </main>
+    <noscript><p class="lab-noscript">這個頁面需要開啟 JavaScript 才能顯示 3D 校園。</p></noscript>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../../components/sonic-voxel-campus-hero/v9/vendor/three.module.min.js",
+          "three/addons/": "../../components/sonic-voxel-campus-hero/v9/vendor/",
+          "../../components/sonic-voxel-campus-hero/engine/campus-collision.js": "../../components/sonic-voxel-campus-hero/engine/campus-collision.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/campus-life.js": "../../components/sonic-voxel-campus-hero/engine/campus-life.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/campus-map.js": "../../components/sonic-voxel-campus-hero/engine/campus-map.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/life-people.js": "../../components/sonic-voxel-campus-hero/engine/life-people.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/navigation-ground.js": "../../components/sonic-voxel-campus-hero/engine/navigation-ground.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/navigation-walk.js": "../../components/sonic-voxel-campus-hero/engine/navigation-walk.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/walker-body.js": "../../components/sonic-voxel-campus-hero/engine/walker-body.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/engine/walker-nav.js": "../../components/sonic-voxel-campus-hero/engine/walker-nav.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/models/sonic-avatar.js": "../../components/sonic-voxel-campus-hero/models/sonic-avatar.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/campus.js": "../../components/sonic-voxel-campus-hero/v9/campus.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/explore.js": "../../components/sonic-voxel-campus-hero/v9/explore.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/landscape-collision.js": "../../components/sonic-voxel-campus-hero/v9/landscape-collision.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/horizon.js": "../../components/sonic-voxel-campus-hero/v9/horizon.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/rim.js": "../../components/sonic-voxel-campus-hero/v9/rim.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/edges.js": "../../components/sonic-voxel-campus-hero/v9/edges.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/lighting.js": "../../components/sonic-voxel-campus-hero/v9/lighting.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/spatial.js": "../../components/sonic-voxel-campus-hero/v9/spatial.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/static-pass.js": "../../components/sonic-voxel-campus-hero/v9/static-pass.js?v=20261225-94",
+          "./characters.js": "./characters.js?v=20261225-94",
+          "./festivals.js": "./festivals.js?v=20261225-94",
+          "./rig.js": "./rig.js?v=20261225-94"
+        }
+      }
+    </script>
+    <script>
+      // 只預載使用者選擇的校園。載入完成前沿用原來的載入提示。
+      (()=>{
+        const q=new URLSearchParams(location.search);
+        const model=[q.get('quality'),q.get('model')].includes('master')?'master':'lite';
+        for (const file of [model+'.json','shared-textures.bin',model+'-textures.bin',model+'-terrain.bin',model+'-center.bin']){
+          const hint=document.createElement('link');
+          hint.rel='preload';hint.as='fetch';hint.crossOrigin='anonymous';
+          hint.href='../../components/sonic-voxel-campus-hero/v9/data/'+file+'?v=20261225-94';
+          document.head.append(hint);
+        }
+      })();
+    </script>
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/vendor/three.module.min.js">
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/geo.js">
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/campus.js?v=20261225-94">
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/decoder.js">
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/explore.js?v=20261225-94">
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/engine/campus-map.js?v=20261225-94">
+    <script type="module" src="lab-scene.js?v=20261225-94"></script>
+  </body>
+</html>

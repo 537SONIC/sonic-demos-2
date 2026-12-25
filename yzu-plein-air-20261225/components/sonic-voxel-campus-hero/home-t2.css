@@ -1,0 +1,105 @@
+/* 首頁模板二試作：只在嵌入首頁時（.is-embedded）套用，/works/campus-3d/ 不受影響 */
+.is-embedded body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+/* 名牌：3D 模式也看得到這是誰的網站 */
+.home-card { display: none; }
+.is-embedded .home-card {
+  display: block;
+  position: absolute;
+  top: 18px;
+  left: clamp(14px, 3vw, 40px);
+  z-index: 2;
+  max-width: min(440px, calc(100% - 140px));
+  padding: 16px 22px 18px;
+  border-radius: 14px;
+  background: rgba(14, 107, 69, .9);
+  color: #fff;
+  white-space: normal;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+  pointer-events: none;
+}
+.home-card .k {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  letter-spacing: .16em;
+  color: #d9efe3;
+}
+.home-card h2 {
+  margin: 0;
+  font: 400 44px/1.15 "Huninn", "Noto Sans TC", sans-serif;
+  color: #F6DE6B;
+}
+.home-card p {
+  margin: 6px 0 0;
+  font: 400 17px/1.5 "Huninn", "Noto Sans TC", sans-serif;
+  color: #fff;
+}
+
+/* 時間與天氣移到右上角，讓出左上角的名牌 */
+.is-embedded .scene-clock {
+  left: auto;
+  right: 68px;
+  top: 18px;
+  max-width: 46%;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(11, 85, 55, .82);
+  color: #fff;
+  font-size: 12.5px;
+}
+
+.is-embedded .hud-links a,
+.is-embedded .hud-controls button,
+.is-embedded .hud-field select {
+  border-radius: 8px;
+}
+.is-embedded .hud-links a {
+  min-height: 46px;
+  padding: 11px 20px;
+  border: 1.5px solid #fff;
+  background: rgba(11, 85, 55, .55);
+  font-size: 15px;
+  font-weight: 700;
+}
+.is-embedded .hud-links .primary-link {
+  border-color: #F6DE6B;
+  background: #F6DE6B;
+  color: #0B5537;
+  font: 400 17px/1.4 "Huninn", "Noto Sans TC", sans-serif;
+}
+.is-embedded .hud-controls {
+  border: 0;
+  border-radius: 12px;
+  background: rgba(11, 85, 55, .84);
+}
+.is-embedded .hud-controls button,
+.is-embedded .hud-field select {
+  border: 1px solid rgba(255, 255, 255, .55);
+  background-color: transparent;
+}
+.is-embedded .hud-field { color: #d9efe3; }
+.is-embedded .hud-controls button[aria-pressed="true"]#follow-toggle {
+  border-color: #F6DE6B;
+  background: #F6DE6B;
+  color: #0B5537;
+}
+.is-embedded .hud-links a:hover, .is-embedded .hud-links a:focus-visible,
+.is-embedded .hud-controls button:hover, .is-embedded .hud-controls button:focus-visible {
+  border-color: #fff;
+  background: #fff;
+  color: #0B5537;
+}
+.is-embedded .hud-field select:focus-visible { outline-color: #F6DE6B; }
+.is-embedded .scene-status {
+  border: 0;
+  border-radius: 6px;
+  background: rgba(11, 85, 55, .82);
+}
+.is-embedded .scene-note span { background: #F6DE6B; }
+
+@media (max-width: 1100px) {
+  .home-card h2 { font-size: 34px; }
+  .home-card p { font-size: 15px; }
+}

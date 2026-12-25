@@ -1,0 +1,82 @@
+/* The new painting route leaves the original exploration controls available. */
+.on-easel .voxel-hero > :not(canvas,.v9-loading,.v9-credit){display:none!important}
+.on-easel .voxel-hero>.v9-credit{font:10px/1.1 sans-serif;opacity:.82;bottom:4px;right:12px}
+.on-easel .v9-loading{background:#f4e9d4;color:#353045;border-radius:4px;box-shadow:0 6px 26px #36231733}
+#atelier,#resume-paint,#reveal{font-family:"Noto Serif CJK TC","Songti TC","PMingLiU",serif;letter-spacing:.06em;color:#fff8e9}
+#atelier{position:fixed;inset:0;z-index:10;pointer-events:none;display:none;justify-content:space-between;flex-direction:column;background:linear-gradient(#1615203d,transparent 18%,transparent 77%,#160e1c87);--inset:clamp(18px,3.5vw,58px)}
+.on-easel:not(.bare) #atelier{display:flex}
+#atelier button,#reveal,#resume-paint{font:inherit;letter-spacing:inherit;padding:0;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;color:inherit;min-width:42px;min-height:44px;pointer-events:auto;box-sizing:border-box;background:transparent}
+#atelier svg,#reveal svg{width:19px;height:19px;color:inherit}
+#atelier header,.print-tools{display:flex;justify-content:space-between;align-items:center;gap:14px}
+#atelier header{padding:max(26px,env(safe-area-inset-top)) var(--inset) 0}
+#atelier .signature{display:flex;align-items:center;gap:12px;font-size:clamp(25px,2.4vw,39px);line-height:1.25;font-weight:700;letter-spacing:.19em;text-shadow:0 1px 12px #3929336b,0 1px 2px #39293355}
+#atelier .seal{font:700 14px/1.18 "Noto Serif CJK TC",serif;text-align:center;color:#ffefcc;background:#a23824ed;letter-spacing:0;padding:4px;box-shadow:inset 0 0 0 1px #b74930,inset 0 0 0 2px #f6dbc8cf;border:1px solid #a43829;transform:rotate(-3deg);border-radius:2px}
+#atelier small{display:block;letter-spacing:.23em;font:600 9px/1.15 Georgia,serif;letter-spacing:.23em;margin-top:6px}
+#atelier #play-map,#resume-paint{font-size:14px;font-weight:600;color:#2f2a36;background:#fff5e5ef;padding:0 17px 0 19px;gap:9px;box-shadow:0 2px 12px #13081921;border-radius:2px;border:1px solid #fff7ef70}
+#atelier #play-map svg{width:14px}
+.print-tools{padding:0 var(--inset) max(32px,env(safe-area-inset-bottom))}
+#atelier .tools,#atelier .tour-pick,#reveal{display:flex;align-items:center;gap:2px;border:1px solid #fff1d15e;background:#201d2de6;box-shadow:0 2px 10px #24152e21;border-radius:3px;padding:2px}
+#atelier .gestures{font-size:13px;letter-spacing:.12em;text-shadow:0 1px 4px #201727,0 0 10px #1a1125}
+#atelier .tools i{height:15px;width:1px;background:#f7dfc542}
+#atelier .tools button{padding:0 11px;gap:10px;font-size:14px}
+#atelier .painting-title{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;min-height:42px;min-width:150px;font-size:16px}
+#atelier .drop{font:14px sans-serif;opacity:.7;transform:translateY(-2px)}
+#folio{font:italic 16px Georgia,serif;color:#ffc895}
+#atelier select{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;pointer-events:auto}
+#atelier .painting-title:focus-within,#atelier button:focus-visible{outline:2px solid #ffddad;outline-offset:-2px}
+#atelier button:hover,#atelier .painting-title:hover{background-color:#fff3dc20}
+#atelier #play-map:hover,#resume-paint:hover{background-color:#fff9ef}
+#resume-paint{position:fixed;z-index:9;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);min-height:36px}
+body:has(.exploring) #resume-paint{top:62px}
+.on-easel #resume-paint,#reveal{display:none}
+.bare #reveal{position:fixed;display:flex;right:16px;bottom:24px;z-index:14;opacity:.3;color:white}
+.bare #reveal:hover,.bare #reveal:focus{opacity:1}
+@media(max-width:880px){#atelier .gestures{display:none}}
+@media(max-width:640px){
+ #atelier header{padding-top:max(17px,env(safe-area-inset-top))}
+ #atelier #play-map{font-size:13px;min-height:38px;padding:0 11px}
+ #atelier .signature{font-size:23px;gap:9px}
+ #atelier .seal{font-size:12px}
+ #atelier small{font-size:7px}
+ #atelier .print-tools{gap:10px;justify-content:center;padding-left:6px;padding-right:6px;padding-bottom:max(27px,env(safe-area-inset-bottom))}
+ #atelier .tools,#atelier .tour-pick{gap:0;padding:0}
+ #atelier button,#atelier .tools button{min-width:36px;padding:0 8px}
+ #atelier .painting-title{font-size:13px;min-width:93px;gap:4px;letter-spacing:0}
+ #atelier .drop,#atelier .tools span{display:none}
+ #atelier #folio{font-size:12px}
+ #resume-paint,body:has(.exploring) #resume-paint{font-size:12px;padding:0 10px;top:auto;bottom:167px;left:auto;right:12px;transform:none}
+}
+@media(max-width:365px){#atelier #folio,#atelier small{display:none}#atelier .print-tools{gap:4px}}
+@media(max-height:500px){#atelier header{padding-top:11px}#atelier .print-tools{padding-bottom:19px}#atelier .signature{font-size:21px}#atelier small{display:none}#resume-paint{left:auto;right:12px;transform:none;top:73px}}
+@media(max-width:640px) and (orientation:portrait) {
+ #resume-paint,body:has(.exploring) #resume-paint{bottom:auto;right:14px;top:max(13px,env(safe-area-inset-top))}
+ body:has(.exploring) #resume-paint{top:57px}
+}
+@media(min-width:641px) and (max-width:1030px) and (min-height:501px) {
+ #resume-paint{left:auto;right:15px;top:82px;transform:none}
+}
+
+#atelier .versions{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#atelier .to-classic{
+ display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;
+ min-height:44px;padding:0 15px;border:1px solid #fff4dca8;border-radius:2px;
+ background:#201d2dcc;color:#fff5e5;text-decoration:none;font-size:14px;font-weight:600;
+ box-sizing:border-box;box-shadow:0 2px 12px #13081921;
+}
+#atelier .to-classic:hover,#atelier .to-classic:focus-visible{background:#362f42;outline:2px solid #ffddad}
+@media(max-width:640px){
+ #atelier header{gap:5px}
+ #atelier .versions{gap:6px}
+ #atelier #play-map,#atelier .to-classic{min-height:44px;padding:0 10px;font-size:13px;letter-spacing:0}
+ #atelier #play-map{gap:3px}
+}
+@media(max-width:400px){
+ #atelier{--inset:12px}
+ #atelier .signature{font-size:19px;gap:5px;letter-spacing:.09em}
+ #atelier small,#atelier #play-map svg{display:none}
+ #atelier #play-map,#atelier .to-classic{padding:0 8px}
+}
+@media(max-width:350px){
+ #atelier .seal{display:none}
+ #atelier .signature{font-size:18px}
+}

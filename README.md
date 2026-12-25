@@ -16,3 +16,4 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 | `taiwan-rider-21-20261224/` | 《騎在台灣》第 21 版，環島與六個關卡，約 27 MB。`fps.html` 是流暢度量測頁，結果只留在使用者的裝置。第 19、20 版仍在原處 | https://537sonic.cc/share/taiwan-rider-20261121/ |
 | `yzu-3d-v7-20261224/` | 元智大學 3D 模型館第七版，36 件模型、185 個視角。原檔 `YZU-3D-v7.html` 以 `index.html` 發布，約 52.6 MB，檢視器、模型與材質均已內嵌 | https://537sonic.cc/share/yzu-3d-v7-20261224/ |
 | `teaching-journey-run-2026-20261225/` | 《跑過一年》，2026 授課歷程動畫第二版，把 147 場課做成跨城市的立體跑道，約 4.2 MB。第一版《一年，147 場課》在 sonic-demos | https://537sonic.cc/share/teaching-journey-2026-20261225/ |
+| `yzu-plein-air-20261225/` | 元智寫生，3D 校園的油畫版。11 個取景、5 種光線，約 28.6 MB | https://537sonic.cc/works/campus-3d/ |

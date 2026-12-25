@@ -1,0 +1,26 @@
+.v9-loading,.v9-route,.v9-tour{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;z-index:6;max-width:95%;width:max-content;padding:6px;background:rgba(5,21,47,.87);border:1px solid #ffffff38;border-radius:22px;color:#fff;box-shadow:0 4px 18px #12234326;backdrop-filter:blur(10px);font-size:13px}
+.v9-loading{top:43%;padding:12px 22px}.v9-route,.v9-tour{top:12px}
+.v9-route[hidden],.v9-loading[hidden],.v9-tour[hidden]{display:none}
+:is(.v9-route,.v9-tour) button{font:inherit;background:none;border:none;color:inherit;cursor:pointer;white-space:nowrap;min-width:32px;min-height:32px;border-radius:18px;padding:4px 9px}
+:is(.v9-route,.v9-tour) button:hover{background:#ffffff20}
+.v9-route [data-back],.v9-route [data-next]{font-size:23px;line-height:20px}
+.v9-route [data-title]{text-overflow:ellipsis;overflow:hidden;min-width:0}
+:is(.v9-route,.v9-tour) [data-exit]{background:#ff994a;color:#101d35;font-weight:700}
+.v9-tour input{accent-color:#ff994a;min-width:45px;width:min(28vw,240px)}
+.v9-credit{position:absolute;bottom:3px;right:8px;color:#fff;font:10px/1.3 sans-serif;text-shadow:0 1px 3px #000,0 0 3px #000;text-decoration:none;z-index:2}
+.exploring :is(.home-card,.scene-clock,.lab-top,.cast-panel,.api-panel,.speech-bubble,.event-toast){display:none!important}
+.menu-card .v9-search{display:block;width:100%;height:40px;padding:8px 12px;border-radius:12px;background:#ffffff12;color:white;border:1px solid #ffffff4d;font:inherit;margin:8px 0 12px;box-sizing:border-box}
+.menu-card .v9-search::placeholder{color:#bdcbe2}
+.menu-card [hidden]{display:none!important}
+@media(max-width:600px),(max-height:540px){
+.v9-route,.v9-tour{top:6px;left:8px;transform:none;max-width:calc(100% - 80px);gap:0;font-size:12px;padding:4px}
+.v9-route button,.v9-tour button{padding:3px 7px}.v9-credit{font-size:9px}
+}
+.exploring :is(.lab-toggles,.cast-dial){display:none!important}
+.exploring .scene-hud{bottom:30px}.exploring .scene-status{bottom:6px;left:10px}.exploring .scene-note{display:none}
+@media(max-width:650px),(max-height:550px){
+.exploring .hud-links,.exploring .scene-status{display:none}
+.exploring .scene-hud{bottom:24px;justify-content:center}
+.exploring .hud-dots{padding:6px 10px;gap:4px}
+.exploring .hud-dot:not([data-id=view],[data-id=pin],[data-id=reset],[data-id=time],[data-id=weather],[data-id=motion]){display:none}
+}
