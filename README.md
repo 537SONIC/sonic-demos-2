@@ -20,3 +20,4 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 | `yzu-plein-air-20261225/` | 元智寫生，3D 校園的油畫版。11 個取景、5 種光線，約 28.6 MB | https://537sonic.cc/works/campus-3d/ |
 | `gm769a-semester-review-20261225/` | 《讓生意運轉起來》，GM769A 新商業模式 2026 秋季課程回顧影片。19 個個案、25 幅世界名畫，12 分 40 秒，約 33 MB。需要 WebGL2 | https://537sonic.cc/share/gm769a-semester-review-20261225/ |
 | `gm769a-semester-review-antigravity-20261225/` | 《從方塊到圓滑》，同一門課的 AntiGravity 版本，3 分 58 秒，約 10 MB。畫面與配樂都放在同一個資料夾 | https://537sonic.cc/share/gm769a-semester-review-20261225/ |
+| `judy-restaurant-closing-20261225/` | CM108G 第 16 週延伸影片播放器，Judy 說明兩間韓式餐廳歇業的原因，18 分 4 秒，約 84 MB。`captions/tracks.json` 列出中、英、日、越四個字幕檔，新增語言時加一個 VTT 檔與一筆清單即可。影片著作權屬於 YouTube 頻道「韓國女生 Judy」 | https://537sonic.cc/class/cm108g-1151/handouts/CM108G_W16_Real_Case_Judy_Restaurants_Closed.html |

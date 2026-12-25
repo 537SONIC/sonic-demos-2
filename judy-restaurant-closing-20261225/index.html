@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>我在台灣一年半營業的 2 間韓式餐廳都歇業了｜四語字幕播放器</title>
+<style>
+:root{--paper:#f4efe5;--surface:#fffdf8;--ink:#1b211f;--muted:#5d605b;--line:rgba(27,33,31,.16);--teal:#075f70;--wash:#e5efee;--stage:#12201f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Noto Sans TC","Microsoft JhengHei","PingFang TC","Hiragino Sans","Yu Gothic UI","Segoe UI",Arial,sans-serif}
+:lang(ja){font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,sans-serif}
+:lang(vi),:lang(en){font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+a{color:var(--teal);text-underline-offset:3px}
+.wrap{width:min(1280px,calc(100% - 32px));margin:0 auto;padding:24px 0 48px}
+h1{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.35;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0 0 16px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bar .name{font-weight:700;margin-right:4px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 14px;min-height:42px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible,li:focus-visible{outline:3px solid #a97d35;outline-offset:2px}
+#fs{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.stage{background:var(--stage);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#cap{overflow-wrap:break-word;color:#fff;text-align:center;font-size:clamp(1.05rem,2.1vw,1.45rem);line-height:1.45;min-height:calc(2.9em + 20px);padding:10px 18px;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.stage:fullscreen{border-radius:0;height:100vh}
+.stage:fullscreen video{flex:1;min-height:0;aspect-ratio:auto}
+.stage:fullscreen #cap{font-size:clamp(1.3rem,2.6vw,2.4rem)}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;max-height:640px}
+.side h2{font-size:1rem;margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
+#list{list-style:none;margin:0;padding:6px;overflow-y:auto;position:relative}
+#list li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;padding:6px 10px;border-radius:6px;cursor:pointer;line-height:1.5}
+#list li:hover{background:var(--wash)}
+#list li.on{background:var(--teal);color:#fff}
+#list time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.88em;padding-top:.1em}
+#list li.on time{color:#fff}
+.foot{margin-top:18px;color:var(--muted);font-size:.94rem}
+.foot p{margin:0 0 .5em}
+#err{color:#8c2f20;margin:0 0 12px}
+.embed{background:transparent}
+.embed .wrap{width:100%;padding:0}
+.embed .grid{display:block}
+.embed h1,.embed .sub,.embed .side,.embed .foot{display:none}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{max-height:420px}}
+@media(max-width:520px){.wrap{width:calc(100% - 20px)}.embed .wrap{width:100%}.bar .name{width:100%}button{padding:6px 11px}#fs{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 lang="zh-Hant">我在台灣一年半營業的 2 間韓式餐廳都歇業了</h1>
+<p class="sub" id="sub"></p>
+<p id="err" role="alert" hidden></p>
+<div class="bar"><span class="name" id="lab"></span><span id="langs" style="display:contents"></span><button type="button" id="fs"></button></div>
+<div class="grid">
+  <div class="stage" id="stage">
+    <video id="v" controls playsinline preload="metadata" controlslist="nofullscreen" poster="poster.jpg" src="video.mp4"></video>
+    <div id="cap"></div>
+  </div>
+  <section class="side" aria-labelledby="th"><h2 id="th"></h2><ol id="list"></ol></section>
+</div>
+<div class="foot"><p id="src"></p><p id="dl"></p></div>
+</div>
+<script>
+(function(){
+var UI={
+"zh-Hant":{sub:"韓國女生 Judy，影片長度 18 分 4 秒",lab:"字幕",off:"關閉字幕",fs:"全螢幕",th:"逐字稿（點一句就跳到那一段）",src:'原始影片：<a href="https://www.youtube.com/watch?v=2XCXP-TULeg">YouTube 頻道「韓國女生 Judy」</a>。著作權屬於原作者，這個頁面供課程閱讀使用。畫面下方的中文是影片原有的字幕。',dl:"下載字幕檔：",err:"字幕檔沒有載入，請重新整理頁面。"},
+"en":{sub:"Judy, a Korean YouTuber in Taiwan. Length: 18 min 4 s",lab:"Subtitles",off:"Off",fs:"Full screen",th:"Transcript (select a line to jump to it)",src:'Original video: <a href="https://www.youtube.com/watch?v=2XCXP-TULeg">YouTube channel 韓國女生Judy</a>. Copyright belongs to the creator; this page is for course reading. The Chinese text inside the picture is part of the original video.',dl:"Download subtitle files: ",err:"The subtitle files did not load. Please reload the page."},
+"ja":{sub:"台湾で活動する韓国人YouTuber、Judy。再生時間18分4秒",lab:"字幕",off:"字幕なし",fs:"全画面",th:"文字起こし（文を選ぶとその場面に移動します）",src:'元の動画：<a href="https://www.youtube.com/watch?v=2XCXP-TULeg">YouTubeチャンネル「韓國女生Judy」</a>。著作権は制作者に帰属し、このページは授業の参考用です。画面内の中国語は元の動画の字幕です。',dl:"字幕ファイルのダウンロード：",err:"字幕ファイルを読み込めませんでした。ページを再読み込みしてください。"},
+"vi":{sub:"Judy, YouTuber người Hàn Quốc tại Đài Loan. Thời lượng: 18 phút 4 giây",lab:"Phụ đề",off:"Tắt phụ đề",fs:"Toàn màn hình",th:"Bản chép lời (chọn một câu để chuyển đến đoạn đó)",src:'Video gốc: <a href="https://www.youtube.com/watch?v=2XCXP-TULeg">kênh YouTube 韓國女生Judy</a>. Bản quyền thuộc về tác giả; trang này dùng làm tài liệu đọc cho môn học. Chữ tiếng Trung trong hình là phụ đề có sẵn của video gốc.',dl:"Tải tệp phụ đề: ",err:"Không tải được tệp phụ đề. Vui lòng tải lại trang."}};
+var $=function(i){return document.getElementById(i)},v=$("v"),cap=$("cap"),list=$("list"),stage=$("stage");
+var q=new URLSearchParams(location.search),KEY="judy-restaurant-sub",tracks=[],cur="off",ui="zh-Hant",cues=[],active=-1;
+if(q.get("embed")==="1"){document.body.classList.add("embed");if(window.ResizeObserver&&parent!==window)new ResizeObserver(function(){if(!document.fullscreenElement)parent.postMessage({judyPlayerHeight:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*")}).observe(document.querySelector(".wrap"))}
+function norm(l){l=(l||"").toLowerCase();return l.indexOf("zh")===0?"zh-Hant":l.slice(0,2)}
+function has(l){return tracks.some(function(t){return t.lang===l})}
+function first(){var c=[];if(q.get("sub"))c.push(q.get("sub")==="off"?"off":norm(q.get("sub")));try{c.push(localStorage.getItem(KEY))}catch(e){}
+  (navigator.languages||[navigator.language]).forEach(function(l){c.push(norm(l))});
+  for(var i=0;i<c.length;i++)if(c[i]==="off"||has(c[i]))return c[i];return "en"}
+function labels(){var u=UI[ui]||UI.en;document.documentElement.lang=ui;$("sub").textContent=u.sub;$("lab").textContent=u.lab;$("fs").textContent=u.fs;$("th").textContent=u.th;$("src").innerHTML=u.src;
+  $("dl").textContent=u.dl;tracks.forEach(function(t,i){if(i)$("dl").append("　");var a=document.createElement("a");a.href="captions/"+t.src.replace(".vtt",".srt");a.download="";a.textContent=t.label+" SRT";$("dl").append(a)});
+  var o=document.querySelector('[data-l="off"]');if(o)o.textContent=u.off}
+function mm(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function draw(){list.textContent="";active=-1;cues.forEach(function(c){var li=document.createElement("li"),t=document.createElement("time"),s=document.createElement("span");li.tabIndex=0;t.textContent=mm(c.startTime);s.textContent=c.text;s.lang=ui;li.append(t,s);
+  function go(){v.currentTime=c.startTime+.01;v.play().catch(function(){})}
+  li.onclick=go;li.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};list.append(li)});tick()}
+function tick(){var t=v.currentTime,n=-1;for(var i=0;i<cues.length;i++)if(t>=cues[i].startTime&&t<cues[i].endTime){n=i;break}
+  cap.textContent=cur!=="off"&&n>=0?cues[n].text:"";
+  if(n!==active){if(list.children[active])list.children[active].classList.remove("on");if(n>=0&&list.children[n]){var li=list.children[n];li.classList.add("on");if(!v.paused)list.scrollTop=li.offsetTop-list.clientHeight/2+li.offsetHeight/2}active=n}}
+var native=false;
+function modes(){tracks.forEach(function(t){t.el.track.mode=t.lang===ui?(native&&cur!=="off"?"showing":"hidden"):"disabled"})}
+function load(){var t=tracks.filter(function(x){return x.lang===ui})[0];modes();
+  function ok(){if(t.lang!==ui)return;cues=Array.prototype.slice.call(t.el.track.cues||[]);draw()}
+  if(t.el.readyState===2)ok();else t.el.addEventListener("load",ok,{once:true})}
+function pick(l,save){cur=l;if(l!=="off")ui=l;cap.lang=ui;if(save)try{localStorage.setItem(KEY,l)}catch(e){}
+  document.querySelectorAll("#langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});labels();load()}
+function fail(){$("err").hidden=false;$("err").textContent=(UI[ui]||UI.en).err}
+fetch("captions/tracks.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  tracks=d;d.concat({lang:"off",label:""}).forEach(function(t){var b=document.createElement("button");b.type="button";b.dataset.l=t.lang;b.textContent=t.label;if(t.lang!=="off")b.lang=t.lang;b.onclick=function(){pick(t.lang,true)};$("langs").append(b);
+    if(t.src){t.el=document.createElement("track");t.el.kind="subtitles";t.el.srclang=t.lang;t.el.label=t.label;t.el.src="captions/"+t.src;t.el.addEventListener("error",fail);v.append(t.el)}});
+  ui="en";var f=first();if(f==="off"){var l=norm(navigator.language);ui=has(l)?l:"en"}pick(f,false)}).catch(function(){labels();fail()});
+var raf;function loop(){tick();raf=requestAnimationFrame(loop)}
+v.addEventListener("play",function(){cancelAnimationFrame(raf);loop()});v.addEventListener("pause",function(){cancelAnimationFrame(raf);tick()});
+v.addEventListener("seeked",tick);v.addEventListener("timeupdate",tick);
+var t0=parseFloat(q.get("t"));if(t0>0){v.addEventListener("loadedmetadata",function(){v.currentTime=t0+.01},{once:true});if(q.get("play")==="1")v.play().catch(function(){})}
+$("fs").onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+document.addEventListener("fullscreenchange",function(){native=document.fullscreenElement===v;if(tracks.length)modes()});
+v.addEventListener("webkitbeginfullscreen",function(){native=true;modes()});v.addEventListener("webkitendfullscreen",function(){native=false;modes()});
+})();
+</script>
+</body>
+</html>

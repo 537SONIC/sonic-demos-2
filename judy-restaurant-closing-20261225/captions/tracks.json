@@ -1,0 +1,22 @@
+[
+  {
+    "lang": "zh-Hant",
+    "label": "中文",
+    "src": "zh-Hant.vtt"
+  },
+  {
+    "lang": "en",
+    "label": "English",
+    "src": "en.vtt"
+  },
+  {
+    "lang": "ja",
+    "label": "日本語",
+    "src": "ja.vtt"
+  },
+  {
+    "lang": "vi",
+    "label": "Tiếng Việt",
+    "src": "vi.vtt"
+  }
+]
