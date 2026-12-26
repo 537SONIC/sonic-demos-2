@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第1話　最笨的 RAG｜熱血漫畫動畫</title>
+
+
+
+<style>
+:root{
+  --page:#e7e1d3; --chrome:#141414; --chrome-ink:#f4f1ea; --muted:#8a8478;
+  --paper:#fbf8f0; --ink:#111; --red:#e0261b; --yellow:#ffd400;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page:#0e0e0e; --chrome:#1c1c1c; --muted:#9a958b; }
+}
+:root[data-theme="dark"]{ --page:#0e0e0e; --chrome:#1c1c1c; --muted:#9a958b; }
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;height:100%;background:var(--page);overflow:hidden;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  display:flex;flex-direction:column;
+}
+#viewport{flex:1;position:relative;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1600px;height:900px;
+  transform:translate(-50%,-50%) scale(var(--s,.5));
+  background:var(--paper);overflow:hidden;cursor:pointer;color:var(--ink);
+}
+#cam{position:absolute;inset:0}
+#frame{position:absolute;inset:0;box-shadow:inset 0 0 0 12px var(--ink);pointer-events:none;z-index:50}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+#flash.flashing{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.quake{animation:quake .4s linear}
+@keyframes quake{
+  0%{transform:translate(0,0)}15%{transform:translate(-16px,9px) rotate(-.6deg)}
+  30%{transform:translate(14px,-11px) rotate(.5deg)}45%{transform:translate(-9px,7px)}
+  60%{transform:translate(7px,-5px)}80%{transform:translate(-3px,2px)}100%{transform:translate(0,0)}
+}
+
+/* ===== scene engine ===== */
+.scene{position:absolute;inset:0;visibility:hidden}
+.scene.on{visibility:visible}
+.a{opacity:0}
+.scene.on .a{
+  animation-duration:.55s;animation-fill-mode:both;animation-delay:var(--d,0s);
+  animation-timing-function:cubic-bezier(.2,1.4,.4,1);
+}
+.scene.on .pop{animation-name:pop}
+.scene.on .slamL{animation-name:slamL}
+.scene.on .slamR{animation-name:slamR}
+.scene.on .drop{animation-name:drop;animation-duration:.6s}
+.scene.on .stamp{animation-name:stamp;animation-timing-function:cubic-bezier(.3,1.8,.5,1)}
+.scene.on .fade{animation-name:fade;animation-timing-function:ease;animation-duration:.7s}
+.scene.on .rise{animation-name:rise;animation-timing-function:cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{0%{opacity:0;transform:rotate(var(--r,0deg)) scale(2.4)}55%{opacity:1;transform:rotate(var(--r,0deg)) scale(.92)}100%{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+@keyframes slamL{0%{opacity:0;transform:translateX(-140%) rotate(var(--r,0deg)) skewX(-14deg)}70%{opacity:1;transform:translateX(2%) rotate(var(--r,0deg)) skewX(4deg)}100%{opacity:1;transform:translateX(0) rotate(var(--r,0deg))}}
+@keyframes slamR{0%{opacity:0;transform:translateX(140%) rotate(var(--r,0deg)) skewX(14deg)}70%{opacity:1;transform:translateX(-2%) rotate(var(--r,0deg)) skewX(-4deg)}100%{opacity:1;transform:translateX(0) rotate(var(--r,0deg))}}
+@keyframes drop{0%{opacity:0;transform:translateY(-900px) rotate(calc(var(--r,0deg) - 25deg))}70%{opacity:1;transform:translateY(12px) rotate(var(--r,0deg))}100%{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+@keyframes stamp{0%{opacity:0;transform:rotate(var(--r,0deg)) scale(4)}60%{opacity:1;transform:rotate(var(--r,0deg)) scale(.9)}100%{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(50px) rotate(var(--r,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+
+/* ===== manga textures ===== */
+.halftone{position:absolute;inset:0;background-image:radial-gradient(#111 1.4px,transparent 1.9px);background-size:12px 12px;opacity:.16}
+.focus{
+  position:absolute;width:2400px;height:2400px;left:calc(50% - 1200px);top:calc(50% - 1200px);
+  background:
+    repeating-conic-gradient(from 0deg,#111 0 .7deg,transparent .7deg 3.3deg),
+    repeating-conic-gradient(from 1.4deg,#111 0 .3deg,transparent .3deg 5.1deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 0 21%,#000 40%);
+          mask-image:radial-gradient(circle,transparent 0 21%,#000 40%);
+}
+.focus.inv{
+  background:
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.85) 0 .6deg,transparent .6deg 3.6deg),
+    repeating-conic-gradient(from 1.7deg,rgba(255,255,255,.6) 0 .3deg,transparent .3deg 5.3deg);
+}
+.jitter{animation:jitter .14s steps(2) infinite}
+@keyframes jitter{0%{transform:rotate(0)}100%{transform:rotate(1.2deg)}}
+.center{position:absolute;left:0;right:0;text-align:center}
+
+/* ===== type ===== */
+.sfx{
+  position:absolute;font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;color:var(--red);
+  font-size:170px;line-height:1;-webkit-text-stroke:12px #111;paint-order:stroke fill;letter-spacing:-.04em;
+}
+.cap{
+  position:absolute;background:#fff;border:6px solid #111;padding:12px 28px;
+  font-weight:900;font-size:36px;box-shadow:9px 9px 0 #111;
+}
+.band{
+  position:absolute;left:-30px;right:-30px;bottom:44px;background:#111;color:#fff;text-align:center;
+  font-weight:900;font-size:66px;padding:16px 0 20px;border-top:12px solid var(--red);letter-spacing:.04em;
+}
+.band em{font-style:normal;color:var(--yellow)}
+
+/* scene 1 */
+.kicker{font-size:36px;font-weight:700;letter-spacing:.25em;background:#fff;padding:4px 24px;border:5px solid #111}
+.ep{display:inline-block;background:#111;color:#fff;font-size:66px;font-weight:900;padding:6px 44px;box-shadow:10px 10px 0 var(--red)}
+.title{
+  display:inline-block;font-size:240px;font-weight:900;color:#111;line-height:1.05;
+  -webkit-text-stroke:20px #fff;paint-order:stroke fill;text-shadow:16px 16px 0 var(--red);
+}
+.sub{display:inline-block;background:#fff;border:6px solid #111;font-size:48px;font-weight:900;padding:12px 40px;box-shadow:10px 10px 0 #111}
+
+/* scene 2 docs */
+.doc{
+  position:absolute;width:330px;height:240px;background:#fff;border:7px solid #111;
+  box-shadow:11px 11px 0 #111;padding:20px 22px;
+}
+.doc::after{content:"";position:absolute;right:-7px;top:-7px;width:46px;height:46px;background:linear-gradient(225deg,var(--paper) 50%,#111 50%, #111 56%, #ddd 56%)}
+.doc .no{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:22px;padding:2px 12px}
+.doc h3{font-size:34px;font-weight:900;margin:12px 0 14px;line-height:1.18}
+.doc .ln{height:54px;width:88%;background:repeating-linear-gradient(transparent 0 13px,#111 13px 17px);opacity:.22}
+.doc .ico{position:absolute;right:26px;bottom:18px;font-size:46px;filter:grayscale(1) contrast(1.4)}
+
+/* scene 3 */
+.bubble{
+  position:absolute;background:#fff;border:7px solid #111;border-radius:44px;padding:24px 38px;
+  font-size:52px;font-weight:900;line-height:1.3;box-shadow:10px 10px 0 #111;
+}
+.bubble .who{display:block;font-size:24px;color:var(--red);letter-spacing:.2em;margin-bottom:4px}
+.cloud{
+  position:absolute;background:#fff;border:6px solid #111;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:44px;font-weight:700;color:#555;line-height:1.35;
+}
+.puff{position:absolute;background:#fff;border:5px solid #111;border-radius:50%}
+.nope{
+  display:inline-block;color:var(--red);border:12px double var(--red);background:rgba(255,255,255,.93);
+  font-weight:900;font-size:76px;padding:4px 34px;
+}
+.flicker{animation:flicker .18s steps(2) infinite;transform-origin:50% 100%}
+@keyframes flicker{0%{transform:scale(1,1)}100%{transform:scale(1.04,.96) skewX(2deg)}}
+
+/* scene 4 panels */
+.panel{position:absolute;top:130px;width:330px;height:520px;background:#fff;border:7px solid #111;box-shadow:12px 12px 0 #111;overflow:hidden}
+.panel .hd{background:#111;color:#fff;font-weight:900;font-size:34px;padding:10px 18px}
+.panel .hd b{color:var(--yellow);margin-right:8px}
+.panel .bd{position:absolute;left:0;right:0;top:66px;bottom:0}
+.mini{position:absolute;width:92px;height:116px;background:#fff;border:5px solid #111;box-shadow:5px 5px 0 #111;
+  background-image:repeating-linear-gradient(transparent 0 16px,rgba(0,0,0,.2) 16px 20px);background-position:0 18px;background-size:70% 100%;background-repeat:no-repeat;background-origin:content-box;padding:10px}
+.mini.hit{border-color:var(--red);box-shadow:5px 5px 0 var(--red)}
+.mini .t{position:absolute;left:-5px;right:-5px;bottom:-5px;background:var(--red);color:#fff;font-size:17px;font-weight:900;text-align:center;padding:3px 0}
+.arrow{position:absolute;top:340px;width:56px;height:100px}
+.beam{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,212,0,.75) 48%,rgba(255,212,0,.75) 54%,transparent 72%);mix-blend-mode:multiply}
+.scene.on .beam{animation:sweep 1.1s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+.small-bub{position:absolute;background:#fff;border:5px solid #111;border-radius:26px;font-weight:900;font-size:30px;padding:8px 18px}
+.ans{position:absolute;left:24px;right:24px;top:40px;border:6px solid #111;border-radius:30px;padding:18px 20px;background:#fff;text-align:center;font-weight:900}
+.ans .l1{font-size:32px}
+.ans .big{font-size:70px;color:var(--red);line-height:1.05;-webkit-text-stroke:3px #111;paint-order:stroke fill}
+.cite{position:absolute;left:24px;right:24px;top:300px;background:#111;color:#fff;font-size:22px;font-weight:700;padding:10px 14px;line-height:1.35}
+.okstamp{display:inline-block;border:8px solid var(--red);color:var(--red);font-weight:900;font-size:52px;padding:0 18px;border-radius:12px;background:rgba(255,255,255,.9)}
+
+/* scene 5 */
+.q5{display:inline-block;font-size:112px;font-weight:900;line-height:1.1}
+.dot{display:inline-block;font-size:56px;margin:0 16px}
+
+/* scene 6 */
+.bigL{position:absolute;top:30px;width:270px;text-align:center}
+.bigL .L{display:block;font-size:310px;font-weight:900;line-height:1;color:#111;-webkit-text-stroke:16px #fff;paint-order:stroke fill;text-shadow:14px 14px 0 var(--red)}
+.lbl{position:absolute;top:360px;width:270px;text-align:center;font-size:32px;font-weight:900;letter-spacing:.06em}
+.fighter{position:absolute;top:440px;width:590px;height:230px;background:#fff;border:8px solid #111;box-shadow:14px 14px 0 #111}
+.fighter .hd{background:var(--red);color:#fff;font-size:40px;font-weight:900;padding:8px 26px;letter-spacing:.04em}
+.fighter .bd{font-size:66px;font-weight:900;padding:30px 26px;line-height:1.1}
+.fighter .bd small{display:block;font-size:26px;font-weight:700;color:#555;margin-top:10px}
+
+/* scene 7 */
+.scene.dark{background:#0b0b0b}
+.cl{display:inline-block;font-size:140px;font-weight:900;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:12px 12px 0 var(--red)}
+.cl2{display:inline-block;font-size:230px;font-weight:900;color:var(--red);-webkit-text-stroke:16px #fff;paint-order:stroke fill;line-height:1.05}
+.next-box{background:#fff;border:6px solid #fff;box-shadow:10px 10px 0 var(--red);padding:14px 30px;font-size:46px;font-weight:900;color:#111}
+.next-box span{display:inline-block;background:var(--red);color:#fff;font-size:30px;padding:4px 16px;margin-right:18px;vertical-align:middle}
+.tbc{display:inline-block;writing-mode:vertical-rl;border:10px solid var(--red);color:var(--red);font-size:96px;font-weight:900;padding:18px 8px;font-family:"Noto Serif TC",serif}
+
+/* ===== controls ===== */
+.bar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:var(--chrome);color:var(--chrome-ink);font-size:15px;
+}
+.bar button{
+  background:transparent;color:var(--chrome-ink);border:2px solid rgba(255,255,255,.35);
+  border-radius:8px;height:38px;min-width:42px;padding:0 12px;font:inherit;font-weight:700;cursor:pointer;
+}
+.bar button:hover{border-color:var(--red)}
+.bar button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.track{flex:1;display:flex;gap:4px;min-width:60px}
+.seg{flex:1;height:10px;background:rgba(255,255,255,.18);cursor:pointer;position:relative;border-radius:2px;overflow:hidden}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red)}
+#label{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.hint{color:var(--muted);white-space:nowrap}
+@media (max-width:700px){.hint{display:none}#label{max-width:28vw}}
+@media (prefers-reduced-motion: reduce){.quake,.jitter,.flicker{animation:none!important}}
+</style>
+
+<style>html,body{overflow:hidden!important;margin:0}.bar{display:none!important}#viewport{position:fixed;inset:0}</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bot" viewBox="0 0 210 250">
+      <line x1="100" y1="12" x2="100" y2="44" stroke="#111" stroke-width="7"/>
+      <circle cx="100" cy="13" r="11" fill="#e0261b" stroke="#111" stroke-width="6"/>
+      <rect x="45" y="152" width="110" height="88" rx="22" fill="#fff" stroke="#111" stroke-width="8"/>
+      <circle cx="100" cy="196" r="18" fill="#e0261b" stroke="#111" stroke-width="6"/>
+      <rect x="22" y="42" width="156" height="120" rx="34" fill="#fff" stroke="#111" stroke-width="8"/>
+      <rect x="22" y="64" width="156" height="28" fill="#e0261b" stroke="#111" stroke-width="6"/>
+      <path d="M174 70 L204 54 L196 80 Z M174 86 L206 100 L188 108 Z" fill="#e0261b" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <text x="100" y="86" text-anchor="middle" font-size="21" font-weight="900" fill="#fff" font-family="Noto Sans TC, sans-serif" letter-spacing="4">根據</text>
+      <rect x="42" y="104" width="116" height="42" rx="16" fill="#111"/>
+      <path d="M56 113 L92 124 L90 135 L58 128 Z" fill="#fff"/>
+      <path d="M144 113 L108 124 L110 135 L142 128 Z" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="viewport">
+<div id="stage" role="img" aria-label="第1話 最笨的 RAG：少年熱血漫畫風格動畫">
+<div id="cam">
+
+  <!-- ============ 1. 開場 ============ -->
+  <section class="scene" data-title="開場：第1話" data-dur="5" data-fx="flash@.85,shake@.9">
+    <div class="halftone"></div>
+    <div class="focus jitter"></div>
+    <div class="center a slamL" style="top:100px;--d:.15s"><span class="kicker">RAG 60–90 分鐘實作課</span></div>
+    <div class="center a stamp" style="top:195px;--d:.45s;--r:-4deg"><span class="ep">第 1 話</span></div>
+    <div class="center a pop" style="top:310px;--d:.8s"><span class="title">最笨的 RAG</span></div>
+    <div class="sfx a stamp" style="right:70px;top:60px;--d:.9s;--r:14deg">轟！！</div>
+    <div class="center a rise" style="top:650px;--d:1.6s"><span class="sub">先做一次，才知道它到底在做什麼！</span></div>
+  </section>
+
+  <!-- ============ 2. 六份文件 ============ -->
+  <section class="scene" data-title="星岳科技的六份文件" data-dur="6" data-fx="shake@1.05,shake@1.95">
+    <div class="halftone" style="opacity:.1"></div>
+    <div class="cap a slamL" style="left:60px;top:40px;--d:.15s">星岳科技・員工與產品知識庫</div>
+    <div class="doc a drop" style="left:150px;top:160px;--r:-4deg;--d:.5s"><span class="no">文件 1</span><h3>員工<br>出差辦法</h3><div class="ln"></div><span class="ico">✈️</span></div>
+    <div class="doc a drop" style="left:635px;top:150px;--r:3deg;--d:.8s"><span class="no">文件 2</span><h3>2026 出差辦法<br>修訂通知</h3><div class="ln"></div><span class="ico">📢</span></div>
+    <div class="doc a drop" style="left:1120px;top:165px;--r:-2deg;--d:1.1s"><span class="no">文件 3</span><h3>SX-5482<br>保固說明</h3><div class="ln"></div><span class="ico">🛡️</span></div>
+    <div class="doc a drop" style="left:150px;top:455px;--r:4deg;--d:1.4s"><span class="no">文件 4</span><h3>SX-5482<br>使用手冊</h3><div class="ln"></div><span class="ico">📘</span></div>
+    <div class="doc a drop" style="left:635px;top:462px;--r:-3deg;--d:1.7s"><span class="no">文件 5</span><h3>客戶退貨<br>管理辦法</h3><div class="ln"></div><span class="ico">📦</span></div>
+    <div class="doc a drop" style="left:1120px;top:450px;--r:2deg;--d:2.0s"><span class="no">文件 6</span><h3>客服<br>FAQ</h3><div class="ln"></div><span class="ico">💬</span></div>
+    <div class="sfx a stamp" style="left:1040px;top:20px;font-size:120px;--r:10deg;--d:1.1s">啪啪啪！</div>
+    <div class="band a slamR" style="bottom:20px;font-size:54px;--d:2.8s">六份文件——這就是 AI <em>唯一</em>能看的東西。</div>
+  </section>
+
+  <!-- ============ 3. 不准靠記憶 ============ -->
+  <section class="scene" data-title="不准靠記憶回答" data-dur="7.5" data-fx="shake@3.25,shake@4.3,shake@4.65">
+    <div class="halftone" style="opacity:.12"></div>
+    <div class="a slamR" style="position:absolute;left:1130px;top:120px;width:420px;height:560px;--d:4.4s">
+      <svg class="flicker" viewBox="0 0 300 400" width="420" height="560" aria-hidden="true">
+        <path d="M150 390 C30 370 10 250 64 160 C76 226 110 236 104 186 C98 118 142 76 130 6 C204 66 234 140 218 212 C244 192 250 160 244 126 C306 210 296 350 150 390 Z" fill="#e0261b" stroke="#111" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M150 360 C90 346 80 280 110 234 C120 262 140 262 138 236 C136 200 158 180 154 140 C196 180 210 230 196 276 C212 266 218 250 218 232 C246 290 222 350 150 360 Z" fill="#ffd400" stroke="#111" stroke-width="6"/>
+      </svg>
+    </div>
+    <div class="a slamL" style="position:absolute;left:70px;top:380px;width:300px;--d:.2s">
+      <svg viewBox="0 0 260 360" width="300" height="415" aria-hidden="true">
+        <path d="M18 360 C18 252 70 222 130 222 C190 222 242 252 242 360 Z" fill="#fff" stroke="#111" stroke-width="8"/>
+        <path d="M121 226 L139 226 L148 300 L130 322 L112 300 Z" fill="#111"/>
+        <circle cx="130" cy="130" r="84" fill="#fff" stroke="#111" stroke-width="8"/>
+        <path d="M48 124 C44 60 88 38 130 38 C178 38 216 62 212 124 C194 98 172 90 152 98 L142 70 L126 100 L102 76 L96 106 C80 102 62 108 48 124 Z" fill="#111"/>
+        <ellipse cx="102" cy="142" rx="8" ry="13" fill="#111"/>
+        <ellipse cx="158" cy="142" rx="8" ry="13" fill="#111"/>
+        <path d="M112 186 Q130 176 148 186" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M208 112 Q222 138 212 150 Q198 154 196 140 Q198 126 208 112 Z" fill="#fff" stroke="#111" stroke-width="5"/>
+      </svg>
+    </div>
+    <div class="bubble a pop" style="left:60px;top:60px;width:640px;--d:.4s;--r:-2deg">
+      <span class="who">員工提問</span>日本出差住宿，<br>一晚最多可以報多少？
+      <svg style="position:absolute;top:100%;left:130px;overflow:visible" width="70" height="75" aria-hidden="true"><path d="M2 0 L22 72 L64 0 Z" fill="#fff"/><path d="M8 7 L22 72 L58 7" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="a slamR" style="position:absolute;left:1190px;top:320px;width:310px;--d:1.0s">
+      <svg width="310" height="370" aria-hidden="true"><use href="#bot"/></svg>
+    </div>
+    <div class="a fade" style="--d:1.8s">
+      <div class="cloud" style="left:720px;top:90px;width:560px;height:250px">嗯……我記得<br>好像是……八千？</div>
+      <div class="puff" style="left:1190px;top:330px;width:46px;height:40px"></div>
+      <div class="puff" style="left:1238px;top:372px;width:28px;height:24px"></div>
+    </div>
+    <div class="a pop" style="position:absolute;left:770px;top:70px;--d:3.0s">
+      <svg width="460" height="290" aria-hidden="true"><path d="M30 30 L430 260 M430 30 L30 260" stroke="#e0261b" stroke-width="30" stroke-linecap="round"/></svg>
+    </div>
+    <div class="a stamp" style="position:absolute;left:640px;top:360px;--d:3.2s;--r:-8deg"><span class="nope">禁止憑記憶作答！</span></div>
+    <div class="sfx a stamp" style="left:1000px;top:520px;font-size:130px;--r:-12deg;--d:4.6s">燃！</div>
+    <div class="band a slamL" style="--d:4.2s">只准根據<em>這六份資料</em>回答！</div>
+  </section>
+
+  <!-- ============ 4. 先找再答 ============ -->
+  <section class="scene" data-title="先找，再答" data-dur="9" data-fx="shake@1.85,shake@3.35,shake@5.15">
+    <div class="halftone" style="opacity:.1"></div>
+    <div class="cap a slamL" style="left:60px;top:28px;font-size:32px;padding:8px 24px;--d:.1s">最笨的 RAG・流程全公開</div>
+
+    <div class="panel a rise" style="left:50px;--d:.3s">
+      <div class="hd"><b>①</b>六份文件</div>
+      <div class="bd">
+        <div class="mini" style="left:40px;top:40px;transform:rotate(-8deg)"></div>
+        <div class="mini" style="left:130px;top:30px;transform:rotate(4deg)"></div>
+        <div class="mini" style="left:210px;top:48px;transform:rotate(9deg)"></div>
+        <div class="mini" style="left:36px;top:210px;transform:rotate(5deg)"></div>
+        <div class="mini" style="left:124px;top:200px;transform:rotate(-4deg)"></div>
+        <div class="mini" style="left:208px;top:218px;transform:rotate(-9deg)"></div>
+        <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:900;font-size:28px">全部資料都在這</div>
+      </div>
+    </div>
+    <svg class="arrow a slamL" style="left:388px;--d:.9s" viewBox="0 0 56 100" aria-hidden="true"><path d="M2 32 H28 V8 L54 50 L28 92 V68 H2 Z" fill="#e0261b" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+
+    <div class="panel a rise" style="left:440px;--d:1.2s">
+      <div class="hd"><b>②</b>找相關內容</div>
+      <div class="bd">
+        <div class="mini a pop" style="left:44px;top:50px;--d:1.8s;--r:-5deg"></div>
+        <div class="mini hit a pop" style="left:150px;top:36px;--d:1.85s;--r:4deg"><span class="t">出差辦法</span></div>
+        <div class="mini a pop" style="left:44px;top:200px;--d:1.8s;--r:3deg"></div>
+        <div class="mini hit a pop" style="left:150px;top:190px;--d:2.05s;--r:-3deg"><span class="t">修訂通知</span></div>
+        <div class="a fade" style="position:absolute;inset:0;--d:1.4s"><div class="beam"></div></div>
+        <svg class="a pop" style="position:absolute;left:170px;top:250px;--d:1.5s;--r:-10deg" width="140" height="170" viewBox="0 0 140 170" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" fill="rgba(255,255,255,.4)" stroke="#111" stroke-width="12"/>
+          <path d="M92 94 L130 158" stroke="#111" stroke-width="22" stroke-linecap="round"/>
+        </svg>
+        <div class="sfx a stamp" style="left:14px;top:330px;font-size:84px;-webkit-text-stroke:8px #111;--r:-10deg;--d:1.8s">嗖！</div>
+      </div>
+    </div>
+    <svg class="arrow a slamL" style="left:778px;--d:2.4s" viewBox="0 0 56 100" aria-hidden="true"><path d="M2 32 H28 V8 L54 50 L28 92 V68 H2 Z" fill="#e0261b" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+
+    <div class="panel a rise" style="left:830px;--d:2.7s">
+      <div class="hd"><b>③</b>交給 AI</div>
+      <div class="bd">
+        <div class="mini hit a slamL" style="left:22px;top:30px;--d:3.0s;--r:-8deg"><span class="t">出差辦法</span></div>
+        <div class="mini hit a slamR" style="left:196px;top:30px;--d:3.1s;--r:8deg"><span class="t">修訂通知</span></div>
+        <div class="a rise" style="position:absolute;left:65px;top:180px;--d:2.9s"><svg width="200" height="238" aria-hidden="true"><use href="#bot"/></svg></div>
+        <div class="small-bub a pop" style="left:70px;top:160px;--d:3.35s;--r:-4deg">資料到手！</div>
+      </div>
+    </div>
+    <svg class="arrow a slamL" style="left:1168px;--d:3.7s" viewBox="0 0 56 100" aria-hidden="true"><path d="M2 32 H28 V8 L54 50 L28 92 V68 H2 Z" fill="#e0261b" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+
+    <div class="panel a rise" style="left:1220px;--d:4.0s">
+      <div class="hd"><b>④</b>回答</div>
+      <div class="bd">
+        <div class="ans a pop" style="--d:4.3s">
+          <div class="l1">日本一般地區</div>
+          <div class="l1">每晚上限</div>
+          <div class="big">6,500 元</div>
+        </div>
+        <div class="cite a slamR" style="--d:4.7s">📎 依據：文件 2<br>出差辦法修訂通知（2026/7/1 起）</div>
+        <div class="a stamp" style="position:absolute;left:70px;top:390px;--d:5.1s;--r:-10deg"><span class="okstamp">有根據！</span></div>
+      </div>
+    </div>
+
+    <div class="band a slamL" style="bottom:22px;font-size:60px;--d:5.9s">不是靠記憶——<em>先找，再答！</em></div>
+  </section>
+
+  <!-- ============ 5. 提問 ============ -->
+  <section class="scene" data-title="提問：RAG 在做什麼？" data-dur="6.5" data-fx="shake@1.0,shake@1.4">
+    <div class="halftone" style="opacity:.28"></div>
+    <div class="focus jitter"></div>
+    <svg class="a pop" style="position:absolute;left:180px;top:100px;--d:.2s" width="1240" height="600" viewBox="0 0 1240 600" aria-hidden="true">
+      <polygon data-burst="26" data-inner=".86" fill="#fff" stroke="#111" stroke-width="9" stroke-linejoin="round"/>
+    </svg>
+    <div class="center a fade" style="top:185px;--d:.4s"><span style="font-size:58px;font-weight:900;color:var(--red)">所以——</span></div>
+    <div class="center a pop" style="top:275px;--d:.95s"><span class="q5">RAG 最基本</span></div>
+    <div class="center a pop" style="top:405px;--d:1.35s"><span class="q5">到底是在做什麼？</span></div>
+    <div class="center" style="top:548px">
+      <span class="dot a pop" style="--d:2.2s">●</span><span class="dot a pop" style="--d:2.5s">●</span><span class="dot a pop" style="--d:2.8s">●</span>
+    </div>
+    <div class="sfx a stamp" style="left:60px;top:40px;--r:-14deg;--d:.95s">問！</div>
+    <div class="cap a slamR" style="right:60px;bottom:50px;font-size:30px;--d:3.2s">▶ 先讓學員回答，再進下一頁</div>
+  </section>
+
+  <!-- ============ 6. RAG 真身 ============ -->
+  <section class="scene" data-title="RAG 的真面目" data-dur="7.5" data-fx="flash@0,shake@.3,shake@.55,shake@.8,shake@2.3">
+    <div class="halftone" style="opacity:.12"></div>
+    <div class="focus" style="opacity:.55"></div>
+    <div class="bigL a stamp" style="left:395px;--d:.2s;--r:-3deg"><span class="L">R</span></div>
+    <div class="bigL a stamp" style="left:665px;--d:.45s;--r:2deg"><span class="L">A</span></div>
+    <div class="bigL a stamp" style="left:935px;--d:.7s;--r:-2deg"><span class="L">G</span></div>
+    <div class="lbl a fade" style="left:395px;--d:1.0s;color:var(--red)">Retrieval</div>
+    <div class="lbl a fade" style="left:665px;--d:1.0s;color:#888">Augmented</div>
+    <div class="lbl a fade" style="left:935px;--d:1.0s;color:var(--red)">Generation</div>
+
+    <div class="fighter a slamL" style="left:80px;--d:1.5s;--r:-2deg">
+      <div class="hd">R｜Retrieval</div>
+      <div class="bd">找資料<small>從六份文件裡，找出相關的內容</small></div>
+    </div>
+    <div class="fighter a slamR" style="left:930px;--d:1.5s;--r:2deg">
+      <div class="hd">G｜Generation</div>
+      <div class="bd">根據資料生成答案<small>只用找到的內容來回答</small></div>
+    </div>
+    <div class="a stamp" style="position:absolute;left:690px;top:440px;width:220px;height:220px;--d:2.2s">
+      <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true" style="position:absolute;inset:0">
+        <polygon data-burst="14" data-inner=".62" fill="#e0261b" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:130px;font-weight:900;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;line-height:1">＋</div>
+    </div>
+    <div class="band a slamL" style="bottom:22px;font-size:60px;--d:3.0s">RAG ＝ <em>找資料</em> ＋ <em>根據資料生成答案</em></div>
+  </section>
+
+  <!-- ============ 7. 下回預告 ============ -->
+  <section class="scene dark" data-title="懸念：找錯資料會怎樣？" data-dur="8" data-fx="shake@1.3,flash@2.3,shake@2.4,shake@4.6">
+    <div class="focus inv jitter"></div>
+    <div class="a fade" style="position:absolute;left:150px;top:110px;--d:.3s;color:#fff;font-size:72px;font-weight:900">但是……</div>
+    <div class="a slamL" style="position:absolute;left:140px;top:230px;--d:1.2s"><span class="cl">如果找錯資料——</span></div>
+    <div class="a stamp" style="position:absolute;left:470px;top:420px;--d:2.3s;--r:-5deg"><span class="cl2">會怎樣？</span></div>
+    <div class="a slamL" style="position:absolute;left:140px;bottom:56px;--d:3.6s"><div class="next-box"><span>下回預告</span>實驗一：把 Chunk 切壞！</div></div>
+    <div class="a stamp" style="position:absolute;right:100px;top:90px;--d:4.5s;--r:6deg"><span class="tbc">待續</span></div>
+  </section>
+
+</div>
+<div id="flash"></div>
+<div id="frame"></div>
+</div>
+</div>
+
+<div class="bar">
+  <a href="index.html" title="回到目錄" style="color:#f4f1ea;text-decoration:none;border:2px solid rgba(255,255,255,.35);border-radius:8px;height:38px;display:inline-flex;align-items:center;padding:0 12px;font-weight:700;white-space:nowrap">☰ 目錄</a>
+  <button id="restart" title="從頭播放（R）" aria-label="從頭播放">⟲</button>
+  <button id="prev" title="上一幕（←）" aria-label="上一幕">◀</button>
+  <button id="auto" title="自動前進開關（空白鍵）" aria-pressed="true">自動播放</button>
+  <button id="next" title="下一幕（→）" aria-label="下一幕">▶</button>
+  <div class="track" id="track"></div>
+  <span id="label"></span>
+  <span class="hint">← → 換幕・空白鍵 自動</span>
+  <button id="fs" title="全螢幕（F）" aria-label="全螢幕">⛶</button>
+</div>
+
+<script>
+(function(){
+  // ---- starbursts ----
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+  document.querySelectorAll('polygon[data-burst]').forEach(function(p,k){
+    var svg=p.ownerSVGElement, vb=svg.viewBox.baseVal, w=vb.width, h=vb.height;
+    var n=+p.dataset.burst, inner=+p.dataset.inner, r=rng(97+k*31), pts=[];
+    for(var i=0;i<n*2;i++){
+      var a=i/(n*2)*Math.PI*2, rad=(i%2)?inner-r()*0.05:1-r()*0.08;
+      pts.push((w/2+Math.cos(a)*rad*(w/2-8)).toFixed(1)+','+(h/2+Math.sin(a)*rad*(h/2-8)).toFixed(1));
+    }
+    p.setAttribute('points',pts.join(' '));
+  });
+
+  var stage=document.getElementById('stage'), cam=document.getElementById('cam'),
+      flash=document.getElementById('flash'), vp=document.getElementById('viewport'),
+      track=document.getElementById('track'), label=document.getElementById('label'),
+      autoBtn=document.getElementById('auto');
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var fxList=scenes.map(function(s){
+    return (s.dataset.fx||'').split(',').filter(Boolean).map(function(x){var q=x.split('@');return {k:q[0],t:parseFloat(q[1])}});
+  });
+  var segs=scenes.map(function(s,i){
+    var d=document.createElement('div');d.className='seg';d.title=(i+1)+'. '+s.dataset.title;
+    var f=document.createElement('i');d.appendChild(f);
+    d.addEventListener('click',function(){go(i)});track.appendChild(d);return f;
+  });
+
+  var cur=0,t=0,auto=true,last=performance.now(),fired={};
+
+  function fit(){
+    var s=Math.min(vp.clientWidth/1600,vp.clientHeight/900);
+    stage.style.setProperty('--s',s);
+  }
+  window.addEventListener('resize',fit);fit();
+
+  function trigger(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+  function go(i){
+    cur=Math.max(0,Math.min(scenes.length-1,i));
+    scenes.forEach(function(s){s.classList.remove('on')});
+    cam.classList.remove('quake');
+    void stage.offsetWidth;
+    scenes[cur].classList.add('on');
+    t=0;fired={};
+    label.textContent='第 '+(cur+1)+' / '+scenes.length+' 幕｜'+scenes[cur].dataset.title;
+  }
+  function setAuto(v){auto=v;autoBtn.setAttribute('aria-pressed',String(v));autoBtn.textContent=v?'自動播放':'手動模式'}
+
+  let page=-1, previous=-1;
+  window.motionFrame=function(sec) {
+   let j=0;
+   while(j<scenes.length-1&&sec>=+scenes[j].dataset.dur){sec-=+scenes[j].dataset.dur;j++}
+   const reset=page!==j||sec<previous;
+   if(reset){go(j);page=j;}
+   const current=scenes[j];
+   current.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=sec*1000});
+   for(const effect of fxList[j]){
+    if(!reset&&sec-effect.t<=.15&&sec>=effect.t&&previous<effect.t){if(effect.k==='shake')trigger(cam,'quake');else if(effect.k==='flash')trigger(flash,'flashing')}
+   }
+   previous=sec;
+  };
+})();
+</script><script>
+(()=>{
+ const paint=(sec,playing)=>{motionFrame(sec)};
+ let target=0,run=false,at=0,last=-1,active=false;
+ const frame=()=>{ if(!active)return; const next=target+(run?Math.min(.35,(performance.now()-at)*.001):0);
+ if(Math.abs(next-last)>.035){paint(next,run);last=next}if(run&&performance.now()-at<350)requestAnimationFrame(frame);else active=false };
+ function seek(t,p){target=t;run=p;at=performance.now();if(!active){active=true;frame()}}
+ addEventListener('message',({data:m,source:w})=>{if(w===parent&&m?.type==='537-time'&&isFinite(m.time))seek(Math.max(0,Number(m.time)),!!m.playing)});
+ function ready(){if(!(true)){setTimeout(ready,30);return}window.__tv=true;seek(0,false);parent.postMessage({type:'537-ready'},'*')}
+ ready();
+})();
+</script></body></html>

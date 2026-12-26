@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><script src="https://demo2.537sonic.cc/arcade-20261227/src/bridge14.js"></script><style>#dev{display:none!important}.arcadePilot #player{display:none!important}@media(max-width:730px){#bar{flex-wrap:wrap}#bar button{font-size:11px!important}#bar [data-speed="4"],#bar [data-speed="8"],#bar [data-speed="16"],#bar #vol{display:none!important}}</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>第三號鏡頭</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070b;overflow:hidden}
+  #stage{position:fixed;inset:0;display:grid;place-items:center}
+  #stage > *{grid-area:1/1}
+  canvas{display:block;image-rendering:pixelated;touch-action:none}
+  #hud{position:relative;pointer-events:none;font-family:"WenQuanYi Zen Hei Sharp","Noto Sans Mono CJK TC",ui-monospace,monospace;color:#e9eef2;text-shadow:0 0 2px #000,1px 1px 0 #000;letter-spacing:.04em}
+  #hud .tl{position:absolute;left:2.2%;top:3%;font-size:1.9vh;line-height:1.5}
+  #hud .tr{position:absolute;right:2.2%;top:3%;font-size:1.9vh;text-align:right}
+  #hud .bl{position:absolute;left:2.2%;bottom:11%;font-size:1.6vh;opacity:.8}
+  #hud .rec{color:#ff5a4a}
+  #player{position:relative;pointer-events:none;font-family:system-ui,"Noto Sans CJK TC",sans-serif;color:#dfe6ee}
+  #player > *{pointer-events:auto}
+  #title{position:absolute;left:50%;top:3%;transform:translateX(-50%);font-size:1.05em;padding:.25em .8em;background:#0b0f16b0;border:1px solid #2a3444;border-radius:4px;white-space:nowrap;pointer-events:none}
+  #bar{position:absolute;left:1.5%;right:1.5%;bottom:2%;display:flex;gap:.5em;align-items:center;background:#0b0f16c8;border:1px solid #2a3444;border-radius:6px;padding:.4em .6em}
+  #bar button{font:inherit;color:#dfe6ee;background:#18202c;border:1px solid #33405a;border-radius:4px;padding:.2em .6em;cursor:pointer;white-space:nowrap}
+  #bar button.on{background:#3a5a8a;border-color:#6d93c8}
+  #bar #vol{width:4.5em;flex:none;accent-color:#ffb35a}
+  #bar #snd:not(.on){opacity:.6;text-decoration:line-through}
+  #bar #snd:not(.on) + #vol{opacity:.45}
+  #bar #evi.on{background:#8a3a3a;border-color:#d07070}
+  #scrub{flex:1;min-width:6em;accent-color:#ffb35a}
+  #tlabel{font-family:ui-monospace,monospace;min-width:5.2em;text-align:center}
+  #box{position:absolute;display:none;border:2px dashed #ffd28a;background:#ffd28a18;pointer-events:none}
+  #warm{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:clamp(14px,2.2vw,26px);letter-spacing:.12em;color:#e8ecf2;text-shadow:0 0 6px #000,0 0 2px #000;pointer-events:none}
+  #toast{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:#0b0f16e0;border:1px solid #3a4658;border-radius:6px;padding:.5em 1em;opacity:0;transition:opacity .4s;pointer-events:none;max-width:80%;text-align:center}
+  #card{position:absolute;inset:0;display:none;place-items:center;background:#000a}
+  #card > div{width:min(70%,46em);background:#f3efe6;color:#2a2620;border-radius:6px;padding:1em 1.2em 1.1em;box-shadow:0 10px 40px #000}
+  #card img{width:100%;display:block;border:1px solid #bbb;image-rendering:pixelated}
+  #card .meta{font:.85em ui-monospace,monospace;color:#7a6f60;margin:.6em 0 .2em}
+  #card h2{margin:.1em 0 .3em;font-size:1.4em}
+  #card p{margin:0 0 .8em;line-height:1.7}
+  #card button{font:inherit;padding:.3em 1.2em;border-radius:4px;border:1px solid #8a7a60;background:#fff;cursor:pointer}
+  #shelf{position:fixed;inset:0;display:none;place-items:center;background:#000c;z-index:20}
+  #shelf > div{position:relative;width:min(92vw,66em);max-height:88vh;display:flex;flex-direction:column;background:#141a24;border:1px solid #33405a;border-radius:8px;padding:1em;box-sizing:border-box}
+  #shelf h3{margin:0 0 .2em;font-weight:600}
+  #shelf .lede{margin:0 0 .6em;color:#c9b88a;font-size:.9em}
+  #shelf .opts{display:flex;gap:1.4em;font-size:.85em;margin-bottom:.6em;color:#b8c4d4}
+  #shelf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.3em,1fr));gap:.35em;overflow:auto;min-height:0;flex:1 1 auto;padding-right:.3em;align-content:start}
+  #shelf .grid h4{grid-column:1/-1;margin:.4em 0 .1em;padding:.3em 0;font-size:.9em;color:#c3cfdd;font-weight:600;position:sticky;top:0;background:#141a24;z-index:1;border-bottom:1px solid #2f3b4e;box-shadow:0 6px 8px -4px #141a24}
+  #shelf .tape{position:relative;font:inherit;font-size:.88em;color:#dfe6ee;text-align:left;background:#1d2533;border:1px solid #39465c;border-radius:5px;padding:.3em .4em;display:grid;gap:.05em;cursor:pointer}
+  #shelf .tape.seen{background:#212a3a}
+  #shelf .tape.cur{border-color:#ffb35a}
+  #shelf .tape.today{box-shadow:0 0 0 1px #6d93c8 inset}
+  #shelf .tape.got{background:#2a2a1c}
+  #shelf .tape:disabled{opacity:.35;cursor:default}
+  #shelf .tape span{font:.95em ui-monospace,monospace;color:#d6dee9;white-space:nowrap;letter-spacing:-.03em}
+  #shelf .tape i{position:absolute;right:.35em;top:.2em;font-style:normal;color:#ffd28a}
+  #shelf .tape u{text-decoration:none;font-size:.8em;color:#8fb6ec}
+  #shelf .albumWrap{margin-top:.6em;border-top:1px solid #2a3444;padding-top:.5em}
+  #shelf .albumWrap b{font-size:.85em;color:#9aa8bb;font-weight:600}
+  #album{display:flex;gap:.5em;overflow-x:auto;padding:.4em 0;min-height:3em}
+  #album em{font-style:normal;font-size:.9em;color:#aab6c6}
+  #album figure{margin:0;flex:0 0 auto;width:10em;cursor:pointer}
+  #album img{width:100%;display:block;border:1px solid #39465c;image-rendering:pixelated}
+  #album figcaption{font:.7em ui-monospace,monospace;color:#9aa8bb;margin-top:.15em}
+  #seedTag{position:absolute;right:2.2%;top:12%;font:.8em ui-monospace,monospace;color:#c9d2de;background:#0b0f16a0;border:1px solid #2a3444;border-radius:3px;padding:.05em .45em;pointer-events:none}
+  #seedTag:empty{display:none}
+  #shelf .close.x{position:absolute;top:.6em;right:.7em;margin:0;padding:.1em .55em;font-size:1em}
+  #shelf .close{margin-top:.8em;font:inherit;color:#dfe6ee;background:#18202c;border:1px solid #33405a;border-radius:4px;padding:.2em .8em;cursor:pointer}
+  #dev{position:fixed;right:10px;top:10px;background:#0e131bd9;color:#cfd8e3;font:12px/1.6 system-ui,sans-serif;padding:8px 10px;border:1px solid #2a3444;border-radius:6px;z-index:5}
+  #shelf .tape .hint{position:absolute;right:.3em;bottom:.15em;font:700 1.15em/1 system-ui,sans-serif;font-style:normal;color:#1b1406;background:#ffcf5a;border-radius:50%;width:1.15em;height:1.15em;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s;pointer-events:none;box-shadow:0 0 6px #ffcf5a99}
+  #shelf .tape.story:hover .hint,#shelf .tape.story:focus-visible .hint{opacity:1;transform:scale(1)}
+  @media (hover:none){#shelf .tape.story .hint{opacity:1;transform:scale(1)}}
+  #shelf .origin{margin:-.3em 0 .6em;font-size:.85em;color:#9aa8bb}
+  #shelf .origin a{color:#8fc0ff}
+  #shelf .opts{flex-wrap:wrap;row-gap:.3em}
+  #bar{flex-wrap:wrap;row-gap:.35em}
+  #card{position:fixed;z-index:15}
+  #card > div{width:min(92vw,46em);max-height:90vh;overflow:auto;box-sizing:border-box}
+  #dev{max-height:calc(100vh - 20px);overflow:auto}
+  body.portrait #stage{place-items:start center;padding-top:max(3em,6vh)}
+  body.portrait #title{top:auto;bottom:calc(100% + .4em)}
+  body.portrait #bar{top:calc(100% + .6em);bottom:auto;left:.5em;right:.5em;font-size:15px}
+  body.portrait #bar button{padding:.35em .7em}
+  body.portrait #scrub{flex-basis:100%;order:10}
+  body.portrait #tlabel{order:11;flex-basis:100%}
+  body.portrait #toast{position:fixed;bottom:4%;max-width:90vw;font-size:14px}
+  body.portrait #seedTag{font-size:12px}
+  @media (max-width:900px) and (orientation:landscape){#bar{padding:.25em .4em;gap:.3em}#bar button{padding:.15em .45em}#scrub{min-width:4em}}
+  #dev label{display:block}
+  #dev b{color:#ffd28a}
+  #dev summary{cursor:pointer}
+</style>
+  <script type="module" crossorigin src="https://demo.537sonic.cc/third-camera/assets/vendor-three-Bagjep0p.js"></script>
+  <script type="module" crossorigin src="./assets/core-BUfeVTAZ.js"></script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+  <div id="hud">
+    <div class="tl">CAM-03　札幌市 中央区<br />積雪 15cm　−6°C</div>
+    <div class="tr"><span class="rec">● REC</span><br /><span id="clock">2026-12-07 21:00:00</span></div>
+    <div class="bl" id="zoomtag">1.0×</div>
+    <div id="warm"></div>
+  </div>
+  <div id="player">
+    <div id="title">卷 1</div>
+    <div id="seedTag"></div>
+    <div id="box"></div>
+    <div id="toast"></div>
+    <div id="bar">
+      <button id="play" title="播放／暫停（空白鍵）">▶</button>
+      <button data-speed="1">1×</button><button data-speed="4">4×</button><button data-speed="8">8×</button><button data-speed="16">16×</button><button data-speed="60">60×</button>
+      <input id="scrub" type="range" min="0" max="7200" step="0.1" value="0" title="時間軸（← → 鍵 5 秒，Shift 60 秒）" />
+      <span id="tlabel">21:00:00</span>
+      <button id="snd" title="環境收音（M 鍵）">♪ 收音</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" title="音量" />
+      <button id="evi" title="框選那一刻的人">存證</button>
+      <button id="shelfBtn">錄影帶架</button>
+    </div>
+    <div id="card"><div>
+      <img alt="存證畫面" />
+      <div class="meta"></div>
+      <h2></h2>
+      <p></p>
+      <button>收進錄影帶架</button>
+    </div></div>
+    <div id="shelf"><div>
+      <h3>錄影帶架　2026-12-07 起的一年</h3><button class="close x" title="關閉" aria-label="關閉">✕</button>
+      <p class="lede">這 365 卷裡，有 8 卷藏著同一段愛情的線索（線索卷）。線索卷在架上看起來和其他卷一樣，滑鼠移過去（手機上直接看）會跳出「!」，表示這一卷可能有特殊事件；在線索卷裡看到關鍵的一刻按「存證」，那一卷就會亮起 ★。其餘是一般卷：日期固定，但每次放進去，時段、天氣和路過的人都不一樣。</p>
+      <p class="origin">這是根據真實事件改編的療癒系小遊戲。<a href="https://x.com/hokkaidodo_jp/status/2129214501853745647" target="_blank" rel="noopener noreferrer">看故事的原型 ↗</a></p>
+      <div class="opts"><label><input type="checkbox" id="optAuto" /> 播完自動接下一卷</label><label><input type="checkbox" id="optDaily" /> 照真實日期，一天解鎖一卷</label></div>
+      <div class="grid"></div>
+      <div class="albumWrap"><b>相簿</b><div id="album"></div></div>
+      <button class="close">關閉</button>
+    </div></div>
+  </div>
+</div>
+<div id="dev"><details>
+  <summary><b>開發面板（M5）</b></summary>
+  <label>跳到第 <input id="dev-day" type="number" min="1" max="365" style="width:4em" /> 卷 <button id="dev-day-go">開</button></label>
+  <label>種子 <input id="dev-seed" type="number" min="1" style="width:5em" /> <button id="dev-seed-go">用這個種子重播</button></label>
+  <label>求婚卷位置 <select id="dev-order"><option value="30">第 30 卷（季末）</option><option value="1">第 1 卷看到、之後倒帶</option></select></label>
+  <label><input type="checkbox" id="dev-unlock" checked /> 全部解鎖（不等日期）</label>
+  <label><button id="dev-jump">跳到答案時刻</button></label>
+  <label><input type="checkbox" id="optPost" checked /> 監視器後製（輕）</label>
+  <label><input type="checkbox" id="optSnow" checked /> 降雪</label>
+  <label><input type="checkbox" id="optPeople" checked /> 人物與車</label>
+  <label><input type="checkbox" id="optVoxel" checked /> 剖面像素取色</label>
+  <label>鏡頭 <select id="optCam"><option value="wide">全景</option><option value="corner">轉角放大</option><option value="ramen">拉麵店放大</option><option value="cafe">咖啡店放大</option></select></label>
+  <label>監視器濾鏡 <input type="range" id="optCctv" min="0" max="2" step="0.1" value="1" /></label>
+  <label>內部解析度 <select id="optRes"></select></label>
+  <label><input type="checkbox" id="optHd" checked /> 高解析貼面（招牌、暖簾等）</label>
+  <label><input type="checkbox" id="optHud" checked /> HUD</label>
+  <div id="dev-stats" style="font:11px/1.45 ui-monospace,monospace;color:#9eb0c8;margin-top:6px;border-top:1px solid #2a3444;padding-top:4px;white-space:pre-line"></div>
+</details></div>
+</body>
+</html>

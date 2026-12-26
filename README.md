@@ -12,6 +12,7 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 
 | 資料夾 | 內容 | 主站介紹頁 |
 |---|---|---|
+| `arcade-20261227/` | 537 PLAY × 537 TV 的遊戲接手程式、動畫與影音播放檔。選片、節目表及封面放在主站，依需要讀取本目錄與既有原作。SONICAST 第 4 集沿用 `sonicast-20261227/` 的原片。 | https://537sonic.cc/arcade/ |
 | `sonicast-20261227/` | SONICAST 影集《我的上司是喪屍》第 4 集起的影片檔（720p MP4，第 4 集約 77 MB），由頻道頁載入。第 1 到 3 集在 sonic-demos 的 `sonicast/` | https://537sonic.cc/share/sonicast/ |
 | `rooftop-ramble-endless-20261227/` | 《屋脊漫遊》無限延伸版，放映室第 19 卷。用《橘勢不妙》v10 的模型與引擎重做，兩隻小貓一直往前走，12 種主題、650 格街區隨機接續，走過的路不再回來。像素畫風與動畫描邊可以切換。合計約 46 MB，小貓走近時才載入那一格街區。網址加上 `?fps=1` 會量 60 秒的流暢度，結果只留在使用者的裝置。放映室第 12 卷的版本仍在 sonic-demos 的 `rooftop-ramble-glb-20261216/` | https://537sonic.cc/share/tape-deck-20261209/?collection=games&tape=19 |
 | `fiona-annie-live2d-20261226/` | 《Fiona × Annie》手繪 Live2D 雙人可動人偶錄影工坊：單檔約 390 KB，內嵌 Fiona（比例修正版 19 圖層）與 Annie（原比例 15 圖層），支援 WebGL 網格變形、彈簧物理、單人／雙人同台、麥克風與音檔即時對嘴、10 種動作快捷鍵、純舞台 MP4／WebM 錄影及分層 PSD 匯出 | https://537sonic.cc/share/fiona-annie-live2d-20261226/ |

@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>揚明光機 Motion 影片</title>
+<meta name="description" content="揚明光學非 RD 主管 AI 實作課的開場 Motion 影片：從一台 DLP 光固化 3D 印表機拆到揚明 DLP UV 光機。">
+<meta name="theme-color" content="#1E2126">
+
+
+
+<style>
+:root{
+  --red:#E72410; --red-deep:#B81A0A; --ink:#1E2126; --ink-2:#2B2F36; --ink-3:#4A505A;
+  --grey:#8A919C; --line:#D9DDE3; --paper:#FFFFFF; --mist:#F3F5F7; --uv:#7C3AED; --uv-2:#A78BFA;
+  --sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --cond:"Barlow Condensed","Noto Sans TC",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.w{white-space:nowrap}
+button,a{font-family:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* ---------- player ---------- */
+#player{position:relative;background:#121418;color:#fff;user-select:none;-webkit-user-select:none}
+#stageWrap{position:relative;width:100%;height:min(calc(100vh - 60px),56.25vw);overflow:hidden;background:#121418}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff;color:var(--ink)}
+#world{position:absolute;inset:0;transform-origin:50% 50%}
+#cv{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#layer,#hud{position:absolute;inset:0;pointer-events:none}
+#layer a,#layer button{pointer-events:auto}
+#fx{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0}
+#sweep{position:absolute;top:-20%;left:0;width:460px;height:140%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.0) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 70%);mix-blend-mode:screen;transform:translateX(-600px) skewX(-14deg)}
+#stage[data-theme="light"] #sweep{mix-blend-mode:normal;background:linear-gradient(100deg,rgba(231,36,16,0) 30%,rgba(231,36,16,.10) 50%,rgba(231,36,16,0) 70%)}
+
+/* cue elements */
+.cue{position:absolute;visibility:hidden;will-change:transform,opacity}
+.cue .w{display:inline-block;will-change:transform,opacity}
+
+/* HUD */
+#hud{font-family:var(--mono);font-size:19px;letter-spacing:.08em;color:var(--ink-3);transition:color .15s}
+#stage[data-theme="dark"] #hud,#stage[data-theme="red"] #hud{color:rgba(255,255,255,.82)}
+.hud-tl{position:absolute;left:64px;top:46px;display:flex;align-items:center;gap:16px}
+.hud-tl b{font-family:var(--cond);font-weight:800;font-size:30px;letter-spacing:.06em;color:var(--red)}
+#stage[data-theme="red"] .hud-tl b{color:#fff}
+.hud-tl span{font-family:var(--sans);font-weight:700;letter-spacing:.12em;font-size:20px}
+.hud-tr{position:absolute;right:64px;top:50px;text-align:right}
+.hud-bl{position:absolute;left:64px;bottom:44px;display:flex;gap:12px}
+.hud-br{position:absolute;right:64px;bottom:44px}
+.tag{font-family:var(--sans);font-size:19px;letter-spacing:.04em;padding:6px 14px;border:1.5px solid currentColor;border-radius:999px;display:none}
+.tag.on{display:inline-block}
+.corner{position:absolute;width:28px;height:28px;border-color:currentColor;border-style:solid;opacity:.55}
+.c1{left:30px;top:30px;border-width:2px 0 0 2px}.c2{right:30px;top:30px;border-width:2px 2px 0 0}
+.c3{left:30px;bottom:30px;border-width:0 0 2px 2px}.c4{right:30px;bottom:30px;border-width:0 2px 2px 0}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--red);width:0}
+#stage[data-theme="red"] #prog{background:#fff}
+
+/* typography inside the stage */
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:30px;letter-spacing:.14em;color:var(--red)}
+.big{font-weight:900;font-size:150px;line-height:1.18;letter-spacing:.01em}
+.h2{font-weight:900;font-size:76px;line-height:1.22}
+.h3{font-weight:700;font-size:46px;line-height:1.35}
+.p{font-weight:500;font-size:36px;line-height:1.55;color:var(--ink-3)}
+.dark .p,.on-dark .p{color:rgba(255,255,255,.78)}
+.num{font-family:var(--cond);font-weight:800;font-variant-numeric:tabular-nums}
+.red{color:var(--red)}
+.uv{color:var(--uv-2)}
+.white{color:#fff}
+
+/* part labels */
+.lbl{position:absolute;left:0;top:0;visibility:hidden;font-weight:700;font-size:27px;line-height:1.2;color:var(--ink);background:rgba(255,255,255,.92);
+  padding:7px 14px;border-left:5px solid var(--ink);white-space:nowrap;box-shadow:0 6px 18px rgba(30,33,38,.12)}
+.lbl small{display:block;font-family:var(--mono);font-weight:500;font-size:16px;color:var(--grey);letter-spacing:.06em}
+.lbl.eng{border-left-color:var(--red)}
+.lbl.eng small{color:var(--red)}
+
+/* light path step block */
+.step-no{font-family:var(--cond);font-weight:800;font-size:150px;line-height:1;color:var(--uv-2)}
+.step-no small{font-size:56px;color:rgba(255,255,255,.4)}
+.chip{display:inline-block;font-size:24px;font-weight:700;padding:6px 16px;border-radius:6px;background:var(--red);color:#fff;letter-spacing:.06em}
+.chip.grey{background:rgba(255,255,255,.16)}
+.ptag{position:absolute;left:0;top:0;visibility:hidden;font-weight:700;font-size:30px;color:rgba(255,255,255,.62);white-space:nowrap;transform:translate(-50%,-50%)}
+.ptag.on{color:#fff}
+.ptag.hot{color:#fff;background:var(--uv);padding:5px 14px;border-radius:6px}
+
+/* spec */
+.specs{display:flex;gap:36px}
+.spec{width:548px;background:#fff;border:2px solid var(--ink);border-top:16px solid var(--red);padding:40px 42px 40px}
+.spec .model{font-family:var(--cond);font-weight:800;font-size:92px;line-height:1;letter-spacing:.02em}
+.spec .model small{font-family:var(--sans);font-weight:700;font-size:30px;margin-left:8px}
+.spec .res{font-family:var(--cond);font-weight:800;font-size:200px;line-height:1;color:var(--red);margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.spec .res small{font-size:56px;margin-left:6px;color:var(--ink)}
+.spec .cap{font-size:26px;color:var(--grey);letter-spacing:.1em;font-weight:700}
+.spec dl{margin:30px 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:16px;font-size:30px}
+.spec dt{color:var(--grey);font-weight:500}
+.spec dd{margin:0;font-weight:700;font-family:var(--sans)}
+.spec dd .num{font-size:38px}
+.spec .row{display:contents}
+
+/* features & applications */
+.feats{display:flex;gap:28px}
+.feat{width:326px;height:560px;border:2px solid var(--line);background:#fff;padding:40px 30px;position:relative}
+.feat svg{width:130px;height:130px;stroke:var(--ink);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.feat .fn{font-family:var(--cond);font-weight:800;font-size:52px;color:var(--red);position:absolute;right:26px;top:22px}
+.feat h4{margin:36px 0 16px;font-size:40px;line-height:1.3;font-weight:900}
+.feat p{margin:0;font-size:31px;line-height:1.5;color:var(--ink-3);font-weight:500}
+.feat.hi{border-color:var(--red);box-shadow:0 0 0 4px var(--red) inset}
+.app-word{font-weight:900;font-size:400px;line-height:1;color:#fff;letter-spacing:.06em}
+.apps{display:flex;gap:36px}
+.app{width:300px;text-align:center;color:#fff}
+.app svg{width:220px;height:220px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.app b{display:block;font-size:92px;font-weight:900;margin-top:14px}
+
+/* end screen */
+.end-btns{display:flex;flex-wrap:wrap;gap:18px;max-width:1000px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:700;padding:18px 28px;border:2.5px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;border-radius:6px;cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4}
+.credit{font-size:22px;line-height:1.6;color:var(--grey)}
+
+/* start overlay (not scaled) */
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,22px);
+  background:radial-gradient(ellipse at 50% 55%,rgba(18,20,24,.78),rgba(18,20,24,.94));color:#fff;text-align:center;padding:12px;z-index:5}
+#start .k{font-family:var(--mono);font-size:clamp(10px,1.2vw,15px);letter-spacing:.2em;color:rgba(255,255,255,.7)}
+#start h1{margin:0;font-weight:900;font-size:clamp(17px,3.4vw,50px);line-height:1.25}
+#start h1 em{font-style:normal;color:var(--red)}
+#playBig{width:clamp(56px,9vw,132px);height:clamp(56px,9vw,132px);border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 0 0 clamp(5px,.8vw,12px) rgba(231,36,16,.28),0 16px 40px rgba(0,0,0,.4);transition:transform .15s}
+#playBig:hover{transform:scale(1.06)}
+#playBig svg{width:42%;height:42%;margin-left:8%}
+#start p{margin:0;font-size:clamp(11px,1.25vw,17px);color:rgba(255,255,255,.75)}
+#start.gone{display:none}
+
+/* controls */
+#controls{height:60px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#121418;border-top:1px solid #23262c}
+.cb{width:44px;height:44px;flex:0 0 44px;border:0;background:transparent;color:#fff;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.cb:hover{background:#262a31}
+.cb svg{width:24px;height:24px;fill:currentColor}
+#seek{flex:1 1 auto;min-width:60px;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--p:0%}
+#seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--p),#3a3f47 var(--p))}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+#seek::-moz-range-track{height:6px;border-radius:3px;background:#3a3f47}
+#seek::-moz-range-progress{height:6px;border-radius:3px;background:var(--red)}
+#seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+#time{font-family:var(--mono);font-size:13px;color:#c9ced6;flex:0 0 auto;min-width:92px;text-align:center}
+#player.fs #stageWrap{height:100vh}
+#player.fs #controls{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(10,11,13,.85));border:0;transition:opacity .3s}
+#player.fs.idle #controls{opacity:0}
+#player.fs.idle{cursor:none}
+
+/* info */
+#info{max-width:1120px;margin:0 auto;padding:28px 16px 48px}
+#info h2{font-size:clamp(20px,2.4vw,28px);margin:0 0 6px;font-weight:900}
+#info p{margin:6px 0;color:var(--ink-3);line-height:1.7;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 18px}
+.links a{display:inline-block;padding:10px 16px;border:2px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.links a.primary{background:var(--red);border-color:var(--red);color:#fff}
+.links a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+#info .small{font-size:13px;color:var(--grey)}
+#info kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--mist)}
+@media (max-width:600px){
+  #controls{gap:2px;padding:0 6px}
+  .cb{width:38px;flex-basis:38px}
+  #time{min-width:76px;font-size:11px}
+}
+</style>
+
+<style>html,body{overflow:hidden!important;margin:0}#player,#stageWrap{width:100vw!important;height:100vh!important;margin:0!important;max-width:none!important} .end-btns{visibility:hidden}</style></head>
+<body>
+<div id="player">
+  <div id="stageWrap">
+    <div id="stage" data-theme="dark" aria-label="Motion 影片畫面">
+      <div id="world">
+        <canvas id="cv" width="1920" height="1080" aria-hidden="true"></canvas>
+        <div id="layer">
+          <!-- S0 開場 -->
+          <div class="cue on-dark" id="s0a" style="left:0;right:0;top:430px;text-align:center">
+            <div class="seg white" style="font-family:var(--cond);font-weight:700;font-size:72px;letter-spacing:.42em;padding-left:.42em">YOUNG OPTICS</div>
+            <div class="seg" style="margin-top:22px;font-size:40px;font-weight:700;letter-spacing:.24em;color:rgba(255,255,255,.7)">揚明光學・非 RD 主管 AI 實作課</div>
+          </div>
+          <div class="cue" id="s0b" style="left:160px;top:270px;width:1600px">
+            <div class="big seg">每一層的形狀，</div>
+            <div class="big seg">都由<span class="red">光</span>來決定。</div>
+          </div>
+          <div class="cue" id="s0c" style="left:166px;top:720px;width:1500px">
+            <div class="h3 seg" style="color:var(--ink-3);font-weight:500">今天，我們從一台 DLP 光固化 3D 印表機開始看。</div>
+          </div>
+
+          <!-- S1 整機 -->
+          <div class="cue" id="s1a" style="left:120px;top:190px;width:760px">
+            <div class="eyebrow seg">整機外觀</div>
+            <div class="h2 seg" style="margin-top:18px">這是一台 DLP 光固化 3D 印表機。</div>
+          </div>
+          <div class="cue" id="s1b" style="left:120px;top:600px;width:700px">
+            <div class="p seg">光從機身底部往上投射，一層一層固化樹脂。</div>
+          </div>
+
+          <!-- S2 拆解 -->
+          <div class="cue" id="s2a" style="left:120px;top:170px;width:820px">
+            <div class="eyebrow seg">拆解</div>
+            <div class="h2 seg" style="margin-top:14px">拆開來看：<span class="nw w"><b class="num red" id="cnt-mod" style="font-size:96px">6</b> 個模組</span>、<span class="nw w"><b class="num red" id="cnt-part" style="font-size:96px">30</b> 個零件</span>。</div>
+          </div>
+
+          <!-- S3 紅色大字畫面 -->
+          <div class="cue white" id="s3a" style="left:150px;top:300px;width:1620px">
+            <div class="seg" style="font-weight:900;font-size:170px;line-height:1.15">揚明光機</div>
+            <div class="seg" style="font-weight:900;font-size:170px;line-height:1.15">就在這裡。</div>
+          </div>
+          <div class="cue white" id="s3b" style="left:156px;top:770px;width:1600px">
+            <div class="h3 seg"><span class="nw w"><b class="num" style="font-size:64px">30</b> 個零件</span>裡，有 <span class="nw w"><b class="num" id="cnt-eng" style="font-size:64px">11</b> 個</span>屬於揚明光機。</div>
+          </div>
+
+          <!-- S4 光機特寫 -->
+          <div class="cue" id="s4a" style="left:120px;top:170px;width:640px">
+            <div class="eyebrow seg">揚明光機特寫</div>
+            <div class="h2 seg" style="margin-top:14px;font-size:64px">一個光機，由 <span class="nw w"><b class="num red" style="font-size:88px">11</b> 個零件</span>組成。</div>
+          </div>
+
+          <!-- S5 光路 -->
+          <div class="cue on-dark white" id="s5h" style="left:110px;top:150px;width:680px">
+            <div class="eyebrow seg" style="color:var(--uv-2)">光路示意</div>
+            <div class="h2 seg" style="margin-top:12px;font-size:64px">看 <span class="nw w"><b class="num uv" id="cnt-nm" style="font-size:92px">405</b> nm</span> 的紫外光怎麼走。</div>
+          </div>
+          <div class="cue on-dark white" id="s5h2" style="left:110px;top:150px;width:680px">
+            <div class="eyebrow seg" style="color:var(--uv-2)">一次曝光一整層</div>
+            <div class="h2 seg" style="margin-top:12px;font-size:64px">每一層的圖形，一次曝光完成。</div>
+          </div>
+          <div id="steps"></div>
+          <div class="cue on-dark white" id="s5sum" style="left:110px;top:520px;width:660px">
+            <div class="p seg" style="font-size:38px">DLP 一次投射整層圖形，不必逐點掃描。</div>
+            <div class="p seg" style="margin-top:22px;font-size:30px">DMD 晶片切換得越快，每一層就印得越快。</div>
+          </div>
+
+          <!-- S6 列印 -->
+          <div class="cue" id="s6a" style="left:110px;top:170px;width:700px">
+            <div class="eyebrow seg">列印</div>
+            <div class="h2 seg" style="margin-top:14px;font-size:64px">成型平台下降到樹脂槽底部。</div>
+          </div>
+          <div class="cue" id="s6b" style="left:110px;top:170px;width:700px">
+            <div class="eyebrow seg">列印</div>
+            <div class="h2 seg" style="margin-top:14px;font-size:64px">成型平台一層一層把作品拉出來。</div>
+          </div>
+          <div class="cue" id="s6c" style="left:110px;top:560px;width:720px">
+            <div class="seg" style="font-weight:900;font-size:54px">第 <b class="num red" id="cnt-layer" style="font-size:200px">1</b> 層</div>
+            <div class="p seg" style="margin-top:6px;font-size:30px">每層 <span class="nw w">0.05 mm</span>，作品高度 <span class="nw w"><b class="num" id="cnt-mm" style="font-size:40px">0.0</b> mm</span></div>
+          </div>
+
+          <!-- S7 核心大字畫面 -->
+          <div class="cue white" id="s7a" style="left:150px;top:340px;width:1620px">
+            <div class="eyebrow seg" style="font-size:36px">核心模組</div>
+            <div class="seg" style="font-weight:900;font-size:120px;line-height:1.2;margin-top:20px">這一切的核心，</div>
+            <div class="seg" style="font-weight:900;font-size:120px;line-height:1.2">是揚明 <span class="red">DLP UV 光機</span>。</div>
+          </div>
+
+          <!-- S8 規格 -->
+          <div class="cue" id="s8h" style="left:120px;top:120px;width:1680px">
+            <div class="eyebrow seg">揚明 DLP UV 光機・三個代表機種</div>
+          </div>
+          <div class="cue" id="s8" style="left:120px;top:200px">
+            <div class="specs">
+              <div class="spec cue-in" id="sp1">
+                <div class="model seg">NVR2</div>
+                <div class="res"><b id="cnt-r1">1080</b><small>P</small></div>
+                <div class="cap seg">解析度</div>
+                <dl>
+                  <div class="row r1"><dt class="seg">LED 光源波長</dt><dd class="seg">385／405 nm</dd></div>
+                  <div class="row r2"><dt class="seg">投射比</dt><dd class="seg">1.0</dd></div>
+                  <div class="row r3"><dt class="seg">影像介面</dt><dd class="seg">HDMI</dd></div>
+                  <div class="row r4"><dt class="seg">所需電源</dt><dd class="seg">12V DC／6A</dd></div>
+                  <div class="row r5"><dt class="seg">光學功率</dt><dd class="seg"><span class="nw w"><b class="num" id="cnt-w1">1.5</b>W</span></dd></div>
+                </dl>
+              </div>
+              <div class="spec cue-in" id="sp2">
+                <div class="model seg">NVR-F</div>
+                <div class="res"><b id="cnt-r2">4</b><small>K（XPR）</small></div>
+                <div class="cap seg">解析度</div>
+                <dl>
+                  <div class="row r1"><dt class="seg">LED 光源波長</dt><dd class="seg">385／405／365 nm</dd></div>
+                  <div class="row r2"><dt class="seg">投射比</dt><dd class="seg">1.0</dd></div>
+                  <div class="row r3"><dt class="seg">影像介面</dt><dd class="seg">HDMI</dd></div>
+                  <div class="row r4"><dt class="seg">所需電源</dt><dd class="seg">12V DC／10A</dd></div>
+                  <div class="row r5"><dt class="seg">光學功率</dt><dd class="seg"><span class="nw w"><b class="num" id="cnt-w2">2.3</b>W（典型值）</span></dd></div>
+                </dl>
+              </div>
+              <div class="spec cue-in" id="sp3">
+                <div class="model seg">NQP<small>（氣冷）</small></div>
+                <div class="res"><b id="cnt-r3">5.4</b><small>K</small></div>
+                <div class="cap seg">解析度</div>
+                <dl>
+                  <div class="row r1"><dt class="seg">LED 光源波長</dt><dd class="seg">385／405 nm</dd></div>
+                  <div class="row r2"><dt class="seg">投射比</dt><dd class="seg">2.0</dd></div>
+                  <div class="row r3"><dt class="seg">影像介面</dt><dd class="seg">Ethernet／HDMI</dd></div>
+                  <div class="row r4"><dt class="seg">所需電源</dt><dd class="seg">24V DC／15A</dd></div>
+                  <div class="row r5"><dt class="seg">光學功率</dt><dd class="seg"><span class="nw w"><b class="num" id="cnt-w3">7.2</b>W（典型值）</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- S9 共同特色 -->
+          <div class="cue" id="s9h" style="left:120px;top:140px;width:1680px">
+            <div class="eyebrow seg">依揚明官網公開資料</div>
+            <div class="h2 seg" style="margin-top:12px">揚明光機的 <span class="nw w"><b class="num red" style="font-size:100px">5</b> 項</span>共同特色</div>
+          </div>
+          <div class="cue" id="s9" style="left:120px;top:380px">
+            <div class="feats">
+              <div class="feat" id="f1"><span class="fn">01</span>
+                <svg viewBox="0 0 64 64"><path d="M22 6v14M42 6v14M14 20h36v10a18 18 0 0 1-36 0z"/><path d="M32 48v10"/></svg>
+                <h4 class="seg">即插即用</h4><p class="seg">可以和各種系統搭配。</p></div>
+              <div class="feat" id="f2"><span class="fn">02</span>
+                <svg viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" rx="3"/><rect x="23" y="23" width="18" height="18"/><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8"/></svg>
+                <h4 class="seg">高規格 TI DMD 晶片</h4><p class="seg">專業的投影引擎設計。</p></div>
+              <div class="feat" id="f3"><span class="fn">03</span>
+                <svg viewBox="0 0 64 64"><path d="M4 32c4-10 8-10 12 0s8 10 12 0 8-10 12 0 8 10 12 0 6-8 8-4"/><path d="M8 52h48"/></svg>
+                <h4 class="seg">優化波長設計</h4><p class="seg">適用市面上多數光固化材料。</p></div>
+              <div class="feat" id="f4"><span class="fn">04</span>
+                <svg viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 14-9 22-20 28-11-6-20-14-20-28V14z"/><path d="M23 32l6 6 12-13"/></svg>
+                <h4 class="seg">抗 UV 保護膜層</h4><p class="seg">延緩光學機構老化。</p></div>
+              <div class="feat" id="f5"><span class="fn">05</span>
+                <svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="12" ry="26"/><path d="M4 32h16M44 32h16"/><path d="M28 16c-3 5-4 11-4 16"/></svg>
+                <h4 class="seg">玻璃成型鏡片</h4><p class="seg">不用塑料鏡片，產品壽命較長。</p></div>
+            </div>
+          </div>
+
+          <!-- S10 應用 -->
+          <div class="cue" id="s10w" style="left:0;right:0;top:300px;text-align:center"><div class="app-word" id="appWord">珠寶</div></div>
+          <div class="cue white" id="s10h" style="left:120px;top:150px;width:1680px">
+            <div class="eyebrow seg" style="color:#fff;opacity:.85">依揚明官網公開資料</div>
+            <div class="h2 seg" style="margin-top:12px">應用領域</div>
+          </div>
+          <div class="cue" id="s10" style="left:138px;top:420px">
+            <div class="apps">
+              <div class="app" id="a1"><svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="18"/><path d="M24 14l8-8 8 8-8 8z"/></svg><b class="seg">珠寶</b></div>
+              <div class="app" id="a2"><svg viewBox="0 0 64 64"><path d="M14 14c0-6 8-8 12-6 4 2 8 2 12 0 4-2 12 0 12 6 0 10-4 14-5 24-1 8-2 18-7 18-4 0-3-14-6-14s-2 14-6 14c-5 0-6-10-7-18-1-10-5-14-5-24z"/></svg><b class="seg">牙科</b></div>
+              <div class="app" id="a3"><svg viewBox="0 0 64 64"><path d="M24 6h16M28 6v18L12 52a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L36 24V6"/><path d="M18 42h28"/></svg><b class="seg">研究</b></div>
+              <div class="app" id="a4"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="9"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.7 5.7M44.7 44.7l5.7 5.7M13.6 50.4l5.7-5.7M44.7 19.3l5.7-5.7"/><circle cx="32" cy="32" r="18"/></svg><b class="seg">工業</b></div>
+              <div class="app" id="a5"><svg viewBox="0 0 64 64"><path d="M20 6c0 14 24 18 24 32S20 44 20 58M44 6c0 14-24 18-24 32s24 6 24 20"/><path d="M24 14h16M22 50h20M26 26h12M26 38h12"/></svg><b class="seg">生物</b></div>
+            </div>
+          </div>
+
+          <!-- S11 結尾 -->
+          <div class="cue" id="s11" style="left:120px;top:150px;width:1080px">
+            <div class="eyebrow seg">揚明光學・非 RD 主管 AI 實作課</div>
+            <div class="seg" style="font-weight:900;font-size:150px;line-height:1.1;margin-top:18px">眼見為<span class="red">憑</span></div>
+            <div class="h3 seg" style="font-size:50px;margin-top:14px">用 AI 做出揚明自己的產品展示與報價工具</div>
+            <div class="p seg" style="margin-top:22px">細節對不對，要靠懂產品的人來看。今天，我們就從這台 3D 印表機開始動手做。</div>
+            <div class="end-btns" style="margin-top:44px">
+              <a class="btn primary" href="../dlp-printer.html"><span class="seg">互動拆解圖（淺色）</span></a>
+              <a class="btn" href="../dlp-printer-dark.html"><span class="seg">互動拆解圖（深色）</span></a>
+              <a class="btn" href="../handout.html"><span class="seg">動畫講義</span></a>
+              <a class="btn" href="../index.html"><span class="seg">回到入口頁</span></a>
+              <button class="btn" type="button" id="replayEnd"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg><span class="seg">重播</span></button>
+            </div>
+            <div class="credit seg" style="margin-top:40px">元智大學終身教育部 吳相勳主任 製作。配樂由 Gemini Lyria 生成。</div>
+            <div class="credit seg">整機結構、尺寸與層數為示意；光機規格依揚明官網公開資料（2026/10/21 查閱）。</div>
+          </div>
+        </div>
+      </div>
+      <div id="hud" aria-hidden="true">
+        <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        <div class="hud-tl"><b>YOUNG OPTICS</b><span class="seg">揚明光學</span></div>
+        <div class="hud-tr"><span id="chap">01／09</span></div>
+        <div class="hud-bl"><span class="tag seg" id="tagDemo">整機結構為示意</span><span class="tag seg" id="tagLayer">層數與層厚為示意</span><span class="tag seg" id="tagPath">光路為示意</span><span class="tag seg" id="tagSrc">規格依揚明官網公開資料（2026/10/21 查閱）</span></div>
+        <div class="hud-br"><span id="tc">T+00:00.00</span></div>
+        <div id="prog"></div>
+      </div>
+      <div id="sweep"></div>
+      <div id="fx"></div>
+    </div>
+    </div></div><script>
+(() => {
+"use strict";
+// ================================================================ 時間格線（配樂 127.3 BPM，小節 1.8854 秒）
+const BAR = 1.8854, BEAT = BAR / 4, B0 = 1.649;
+// 前半段（第 15 小節以前）實測拍點比擬合格線早約 45 毫秒，分段校正
+const B = (n) => B0 + BAR * n - (n < 15 ? .045 : 0);
+let DUR = 56.3;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const eOut = (p) => 1 - Math.pow(1 - p, 3);
+const eIO = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const eExpo = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+const eBack = (p) => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const D2R = Math.PI / 180;
+
+// ================================================================ 場景時間
+const T = {
+  intro: 0, txt: B(0), reveal: B(2), explode: B(4), red: B(6), engine: B(6) + 2 * BEAT, path: B(8), sum: B(12),
+  print: B(13), layers: B(15), core: B(19), specs: B(19) + 2 * BEAT, feats: B(23), apps: B(25), end: B(27),
+};
+const STEP_T = (i) => T.path + i * 2 * BEAT;
+
+// ================================================================ 中文斷行：每個詞包成不換行的 span
+const TERMS = ["揚明光學", "揚明光機", "DLP UV 光機", "光機", "DLP", "TI DMD 晶片", "DMD 晶片", "DMD", "全反射稜鏡", "離型膜", "成型平台", "樹脂槽", "光固化樹脂", "光固化材料",
+  "投影鏡頭", "勻光元件", "聚光鏡組", "UV LED 光源", "LED 光源波長", "UV LED", "3D 印表機", "上蓋（UV 遮光罩）", "UV 遮光罩", "機身外殼", "底座框架", "Z 軸", "電控", "紫外光", "微鏡",
+  "吳相勳", "元智大學", "終身教育部", "眼見為憑", "報價工具", "產品展示", "互動拆解圖", "動畫講義", "入口頁", "共同特色", "應用領域", "即插即用", "抗 UV 保護膜層", "玻璃成型鏡片",
+  "塑料鏡片", "Gemini Lyria", "YOUNG OPTICS", "Ethernet／HDMI", "HDMI", "NVR-F", "NVR2", "NQP", "4K（XPR）", "AI 實作課", "非 RD 主管", "2026/10/21", "投射比", "影像介面", "所需電源", "光學功率",
+  "解析度", "典型值", "氣冷", "示意", "零件", "模組", "樹脂", "作品", "官網", "公開資料", "光路", "曝光", "固化", "圖形", "高度", "機種", "核心", "開始", "動手做", "空白鍵", "時間軸"];
+const PAT = /\d[\d,.]*\s?(?:V DC／\d+A|nm|mm|W|A|K|P|個|層|項|秒)|\d+(?:／\d+)+\s?nm|\d+(?:\.\d+)?/g;
+const OPEN = /^[（「『(《〈]+$/, CLOSE = /^[，。、：；！？）」』,.!?:;)》〉／]+$/;
+const seg = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter("zh-Hant", { granularity: "word" }) : null;
+function tokens(text) {
+  const prot = [];
+  for (const term of TERMS) { let i = text.indexOf(term); while (i !== -1) { prot.push([i, i + term.length]); i = text.indexOf(term, i + term.length); } }
+  for (const m of text.matchAll(PAT)) prot.push([m.index, m.index + m[0].length]);
+  prot.sort((a, b) => a[0] - b[0] || (b[1] - b[0]) - (a[1] - a[0]));
+  const merged = [];
+  for (const r of prot) { const l = merged[merged.length - 1]; if (l && r[0] < l[1]) { l[1] = Math.max(l[1], r[1]); } else merged.push([...r]); }
+  const out = []; let pos = 0;
+  const plain = (s) => { if (!s) return; if (seg) for (const x of seg.segment(s)) out.push(x.segment); else for (const ch of s) out.push(ch); };
+  for (const [a, b] of merged) { plain(text.slice(pos, a)); out.push(text.slice(a, b)); pos = b; }
+  plain(text.slice(pos));
+  // 標點黏前一個詞，開括號黏後一個詞，空白獨立
+  const res = [];
+  for (const tk of out) {
+    if (/^\s+$/.test(tk)) { res.push(tk); continue; }
+    const prev = res[res.length - 1];
+    if (CLOSE.test(tk) && prev && !/^\s+$/.test(prev)) { res[res.length - 1] = prev + tk; continue; }
+    if (prev && OPEN.test(prev)) { res[res.length - 1] = prev + tk; continue; }
+    res.push(tk);
+  }
+  return res;
+}
+function wrapWords(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    if (!n.nodeValue.trim()) continue;
+    if (n.parentElement.closest(".w,.nw,svg,script,style")) continue;
+    const frag = document.createDocumentFragment();
+    for (const tk of tokens(n.nodeValue)) {
+      if (/^\s+$/.test(tk)) { frag.append(document.createTextNode(tk)); continue; }
+      const s = document.createElement("span"); s.className = "w"; s.textContent = tk; frag.append(s);
+    }
+    n.replaceWith(frag);
+  }
+  // 段尾不要只剩一個字：最後一個詞只有一個漢字時，和前一個詞黏在一起
+  const ws = root.querySelectorAll(":scope .w");
+  if (ws.length >= 2) {
+    const last = ws[ws.length - 1], prev = ws[ws.length - 2];
+    const core = last.textContent.replace(/[，。、：；！？）」』,.!?:;)\s]/g, "");
+    if (core.length <= 1 && last.previousSibling === prev && !last.classList.contains("nw") && !prev.classList.contains("nw")) { prev.textContent += last.textContent; last.remove(); }
+  }
+}
+
+// ================================================================ 光路步驟文字（零件名稱與 06 零件表一致）
+const STEPS = [
+  ["UV LED 光源", "發出 405 nm 的紫外光。", "揚明光機", 0],
+  ["聚光鏡組", "收集 LED 的光，導向後段。", "揚明光機", 1],
+  ["勻光元件", "把光變得均勻，避免中央亮、四周暗。", "揚明光機", 2],
+  ["全反射稜鏡", "把照明光導到 DMD 晶片。", "揚明光機", 3],
+  ["DMD 晶片", "每一個微鏡決定一個點要不要曝光。", "揚明光機", 4],
+  ["投影鏡頭", "把每一層的圖形投射到樹脂槽底部。", "揚明光機", 5],
+  ["離型膜", "讓紫外光穿過，固化的一層也能順利剝離。", "樹脂槽", 6],
+  ["光固化樹脂", "受到紫外光照射的地方會固化成形。", "樹脂槽", 7],
+];
+const stepsBox = document.getElementById("steps");
+STEPS.forEach(([name, desc, owner], i) => {
+  const d = document.createElement("div");
+  d.className = "cue on-dark white"; d.id = "st" + i; d.style.cssText = "left:110px;top:440px;width:680px";
+  d.innerHTML = `<div class="step-no">0${i + 1}<small>／08</small></div>
+    <div class="h2 seg" style="margin-top:6px">${name}</div>
+    <div class="p seg" style="margin-top:14px">${desc}</div>
+    <div style="margin-top:26px"><span class="chip seg ${owner === "樹脂槽" ? "grey" : ""}">屬於${owner}</span></div>`;
+  stepsBox.append(d);
+});
+
+// ================================================================ 3D 印表機幾何（示意；x 朝前、y 朝左、z 朝上，單位約 1 mm）
+// 參考互動拆解圖 scene.js 的配置，簡化成方塊與圓柱。
+const IT = [];
+const C = 196;            // 成型平台待機高度基準
+const FILM = 127.6;       // 離型膜上表面
+const bx = (id, part, grp, b, mat, o = {}) => IT.push({ id, part, grp, type: "box", b, mat, ...o });
+const cy = (id, part, grp, c, mat, o = {}) => IT.push({ id, part, grp, type: "cyl", c, b: [c[0] - c[2], c[1] - c[2], c[3], c[0] + c[2], c[1] + c[2], c[4]], mat, ...o });
+// 底座框架 P03
+bx("tray", "P03", "tray", [-110, -100, 0, 110, 100, 8], "char");
+for (const [x, y] of [[94, 84], [94, -84], [-94, 84], [-94, -84]]) cy("foot" + x + y, "P03", "tray", [x, y, 7.5, -12, 0], "dark");
+// 機身外殼 P02、觸控面板 P04
+bx("body", "P02", "body", [-108, -98, 8, 108, 98, 126], "white", { encl: 1, opaque: 1, deco: "body" });
+bx("railL", "P02", "body", [-62, 43, 126, 62, 47, 129], "metal");
+bx("railR", "P02", "body", [-62, -47, 126, 62, -43, 129], "metal");
+bx("panel", "P04", "body", [108, -52, 56, 112.5, 8, 100], "dark", { deco: "panel" });
+// 光機 P16–P26（sub 為光機特寫時的細部拆解位移）
+bx("mount", "P25", "engine", [-46, -38, 8, 46, 38, 12], "metal", { sub: [0, 0, -24] });
+for (const [x, y] of [[-31, -25], [31, -25], [-31, 25], [31, 25]]) cy("post" + x + y, "P25", "engine", [x, y, 2.6, 12, 22], "metal", { sub: [0, 0, -24] });
+bx("board", "P22", "engine", [-36, -30, 22, 36, 30, 24], "pcb", { sub: [0, 0, -6] });
+bx("chip1", "P22", "engine", [-33, -27, 24, -24, -16, 26.4], "dark", { sub: [0, 0, -6] });
+bx("chip2", "P22", "engine", [-33, 16, 24, -25, 27, 25.8], "dark", { sub: [0, 0, -6] });
+bx("chip3", "P22", "engine", [25, 18, 24, 33, 27, 26], "dark", { sub: [0, 0, -6] });
+bx("hdmi", "P26", "engine", [28, -22, 24, 37, -8, 30.5], "metal", { sub: [40, 0, -6] });
+bx("eth", "P26", "engine", [28, -2, 24, 37, 12, 33], "metal", { sub: [40, 0, -6] });
+bx("dmd", "P21", "engine", [-14, -11, 24, 14, 11, 27.2], "chip", { sub: [0, 0, 14], deco: "dmd" });
+bx("prism", "P20", "engine", [-11, -11, 29.5, 11, 11, 49.5], "glass", { sub: [46, 0, 30], deco: "prism" });
+bx("house", "P24", "engine", [-23, -23, 24, 23, 23, 52], "red", { sub: [0, 0, 66], encl: 1, opaque: 1, deco: "house" });
+bx("arm", "P24", "engine", [-10, 23, 30, 10, 50, 47], "red", { sub: [0, 0, 66], encl: 1, opaque: 1 });
+bx("rod", "P19", "engine", [-4, 25, 34.5, 4, 39, 41.5], "glass", { sub: [0, 16, 18] });
+bx("cond", "P18", "engine", [-8.5, 40.5, 30.6, 8.5, 45.5, 46.4], "glass", { sub: [0, 34, 0] });
+bx("led", "P16", "engine", [-11, 50, 27, 11, 53.4, 50], "metal", { sub: [0, 56, 0], deco: "led" });
+bx("sink", "P17", "engine", [-15, 53.4, 25, 15, 76, 52], "metal", { sub: [0, 86, 0], deco: "fins" });
+bx("efan", "P17", "engine", [-15.5, 76, 22.5, 15.5, 84, 53.5], "dark", { sub: [0, 86, 0], deco: "fanY" });
+cy("lens", "P23", "engine", [0, 0, 14.5, 52, 79], "char", { sub: [0, 0, 124], deco: "lens" });
+// 電控 P27–P30
+bx("mb", "P27", "elec", [-98, -92, 14, -40, -46, 22.5], "pcb");
+bx("mbchip", "P27", "elec", [-88, -84, 22.5, -66, -64, 25], "dark");
+bx("psu", "P28", "elec", [46, -92, 8, 100, -48, 46], "metal", { deco: "psu" });
+bx("rfan", "P29", "elec", [-104, -21, 14, -96, 21, 56], "dark");
+// 樹脂槽 P12–P15
+bx("vatB", "P12", "vat", [-58, -42, 126, -54, 42, 150], "metal");
+bx("vatF", "P12", "vat", [54, -42, 126, 58, 42, 150], "metal");
+bx("vatL", "P12", "vat", [-54, 38, 126, 54, 42, 150], "metal");
+bx("vatR", "P12", "vat", [-54, -42, 126, 54, -38, 150], "metal");
+bx("film", "P13", "vat", [-54, -38, 126.2, 54, 38, FILM], "film");
+bx("resin", "P15", "vat", [-54, -38, FILM, 54, 38, 139], "resin", { encl: 1 });
+cy("knobL", "P14", "vat", [0, 49, 4.6, 129, 140], "char");
+cy("knobR", "P14", "vat", [0, -49, 4.6, 129, 140], "char");
+// Z 軸 P05–P09
+bx("zfoot", "P07", "zaxis", [-110, -34, 126, -80, 34, 132], "char");
+bx("col", "P07", "zaxis", [-104, -26, 132, -88, 26, 316], "char");
+bx("rail1", "P07", "zaxis", [-88, -22, 138, -85, -14, 312], "metal");
+bx("rail2", "P07", "zaxis", [-88, 14, 138, -85, 22, 312], "metal");
+bx("bear", "P06", "zaxis", [-80, -9, 126, -66, 9, 134], "metal");
+cy("screw", "P06", "zaxis", [-74, 0, 2.6, 134, 308], "metal");
+cy("coup", "P05", "zaxis", [-74, 0, 4.4, 308, 316], "metal");
+bx("top", "P07", "zaxis", [-110, -30, 316, -58, 30, 321], "char");
+bx("motor", "P05", "zaxis", [-90, -15, 321, -60, 15, 352], "dark", { deco: "motor" });
+bx("limit", "P09", "zaxis", [-88, 26, 292, -78, 34, 304], "char");
+bx("car", "P08", "zaxis", [-85, -28, C + 26, -64, 28, C + 60], "metal", { print: 1 });
+bx("carm", "P08", "zaxis", [-64, -9, C + 34, -14, 9, C + 44], "metal", { print: 1 });
+// 成型平台 P10–P11
+bx("plate", "P10", "plat", [-42, -32, C + 4, 42, 32, C + 12], "alu", { print: 1 });
+bx("level", "P11", "plat", [-14, -14, C + 12, 14, 14, C + 44], "char", { print: 1 });
+cy("pknob", "P11", "plat", [0, 0, 5, C + 44, C + 51], "char", { print: 1 });
+// 列印中的作品（示意）
+IT.push({ id: "obj", part: "obj", grp: "plat", type: "obj", b: [-26, -26, FILM, 26, 26, FILM], mat: "obj" });
+// 上蓋 P01
+bx("cover", "P01", "cover", [-112, -96, 126, 104, 96, 360], "cover", { encl: 1 });
+bx("handle", "P01", "cover", [-44, -6, 360, 44, 6, 366], "dark");
+
+const MAT = {
+  white: [244, 246, 248], char: [52, 57, 65], dark: [32, 35, 40], metal: [196, 202, 210], alu: [214, 219, 226], pcb: [44, 52, 58],
+  red: [231, 36, 16], chip: [70, 76, 86], glass: [190, 214, 236], film: [205, 214, 226], resin: [74, 82, 96], cover: [40, 44, 52], obj: [226, 230, 236],
+};
+const ALPHA = { glass: .55, film: .6, resin: .42, cover: .1 };
+
+// ================================================================ 投影與繪圖
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+let RS = 1; // 畫布像素倍率
+const S = {};
+function setCam(c) {
+  const a = c.az * D2R, e = c.el * D2R;
+  S.sa = Math.sin(a); S.ca = Math.cos(a); S.se = Math.sin(e); S.ce = Math.cos(e);
+  S.k = c.k; S.ox = c.ox; S.oy = c.oy; S.t = c.target; S.v = [S.ca * S.ce, S.sa * S.ce, S.se]; S.az = a;
+}
+function P(x, y, z) {
+  x -= S.t[0]; y -= S.t[1]; z -= S.t[2];
+  return [S.ox + (x * S.sa - y * S.ca) * S.k, S.oy + ((x * S.ca + y * S.sa) * S.se - z * S.ce) * S.k];
+}
+const depth = (x, y, z) => x * S.v[0] + y * S.v[1] + z * S.v[2];
+const LIGHT = (() => { const l = [.42, .62, .8]; const n = Math.hypot(...l); return l.map((v) => v / n); })();
+function shade(rgb, n, a = 1) {
+  const d = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+  const f = (.5 + .5 * d) / (.5 + .5 * LIGHT[2]);
+  return `rgba(${Math.min(255, rgb[0] * f) | 0},${Math.min(255, rgb[1] * f) | 0},${Math.min(255, rgb[2] * f) | 0},${a})`;
+}
+const rgba = (rgb, a = 1, f = 1) => `rgba(${rgb[0] * f | 0},${rgb[1] * f | 0},${rgb[2] * f | 0},${a})`;
+function poly(pts, fill, stroke, lw = 1.2) {
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function faces(b) {
+  const [x0, y0, z0, x1, y1, z1] = b;
+  return [
+    { n: [0, 0, 1], k: "top", q: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] },
+    { n: [0, 0, -1], k: "bot", q: [[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]] },
+    { n: [1, 0, 0], k: "+x", q: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]] },
+    { n: [-1, 0, 0], k: "-x", q: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]] },
+    { n: [0, 1, 0], k: "+y", q: [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]] },
+    { n: [0, -1, 0], k: "-y", q: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]] },
+  ];
+}
+const vis = (n) => n[0] * S.v[0] + n[1] * S.v[1] + n[2] * S.v[2] > 1e-4;
+// 面上的點：u、v 為 0–1
+function facePt(b, k, u, v) {
+  const [x0, y0, z0, x1, y1, z1] = b;
+  if (k === "top") return P(lerp(x0, x1, u), lerp(y0, y1, v), z1);
+  if (k === "+x") return P(x1, lerp(y1, y0, u), lerp(z0, z1, v));
+  if (k === "+y") return P(lerp(x0, x1, u), y1, lerp(z0, z1, v));
+  return P(x0, y0, z0);
+}
+const faceRect = (b, k, u0, v0, u1, v1) => [facePt(b, k, u0, v0), facePt(b, k, u1, v0), facePt(b, k, u1, v1), facePt(b, k, u0, v1)];
+
+function drawBox(it, st) {
+  const b = it.cb, m = MAT[it.mat];
+  let a = ALPHA[it.mat] ?? 1;
+  if (it.id === "body") a = 1 - .82 * st.xray;
+  const edge = it.mat === "cover" ? "rgba(30,33,38,.55)" : it.mat === "white" ? `rgba(30,33,38,${.35 * a + .2})` : rgba(m, Math.min(1, a + .3), .55);
+  for (const f of faces(b)) {
+    if (!vis(f.n)) continue;
+    const pts = f.q.map((p) => P(...p));
+    poly(pts, shade(m, f.n, a), edge, it.mat === "cover" ? 1.6 : 1.1);
+    if (it.mat === "glass" || it.mat === "cover") { // 玻璃反光
+      const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[2][0], pts[2][1]);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.45, `rgba(255,255,255,${it.mat === "cover" ? .16 : .35})`); g.addColorStop(.55, "rgba(255,255,255,0)");
+      poly(pts, g);
+    }
+  }
+  if (it.mat === "cover") { // 上蓋的背面邊線
+    const [x0, y0, z0, x1, y1, z1] = b;
+    ctx.strokeStyle = "rgba(30,33,38,.22)"; ctx.lineWidth = 1.2; ctx.beginPath();
+    for (const [p, q] of [[[x0, y0, z0], [x0, y0, z1]], [[x0, y0, z0], [x1, y0, z0]], [[x0, y0, z0], [x0, y1, z0]]]) { const A = P(...p), Bq = P(...q); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); }
+    ctx.stroke();
+  }
+  // 上緣高光
+  if ((it.mat === "white" || it.mat === "metal" || it.mat === "alu" || it.mat === "red") && a > .5) {
+    const [x0, y0, , x1, y1, z1] = b;
+    ctx.strokeStyle = it.mat === "red" ? "rgba(255,190,180,.8)" : "rgba(255,255,255,.95)"; ctx.lineWidth = 1.4; ctx.beginPath();
+    const p1 = P(x1, y0, z1), p2 = P(x1, y1, z1), p3 = P(x0, y1, z1);
+    ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.stroke();
+  }
+  if (it.deco) deco(it, b, st, a);
+}
+function deco(it, b, st, a) {
+  const k = it.deco;
+  if (k === "body" && a > .2) {
+    const [x0, y0, z0, x1, y1, z1] = b;
+    // 側面散熱槽
+    if (vis([0, 1, 0])) for (let i = 0; i < 9; i++) { const u = .2 + i * .05; poly(faceRect(b, "+y", u, .32, u + .018, .76), `rgba(30,33,38,${.5 * a})`); }
+    // 正面通風孔與銘牌
+    if (vis([1, 0, 0])) {
+      for (let i = 0; i < 3; i++) { const u = .78 + i * .045; poly(faceRect(b, "+x", u, .14, u + .02, .26), `rgba(30,33,38,${.5 * a})`); }
+      poly(faceRect(b, "+x", .06, .8, .22, .86), null, `rgba(30,33,38,${.35 * a})`);
+      poly(faceRect(b, "+x", .08, .05, .62, .075), `rgba(231,36,16,${.9 * a})`);
+    }
+    // 頂板光窗
+    const W = [(-52 - x0) / (x1 - x0), (-36 - y0) / (y1 - y0), (52 - x0) / (x1 - x0), (36 - y0) / (y1 - y0)];
+    poly(faceRect(b, "top", W[0], W[1], W[2], W[3]), `rgba(30,33,38,${.75 * a})`);
+  }
+  if (k === "panel" && vis([1, 0, 0])) {
+    const r = faceRect(b, "+x", .08, .12, .92, .9);
+    poly(r, "#0d0f12");
+    const g = ctx.createLinearGradient(r[0][0], r[0][1], r[1][0], r[1][1]);
+    poly(faceRect(b, "+x", .14, .72, .86, .8), st.printing ? "rgba(167,139,250,.85)" : "rgba(231,36,16,.85)");
+    poly(faceRect(b, "+x", .14, .5, .14 + .72 * (st.printing ? st.done : .3), .58), "rgba(255,255,255,.7)");
+    poly(faceRect(b, "+x", .14, .3, .6, .36), "rgba(255,255,255,.35)");
+    poly(faceRect(b, "+x", .14, .18, .45, .24), "rgba(255,255,255,.35)");
+  }
+  if (k === "dmd") {
+    const r = faceRect(b, "top", .2, .2, .8, .8);
+    poly(r, st.dmdGlow > 0 ? `rgba(124,58,237,${.35 + .55 * st.dmdGlow})` : "#1b1e24", "rgba(255,255,255,.25)");
+    ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = .8; ctx.beginPath();
+    for (let i = 1; i < 8; i++) { const u = .2 + .6 * i / 8; const A = facePt(b, "top", u, .2), Bq = facePt(b, "top", u, .8); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); }
+    ctx.stroke();
+  }
+  if (k === "prism") { // 對角分光面
+    const [x0, y0, z0, x1, y1, z1] = b; const A = P(x1, y0, z0), Bq = P(x1, y1, z1), C2 = P(x0, y1, z0), D = P(x1, y1, z1);
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); ctx.moveTo(C2[0], C2[1]); ctx.lineTo(D[0], D[1]); ctx.stroke();
+  }
+  if (k === "house" && vis([1, 0, 0])) { poly(faceRect(b, "+x", .12, .62, .88, .7), "rgba(255,255,255,.85)"); poly(faceRect(b, "+x", .12, .5, .5, .55), "rgba(255,255,255,.5)"); }
+  if (k === "led") { const r = faceRect(b, "+y", .25, .3, .75, .7); poly(r, st.ledGlow > 0 ? `rgba(167,139,250,${.4 + .6 * st.ledGlow})` : "#2a2e35"); }
+  if (k === "fins") {
+    ctx.strokeStyle = "rgba(30,33,38,.45)"; ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 1; i < 9; i++) { const u = i / 9; const A = facePt(b, "top", u, 0), Bq = facePt(b, "top", u, 1); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); }
+    for (let i = 1; i < 9; i++) { const u = i / 9; const A = facePt(b, "+y", u, 0), Bq = facePt(b, "+y", u, 1); ctx.moveTo(A[0], A[1]); ctx.lineTo(Bq[0], Bq[1]); }
+    ctx.stroke();
+  }
+  if (k === "fanY" && vis([0, 1, 0])) {
+    const c = facePt(b, "+y", .5, .5); const [x0, , z0, x1, , z1] = b; const r = (x1 - x0) * .4;
+    ctx.beginPath(); for (let i = 0; i <= 32; i++) { const a2 = i / 32 * Math.PI * 2; const p = P(lerp(x0, x1, .5) + r * Math.cos(a2), b[4], lerp(z0, z1, .5) + r * Math.sin(a2)); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.2; ctx.stroke();
+    void c;
+  }
+  if (k === "psu" && vis([1, 0, 0])) for (let i = 0; i < 6; i++) { const u = .15 + i * .12; poly(faceRect(b, "+x", u, .25, u + .05, .75), "rgba(30,33,38,.4)"); }
+  if (k === "motor" && vis([1, 0, 0])) poly(faceRect(b, "+x", .1, .45, .9, .55), "rgba(231,36,16,.9)");
+}
+function ellipsePts(cx, cyy, r, z, a0, a1, n = 28) {
+  const out = [];
+  for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n); out.push(P(cx + r * Math.cos(a), cyy + r * Math.sin(a), z)); }
+  return out;
+}
+function drawCyl(it, st) {
+  const [cx, cyy, r, z0, z1] = it.cc, m = MAT[it.mat];
+  const az = S.az, aL = az + Math.PI / 2, aR = az - Math.PI / 2;
+  const bot = ellipsePts(cx, cyy, r, z0, aR, aL), top = ellipsePts(cx, cyy, r, z1, aL, aR + 2 * Math.PI, 28).reverse();
+  // 側面：前半圈
+  const topFront = ellipsePts(cx, cyy, r, z1, aR, aL).reverse();
+  const side = bot.concat(topFront);
+  const L = P(cx + r * Math.cos(aL), cyy + r * Math.sin(aL), z0), R = P(cx + r * Math.cos(aR), cyy + r * Math.sin(aR), z0);
+  const g = ctx.createLinearGradient(L[0], L[1], R[0], R[1]);
+  g.addColorStop(0, rgba(m, 1, 1.0)); g.addColorStop(.28, rgba(m, 1, 1.12 > 1 ? 1.08 : 1)); g.addColorStop(.36, rgba(m, 1, .98)); g.addColorStop(1, rgba(m, 1, .62));
+  poly(side, g, rgba(m, .9, .5), 1);
+  const topAll = ellipsePts(cx, cyy, r, z1, 0, Math.PI * 2, 36);
+  poly(topAll, shade(m, [0, 0, 1]), rgba(m, .9, .55), 1);
+  if (it.deco === "lens") {
+    const inner = ellipsePts(cx, cyy, r * .72, z1, 0, Math.PI * 2, 36);
+    const c0 = P(cx, cyy, z1);
+    const rg = ctx.createRadialGradient(c0[0] - r * S.k * .2, c0[1] - r * S.k * .1, 1, c0[0], c0[1], r * S.k);
+    rg.addColorStop(0, "rgba(255,255,255,.95)"); rg.addColorStop(.4, st.lensGlow > 0 ? `rgba(167,139,250,${.5 + .5 * st.lensGlow})` : "rgba(150,180,215,.9)"); rg.addColorStop(1, "rgba(60,70,90,.95)");
+    poly(inner, rg, "rgba(255,255,255,.6)");
+    const ring = ellipsePts(cx, cyy, r, z1 - 5, aR, aL);
+    ctx.strokeStyle = "#E72410"; ctx.lineWidth = 3; ctx.beginPath(); ring.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.stroke();
+  }
+  void top;
+}
+// 作品：扭轉的六瓣塔（示意），從平台倒吊往下長
+function section(d, n = 30) {
+  const R = 13 + 9 * Math.sin(Math.PI * clamp(d / 58)) + (d < 3 ? 6 : 0);
+  const tw = d * .045, out = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; const rr = R * (1 + .16 * Math.cos(6 * (a - tw))); out.push([rr * Math.cos(a), rr * Math.sin(a)]); }
+  return out;
+}
+function drawObj(it, st) {
+  const h = st.objH; if (h < .3) return;
+  const top = it.cb[5]; // 平台底面
+  const N = Math.max(2, Math.min(70, Math.round(h / 0.9)));
+  for (let i = N; i >= 0; i--) {
+    const d = h * i / N, z = top - d;
+    const sec = section(d).map(([x, y]) => P(x, y, z));
+    let minX = 1e9, maxX = -1e9; for (const p of sec) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); }
+    const g = ctx.createLinearGradient(minX, 0, maxX, 0);
+    g.addColorStop(0, "#eef1f4"); g.addColorStop(.3, "#cfd5dd"); g.addColorStop(1, "#5d6571");
+    poly(sec, g, i % 4 === 0 ? "rgba(30,33,38,.4)" : null, .9);
+  }
+}
+
+// ---------------------------------------------------------------- 排序（AABB 前後關係）
+const EPS = .01;
+function behind(a, b) {
+  const A = a.cb, Bb = b.cb;
+  let all = true;
+  for (let ax = 0; ax < 3; ax++) if (A[ax + 3] <= Bb[ax] + EPS || Bb[ax + 3] <= A[ax] + EPS) { all = false; break; }
+  if (all) {
+    if (a.encl && !b.encl) return false;
+    if (b.encl && !a.encl) return true;
+    return a.dep < b.dep;
+  }
+  for (const ax of [2, 0, 1]) {
+    if (A[ax + 3] <= Bb[ax] + EPS) return S.v[ax] > 0;
+    if (Bb[ax + 3] <= A[ax] + EPS) return S.v[ax] < 0;
+  }
+  return a.dep < b.dep;
+}
+function sortItems(list) {
+  const n = list.length, inE = new Array(n).fill(0), adj = list.map(() => []);
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const a = list[i], b = list[j];
+    if (a.sx1 < b.sx0 || b.sx1 < a.sx0 || a.sy1 < b.sy0 || b.sy1 < a.sy0) continue;
+    if (behind(a, b)) { adj[i].push(j); inE[j]++; } else { adj[j].push(i); inE[i]++; }
+  }
+  const done = new Array(n).fill(false), out = [];
+  while (out.length < n) {
+    let pick = -1;
+    for (let i = 0; i < n; i++) if (!done[i] && inE[i] === 0 && (pick < 0 || list[i].dep < list[pick].dep)) pick = i;
+    if (pick < 0) for (let i = 0; i < n; i++) if (!done[i] && (pick < 0 || list[i].dep < list[pick].dep)) pick = i;
+    done[pick] = true; out.push(list[pick]);
+    for (const j of adj[pick]) inE[j]--;
+  }
+  return out;
+}
+const contains = (E, b) => b[0] >= E[0] - .5 && b[1] >= E[1] - .5 && b[2] >= E[2] - .5 && b[3] <= E[3] + .5 && b[4] <= E[4] + .5 && b[5] <= E[5] + .5;
+
+// ---------------------------------------------------------------- 拆解與列印狀態
+const EXP = { cover: [0, 0, 240], zaxis: [-175, 0, 30], plat: [0, 0, 125], vat: [36, 0, 64], tray: [0, 0, -92], engine: [0, 250, -56], elec: [0, -250, -56], body: [0, 0, 0] };
+const EXP_T = { cover: T.explode, zaxis: T.explode + BEAT, plat: T.explode + 2 * BEAT, vat: T.explode + 3 * BEAT, engine: B(5), elec: B(5) + BEAT, tray: B(5) + 2 * BEAT, body: 0 };
+function groupOffsets(t, mode) {
+  const o = {};
+  for (const g in EXP) {
+    const p = mode === "explode" ? eBack(prog(t, EXP_T[g], .5)) : mode === "exploded" ? 1 : 0;
+    o[g] = EXP[g].map((v) => v * p);
+  }
+  return o;
+}
+function drawIso(st) {
+  setCam(st.cam);
+  const list = [];
+  for (const it of IT) {
+    if (it.grp === "cover" && !st.cover) continue;
+    if (it.type === "obj" && !(st.objH > .3)) continue;
+    const go = st.off[it.grp] || [0, 0, 0];
+    const so = it.sub && st.sub ? it.sub.map((v) => v * st.sub) : [0, 0, 0];
+    const pz = it.print ? st.printZ : 0;
+    const d = [go[0] + so[0], go[1] + so[1], go[2] + so[2] + pz];
+    let b = it.b.map((v, i) => v + d[i % 3]);
+    if (it.type === "obj") b = [-26, -26, FILM + (st.objLift || 0), 26, 26, C + 4 + st.printZ];
+    it.cb = b;
+    if (it.type === "cyl") it.cc = [it.c[0] + d[0], it.c[1] + d[1], it.c[2], it.c[3] + d[2], it.c[4] + d[2]];
+    let sx0 = 1e9, sx1 = -1e9, sy0 = 1e9, sy1 = -1e9;
+    for (let c = 0; c < 8; c++) { const p = P(b[c & 1 ? 3 : 0], b[c & 2 ? 4 : 1], b[c & 4 ? 5 : 2]); sx0 = Math.min(sx0, p[0]); sx1 = Math.max(sx1, p[0]); sy0 = Math.min(sy0, p[1]); sy1 = Math.max(sy1, p[1]); }
+    Object.assign(it, { sx0, sx1, sy0, sy1, dep: depth((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2) });
+    list.push(it);
+  }
+  // 不透明外殼裡面完全看不到的零件不畫
+  const encls = list.filter((e) => e.opaque && !(e.id === "body" && st.xray > 0));
+  const shown = list.filter((it) => !encls.some((E) => E !== it && contains(E.cb, it.cb)));
+  // 地面陰影
+  const g0 = st.shadowAt ? P(...st.shadowAt) : P(0, 0, -12 + (st.off.tray ? st.off.tray[2] : 0));
+  ctx.save(); ctx.translate(g0[0], g0[1]); ctx.scale(1, .5);
+  const rr = 260 * S.k * (st.shadowScale || 1);
+  const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, rr);
+  sg.addColorStop(0, "rgba(30,33,38,.22)"); sg.addColorStop(.6, "rgba(30,33,38,.07)"); sg.addColorStop(1, "rgba(30,33,38,0)");
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  for (const it of sortItems(shown)) {
+    if (it.type === "box") drawBox(it, st);
+    else if (it.type === "cyl") drawCyl(it, st);
+    else if (it.type === "obj") drawObj(it, st);
+    if (it.id === "film" && st.expo > 0) drawExposure(it, st);
+  }
+  if (st.beam > 0) drawBeam(st);
+}
+function drawExposure(it, st) {
+  const z = it.cb[5] + .05;
+  const sec = section(st.objH).map(([x, y]) => P(x, y, z));
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  ctx.shadowColor = "rgba(124,58,237,.9)"; ctx.shadowBlur = 30;
+  poly(sec, `rgba(124,58,237,${.75 * st.expo})`);
+  ctx.restore();
+}
+function drawBeam(st) {
+  const lz = 79 + (st.off.engine ? st.off.engine[2] : 0);
+  const a = P(-10, -10, lz), b2 = P(10, 10, lz), c1 = P(-30, -24, FILM), c2 = P(30, 24, FILM), c3 = P(30, -24, FILM), c4 = P(-30, 24, FILM);
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  const top = P(0, 0, FILM), bot = P(0, 0, lz);
+  const g = ctx.createLinearGradient(bot[0], bot[1], top[0], top[1]);
+  g.addColorStop(0, `rgba(167,139,250,${.65 * st.beam})`); g.addColorStop(1, `rgba(124,58,237,${.35 * st.beam})`);
+  poly([P(-9, 0, lz), P(0, -9, lz), P(9, 0, lz), P(0, 9, lz)], `rgba(200,180,255,${.8 * st.beam})`);
+  poly([a, P(10, -10, lz), c3, c2, c4, c1], g);
+  void b2;
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- 標籤（DOM），引線畫在畫布上
+const LBL = {};
+function mkLabel(id, text, sub, cls = "") {
+  const d = document.createElement("div"); d.className = "lbl seg " + cls; d.innerHTML = `${text}${sub ? `<small>${sub}</small>` : ""}`;
+  document.getElementById("layer").append(d); LBL[id] = d; return d;
+}
+const MOD_LBL = [
+  ["cover", "上蓋（UV 遮光罩）", "P01", "cover", [0, 0, 360], [180, -30]],
+  ["zaxis", "Z 軸", "P05–P09", "zaxis", [-96, 0, 340], [30, -100]],
+  ["plat", "成型平台", "P10–P11", "plat", [0, 0, C + 51], [150, -60]],
+  ["vat", "樹脂槽", "P12–P15", "vat", [0, 0, 150], [210, -10]],
+  ["body", "機身外殼", "P02、P04", "body", [108, -98, 70], [120, 40]],
+  ["engine", "光機", "P16–P26・揚明光機", "engine", [0, 20, 79], [-210, 40], "eng"],
+  ["elec", "電控", "P27–P30", "elec", [70, -70, 46], [130, 70]],
+  ["tray", "底座框架", "P03", "tray", [110, 0, 8], [120, 70]],
+];
+MOD_LBL.forEach(([id, t, s, , , , c]) => mkLabel("m-" + id, t, s, c || ""));
+const ENG_LBL = [
+  ["P23", "投影鏡頭", "lens", [0, 0, 79], [140, -30]],
+  ["P24", "光學機構與抗 UV 保護膜層", "house", [23, -23, 52], [140, -30]],
+  ["P20", "全反射稜鏡", "prism", [11, -11, 49.5], [150, -10]],
+  ["P21", "DMD 晶片", "dmd", [14, -11, 27.2], [170, 50]],
+  ["P26", "影像介面（HDMI／Ethernet）", "eth", [37, -2, 33], [120, 90]],
+  ["P22", "DMD 驅動板", "board", [-36, -30, 24], [-60, 170]],
+  ["P25", "光機固定座", "mount", [46, -38, 12], [40, 150]],
+  ["P19", "勻光元件", "rod", [0, 39, 41.5], [-170, -170]],
+  ["P18", "聚光鏡組", "cond", [0, 45.5, 46.4], [-330, -90]],
+  ["P16", "UV LED 光源", "led", [0, 53.4, 50], [-270, -50]],
+  ["P17", "LED 散熱器與風扇", "sink", [0, 70, 52], [-250, 40]],
+];
+ENG_LBL.forEach(([p, t]) => mkLabel("e-" + p, t, p + "・揚明光機", "eng"));
+const itemById = Object.fromEntries(IT.map((i) => [i.id, i]));
+function placeLabel(el, anchorW, off, show, alpha = 1, t0 = 0, t = 0) {
+  if (!show) { el.style.visibility = "hidden"; return; }
+  const p = P(...anchorW);
+  const q = [p[0] + off[0], p[1] + off[1]];
+  const pp = eOut(prog(t, t0, .3));
+  el.style.visibility = "visible";
+  el.style.opacity = alpha * pp;
+  const w = el.offsetWidth, h = el.offsetHeight;
+  const lx = off[0] < 0 ? q[0] - w : q[0];
+  el.style.transform = `translate(${lx}px,${q[1] - h / 2 + (1 - pp) * 16}px)`;
+  ctx.save(); ctx.globalAlpha = alpha * pp; ctx.strokeStyle = el.classList.contains("eng") ? "#E72410" : "#1E2126"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+  ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+function hideLabels(prefix) { for (const k in LBL) if (!prefix || k.startsWith(prefix)) LBL[k].style.visibility = "hidden"; for (const d of PTAG) d.style.visibility = "hidden"; }
+
+// ---------------------------------------------------------------- 背景
+function bg(color) { ctx.fillStyle = color; ctx.fillRect(0, 0, 1920, 1080); }
+function floorGrid(alpha = 1) {
+  ctx.save(); ctx.strokeStyle = `rgba(30,33,38,${.07 * alpha})`; ctx.lineWidth = 1; ctx.beginPath();
+  for (let i = -12; i <= 12; i++) {
+    const a = P(i * 50, -600, -12), b = P(i * 50, 600, -12), c = P(-600, i * 50, -12), d = P(600, i * 50, -12);
+    ctx.moveTo(...a); ctx.lineTo(...b); ctx.moveTo(...c); ctx.lineTo(...d);
+  }
+  ctx.stroke(); ctx.restore();
+}
+function dotGrid(color, gap = 48) {
+  ctx.fillStyle = color;
+  for (let x = gap / 2; x < 1920; x += gap) for (let y = gap / 2; y < 1080; y += gap) ctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+}
+
+// ---------------------------------------------------------------- 光路示意圖（側視剖面）
+const LP = {
+  path: [[880, 640], [965, 640], [1040, 640], [1200, 640], [1410, 640], [1410, 800], [1410, 560], [1410, 330]],
+  stops: [0, 1, 2, 4, 5, 7, 8, 8], // 第 i 步光線前進到 path 的哪一點（之後再加上投影錐）
+};
+function drawLightPath(t) {
+  bg("#1E2126"); dotGrid("rgba(255,255,255,.07)");
+  const step = Math.floor((t - T.path) / (2 * BEAT));
+  const cur = clamp(step, 0, 8);
+  // 光線前進
+  const lens = [0]; for (let i = 1; i < LP.path.length; i++) lens.push(lens[i - 1] + Math.hypot(LP.path[i][0] - LP.path[i - 1][0], LP.path[i][1] - LP.path[i - 1][1]));
+  const total = lens[lens.length - 1];
+  const targetOf = (s) => s >= 5 ? total : lens[[0, 1, 2, 4, 5][s]];
+  const sIdx = clamp(step, 0, 7);
+  const tIn = t - STEP_T(sIdx);
+  let head = lerp(sIdx ? targetOf(Math.min(sIdx - 1, 5)) : 0, targetOf(Math.min(sIdx, 5)), eOut(clamp(tIn / .4)));
+  if (step < 0) head = 0;
+  const cone = step >= 5 ? eOut(clamp((t - STEP_T(5) - .25) / .5)) : 0; // 投影錐
+  const filmLit = step >= 6 ? 1 : 0;
+  // 元件
+  const hot = (i) => (cur === i ? 1 : 0);
+  // 樹脂槽、成型平台、作品
+  ctx.save();
+  ctx.fillStyle = "rgba(120,130,145,.35)"; ctx.fillRect(1205, 110, 410, 62);           // 樹脂
+  ctx.fillStyle = "#4b525d"; ctx.fillRect(1188, 80, 17, 98); ctx.fillRect(1615, 80, 17, 98); // 槽框
+  ctx.fillStyle = filmLit ? "#cbbaf9" : "#9aa3af"; ctx.fillRect(1205, 172, 410, 6);   // 離型膜
+  ctx.fillStyle = "#c4cad3"; ctx.fillRect(1270, 52, 280, 20);                            // 平台
+  ctx.fillStyle = "#353a42"; ctx.fillRect(1390, 0, 40, 52);
+  // 作品（倒吊的剖面）
+  const growth = clamp((t - STEP_T(7)) / 3);
+  const oh = 6 + 30 * growth;
+  ctx.fillStyle = "#e3e7ec";
+  ctx.beginPath(); ctx.moveTo(1330, 72); ctx.lineTo(1490, 72); ctx.lineTo(1470, 72 + oh); ctx.lineTo(1350, 72 + oh); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(30,33,38,.35)"; ctx.lineWidth = 1; ctx.beginPath(); for (let y = 76; y < 72 + oh; y += 4) { ctx.moveTo(1336, y); ctx.lineTo(1484, y); } ctx.stroke();
+  // 投影鏡頭
+  ctx.fillStyle = "#30353d"; ctx.fillRect(1362, 330, 96, 200);
+  ctx.fillStyle = "#E72410"; ctx.fillRect(1362, 352, 96, 8);
+  for (const y of [372, 440, 505]) { ctx.beginPath(); ctx.ellipse(1410, y, 40, 9, 0, 0, Math.PI * 2); ctx.fillStyle = hot(5) ? "rgba(200,185,255,.95)" : "rgba(170,195,225,.85)"; ctx.fill(); }
+  // 稜鏡
+  ctx.fillStyle = hot(3) ? "rgba(190,175,255,.45)" : "rgba(170,200,235,.28)"; ctx.fillRect(1330, 560, 160, 160);
+  ctx.strokeStyle = "rgba(210,225,245,.9)"; ctx.lineWidth = 2; ctx.strokeRect(1330, 560, 160, 160);
+  ctx.beginPath(); ctx.moveTo(1330, 560); ctx.lineTo(1490, 720); ctx.stroke();
+  // DMD 晶片與驅動板
+  ctx.fillStyle = "#2b3038"; ctx.fillRect(1310, 822, 200, 20);
+  ctx.fillStyle = "#5a616c"; ctx.fillRect(1350, 800, 120, 22);
+  for (let i = 0; i < 12; i++) { const on = step >= 4 && ((i * 7 + Math.floor(t * 9)) % 5 > 1); ctx.fillStyle = on ? "#c4b5fd" : "#1b1e24"; ctx.fillRect(1354 + i * 9.6, 804, 7, 7); }
+  // 勻光元件
+  ctx.fillStyle = hot(2) ? "rgba(190,175,255,.5)" : "rgba(170,200,235,.3)"; ctx.fillRect(1040, 615, 160, 50);
+  ctx.strokeStyle = "rgba(210,225,245,.9)"; ctx.lineWidth = 2; ctx.strokeRect(1040, 615, 160, 50);
+  // 聚光鏡組
+  for (const x of [945, 985]) { ctx.beginPath(); ctx.ellipse(x, 640, 13, 78, 0, 0, Math.PI * 2); ctx.fillStyle = hot(1) ? "rgba(200,185,255,.8)" : "rgba(170,200,235,.55)"; ctx.fill(); ctx.strokeStyle = "rgba(220,230,245,.9)"; ctx.stroke(); }
+  // UV LED 與散熱器
+  ctx.fillStyle = "#5a616c"; ctx.fillRect(820, 575, 50, 130);
+  ctx.fillStyle = "#3a3f47"; for (let i = 0; i < 7; i++) ctx.fillRect(770, 580 + i * 18, 50, 9);
+  ctx.fillStyle = head > 0 || step >= 0 ? "#c4b5fd" : "#2a2e35"; ctx.fillRect(868, 600, 10, 80);
+  ctx.restore();
+  // 光束
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  const W = [110, 120, 46, 46, 56, 56, 52, 40];
+  const drawSeg = (p0, p1, w0, w1, a) => {
+    const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    poly([[p0[0] + nx * w0 / 2, p0[1] + ny * w0 / 2], [p1[0] + nx * w1 / 2, p1[1] + ny * w1 / 2], [p1[0] - nx * w1 / 2, p1[1] - ny * w1 / 2], [p0[0] - nx * w0 / 2, p0[1] - ny * w0 / 2]], `rgba(124,58,237,${a})`);
+    ctx.strokeStyle = `rgba(221,214,254,${Math.min(1, a * 2.2)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(...p0); ctx.lineTo(...p1); ctx.stroke();
+  };
+  ctx.shadowColor = "rgba(124,58,237,1)"; ctx.shadowBlur = 26;
+  const flick = .85 + .15 * Math.sin(t * 40);
+  for (let i = 1; i < LP.path.length; i++) {
+    if (head <= lens[i - 1]) break;
+    const f = clamp((head - lens[i - 1]) / (lens[i] - lens[i - 1]));
+    const p0 = LP.path[i - 1], p1 = [lerp(p0[0], LP.path[i][0], f), lerp(p0[1], LP.path[i][1], f)];
+    drawSeg(p0, p1, W[i - 1], lerp(W[i - 1], W[i], f), .42 * flick);
+  }
+  if (cone > 0) {
+    const yTop = lerp(330, 178, cone), half = lerp(20, 205, cone);
+    poly([[1390, 330], [1430, 330], [1410 + half, yTop], [1410 - half, yTop]], `rgba(124,58,237,${.38 * flick})`);
+    if (filmLit) { ctx.fillStyle = `rgba(196,181,253,${.6 + .3 * Math.sin(t * 12)})`; ctx.fillRect(1350, 166, 120, 12); }
+  }
+  // 光子
+  ctx.shadowBlur = 12; ctx.fillStyle = "#f5f3ff";
+  for (let i = 0; i < 26; i++) {
+    const s = ((t * 520 + i * 61) % Math.max(1, head));
+    let k = 1; while (k < lens.length - 1 && lens[k] < s) k++;
+    const f = (s - lens[k - 1]) / (lens[k] - lens[k - 1] || 1);
+    const p = [lerp(LP.path[k - 1][0], LP.path[k][0], f), lerp(LP.path[k - 1][1], LP.path[k][1], f)];
+    const jit = ((i * 37) % 21 - 10) * 1.4;
+    ctx.beginPath(); ctx.arc(p[0] + (k === 5 || k === 6 || k === 7 ? jit : 0), p[1] + (k < 5 ? jit : 0), 2.6, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  // 元件名稱
+  const tags = [["UV LED 光源", 845, 530], ["聚光鏡組", 965, 750], ["勻光元件", 1120, 590], ["全反射稜鏡", 1590, 610], ["DMD 晶片", 1590, 812], ["投影鏡頭", 1560, 430], ["離型膜", 1720, 175], ["光固化樹脂", 1730, 125]];
+  tags.forEach(([name, x, y], i) => {
+    const el = PTAG[i]; const show = t >= STEP_T(i);
+    el.style.visibility = show ? "visible" : "hidden";
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.className = "ptag seg" + (cur === i ? " hot" : show ? " on" : "");
+  });
+}
+const PTAG = [];
+for (let i = 0; i < 8; i++) { const d = document.createElement("div"); d.className = "ptag seg"; d.textContent = STEPS[i][0]; document.getElementById("layer").append(d); PTAG.push(d); }
+
+// ================================================================ DOM 大字畫面排程
+const CUES = [];
+function cue(id, t0, t1, fx = "up", o = {}) { const el = typeof id === "string" ? document.getElementById(id) : id; CUES.push({ el, t0, t1, fx, ...o }); }
+cue("s0a", .15, T.txt, "fade");
+cue("s0b", T.txt, T.reveal, "words", { stagger: .11 });
+cue("s0c", B(1) + 2 * BEAT, T.reveal, "up");
+cue("s1a", T.reveal + .1, T.explode, "words", { stagger: .06 });
+cue("s1b", B(3), T.explode, "up");
+cue("s2a", T.explode, T.red, "words", { stagger: .05 });
+cue("s3a", T.red, T.engine, "slam");
+cue("s3b", T.red + BEAT, T.engine, "up");
+cue("s4a", T.engine + .1, T.path, "words", { stagger: .05 });
+cue("s5h", T.path, T.sum, "words", { stagger: .05 });
+for (let i = 0; i < 8; i++) cue("st" + i, STEP_T(i), i < 7 ? STEP_T(i + 1) : T.sum, "up");
+cue("s5h2", T.sum, T.print, "words", { stagger: .05 });
+cue("s5sum", T.sum + BEAT, T.print, "up");
+cue("s6a", T.print, T.layers, "words", { stagger: .05 });
+cue("s6b", T.layers, T.core, "words", { stagger: .05 });
+cue("s6c", B(14), T.core, "up");
+cue("s7a", T.core, T.specs, "slam");
+cue("s8h", T.specs, T.feats, "wipe");
+cue("s8", T.specs, T.feats, "none");
+cue("s9h", T.feats, T.apps, "words", { stagger: .05 });
+cue("s9", T.feats, T.apps, "none");
+cue("s10w", T.apps, B(26), "none");
+cue("s10h", B(26), T.end, "words", { stagger: .05 });
+cue("s10", B(26), T.end, "none");
+cue("s11", T.end, 1e9, "words", { stagger: .025 });
+// 子元素（逐拍出現）
+const SUBS = [];
+const sub = (sel, t0, fx = "slam") => SUBS.push({ el: document.querySelector(sel), t0, fx });
+sub("#sp1", T.specs); sub("#sp2", T.specs + BEAT); sub("#sp3", T.specs + 2 * BEAT);
+for (let r = 1; r <= 5; r++) document.querySelectorAll(".r" + r).forEach((row) => row.querySelectorAll("dt,dd").forEach((x) => SUBS.push({ el: x, t0: B(20) + (r - 1) * BEAT * 1.5, fx: "up" })));
+for (let i = 1; i <= 5; i++) sub("#f" + i, T.feats + (i - 1) * BEAT, "pop");
+for (let i = 1; i <= 5; i++) sub("#a" + i, B(26) + (i - 1) * BEAT * .5, "pop");
+const APPS = ["珠寶", "牙科", "研究", "工業", "生物"];
+
+function fxApply(el, fx, p, words, stagger, t, t0) {
+  const e = eExpo(p);
+  if (fx === "none") { el.style.opacity = 1; el.style.transform = ""; return; }
+  if (fx === "fade") { el.style.opacity = e; el.style.transform = ""; return; }
+  if (fx === "up") { el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 46}px)`; return; }
+  if (fx === "pop") { const b = eBack(clamp(p)); el.style.opacity = clamp(p * 3); el.style.transform = `scale(${.6 + .4 * b})`; return; }
+  if (fx === "slam") { el.style.opacity = clamp(p * 4); el.style.transform = `scale(${1 + .22 * (1 - e)})`; el.style.transformOrigin = "0 50%"; return; }
+  if (fx === "wipe") { el.style.opacity = 1; el.style.clipPath = `inset(0 ${(1 - e) * 100}% 0 0)`; return; }
+  if (fx === "words") {
+    el.style.opacity = 1; el.style.transform = "";
+    words.forEach((w, i) => { const q = eExpo(clamp((t - t0 - i * stagger) / .45)); w.style.opacity = q; w.style.transform = q >= 1 ? "" : `translateY(${(1 - q) * 0.6}em)`; });
+  }
+}
+function updateCues(t) {
+  for (const c of CUES) {
+    const on = t >= c.t0 && t < c.t1;
+    if (!on) { if (c.vis !== false) { c.el.style.visibility = "hidden"; c.vis = false; } continue; }
+    if (c.vis !== true) { c.el.style.visibility = "visible"; c.vis = true; }
+    const p = clamp((t - c.t0) / (c.fx === "slam" ? .32 : .5));
+    if (c.fx === "words" && !c.words) c.words = [...c.el.querySelectorAll(".w")];
+    fxApply(c.el, c.fx, p, c.words, c.stagger || .05, t, c.t0);
+  }
+  for (const s of SUBS) {
+    const p = clamp((t - s.t0) / (s.fx === "slam" ? .3 : .45));
+    if (t < s.t0) { s.el.style.opacity = 0; s.el.style.visibility = "hidden"; continue; }
+    s.el.style.visibility = ""; fxApply(s.el, s.fx, p, null, 0, t, s.t0);
+  }
+}
+
+// ---------------------------------------------------------------- 數字跳動
+const $ = (id) => document.getElementById(id);
+const fmtInt = (v) => Math.round(v).toLocaleString("en-US");
+function counters(t) {
+  const c = (id, t0, d, a, b, f) => { const el = $(id); if (el) el.textContent = f(lerp(a, b, eOut(prog(t, t0, d)))); };
+  c("cnt-mod", T.explode, 1.2, 0, 6, (v) => Math.round(v));
+  c("cnt-part", T.explode + .2, 2.4, 0, 30, (v) => Math.round(v));
+  c("cnt-eng", T.red + BEAT, .7, 0, 11, (v) => Math.round(v));
+  c("cnt-nm", T.path, .9, 0, 405, (v) => Math.round(v));
+  c("cnt-r1", T.specs, .8, 0, 1080, (v) => Math.round(v));
+  c("cnt-r2", T.specs + BEAT, .8, 0, 4, (v) => Math.round(v));
+  c("cnt-r3", T.specs + 2 * BEAT, .8, 0, 5.4, (v) => v.toFixed(1));
+  c("cnt-w1", B(20) + 6 * BEAT, .8, 0, 1.5, (v) => v.toFixed(1));
+  c("cnt-w2", B(20) + 6 * BEAT, .8, 0, 2.3, (v) => v.toFixed(1));
+  c("cnt-w3", B(20) + 6 * BEAT, .8, 0, 7.2, (v) => v.toFixed(1));
+  const L = layersAt(t);
+  $("cnt-layer").textContent = fmtInt(Math.max(1, L));
+  $("cnt-mm").textContent = (L * .05).toFixed(1);
+}
+const LAYERS = 840;
+function layersAt(t) {
+  if (t < B(14)) return 0;
+  if (t < T.layers) return 1 + Math.floor((t - B(14)) / BEAT); // 一拍一層
+  const p = prog(t, T.layers, T.core - T.layers - .5);
+  return Math.round(lerp(5, LAYERS, Math.pow(p, 2.2)));
+}
+
+// ================================================================ 每一格畫面
+const stage = $("stage"), world = $("world"), fxEl = $("fx"), sweepEl = $("sweep");
+const CHAPTERS = [[0, "開場"], [T.reveal, "整機"], [T.explode, "拆解"], [T.red, "光機"], [T.path, "光路"], [T.print, "列印"], [T.core, "規格"], [T.feats, "特色與應用"], [T.end, "開始動手做"]];
+const FLASH = [[B(0), "#fff", .9], [T.explode, "#fff", .5], [T.red, "#fff", .85], [T.path, "#fff", .6], [T.print, "#fff", .5], [T.core, "#fff", .8], [T.feats, "#fff", .7], [T.apps, "#E72410", .0], [T.end, "#fff", 1]];
+const SWEEPS = [T.reveal + BEAT, T.red + .1, B(12), T.core + .1, T.specs + 3 * BEAT, B(22), T.end + .3];
+const DROPS = [[T.red, T.print], [T.core, T.end + BEAT]];
+function beatPulse(t) {
+  for (const [a, b] of DROPS) if (t >= a && t < b) { const o = t < B(15) ? B0 - .045 : B0; const ph = ((t - o) % BEAT + BEAT) % BEAT; return Math.exp(-ph * 9); }
+  return 0;
+}
+let lastTheme = "";
+function setTheme(th) { if (th !== lastTheme) { stage.dataset.theme = th; lastTheme = th; } }
+function tags(on) { for (const id of ["tagDemo", "tagLayer", "tagPath", "tagSrc"]) $(id).classList.toggle("on", on.includes(id)); }
+
+function render(t) {
+  ctx.setTransform(RS, 0, 0, RS, 0, 0);
+  ctx.clearRect(0, 0, 1920, 1080);
+  hideLabels();
+  let theme = "light", tagOn = [];
+  const st = { off: groupOffsets(t, "assembled"), sub: 0, printZ: 0, cover: true, xray: 0, beam: 0, expo: 0, objH: 0, dmdGlow: 0, ledGlow: 0, lensGlow: 0, printing: false, done: 0 };
+
+  if (t < T.txt) { // 開場：深色，紅線展開
+    theme = "dark"; bg("#16181c");
+    const p = eIO(prog(t, .1, T.txt - .2));
+    ctx.fillStyle = "#E72410"; ctx.fillRect(960 - 700 * p, 640, 1400 * p, 5);
+  } else if (t < T.reveal) { // 大字畫面
+    bg("#ffffff"); dotGrid("rgba(30,33,38,.06)");
+    const p = prog(t, T.txt, T.reveal - T.txt);
+    // 一道紫外光掃過
+    ctx.save(); ctx.globalCompositeOperation = "multiply";
+    const x = lerp(-200, 2100, eIO(p));
+    const g = ctx.createLinearGradient(x - 160, 0, x + 160, 0); g.addColorStop(0, "rgba(124,58,237,0)"); g.addColorStop(.5, "rgba(124,58,237,.18)"); g.addColorStop(1, "rgba(124,58,237,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - 160, 0, 320, 1080); ctx.restore();
+    ctx.fillStyle = "#E72410"; ctx.fillRect(160, 236, 140 * eOut(prog(t, T.txt, .5)), 8);
+  } else if (t < T.red) { // 整機與拆解
+    bg("#ffffff");
+    const pr = prog(t, T.reveal, T.explode - T.reveal), pe = prog(t, T.explode, T.red - T.explode);
+    const cam = t < T.explode
+      ? { az: lerp(24, 40, eOut(pr)), el: 28, k: lerp(1.45, 1.72, eOut(pr)), ox: 1280, oy: lerp(720, 690, eOut(pr)), target: [0, 0, 160] }
+      : { az: lerp(40, 47, eIO(pe)), el: lerp(28, 31, eIO(pe)), k: lerp(1.72, 1.0, eOut(clamp(pe * 2.2))), ox: lerp(1280, 1210, eIO(pe)), oy: lerp(690, 600, eOut(clamp(pe * 2.2))), target: [0, 0, 160] };
+    st.cam = cam; setCam(cam); floorGrid(1);
+    if (t >= T.explode) st.off = groupOffsets(t, "explode");
+    const rise = eOut(prog(t, T.reveal, .7));
+    ctx.globalAlpha = rise;
+    if (t < T.explode) st.cam = { ...cam, oy: cam.oy + (1 - rise) * 60 };
+    drawIso(st); ctx.globalAlpha = 1;
+    if (t >= T.explode) {
+      MOD_LBL.forEach(([id, , , g, a, off], i) => {
+        const go = st.off[g]; const show = t >= (EXP_T[g] || T.explode + 4 * BEAT) + .25;
+        placeLabel(LBL["m-" + id], [a[0] + go[0], a[1] + go[1], a[2] + go[2]], off, show, 1, (EXP_T[g] || T.explode + 4 * BEAT) + .25, t);
+      });
+    }
+    tagOn = ["tagDemo"];
+  } else if (t < T.engine) { // 紅色大字畫面
+    theme = "red"; bg("#E72410");
+    ctx.fillStyle = "rgba(255,255,255,.08)"; for (let i = 0; i < 12; i++) ctx.fillRect(0, 90 * i + ((t * 400) % 90), 1920, 2);
+  } else if (t < T.path) { // 光機特寫
+    bg("#ffffff");
+    const p = prog(t, T.engine, T.path - T.engine);
+    const pc = eIO(clamp(p / .45));
+    const cam = { az: lerp(47, 40, eIO(p)), el: lerp(31, 26, eIO(p)), k: lerp(1.0, 2.9, pc), ox: lerp(1210, 1250, pc), oy: lerp(600, 470, pc), target: [0, lerp(0, 215, pc), lerp(160, 70, pc)] };
+    st.cam = cam; setCam(cam); floorGrid(1 - pc);
+    st.off = groupOffsets(t, "exploded"); st.sub = eBack(prog(t, T.engine + .35, .6));
+    st.shadowScale = 1;
+    // 其他模組淡出，只留光機
+    ctx.globalAlpha = 1;
+    drawIsoEngineFocus(st, pc);
+    ENG_LBL.forEach(([part, , iid, a, off], i) => {
+      const it = itemById[iid]; const so = it.sub.map((v) => v * st.sub); const go = st.off.engine;
+      const t0 = T.engine + .75 + i * .17;
+      placeLabel(LBL["e-" + part], [a[0] + go[0] + so[0], a[1] + go[1] + so[1], a[2] + go[2] + so[2]], off, t >= t0, 1, t0, t);
+    });
+    tagOn = ["tagDemo"];
+  } else if (t < T.print) { // 光路
+    theme = "dark"; drawLightPath(t); tagOn = ["tagPath"];
+  } else if (t < T.core) { // 列印
+    bg("#ffffff");
+    const p = prog(t, T.print, T.core - T.print);
+    const cam = { az: lerp(32, 50, eIO(p)), el: lerp(22, 27, eIO(p)), k: lerp(2.45, 2.85, eIO(p)), ox: 1290, oy: 600, target: [0, 0, 150] };
+    st.cam = cam; setCam(cam);
+    st.cover = false; st.xray = 1; st.printing = true;
+    const L = layersAt(t); st.objH = L * .05; st.done = L / LAYERS;
+    // 平台高度：先下降，再隨層數上升；前幾層每拍抬起再壓下（剝離）
+    const down = eIO(prog(t, T.print + .2, B(14) - T.print - .3));
+    const base = (FILM + .05) - (C + 4); // 平台底面貼近離型膜時的位移
+    let pz = lerp(0, base, down) + st.objH;
+    if (t >= B(14) && t < T.layers) { const ph = ((t - B(14)) % BEAT) / BEAT; pz += Math.sin(Math.PI * clamp(ph * 1.6)) * 9 * (ph < .62 ? 1 : 0); }
+    if (t > T.core - .9) pz += eIO(prog(t, T.core - .9, .8)) * 40;
+    st.printZ = pz;
+    // 曝光閃光（對拍）
+    if (t >= B(14)) { const ph = (((t - (t < B(15) ? B0 - .045 : B0)) % BEAT) + BEAT) % BEAT / BEAT; st.expo = (t < T.layers ? (ph > .62 ? 1 - (ph - .62) / .38 * .3 : 0) : .55 + .45 * Math.exp(-ph * 5)); st.beam = st.expo; st.lensGlow = st.expo; st.dmdGlow = st.expo; }
+    drawIso(st);
+    tagOn = ["tagDemo", "tagLayer"];
+  } else if (t < T.specs) { // 核心大字畫面
+    theme = "dark"; bg("#1E2126"); dotGrid("rgba(255,255,255,.06)");
+    const p = eExpo(prog(t, T.core, .5)); ctx.fillStyle = "#E72410"; ctx.fillRect(150, 300, 260 * p, 10);
+  } else if (t < T.feats) { // 規格
+    bg("#ffffff"); dotGrid("rgba(30,33,38,.05)");
+    tagOn = ["tagSrc"];
+  } else if (t < T.apps) { // 特色
+    bg("#ffffff"); dotGrid("rgba(30,33,38,.05)");
+    const hi = t >= B(24) ? Math.floor((t - B(24)) / (BEAT * .8)) % 5 : -1;
+    for (let i = 1; i <= 5; i++) $("f" + i).classList.toggle("hi", i - 1 === hi);
+    tagOn = ["tagSrc"];
+  } else if (t < T.end) { // 應用
+    theme = "red"; bg("#E72410");
+    const k = Math.floor((t - T.apps) / BEAT);
+    $("appWord").textContent = APPS[clamp(k, 0, 4)];
+    const ph = ((t - T.apps) % BEAT) / BEAT;
+    $("s10w").style.transform = `scale(${1 + .18 * Math.exp(-ph * 6)})`;
+    ctx.fillStyle = "rgba(255,255,255,.08)"; for (let i = 0; i < 12; i++) ctx.fillRect(0, 90 * i + ((t * 400) % 90), 1920, 2);
+    tagOn = ["tagSrc"];
+  } else { // 結尾
+    bg("#ffffff");
+    const p = prog(t, T.end, DUR - T.end);
+    const cam = { az: lerp(30, 48, eOut(p)), el: 27, k: 1.6, ox: 1560, oy: 700, target: [0, 0, 160] };
+    st.cam = cam; setCam(cam); floorGrid(1);
+    drawIso(st);
+    tagOn = ["tagDemo"];
+  }
+  setTheme(theme); tags(tagOn);
+  updateCues(t); counters(t);
+  // 效果
+  let fa = 0, fc = "#fff";
+  for (const [ft, col, a] of FLASH) if (t >= ft && t < ft + .45) { const v = a * Math.pow(1 - (t - ft) / .45, 2); if (v > fa) { fa = v; fc = col; } }
+  fxEl.style.opacity = fa; fxEl.style.background = fc;
+  let sw = -1; for (const s of SWEEPS) if (t >= s && t < s + .7) sw = (t - s) / .7;
+  if (sw >= 0) { sweepEl.style.opacity = 1; sweepEl.style.transform = `translateX(${lerp(-600, 2100, eIO(sw))}px) skewX(-14deg)`; } else sweepEl.style.opacity = 0;
+  const bp = beatPulse(t);
+  world.style.transform = bp > .01 ? `scale(${1 + .012 * bp})` : "";
+  // HUD
+  let ch = 0; CHAPTERS.forEach(([ct], i) => { if (t >= ct) ch = i; });
+  $("chap").textContent = `${String(ch + 1).padStart(2, "0")}／09　${CHAPTERS[ch][1]}`;
+  const sec = Math.min(t, DUR);
+  $("tc").textContent = `T+${String(Math.floor(sec / 60)).padStart(2, "0")}:${(sec % 60).toFixed(2).padStart(5, "0")}`;
+  $("prog").style.width = (100 * clamp(t / DUR)) + "%";
+}
+// 光機特寫：其他模組淡出
+function drawIsoEngineFocus(st, pc) {
+  const keep = IT.filter((i) => i.grp === "engine");
+  const others = IT.filter((i) => i.grp !== "engine");
+  if (pc < .98) { ctx.globalAlpha = 1 - pc; const save = IT.splice(0); IT.push(...others); drawIso(st); IT.splice(0); IT.push(...save); }
+  ctx.globalAlpha = 1; const save = IT.splice(0); IT.push(...keep); drawIso({ ...st, shadowScale: .45, shadowAt: [0, 290, -90] }); IT.splice(0); IT.push(...save);
+}
+
+// ================================================================ 播放控制
+const wrap = $("stageWrap");
+function fit() {
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  const s = Math.min(W / 1920, H / 1080);
+  stage.style.transform = `translate(${(W - 1920 * s) / 2}px,${(H - 1080 * s) / 2}px) scale(${s})`;
+  const want = clamp(Math.round(s * (window.devicePixelRatio || 1) * 4) / 4, .5, 2);
+  if (want !== RS) { RS = want; cv.width = Math.round(1920 * RS); cv.height = Math.round(1080 * RS); }
+  render(0);
+}
+window.addEventListener("resize", fit);
+
+document.querySelectorAll(".seg").forEach(wrapWords);fit();window.motionFrame=render;})();
+ </script><script>
+(()=>{
+ const paint=(sec,playing)=>{motionFrame(sec)};
+ let target=0,run=false,at=0,last=-1,active=false;
+ const frame=()=>{ if(!active)return; const next=target+(run?Math.min(.35,(performance.now()-at)*.001):0);
+ if(Math.abs(next-last)>.035){paint(next,run);last=next}if(run&&performance.now()-at<350)requestAnimationFrame(frame);else active=false };
+ function seek(t,p){target=t;run=p;at=performance.now();if(!active){active=true;frame()}}
+ addEventListener('message',({data:m,source:w})=>{if(w===parent&&m?.type==='537-time'&&isFinite(m.time))seek(Math.max(0,Number(m.time)),!!m.playing)});
+ function ready(){if(!(true)){setTimeout(ready,30);return}window.__tv=true;seek(0,false);parent.postMessage({type:'537-ready'},'*')}
+ ready();
+})();
+</script></body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>第 15 週個人化個案分析遊戲講義：Judy 的下一步</title>
+<style>
+:root{--paper:#f6f1e6;--card:#fffdf8;--ink:#1f2a26;--muted:#5d6762;--line:#23302b;--soft:#e7dfcf;--coral:#e8502e;--gold:#f2c46a;--teal:#2f8f83;--sky:#dcebf2;--warn:#fff3c4;--font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75}
+a{color:#1f5fa8}
+button{font-family:inherit}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0;font-weight:700;flex:1;min-width:200px}
+.top .pill{background:#fff;color:var(--ink)}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.4}
+.pill.go{background:var(--coral);color:#fff;border-color:var(--coral)}
+.pill.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pill:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{display:flex;max-width:1280px;margin:0 auto;gap:18px;padding:16px}
+nav.toc{width:250px;flex:none;position:sticky;top:64px;align-self:flex-start;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+nav.toc h2{font-size:15px;margin:6px 0}
+nav.toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+nav.toc button.cur{background:var(--gold)}
+nav.toc button .st{float:right;font-size:12px;color:var(--muted)}
+nav.toc button .st.ok{color:var(--teal)}
+main{flex:1;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.panel h2{margin:0 0 8px;font-size:22px}
+.panel h3{margin:18px 0 6px;font-size:18px}
+.note{background:var(--sky);border-left:5px solid var(--teal);padding:10px 14px;border-radius:8px;margin:10px 0}
+.def{background:var(--warn);border-left:5px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0}
+.muted{color:var(--muted);font-size:14px}
+/* player */
+.stage{position:relative;background:#cfe6ee;border:2px solid var(--line);border-radius:16px;overflow:hidden;width:100%}
+#svgBox{position:relative;aspect-ratio:16/9;width:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.sub{position:relative;margin:0;background:rgba(31,42,38,.94);border-radius:0 !important;min-height:3.4em !important;color:#fff;border-radius:12px;padding:10px 16px;font-size:clamp(15px,2.1vw,22px);line-height:1.6;min-height:2.4em}
+.scTitle{position:absolute;left:3%;top:4%;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:700;font-size:clamp(13px,1.7vw,18px)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ctrl .grp{display:flex;gap:4px;align-items:center}
+.scList{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.scList button{font-size:13px;padding:3px 10px}
+.bob{animation:bob 2.2s ease-in-out infinite}
+.bob2{animation:bob 2.6s ease-in-out .4s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pop{animation:pop .6s ease-out both}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.fade{animation:fade 1s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.blink{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+table.diff{border-collapse:collapse;width:100%;font-size:14px}
+table.diff th,table.diff td{border:1px solid #b9b2a3;padding:6px 8px;vertical-align:top;text-align:left}
+table.diff th{background:var(--soft)}
+.tblWrap{overflow-x:auto}
+/* questions */
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.links a,.links button{font-size:14px;padding:4px 12px}
+.q{border-top:1px dashed #b9b2a3;padding:14px 0 6px}
+.q.flag{background:var(--warn);border-radius:10px;outline:3px solid var(--gold);padding:12px}
+.q .lab{font-weight:700;margin-bottom:6px;display:block}
+.q .req{color:var(--coral);font-size:13px;margin-left:6px;font-weight:400}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{margin-top:6px}
+.opt small{display:block;color:var(--muted)}
+textarea,input[type=text],select{width:100%;font:inherit;border:2px solid #8e877a;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+textarea.empty,input.empty{background:#fffbe6}
+.reason{margin-top:8px}
+.reason span{font-size:14px;color:var(--muted)}
+.grid{border-collapse:collapse;width:100%}
+.grid th,.grid td{border:1px solid #b9b2a3;padding:4px;vertical-align:top}
+.grid th{background:var(--soft);font-size:14px}
+.grid textarea{min-height:60px;font-size:14px}
+.ex{background:#f1efe8;border-radius:8px;padding:8px 12px;font-size:14px;margin:6px 0}
+.cls{font-size:14px;margin-top:8px}
+.copyBox{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
+.copyBox code{flex:1;background:#f1efe8;border-radius:8px;padding:8px 10px;font-size:14px;white-space:pre-wrap;font-family:inherit}
+.navBtns{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.judy{display:flex;gap:10px;align-items:center;background:#fdf0e8;border:2px solid var(--coral);border-radius:12px;padding:8px 12px;margin-top:12px}
+.judy svg{width:44px;height:44px;flex:none}
+.todo li{margin:4px 0}
+.preview{background:#fff;border:1px solid #b9b2a3;border-radius:10px;padding:18px 22px;max-height:70vh;overflow:auto}
+.preview h1{font-size:22px}.preview h2{font-size:18px;margin-top:20px;border-bottom:1px solid #ccc}
+.preview table{border-collapse:collapse}.preview td,.preview th{border:1px solid #bbb;padding:4px 6px;font-size:14px}
+.inapp{background:var(--warn);padding:10px 12px;border-radius:8px}
+#printArea{display:none}
+@media (max-width:860px){
+  .wrap{display:block;padding:10px}
+  nav.toc{position:static;width:auto;max-height:none;margin-bottom:12px}
+  nav.toc.closed .tocBody{display:none}
+  .panel{padding:14px}
+  .top h1{font-size:14px}
+}
+@media print{
+  body{background:#fff}
+  .top,.wrap{display:none!important}
+  #printArea{display:block;font-size:12pt;color:#000}
+  #printArea h1{font-size:18pt}#printArea h2{font-size:14pt;border-bottom:1px solid #999;page-break-after:avoid}
+  #printArea table{border-collapse:collapse;width:100%}#printArea td,#printArea th{border:1px solid #999;padding:3px 5px;font-size:10.5pt}
+  @page{size:A4;margin:16mm 14mm}
+}
+</style>
+<style>html,body{overflow:hidden!important;margin:0}.stage{border:none!important;border-radius:0!important;height:100vh!important}.stage .sub{position:absolute;bottom:0;left:0;width:100%;min-height:unset!important;line-height:1.32;padding:1vw 2.5vw;max-height:32vh;text-align:center}.scTitle{font-size:2vw;padding:.6vw 1vw;border-width:1px}</style></head>
+<body><div class="stage" id="stage"><div id="svgBox"></div><div class="scTitle" id="scTitle"></div><div class="sub" id="sub"></div></div><script>const $=q=>document.querySelector(q),L=()=>'zh',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;');const SCENES = [
+ {v:'school', t:['開場：今天為什麼沒有上課','Opening: why there is no class today'], zh:[
+  '各位同學好，12 月 14 日這一週，老師要出席國家人才發展獎的頒獎典禮，所以我們不在教室上課。',
+  '這一週，我們用一份個人作業，把整學期跟著 Judy 走過的路，重新整理一次。',
+  '作業分成兩個部分。第一部分是這段動畫，我們先回到長個案，看看真實的 Judy 遇到什麼處境，再看看課堂上為了教學，另外加了哪些情節。',
+  '第二部分，你要一步一步完成自己的個案分析，最後替 Judy 的公司提出策略選擇與管理建議。'], en:[
+  'Hello, everyone. In the week of December 14, your teacher is attending the award ceremony of the National Talent Development Awards, so we will not meet in the classroom.',
+  'This week, you will do an individual assignment that looks back at the whole road we have traveled with Judy this semester.',
+  'The assignment has two parts. Part one is this animation. We first go back to the long case to see the real situation Judy faces, and then we look at the storylines that the class added for teaching.',
+  'In part two, you will complete your own case analysis step by step, and finally give Judy’s company a strategic choice and management advice.']},
+ {v:'timeline', t:['長個案寫的是什麼','What the long case says'], zh:[
+  '長個案的主角是 Judy，一位在台灣拍攝生活影片的韓國創作者。',
+  '她從旅行影片開始，慢慢累積觀眾。2023 年 3 月，東方奇姬有限公司設立；2025 年，她又設立了餐飲公司和啦啦隊娛樂公司。',
+  '她與 Taipei East（台北伊斯特）排球隊合作推出 Tokki Cutie 啦啦隊，甄選吸引了三百多位申請者，三十五人進入第二階段。',
+  '到 2025 年底，團隊要照顧的成員大約有十六位。原本負責字幕與內容的團隊成員，後來必須去管理這些成員的工作、住宿和情緒。',
+  'Judy 在影片裡說過一句話：「公司的所有事，老闆都要會。」這句話，就是整個個案的起點。'], en:[
+  'The main character of the long case is Judy, a Korean creator who films videos about daily life in Taiwan.',
+  'She started with travel videos and slowly built an audience. In March 2023 her first company was registered, and in 2025 she set up a restaurant company and a cheerleading entertainment company.',
+  'Together with the Taipei East volleyball team, she launched the Tokki Cutie cheerleading squad. More than three hundred people applied, and thirty-five reached the second round.',
+  'By the end of 2025, the team was looking after about sixteen members. A team member who used to work on subtitles and content had to start managing these members’ work, housing and feelings.',
+  'Judy once said in a video, “The boss has to know how to do everything in the company.” That sentence is where the whole case begins.']},
+ {v:'fork', t:['長個案的決策題：三條路','The decision in the long case: three roads'], zh:[
+  '長個案最後，把 Judy 放在 2026 年的一個路口。',
+  '第一條路，擴大啦啦隊與運動娛樂經紀，爭取更多球隊、品牌和活動合作。上限最高，但固定成本和管理壓力也最高。',
+  '第二條路，縮小成精品型的經紀與顧問公司，只專注少數成員，提供更深的服務。風險比較好控制，但收入規模可能比較小。',
+  '第三條路，回到內容、廣告、餐飲和個人品牌，把啦啦隊合作控制在能配合的範圍。管理壓力比較低，但已經建立的跨國啦啦隊資產，可能沒辦法繼續發展。',
+  '個案說得很清楚，這三條路沒有一條完全安全。這也是你今天要回答的問題。'], en:[
+  'At the end of the long case, Judy stands at a crossroads in 2026.',
+  'The first road is to expand the cheerleading and sports entertainment agency and win more teams, brands and events. It has the highest upside, but also the highest fixed costs and management pressure.',
+  'The second road is to shrink into a boutique agency and advisory company that focuses on a few members and gives them deeper service. The risk is easier to control, but revenue may be smaller.',
+  'The third road is to return to content, advertising, restaurants and her personal brand, and keep cheerleading work within what she can handle. Management pressure is lower, but the cross-border cheerleading assets she has built may stop growing.',
+  'The case makes it clear that none of these roads is completely safe. That is the question you will answer today.']},
+ {v:'model', t:['為什麼課堂要另外設計情節','Why the class added its own storylines'], zh:[
+  '長個案依公開資料整理，沒有公司內部的名單、薪水、合約和每天的工作安排。',
+  '可是，要練習目標規劃、組織設計、溝通、現金管理和領導，我們需要一個看得到細節的場景。',
+  '所以從第四週、第五週開始，課堂把長個案的第一條路，縮小成一個可以操作的練習：一位韓籍表演者，到一支台灣球隊的兩場主場比賽演出。',
+  '這個練習叫做「測試」。測試是 Judy 的公司試辦第一條路的十二週，從 2026 年 10 月 5 日開始。它不是彩排，不是試鏡，也不是考試。測試第一週，就是學期第五週。',
+  '請記得，這個測試是為了教學設計的，長個案裡沒有這件事。'], en:[
+  'The long case is built from public information. It has no internal staff list, salaries, contracts or daily work schedules.',
+  'But to practice planning, organization design, communication, cash management and leadership, we need a scene where we can see the details.',
+  'So from Weeks 4 and 5, the class shrank the first road of the long case into a hands-on exercise: one Korean performer appearing at two home games of a Taiwanese team.',
+  'We call this exercise “the test”. The test is the twelve weeks in which Judy’s company tries out the first road, starting on October 5, 2026. It is not a rehearsal, an audition or an exam. Test week 1 is semester week 5.',
+  'Please remember that the test was designed for teaching. It does not appear in the long case.']},
+ {v:'people', t:['課堂加的人物','People the class added'], zh:[
+  '我們先看人物。長個案裡有 Judy、大約十六位成員，以及一位從做字幕轉去管理成員的團隊成員，但個案沒有寫出這位成員的名字。',
+  '課堂上出現的 Mina，是第二週設計的雙語協調人員。她每週能給測試的時間是十小時，這個數字也是課堂設定的。',
+  '口譯者，是第二週設計的自由工作者，負責現場口譯，也幫忙檢查韓文書面訊息。',
+  '表演者聯絡人和記帳人員，是第八週設計組織圖時才加進來的兼職人員。',
+  '第十四週遊戲裡的臨時助理，也只出現在那一份遊戲裡。',
+  '這些人物都是為了練習分工、授權和溝通而設計的。你在建議裡提到他們，請標明是課堂情境。'], en:[
+  'Let us start with the people. The long case has Judy, about sixteen members, and a team member who moved from subtitles to managing members, but the case does not give that person’s name.',
+  'Mina, who appears in class, is a bilingual coordinator designed in Week 2. The ten hours a week she can give to the test is also a number set by the class.',
+  'The interpreter, who also helps translate written messages, is a freelancer designed in Week 2. She interprets on site and checks written Korean messages.',
+  'The performer liaison and the bookkeeper are part-time staff added in Week 8, when we designed the organization chart.',
+  'The temporary assistant in the Week 14 game appears only in that game.',
+  'All of these people were designed to practice dividing work, delegating and communicating. If you mention them in your advice, please label them as part of the class scenario.']},
+ {v:'calendar', t:['課堂加的日期與金額','Dates and money the class added'], zh:[
+  '接著是日期和金額。長個案沒有任何一場比賽的日期，也沒有 Judy 公司的戶頭數字。',
+  '課堂上，主隊第一場比賽在 10 月 31 日，第二場在 11 月 29 日。每場的款項是六萬元，比賽後三十天付款。',
+  '第十三週，我們用現金日曆看到一件事：第一場的款項晚了八天，12 月 8 日才進帳。這段時間，戶頭最低剩下十二萬元，表演者和口譯者兩個人等了一萬元。',
+  '起始現金十八萬元、現金底線十萬元、每場邊際貢獻兩萬五千元，這些都是課堂設定的數字。',
+  '它們讓我們能練習現金管理，但不能當成真實的 Judy 公司的財務資料。'], en:[
+  'Next are dates and money. The long case does not give the date of any game, and it does not give any bank balance for Judy’s company.',
+  'In class, the home team’s first game was on October 31 and the second on November 29. Each game paid sixty thousand New Taiwan dollars, due thirty days after the game.',
+  'In Week 13, the cash calendar showed us one thing: the payment for game 1 was eight days late and only arrived on December 8. During that time, the bank balance fell to one hundred twenty thousand dollars, and the performer and the interpreter waited for ten thousand dollars between them.',
+  'The starting cash of one hundred eighty thousand, the cash floor of one hundred thousand and the contribution margin of twenty-five thousand per game are all numbers set by the class.',
+  'They let us practice cash management, but they are not the real financial data of Judy’s company.']},
+ {v:'letters', t:['課堂加的球隊、客戶與事件','Teams, customers and events the class added'], zh:[
+  '再來是課堂加的球隊和事件。',
+  '「主隊」是課堂設計的一支台灣職業球隊。長個案裡真實合作的是 Taipei East（台北伊斯特），第一週的教材就說明，主隊和 Taipei East 是不同的球隊。',
+  '第九、十週，運動飲料贊助商想在第二局結束後的局間休息拍一支十五秒短片，讓我們練習 RACI 責任分配表和決策紀錄。',
+  '第十一、十二週，主隊的窗口高小姐來信，說照片太晚收到、現場不知道找誰，讓我們練習顧客旅程與服務藍圖。',
+  '第二支球隊要求比賽後四十五天才付款，第三支球隊想加一場比賽，讓我們看到產能和現金的壓力。',
+  '第十四週，Mina 一週工作十四小時，表演者被問到一月要不要去韓國球隊。這些都是為了練習激勵和領導而設計的情節。'], en:[
+  'Then come the teams and events the class added.',
+  'The “home team” is a Taiwanese professional team designed for class. The team Judy really works with in the long case is Taipei East, and the Week 1 textbook already explains that the home team and Taipei East are different teams.',
+  'In Weeks 9 and 10, a sports-drink sponsor wanted to film a fifteen-second video during the break after the second set, so we could practice the RACI table and decision records.',
+  'In Weeks 11 and 12, Ms. Kao, the home team’s contact, wrote that the photos came too late and that no one on site knew whom to ask, so we could practice the customer journey and the service blueprint.',
+  'A second team asked to pay forty-five days after the game, and a third team wanted to add one more game, so we could see the pressure on capacity and cash.',
+  'In Week 14, Mina worked fourteen hours in one week, and the performer was asked whether she would go to a Korean team in January. These storylines were designed to practice motivation and leadership.']},
+ {v:'side', t:['12 月 7 日的支線：Judy 答應了一件事','The December 7 side story: the promise Judy made'], zh:[
+  '12 月 7 日的遊戲講義，我們玩了一段支線劇情：Judy 在晚餐時答應主隊一場粉絲活動，又私下用韓文答應表演者額外的條件，結果繞過了公司自己建立的流程。',
+  '這段劇情只在那一堂課發生。它不是長個案的內容，也不是 Judy 公司在課堂情境裡的正式發展，所以不會影響今天的作業。',
+  '我們記得的，是它留下的問題：一個老闆在壓力下做的選擇，會怎麼影響公司裡每一個人。'], en:[
+  'In the December 7 game handout, we played a side story: at dinner, Judy agreed to a fan event for the home team, and then privately promised the performer extra terms in Korean, which bypassed the process her own company had built.',
+  'That story happened only in that class. It is not part of the long case, and it is not an official development of Judy’s company in the class scenario, so it does not affect today’s assignment.',
+  'What we keep is the question it left us: how a choice the boss makes under pressure affects everyone in the company.']},
+ {v:'notes', t:['同一件事，不同週有不同版本','Same event, different versions in different weeks'], zh:[
+  '因為每一週的練習重點不同，有幾件事在不同週出現過不同版本。今天的作業，請以第十三週教材的版本為準。',
+  '第一，主隊是哪一種球隊？第三週的課堂工作單用的是籃球隊；第十二週以後的遊戲，主隊是排球隊。今天以排球隊為準。',
+  '第二，第二支球隊的比賽是哪一天？第十三週是 12 月 5 日；第十四週的遊戲又加了一個 12 月 19 日的邀約。今天以 12 月 5 日那一場為準，12 月 19 日只是遊戲裡的選擇題。',
+  '第三，第十週和第十一週的課堂練習，把第二場比賽當成已經結束；照第十三週的現金日曆，第二場在 11 月 29 日。今天以 11 月 29 日為準。',
+  '如果你在建議裡引用課堂情境，請用這個版本，並標明出處的週次。'], en:[
+  'Because each week practiced something different, a few events appeared in different versions in different weeks. For today’s assignment, please follow the version in the Week 13 textbook.',
+  'First, what kind of team is the home team? The Week 3 class worksheet used a basketball team, while the games from Week 12 on used a volleyball team. Today, the home team is a volleyball team.',
+  'Second, when is the second team’s game? In Week 13 it is December 5, and the Week 14 game added another invitation for December 19. Today we use the December 5 game; December 19 was only a choice inside that game.',
+  'Third, the class exercises in Weeks 10 and 11 treated game 2 as already finished, but the Week 13 cash calendar puts game 2 on November 29. Today we use November 29.',
+  'If you use the class scenario in your advice, please use this version and say which week it comes from.']},
+ {v:'scale', t:['長個案和課堂，最大的三個差別','The three biggest differences between the case and the class'], zh:[
+  '最後，我們把差別整理成三點。',
+  '第一是規模。長個案的 Judy 要照顧大約十六位成員、好幾家公司和一間餐廳；課堂的測試只有一位表演者和兩場比賽。',
+  '第二是問題。長個案問的是公司下一階段要走哪一條路；課堂的每一週，問的是測試中某一個管理問題怎麼處理。',
+  '第三是資料。長個案的數字來自公開資料，例如中華職棒的觀眾人次；課堂的數字都是為了練習設定的。',
+  '所以，課堂的練習可以幫你想清楚「如果走第一條路，會碰到什麼管理問題」，但它不能代替你對整家公司的判斷。'], en:[
+  'Finally, let us sum up the differences in three points.',
+  'The first is scale. In the long case, Judy looks after about sixteen members, several companies and a restaurant. The class test has one performer and two games.',
+  'The second is the question. The long case asks which road the company should take next. Each class week asked how to handle one management problem inside the test.',
+  'The third is the data. The numbers in the long case come from public sources, such as professional baseball attendance. The numbers in class were all set for practice.',
+  'So the class exercises can help you think through what management problems the first road would bring, but they cannot replace your judgment about the whole company.']},
+ {v:'aqsc', t:['今天的作業：先寫答案，再找理由','Today’s task: answer first, then reasons'], zh:[
+  '第二部分，我們用 AQSC 的順序寫分析。它是 SCQA 的變形，把答案放在最前面。',
+  'A 是答案：你建議 Judy 走哪一條路。',
+  'Q 是議題：你認為最關鍵、最需要先回答的問題是什麼。',
+  'S 是現況：你對 Judy 現在處境的判斷。',
+  'C 是難題：她眼前彼此拉扯、很難同時滿足的需求。',
+  '先把答案寫下來，是為了讓你知道自己一開始怎麼想。接下來，你會用這學期學過的工具一步一步檢查它。最後，你可以維持原來的答案，也可以修改它，只要說明為什麼。'], en:[
+  'In part two, we write the analysis in the AQSC order. It is a variation of SCQA that puts the answer first.',
+  'A is the Answer: which road you advise Judy to take.',
+  'Q is the Question: the most critical issue that must be answered first.',
+  'S is the Situation: your judgment of where Judy stands now.',
+  'C is the Complication: the needs that pull against each other and are hard to meet at the same time.',
+  'You write the answer first so you can see how you thought at the start. Then you check it step by step with the tools from this semester. At the end, you may keep your answer or change it, as long as you explain why.']},
+ {v:'desk', t:['怎麼完成、怎麼繳交','How to finish and hand in'], zh:[
+  '每一步都有連結，可以回到講義、Gemini Notebook、長個案的段落和當週的工作單。',
+  '選擇題要寫下理由。沒寫完也可以先往下走，最後系統會列出你還沒寫的地方，讓你一鍵回去補。',
+  '完成後，先預覽，再下載 PDF 和 Markdown 兩個檔案。請在 12 月 20 日星期日晚上十一點五十九分以前，交到 Teams 的作業，同時上傳到 Google Drive 繳交資料夾中你自己學號的資料夾。如果你用了 AI，也要把 AI 對話紀錄一起交。',
+  '這份分析，也會是第十七週 HTML 簡報的基礎，所以請寫你自己真正的判斷。我們開始吧。'], en:[
+  'Every step has links back to the textbook, Gemini Notebook, the long case and that week’s worksheet.',
+  'For choice questions, write down your reasons. You can move on before you finish, and at the end the page lists what you have not written yet, so you can jump back with one click.',
+  'When you finish, preview your work and download two files, a PDF and a Markdown file. Before 11:59 p.m. on Sunday, December 20, submit them to the Teams assignment and also upload them to your own student-ID folder in the Google Drive hand-in folder. If you used AI, hand in your AI chat record too.',
+  'This analysis will also be the base of your Week 17 HTML presentation, so please write your own real judgment. Let us begin.']}
+];
+
+// 差異總表
+const PAL = {grass:'#9fd18b',grass2:'#86bf72',road:'#e9dcc0',wall:'#f4efe4',wallS:'#d9cfbd',roof:'#e8502e',roofS:'#b93c20',ink:'#1f2a26',gold:'#f2c46a',teal:'#2f8f83',sky:'#cfe6ee',paper:'#fffdf8'};
+const LX = (zh, en) => (L() === 'en' ? en : zh);
+function isoBlock(x, y, w, d, h, top, left, right) {
+  // x,y = 前方底角；w 向右上、d 向左上
+  const p = (dx, dy) => `${x + dx},${y + dy}`;
+  const wx = w * 0.866, wy = w * 0.5, dx = d * 0.866, dy = d * 0.5;
+  return `<polygon points="${p(0, -h)} ${p(wx, -wy - h)} ${p(wx - dx, -wy - dy - h)} ${p(-dx, -dy - h)}" fill="${top}" stroke="${PAL.ink}" stroke-width="2"/>
+  <polygon points="${p(0, 0)} ${p(0, -h)} ${p(-dx, -dy - h)} ${p(-dx, -dy)}" fill="${left}" stroke="${PAL.ink}" stroke-width="2"/>
+  <polygon points="${p(0, 0)} ${p(wx, -wy)} ${p(wx, -wy - h)} ${p(0, -h)}" fill="${right}" stroke="${PAL.ink}" stroke-width="2"/>`;
+}
+function ground() {
+  return `<rect width="960" height="540" fill="${PAL.sky}"/><polygon points="480,150 940,395 480,640 20,395" fill="${PAL.grass}" stroke="${PAL.ink}" stroke-width="2"/><polygon points="480,250 760,395 480,540 200,395" fill="${PAL.grass2}" opacity=".35"/>`;
+}
+function person(x, y, c, hair, cls, label, s) {
+  s = s || 1;
+  const lab = label ? `<g transform="translate(0,${-78 * s})"><rect x="${-(label.length * 7 + 14) / 2}" y="-14" width="${label.length * 7 + 14}" height="22" rx="8" fill="${PAL.paper}" stroke="${PAL.ink}" stroke-width="1.5"/><text x="0" y="2" text-anchor="middle" font-size="12" fill="${PAL.ink}">${esc(label)}</text></g>` : '';
+  return `<g transform="translate(${x},${y}) scale(${s})" class="${cls || ''}"><ellipse cx="0" cy="2" rx="16" ry="6" fill="#000" opacity=".15"/><rect x="-12" y="-30" width="24" height="30" rx="7" fill="${c}" stroke="${PAL.ink}" stroke-width="2"/><circle cx="0" cy="-44" r="17" fill="#ffe1c7" stroke="${PAL.ink}" stroke-width="2"/><path d="M-17,-46 Q-16,-64 0,-63 Q16,-64 17,-46 Q8,-56 -17,-46Z" fill="${hair}" stroke="${PAL.ink}" stroke-width="1.5"/><circle cx="-6" cy="-43" r="2" fill="${PAL.ink}"/><circle cx="6" cy="-43" r="2" fill="${PAL.ink}"/><path d="M-4,-36 Q0,-33 4,-36" stroke="${PAL.ink}" stroke-width="1.5" fill="none"/>${lab}</g>`;
+}
+function tag(x, y, text, fill, cls, delay) {
+  const w = Math.max(60, [...text].reduce((a, ch) => a + (/[　-鿿＀-￯]/.test(ch) ? 16 : 8.5), 0) + 20);
+  return `<g transform="translate(${x},${y})"><g class="${cls || 'pop'}" style="animation-delay:${delay || 0}s;transform-origin:center"><rect x="${-w / 2}" y="-17" width="${w}" height="34" rx="10" fill="${fill || PAL.paper}" stroke="${PAL.ink}" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-size="16" font-weight="700" fill="${PAL.ink}">${esc(text)}</text></g></g>`;
+}
+const JUDY = (x, y, cls, s) => person(x, y, '#e86a8f', '#3a2a22', cls || 'bob', 'Judy', s);
+const SV = {
+  school() {
+    return ground() + isoBlock(330, 420, 150, 110, 120, PAL.roof, PAL.wallS, PAL.wall) +
+      tag(420, 250, LX('12/14 本週改為個人作業', '12/14: individual assignment this week'), PAL.gold, 'pop', .3) +
+      isoBlock(640, 470, 110, 90, 90, '#2f8f83', PAL.wallS, PAL.wall) + tag(650, 330, LX('Judy 的公司', 'Judy’s company'), PAL.paper, 'pop', .8) +
+      tag(170, 120, LX('國家人才發展獎 頒獎典禮', 'National Talent Development Awards'), '#ffe3a3', 'fade', 1.2) + JUDY(560, 470);
+  },
+  timeline() {
+    const items = [[LX('旅行影片', 'Travel videos'), '早期'], [LX('東方奇姬設立', 'First company'), '2023-03'], [LX('餐飲與啦啦隊公司', 'Restaurant & cheer firms'), '2025'], ['Tokki Cutie', '2025'], [LX('約十六位成員', 'About 16 members'), '2025-12']];
+    let s = `<rect width="960" height="540" fill="${PAL.sky}"/><line x1="80" y1="270" x2="880" y2="270" stroke="${PAL.ink}" stroke-width="5"/>`;
+    items.forEach((it, i) => { const x = 120 + i * 180; s += `<circle cx="${x}" cy="270" r="14" fill="${PAL.roof}" stroke="${PAL.ink}" stroke-width="3" class="pop" style="animation-delay:${i * .7}s;transform-origin:${x}px 270px"/>` + tag(x, i % 2 ? 340 : 200, it[0], PAL.paper, 'pop', i * .7 + .2) + `<text x="${x}" y="${i % 2 ? 385 : 160}" text-anchor="middle" font-size="15" fill="${PAL.ink}">${esc(it[1] === '早期' ? LX('早期', 'Early') : it[1])}</text>`; });
+    return s + tag(480, 470, LX('「公司的所有事，老闆都要會。」', '“The boss has to know everything.”'), PAL.gold, 'fade', 3.8);
+  },
+  fork() {
+    return ground() + `<path d="M480,470 L480,370" stroke="${PAL.road}" stroke-width="44"/><path d="M480,380 L230,250" stroke="${PAL.road}" stroke-width="40"/><path d="M480,380 L480,200" stroke="${PAL.road}" stroke-width="40"/><path d="M480,380 L730,250" stroke="${PAL.road}" stroke-width="40"/>` +
+      tag(230, 210, LX('1 擴大', '1 Expand'), '#ffd2c4', 'pop', .4) + tag(480, 165, LX('2 精品型經紀與顧問', '2 Boutique'), '#d6f0e8', 'pop', 1.4) + tag(730, 210, LX('3 回到內容與品牌', '3 Back to content'), '#e6e0ff', 'pop', 2.4) +
+      JUDY(480, 440) + tag(480, 520, LX('2026 年的路口', 'A crossroads in 2026'), PAL.gold, 'fade', 3.2);
+  },
+  model() {
+    return ground() + `<g class="pop"><rect x="120" y="170" width="220" height="280" rx="10" fill="#1f49e0" stroke="${PAL.ink}" stroke-width="3"/><text x="230" y="250" text-anchor="middle" font-size="24" fill="#fff" font-weight="700">${esc(LX('長個案', 'Long case'))}</text><text x="230" y="290" text-anchor="middle" font-size="16" fill="#fff">Become Judy</text></g>` +
+      isoBlock(640, 440, 150, 110, 18, '#7cc36a', '#5e9e4e', '#6fb25e') + person(610, 380, '#f2c46a', '#2a2a2a', 'bob', LX('表演者', 'Performer'), .9) +
+      tag(700, 250, LX('一位表演者・一支主隊・兩場主場', 'One performer, one home team, two games'), PAL.paper, 'pop', .8) +
+      tag(640, 480, LX('「測試」：2026-10-05 起 12 週（課堂設計）', '“The test”: 12 weeks from 2026-10-05 (made for class)'), PAL.gold, 'pop', 2);
+  },
+  people() {
+    const ps = [['Mina', '#7aa6d8', LX('Mina（自訂）', 'Mina (invented)')], ['i', '#9bd0c0', LX('口譯者（自訂）', 'Interpreter (invented)')], ['l', '#f0b27a', LX('聯絡人（自訂）', 'Liaison (invented)')], ['b', '#c9b3e6', LX('記帳人員（自訂）', 'Bookkeeper (invented)')], ['t', '#d9d9d9', LX('臨時助理（自訂）', 'Temp assistant (invented)')]];
+    let s = ground() + isoBlock(480, 470, 260, 200, 20, '#efe6d2', PAL.wallS, PAL.wall) + JUDY(480, 330, 'bob', 1);
+    ps.forEach((p, i) => { s += `<g class="pop" style="animation-delay:${.6 + i * .8}s">${person(250 + i * 115, 440 - (i % 2) * 40, p[1], '#4a3a30', '', p[2], .9)}</g>`; });
+    return s + tag(480, 110, LX('長個案：Judy、約十六位成員、一位團隊成員', 'Long case: Judy, about 16 members, one team member'), PAL.paper, 'fade', .2);
+  },
+  calendar() {
+    const ds = [['10/31', LX('第一場', 'Game 1')], ['11/29', LX('第二場', 'Game 2')], ['12/8', LX('款項晚 8 天', 'Paid 8 days late')]];
+    let s = `<rect width="960" height="540" fill="${PAL.sky}"/><rect x="80" y="90" width="480" height="360" rx="14" fill="${PAL.paper}" stroke="${PAL.ink}" stroke-width="3"/><rect x="80" y="90" width="480" height="56" rx="14" fill="${PAL.roof}" stroke="${PAL.ink}" stroke-width="3"/><text x="320" y="128" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">${esc(LX('課堂情境的日曆（自訂）', 'Class-scenario calendar (invented)'))}</text>`;
+    ds.forEach((d, i) => { s += tag(320, 200 + i * 80, `${d[0]}  ${d[1]}`, i === 2 ? '#ffd2c4' : PAL.paper, 'pop', .5 + i * .9); });
+    s += `<rect x="620" y="170" width="260" height="200" rx="14" fill="#fff" stroke="${PAL.ink}" stroke-width="3"/><text x="750" y="215" text-anchor="middle" font-size="18" fill="${PAL.ink}">${esc(LX('戶頭（自訂）', 'Bank balance (invented)'))}</text><text x="750" y="275" text-anchor="middle" font-size="34" font-weight="700" fill="${PAL.teal}" class="fade">180,000</text><text x="750" y="335" text-anchor="middle" font-size="34" font-weight="700" fill="${PAL.roof}" class="pop" style="animation-delay:3s">→ 120,000</text>`;
+    return s;
+  },
+  letters() {
+    const ls = [LX('主隊（自訂）', 'Home team (invented)'), LX('贊助商短片 W9–10', 'Sponsor video W9–10'), LX('高小姐 W11–12', 'Ms. Kao W11–12'), LX('第二支球隊', 'Second team'), LX('第三支球隊', 'Third team'), LX('韓國球隊的一月邀約 W14', 'Korean team’s January offer W14')];
+    let s = ground() + isoBlock(470, 470, 60, 60, 110, PAL.roof, PAL.roofS, '#f06a4a') + `<rect x="440" y="300" width="60" height="14" fill="${PAL.ink}"/>`;
+    ls.forEach((t, i) => { const x = 200 + (i % 3) * 280, y = 140 + Math.floor(i / 3) * 90; s += tag(x, y, '✉ ' + t, PAL.paper, 'pop', .4 + i * .7); });
+    return s + tag(480, 510, LX('Taipei East（台北伊斯特）≠ 主隊', 'Taipei East is not the home team'), PAL.gold, 'fade', 4.6);
+  },
+  side() {
+    return `<rect width="960" height="540" fill="#3b2f2a"/><rect x="40" y="40" width="880" height="460" rx="20" fill="none" stroke="${PAL.gold}" stroke-width="4" stroke-dasharray="14 10"/>` +
+      isoBlock(480, 430, 200, 120, 40, '#a57a52', '#7d5a3c', '#8f6846') + JUDY(400, 330, 'bob') + person(580, 330, '#566b8a', '#222', 'bob2', LX('主隊總經理', 'Home team GM')) +
+      tag(480, 110, LX('支線劇情・只在 12 月 7 日那一堂課', 'Side story: only in the December 7 class'), PAL.gold, 'pop', .3) + tag(480, 470, LX('不影響今天的作業', 'It does not affect today’s task'), PAL.paper, 'fade', 2.5);
+  },
+  notes() {
+    const ns = [[LX('主隊：籃球（W03）', 'Home team: basketball (W03)'), '✗'], [LX('第二支球隊：12/19（W14 遊戲）', 'Second team: 12/19 (W14 game)'), '✗'], [LX('以 W13 教材為準：排球、12/5、第二場 11/29', 'Use the W13 textbook: volleyball, 12/5, game 2 on 11/29'), '○']];
+    let s = `<rect width="960" height="540" fill="${PAL.sky}"/>`;
+    ns.forEach((n, i) => { const x = 170 + i * 310; s += `<g class="pop" style="animation-delay:${i * 1.2}s"><rect x="${x - 130}" y="150" width="260" height="220" rx="8" fill="${i === 2 ? '#d6f0e8' : '#fff3a8'}" stroke="${PAL.ink}" stroke-width="3" transform="rotate(${i - 1} ${x} 260)"/><foreignObject x="${x - 115}" y="170" width="230" height="140"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 17px/1.5 var(--font);color:#1f2a26;text-align:center">${esc(n[0])}</div></foreignObject><text x="${x}" y="350" text-anchor="middle" font-size="56" font-weight="700" fill="${i === 2 ? PAL.teal : PAL.roof}">${n[1]}</text></g>`; });
+    return s;
+  },
+  scale() {
+    const w = [LX('規模', 'Scale'), LX('問題', 'Question'), LX('資料', 'Data')];
+    let s = ground() + `<line x1="480" y1="440" x2="480" y2="200" stroke="${PAL.ink}" stroke-width="8"/><g class="fade"><line x1="240" y1="210" x2="720" y2="210" stroke="${PAL.ink}" stroke-width="8"/></g>` +
+      tag(260, 270, LX('長個案：約 16 位成員', 'Case: about 16 members'), '#1f49e0', 'pop', .3).replace('fill="#1f2a26">', 'fill="#fff">') + tag(700, 270, LX('課堂：1 位表演者', 'Class: 1 performer'), PAL.gold, 'pop', .6);
+    w.forEach((t, i) => { s += tag(380 + i * 100, 140, t, PAL.paper, 'pop', 1.4 + i * 1.1); });
+    return s;
+  },
+  aqsc() {
+    const q = [['A', LX('答案', 'Answer'), '#ffd2c4'], ['Q', LX('議題', 'Question'), '#d6f0e8'], ['S', LX('現況', 'Situation'), '#e6e0ff'], ['C', LX('難題', 'Complication'), '#fff3a8']];
+    let s = `<rect width="960" height="540" fill="${PAL.sky}"/>`;
+    q.forEach((it, i) => { const x = 150 + i * 220; s += `<g class="pop" style="animation-delay:${.5 + i * 1}s"><rect x="${x - 90}" y="150" width="180" height="200" rx="18" fill="${it[2]}" stroke="${PAL.ink}" stroke-width="3"/><text x="${x}" y="250" text-anchor="middle" font-size="80" font-weight="900" fill="${PAL.ink}">${it[0]}</text><text x="${x}" y="315" text-anchor="middle" font-size="22" font-weight="700" fill="${PAL.ink}">${esc(it[1])}</text></g>`; });
+    return s + tag(480, 430, LX('先寫答案，再用工具檢查，最後可以修改', 'Answer first, check with tools, then revise'), PAL.paper, 'fade', 4.6);
+  },
+  desk() {
+    return ground() + isoBlock(470, 450, 240, 140, 70, '#c99a6b', '#a77d54', '#b88b5f') + `<rect x="400" y="250" width="150" height="90" rx="8" fill="#2c3e50" stroke="${PAL.ink}" stroke-width="3"/><text x="475" y="300" text-anchor="middle" font-size="20" fill="#fff">AQSC</text>` +
+      tag(250, 170, LX('預覽', 'Preview'), PAL.paper, 'pop', .4) + tag(250, 230, 'TXT・Markdown・PDF', PAL.paper, 'pop', 1) + tag(720, 170, 'Teams', '#d6e4ff', 'pop', 1.6) + tag(720, 230, LX('Drive 學號資料夾', 'Drive student-ID folder'), '#d6f0e8', 'pop', 2.2) +
+      tag(480, 500, LX('12/20（日）23:59 前繳交', 'Due Sunday 12/20, 23:59'), PAL.gold, 'blink', 3) + JUDY(660, 430, 'bob', .9);
+  }
+};
+const lengths=[36.858776, 52.114286, 47.804082, 52.950204, 56.42449, 49.92, 59.689796, 35.500408, 61.622857, 46.602449, 43.990204, 47.986939], cues=[[0.25, 8.95, 14.85, 27.77], [0.25, 7.1, 21.74, 31.22, 43.34], [0.25, 5.58, 16.36, 27.8, 41.19], [0.25, 7.67, 17.49, 30.03, 47.51], [0.25, 13.44, 23.81, 33.81, 41.4, 46.76], [0.25, 8.49, 19.69, 33.36, 42.83], [0.25, 3.43, 15.78, 27.54, 38.33, 46.74], [0.25, 17.41, 28.14], [0.25, 10.73, 22.23, 41.19, 55.61], [0.25, 3.61, 15.0, 26.33, 36.3], [0.25, 7.96, 11.61, 17.62, 21.89, 26.96], [0.25, 9.12, 17.13, 39.47]];
+ let prev=-1,prevText="";
+ window.motionFrame=sec=>{
+  let i=0;while(i<lengths.length-1&&sec>=lengths[i]){sec-=lengths[i];i++}
+  const sc=SCENES[i];
+  if(i!==prev){$('#svgBox').innerHTML='<svg viewBox="0 0 960 540">'+SV[sc.v]()+'</svg>';$('#scTitle').textContent=(i+1)+' / 12・'+sc.t[0];prev=i}
+  for(const a of document.getAnimations()){a.pause();a.currentTime=sec*1000}
+  const j=cues[i].filter(t=>t<=sec+.05).length;
+  const sub=sc.zh[Math.max(0,j-1)]||'';
+  if(sub!==prevText){prevText=sub;$('#sub').textContent=sub;$('#sub').style.fontSize=Math.min(2.65,200/Math.max(1,sub.length))+'vw'}
+ };</script><script>
+(()=>{
+ const paint=(sec,playing)=>{motionFrame(sec)};
+ let target=0,run=false,at=0,last=-1,active=false;
+ const frame=()=>{ if(!active)return; const next=target+(run?Math.min(.35,(performance.now()-at)*.001):0);
+ if(Math.abs(next-last)>.035){paint(next,run);last=next}if(run&&performance.now()-at<350)requestAnimationFrame(frame);else active=false };
+ function seek(t,p){target=t;run=p;at=performance.now();if(!active){active=true;frame()}}
+ addEventListener('message',({data:m,source:w})=>{if(w===parent&&m?.type==='537-time'&&isFinite(m.time))seek(Math.max(0,Number(m.time)),!!m.playing)});
+ function ready(){if(!(true)){setTimeout(ready,30);return}window.__tv=true;seek(0,false);parent.postMessage({type:'537-ready'},'*')}
+ ready();
+})();
+</script></body></html>

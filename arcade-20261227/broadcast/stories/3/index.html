@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- Google tag (gtag.js), added at deploy by .github/scripts/inject_ga4_tag.py -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IKEA 賣場語音導覽：顧客旅程與服務藍圖｜吳相勲</title>
+<meta name="description" content="以 3D 模型與吳相勲本人聲線的中文、英文、越南語旁白，跟著一個家庭走完 IKEA 賣場，學習 Customer Journey、Service Blueprint 與顧客期待管理，最後留下三個延伸思考的問題。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="IKEA 賣場語音導覽：顧客旅程與服務藍圖">
+<meta property="og:description" content="3D 模型自動播放，三語旁白逐站講解 Customer Journey、Service Blueprint 與期待管理。">
+<meta property="og:url" content="https://537sonic.cc/share/ikea-3d-voice-tour-20261117/">
+<meta property="og:image" content="https://537sonic.cc/share/ikea-3d-voice-tour-20261117/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IKEA 三層樓賣場的 3D 教學模型與語音導覽字幕">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+<style>
+:root{--ink:#1d2b3a;--mute:#5d6b7a;--line:#cfd6dd;--paper:#ffffff;--bg:#f6f7f8;--blue:#0a5aa8;--yellow:#ffcc00;--pink:#e6007e;--amber:#b86b00}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px;line-height:1.55}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.bar{position:fixed;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:10px}
+#top{top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
+#top h1{margin:0;font-size:16px;font-weight:700;border-left:5px solid var(--blue);padding-left:10px;line-height:1.2}
+#top h1 small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:.02em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:7px 12px;font-size:14px;border-right:1px solid var(--line);white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+#tabs button[aria-pressed=true]{background:var(--blue)}
+.sp{flex:1}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;white-space:nowrap}
+#tools{left:12px;top:78px;padding:8px;display:flex;flex-direction:column;gap:6px;width:150px}
+#tools .row{display:flex;gap:4px;flex-wrap:wrap}
+#tools button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;flex:1;white-space:nowrap}
+#tools button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#tools .lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+#card{right:12px;top:78px;width:372px;bottom:92px;overflow:auto;padding:16px 18px 12px}
+#card .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pink);padding:2px 10px;border-radius:999px;letter-spacing:.02em}
+#card .tag.dark{background:var(--ink)}
+#card h3{font-size:21px;line-height:1.25;margin:8px 0 6px}
+#card h4{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:14px 0 3px;font-weight:700}
+#card p{margin:0 0 4px}
+#card p.note{color:var(--mute);font-size:13px;margin-top:10px}
+#card p.fact{border-left:4px solid var(--yellow);background:#fff9e0;padding:8px 10px;border-radius:0 6px 6px 0;font-size:14px}
+#card p.num{font-variant-numeric:tabular-nums;font-weight:600}
+#card .bp{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:2px 12px 10px;background:#fafbfc}
+#card .bp .bpl{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+#card .bp p{font-size:14px}
+#card .vis{margin:10px -12px 0;border-top:2px dashed var(--blue);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 12px 0;text-align:right}
+#card .nav{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:-12px;background:linear-gradient(transparent,#fff 30%);padding:14px 0 8px}
+#card .nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 10px;font-size:14px;font-weight:600}
+#card .nav .pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+#card .nav button:disabled{opacity:.35;cursor:default}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+.legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.links{display:flex;flex-direction:column;gap:6px}
+.lk{display:grid;grid-template-columns:26px 1fr;gap:4px 8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4}
+.lk b{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.lk.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lk em{grid-column:2;font-style:normal;color:var(--mute);font-size:13.5px}
+#strip{left:12px;right:12px;bottom:12px;padding:8px;display:flex;gap:6px;overflow-x:auto}
+#strip .play{border:0;background:var(--yellow);border-radius:8px;padding:0 14px;font-weight:700;white-space:nowrap;font-size:14px}
+.chip{flex:1 0 auto;min-width:92px;max-width:150px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;text-align:left;font-size:12.5px;line-height:1.25;display:flex;gap:7px;align-items:center}
+.chip i{font-style:normal;font-weight:700;font-size:12px;width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.chip.in{border-top:3px solid var(--blue)}
+.chip.on{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.chip.on i{background:var(--pink);border-color:var(--pink);color:#fff}
+#hint{position:fixed;left:174px;top:84px;font-size:12px;color:var(--mute)}
+#ov{position:fixed;inset:0;background:rgba(29,43,58,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+#ov .box{background:#fff;border-radius:12px;max-width:1280px;width:100%;max-height:100%;overflow:auto;padding:18px 22px;position:relative}
+#ov h2{margin:0 0 6px;font-size:20px}
+#ov .x{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px}
+.tw{overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;font-size:12.5px;line-height:1.4;min-width:2100px}
+th,td{border:1px solid #e3e8ed;padding:6px 8px;vertical-align:top;text-align:left}
+tbody th{background:#f6f7f8;position:sticky;left:0;min-width:120px;font-size:12px}
+thead th{background:#fff;position:sticky;top:0;padding:0}
+thead button{border:0;background:transparent;text-align:left;padding:6px 8px;width:100%;font-weight:700;font-size:12.5px;line-height:1.3}
+thead button i{font-style:normal;display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:5px}
+thead small{display:block;color:var(--mute);font-weight:500}
+tr.ln td{padding:0;border:0;border-top:2px dashed var(--blue);height:16px;background:#f3f8fd}
+tr.ln span{font-size:10.5px;color:var(--blue);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-left:8px;position:sticky;left:8px}
+ol.src{padding-left:22px;font-size:14px}ol.src a{color:var(--blue)}
+#err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:17px;background:var(--bg);z-index:20}
+@media (max-width:980px){
+  #top h1 small,#hint{display:none}
+  #card{left:12px;right:12px;width:auto;top:auto;bottom:86px;max-height:40%}
+  #tools{top:auto;bottom:calc(40% + 96px);flex-direction:row;width:auto;right:12px;flex-wrap:wrap}
+  #tools .lab{display:none}
+}
+</style>
+<style>
+/* 語音導覽外框：模板二「插畫舞台」色彩（白底、深綠舞台、黃色標題、細線） */
+:root{--t-ink:#111111;--t-ink2:#3d3d3d;--t-mute:#5f5f5f;--t-line:#e3e3e3;--t-stage:#0E6B45;--t-stage2:#0B5537;--t-yel:#F6DE6B;--t-pale:#EEF5F1;
+--t-serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;--t-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif}
+body{font-family:var(--t-sans)}
+#tb{position:fixed;top:0;left:0;right:0;z-index:45;height:56px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--t-ink);display:flex;align-items:center;gap:16px;padding:0 16px}
+#tb .home{font:900 18px/1 var(--t-serif);color:var(--t-ink);text-decoration:none;white-space:nowrap;letter-spacing:.02em}
+#tb h1{margin:0;font:500 14px/1.3 var(--t-sans);color:var(--t-ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:1px solid var(--t-line);padding-left:16px}
+#tb .sp{flex:1}
+.tseg{display:inline-flex;border:1px solid var(--t-ink);border-radius:999px;overflow:hidden;flex:none}
+.tseg button{border:0;background:#fff;padding:6px 12px;font:500 13px/1 var(--t-sans);color:var(--t-ink);white-space:nowrap}
+.tseg button+button{border-left:1px solid var(--t-ink)}
+.tseg button[aria-pressed=true]{background:var(--t-ink);color:#fff}
+.tbtn{border:1px solid var(--t-ink);background:#fff;border-radius:999px;padding:7px 14px;font:500 13px/1 var(--t-sans);color:var(--t-ink);white-space:nowrap;flex:none}
+.tbtn:hover{background:var(--t-pale)}
+#tb .tbtn#tExplore{background:var(--t-yel)}
+/* 原模型介面：導覽模式隱藏，自由探索模式往下移 */
+body:not(.explore) #top,body:not(.explore) #tools,body:not(.explore) #card,body:not(.explore) #strip,body:not(.explore) #hint{display:none!important}
+body.explore #top{top:68px}body.explore #tools,body.explore #card{top:134px}body.explore #hint{top:140px}
+#mlang{display:none!important}
+body.explore #tp,body.explore #sub,body.explore #ctl,body.explore #tapPlay{display:none!important}
+/* 右側面板 */
+#tp{position:fixed;right:16px;top:72px;bottom:96px;width:360px;z-index:12;background:#fff;border:1px solid var(--t-ink);border-radius:14px;overflow:auto;padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+#tp .cap{margin:0;font:700 11.5px/1.2 var(--t-sans);letter-spacing:.08em;color:var(--t-mute);text-transform:uppercase}
+#tGoals{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+#tGoals li{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;font-size:14px;line-height:1.35;color:var(--t-mute);transition:background .4s,color .4s}
+#tGoals li b{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:12px}
+#tGoals li.done{color:var(--t-ink2)}
+#tGoals li.done b{background:var(--t-ink2);border-color:var(--t-ink2);color:#fff}
+#tGoals li.on{background:var(--t-pale);color:var(--t-stage2);font-weight:700}
+#tGoals li.on b{background:var(--t-stage);border-color:var(--t-stage);color:#fff}
+.keyw{border-top:1px solid var(--t-line);padding-top:12px}
+#tSeg{float:right;font:500 12px/1.4 var(--t-sans);color:var(--t-mute);font-variant-numeric:tabular-nums}
+#tKey{margin:0;padding-right:48px;font:900 21px/1.35 var(--t-serif);color:var(--t-ink)}
+#tStop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;margin-top:10px}
+#tStop[hidden]{display:none}
+#tStop .no{background:#e6007e;color:#fff;font-weight:700;border-radius:999px;padding:1px 9px;font-size:12px;font-variant-numeric:tabular-nums}
+#tStop .stg{border:1px solid var(--t-line);border-radius:999px;padding:0 8px;font-size:12px;color:var(--t-mute)}
+#tBp[hidden]{display:none}
+#tNotes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+#tNotes[hidden]{display:none}
+#tNotes li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.6;color:var(--t-ink2);animation:tIn .5s both}
+#tNotes li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--t-stage)}
+.bph{margin:0 0 8px;font:700 15px/1.3 var(--t-sans);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bph small{font-weight:500;font-size:12.5px;color:var(--t-mute);text-align:right}
+.bpg{border:1px solid var(--t-ink);border-radius:10px;overflow:hidden}
+.bpg .ly{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 10px;font-size:13.5px;line-height:1.4;animation:tIn .5s both}
+.bpg .ly b{font-size:12px;color:var(--t-mute);font-weight:700}
+.bpg .ly:nth-child(1),.bpg .ly:nth-child(2){background:#fff}
+.bpg .ly:nth-child(4){background:#fbfbfb}
+.bpg .ly:nth-child(6),.bpg .ly:nth-child(8){background:var(--t-pale)}
+.bpg .ln{display:flex;align-items:center;gap:8px;padding:0 10px;height:18px;font-size:10.5px;font-weight:700;color:var(--t-mute);letter-spacing:.03em;white-space:nowrap}
+.bpg .ln::before{content:"";flex:1;border-top:2px dashed #b8c2bc}
+.bpg .ln.lv{color:var(--t-stage)}
+.bpg .ln.lv::before{border-top:2.5px dashed var(--t-stage)}
+.bpg .ly.gen span{color:var(--t-mute)}
+@keyframes tIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* 字幕 */
+#sub{position:fixed;left:16px;right:392px;bottom:92px;z-index:13;text-align:center;pointer-events:none}
+#sub span{display:inline-block;max-width:min(920px,100%);background:rgba(17,17,17,.84);color:#fff;font:500 19px/1.55 var(--t-sans);padding:8px 16px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#sub[hidden]{display:none}
+/* 控制列 */
+#ctl{position:fixed;left:16px;right:16px;bottom:16px;z-index:14;background:#fff;border:1px solid var(--t-ink);border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px 12px}
+#ctl .ib{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--t-ink);background:#fff;display:flex;align-items:center;justify-content:center;padding:0;color:var(--t-ink)}
+#ctl .ib svg{width:18px;height:18px;fill:currentColor}
+#tPlay{width:46px!important;height:46px!important;background:var(--t-stage)!important;border-color:var(--t-stage)!important;color:#fff!important}
+#tPlay .pa{display:none}#tPlay[aria-pressed=true] .pa{display:block}#tPlay[aria-pressed=true] .pl{display:none}
+.tt{font:500 13px/1 var(--t-sans);font-variant-numeric:tabular-nums;color:var(--t-ink2);white-space:nowrap;flex:none}
+#tBar{position:relative;flex:1;height:30px;cursor:pointer;touch-action:none;min-width:80px}
+#tBar .tr{position:absolute;left:0;right:0;top:13px;height:5px;border-radius:3px;background:var(--t-line)}
+#tFill{position:absolute;left:0;top:13px;height:5px;border-radius:3px;background:var(--t-stage);width:0}
+#tTicks i{position:absolute;top:10px;width:2px;height:11px;background:#fff;border-left:1px solid #9aa5a0;margin-left:-1px}
+#tTicks i.past{border-left-color:var(--t-stage2)}
+#tCC[aria-pressed=false]{opacity:.45}
+#tSheet{display:none}
+/* 開始畫面與結束畫面 */
+.ov{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:72px 20px 20px;overflow:auto}
+.ov[hidden]{display:none}
+#start{background:rgba(14,107,69,.93);color:#fff}
+#start .in{max-width:760px;width:100%}
+#start .crs{font:500 14px/1.4 var(--t-sans);letter-spacing:.06em;color:#d6ebe0;margin:0}
+#start h2{font:900 clamp(30px,5vw,50px)/1.25 var(--t-serif);color:var(--t-yel);margin:10px 0 14px}
+#start .lead{font-size:17px;line-height:1.8;margin:0 0 22px;color:#f2faf6}
+#start h3{font:700 14px/1.4 var(--t-sans);color:#d6ebe0;margin:0 0 8px;letter-spacing:.04em}
+#sGoals{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+#sGoals li{display:flex;gap:10px;align-items:center;font-size:16px}
+#sGoals b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--t-yel);color:var(--t-stage2);display:flex;align-items:center;justify-content:center;font-size:13px}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.langs button{border:1.5px solid #fff;background:transparent;color:#fff;border-radius:12px;padding:12px 10px;text-align:left;font:700 17px/1.3 var(--t-sans)}
+.langs button small{display:block;font:500 12.5px/1.4 var(--t-sans);opacity:.8;margin-top:2px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--t-stage2)}
+#sGo{border:0;background:var(--t-yel);color:var(--t-ink);font:700 19px/1 var(--t-sans);border-radius:999px;padding:16px 34px;display:inline-flex;align-items:center;gap:10px}
+#sGo svg{width:18px;height:18px}
+#start .tip{font-size:13.5px;color:#d6ebe0;margin:16px 0 0;line-height:1.7}
+#end{background:rgba(255,255,255,.9)}
+#end .in{background:#fff;border:1px solid var(--t-ink);border-radius:16px;max-width:880px;width:100%;padding:26px 30px 0;max-height:100%;overflow:auto}
+#end h2{font:900 30px/1.3 var(--t-serif);margin:0 0 16px}
+#eTake{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+#eTake>li{display:flex;gap:14px}
+#eTake>li>b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--t-stage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+#eTake h4{margin:0 0 2px;font-size:16.5px}
+#eTake p{margin:0;font-size:15px;line-height:1.75;color:var(--t-ink2)}
+#eTake .qs{margin:4px 0 0;padding-left:20px;font-size:15px;line-height:1.75;color:var(--t-ink2)}
+.eb{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.eb .tbtn{font-size:15px;padding:10px 18px}
+.eb .tbtn.pri{background:var(--t-stage);border-color:var(--t-stage);color:#fff}
+#end h3{font:700 14px/1.3 var(--t-sans);margin:22px 0 8px;color:var(--t-mute);letter-spacing:.04em}
+.rel{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.rel a,#eRefs a{color:var(--t-stage2)}
+#eRefs{margin:0;padding-left:20px;font-size:13.5px;line-height:1.65;color:var(--t-ink2)}
+#eRefs li{margin-bottom:4px}
+.note3d{font-size:13px;color:var(--t-mute);margin:14px 0 0}
+.site-foot{margin:26px -30px 0;border-top:1px solid var(--t-line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:18px 30px 22px}
+.site-foot p{margin:0;font-size:14.5px;color:var(--t-ink2)}
+.site-foot nav{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px}
+.site-foot nav a{color:var(--t-ink2);text-decoration:none}
+.site-foot nav a:hover{color:var(--t-stage);text-decoration:underline}
+#tapPlay{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:35;border:0;background:var(--t-stage);color:#fff;border-radius:999px;padding:14px 26px;font:700 17px/1 var(--t-sans)}
+#tapPlay[hidden]{display:none}
+#err{z-index:50}
+@media (max-width:900px){
+  #tb{gap:10px;padding:0 10px;height:52px}
+  #tb h1{display:none}
+  #tb .home{font-size:16px}
+  .tseg button{padding:6px 9px}
+  #tb .tbtn{padding:7px 11px}
+  body.explore #top{top:60px}body.explore #tools{top:auto}
+  #tp{left:10px;right:10px;width:auto;top:auto;bottom:76px;max-height:48vh;z-index:15;display:none}
+  body.sheet #tp{display:flex}
+  #tGoals{display:flex;gap:6px;flex-wrap:wrap}
+  #tGoals li{padding:4px 6px}
+  #tGoals li:not(.on) span{display:none}
+  #tp{gap:10px;padding:12px 14px 14px}
+  #tSheet{display:flex}
+  #sub{left:10px;right:10px;bottom:78px}
+  #sub span{font-size:16px;padding:6px 12px}
+  #ctl{left:8px;right:8px;bottom:8px;gap:6px;padding:6px 8px}
+  #ctl .ib{width:36px;height:36px}
+  #tPlay{width:42px!important;height:42px!important}
+  .tt.tot{display:none}
+  #sGoals{grid-template-columns:1fr}
+  .langs{grid-template-columns:1fr}
+  #end .in{padding:20px 18px 0}
+  .site-foot{margin:22px -18px 0;padding:16px 18px 20px}
+}
+@media (max-width:420px){#tb .home{font-size:14px}.tseg button{padding:6px 7px;font-size:12px}#tExplore{display:none}#tPrev,#tNext{display:none!important}}
+@media (prefers-reduced-motion:reduce){.bpg .ly,#tNotes li{animation:none}}
+</style>
+
+<script src="../clock.js"></script><style>html,body{margin:0;overflow:hidden}#ui,#start,#ctl,#gate,#pausemark,#pauseNote,.sk-actions{display:none!important}</style><style>#tb,.ov,#top,#tools,#tapPlay,#tCtrl,#tControls,#tTransport,#ctrl,#tStation,#tBottom button,#tTimeline,#tBar{display:none!important}#sub{bottom:4vh}#sub span{font-size:clamp(10px,2.35vw,23px);padding:0.35em 0.6em}#tp{top:18px;bottom:18px}</style></head>
+<body>
+<header id="tb"><a class="home" href="/">SONIC｜吳相勲</a><h1 data-u="title"></h1><span class="sp"></span>
+<div class="tseg" role="group" aria-label="Language"><button data-tl="zh">中文</button><button data-tl="en">EN</button><button data-tl="vi">VI</button></div>
+<button class="tbtn" id="tExplore" data-u="explore"></button></header>
+<aside id="tp" aria-live="polite">
+ <div><p class="cap" data-u="goals"></p><ol id="tGoals"></ol></div>
+ <div class="keyw"><span id="tSeg"></span><h2 id="tKey"></h2><div id="tStop" hidden></div><ul id="tNotes" hidden></ul></div>
+ <div id="tBp" hidden></div>
+</aside>
+<div id="sub" hidden></div>
+<div id="ctl">
+ <button class="ib" id="tPrev" data-ul="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg></button>
+ <button class="ib" id="tPlay" aria-pressed="false"><svg viewBox="0 0 24 24" class="pl" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg viewBox="0 0 24 24" class="pa" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+ <button class="ib" id="tNext" data-ul="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5H19v14h-2.5zM5 5v14l10.5-7z"/></svg></button>
+ <span class="tt" id="tNow">0:00</span>
+ <div id="tBar" role="slider" tabindex="0" aria-label="Progress" aria-valuemin="0"><div class="tr"></div><div id="tFill"></div><div id="tTicks"></div></div>
+ <span class="tt tot" id="tTot">0:00</span>
+ <button class="ib" id="tCC" aria-pressed="true" data-ul="cc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v10h14V7zm2 2.5h4V11H8.5v2H11v1.5H7zm6 0h4V11h-2.5v2H17v1.5h-4z"/></svg></button>
+ <button class="ib" id="tSheet" aria-pressed="false" data-ul="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg></button>
+</div>
+<button id="tapPlay" hidden data-u="tapToStart"></button>
+<section class="ov" id="start"><div class="in">
+ <p class="crs" data-u="course"></p>
+ <h2 data-u="title"></h2>
+ <p class="lead" data-u="lead"></p>
+ <h3 data-u="goals"></h3><ul id="sGoals"></ul>
+ <h3 data-u="pick"></h3>
+ <div class="langs"><button data-tl="zh">中文<small><span data-u="dur"></span> <span data-dur="zh"></span></small></button><button data-tl="en">English<small><span data-u="dur"></span> <span data-dur="en"></span></small></button><button data-tl="vi">Tiếng Việt<small><span data-u="dur"></span> <span data-dur="vi"></span></small></button></div>
+ <button id="sGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-u="start"></span></button>
+ <p class="tip" data-u="tip"></p>
+</div></section>
+<section class="ov" id="end" hidden><div class="in">
+ <h2 data-u="endT"></h2>
+ <ol id="eTake"></ol>
+ <div class="eb"><button class="tbtn pri" id="eAgain" data-u="again"></button><button class="tbtn" id="eExplore" data-u="explore"></button></div>
+ <h3 data-u="more"></h3>
+ <div class="rel"><a href="../ikea-3d-ai-comparison-20261117/" data-u="cmp"></a><a href="../ikea-3d-ai-comparison-20261117/models/claude/" data-u="orig"></a></div>
+ <h3 data-u="refs"></h3><ol id="eRefs"></ol>
+ <p class="note3d" data-u="note3d"></p>
+ <footer class="site-foot"><p>元智大學終身教育部　<b>吳相勲</b></p><nav aria-label="網站連結"><a href="/" data-u="site"></a><a href="/works/" data-u="works"></a><a href="/share/blog/" data-u="blog"></a></nav></footer>
+</div></section>
+
+<canvas id="c" aria-label="Rotatable 3D model of a typical IKEA store"></canvas>
+<div id="top" class="bar">
+  <h1><span data-t="title"></span><small data-t="sub"></small></h1>
+  <div class="seg" id="tabs" role="group">
+    <button data-tab="J" data-t="tabJ"></button><button data-tab="A" data-t="tabA"></button><button data-tab="B" data-t="tabB"></button>
+  </div>
+  <span class="sp"></span>
+  <div class="seg" id="segs" role="group"><button data-seg="fam" data-t="fam"></button><button data-seg="stu" data-t="stu"></button></div>
+  <button class="ghost" data-ov="tbl" data-t="table"></button>
+  <button class="ghost" data-ov="src" data-t="sources"></button>
+  <div class="seg" id="mlang" role="group"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
+</div>
+<div id="tools" class="bar">
+  <div class="row"><button data-e="0" data-t="v1"></button></div>
+  <div class="row"><button data-e="1" data-t="v2"></button></div>
+  <div class="lab" data-t="floors"></div>
+  <div class="row"><button data-floor="0" data-t="all"></button><button data-floor="3">3</button><button data-floor="2">2</button><button data-floor="1">1</button></div>
+  <div class="row"><button data-turn="-1" data-t="left"></button><button data-turn="1" data-t="right"></button></div>
+  <div class="row"><button data-zoom="-1" aria-label="Zoom out">－</button><button data-zoom="1" aria-label="Zoom in">＋</button><button data-topv="1" data-t="top"></button></div>
+  <div class="row"><button data-reset="1" data-t="reset"></button></div>
+</div>
+<div id="hint" data-t="hint"></div>
+<div id="card" class="bar" aria-live="polite"></div>
+<div id="strip" class="bar"></div>
+<div id="ov"><div class="box"><button class="x" data-close="1" data-t="close"></button><div id="ovb"></div></div></div>
+<div id="err">This browser cannot display 3D graphics, or the 3D library could not be loaded. / 這個瀏覽器無法顯示 3D 圖形，或 3D 函式庫無法載入。</div>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script>if(!window.THREE||!THREE.OrbitControls){document.getElementById('err').style.display='flex';}</script>
+<script>/* Geometry builder + furniture kit. Everything is merged into a few meshes per floor. */
+var KIT=(function(){
+'use strict';
+var T=THREE,_m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler(),_p=new T.Vector3(),_s=new T.Vector3(),_n=new T.Matrix3(),_v=new T.Vector3();
+var U={};
+function unit(name,make){if(!U[name]){var g=make();if(g.index)g=g.toNonIndexed();U[name]={p:g.attributes.position.array,n:g.attributes.normal.array};}return U[name];}
+function uBox(){var u=unit('box',function(){return new T.BoxGeometry(1,1,1);});u.e=BOXE;return u;}
+function uCyl(seg,top){var u=unit('cyl'+seg+'_'+top,function(){return new T.CylinderGeometry(top,1,1,seg);});if(!u.e){var a=[],i,c0,s0,c1,s1;for(i=0;i<seg;i++){c0=Math.sin(i/seg*6.2832);s0=Math.cos(i/seg*6.2832);c1=Math.sin((i+1)/seg*6.2832);s1=Math.cos((i+1)/seg*6.2832);a.push([c0,-.5,s0,c1,-.5,s1]);if(top>.05)a.push([c0*top,.5,s0*top,c1*top,.5,s1*top]);if(seg<=6)a.push([c0,-.5,s0,c0*top,.5,s0*top]);}u.e=a;}return u;}
+function uSph(){return unit('sph',function(){return new T.SphereGeometry(1,12,9);});}
+function uRb(){if(U.rb)return U.rb;unit('rb',function(){var g=new T.BoxGeometry(1,1,1,4,4,4).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,r=.2,h=.5-r;
+  for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),cx=Math.max(-h,Math.min(h,x)),cy=Math.max(-h,Math.min(h,y)),cz=Math.max(-h,Math.min(h,z));
+    _v.set(x-cx,y-cy,z-cz);if(_v.lengthSq()<1e-9)_v.set(n.getX(i),n.getY(i),n.getZ(i));_v.normalize();p.setXYZ(i,cx+_v.x*r,cy+_v.y*r,cz+_v.z*r);n.setXYZ(i,_v.x,_v.y,_v.z);}
+  return g;});U.rb.e=RBE;return U.rb;}
+function uPrism(){var u=unit('prism',function(){var s=new T.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(0,1);s.lineTo(-.5,0);var g=new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g;});u.e=PRE;return u;}
+function lin(v){return Math.pow(v/255,2.2);}
+function Builder(){this.P=[];this.N=[];this.C=[];this.E=[];this.e=[];this.minor=false;this.st=[new T.Matrix4()];}
+var BOXE=(function(){var a=[],s=[-.5,.5];s.forEach(function(u){s.forEach(function(w){a.push([-.5,u,w,.5,u,w],[u,-.5,w,u,.5,w],[u,w,-.5,u,w,.5]);});});return a;})();
+var RBE=(function(){var a=[],s=[-.462,.462],b=.36;s.forEach(function(u){s.forEach(function(w){a.push([-b,u,w,b,u,w],[u,-b,w,u,b,w],[u,w,-b,u,w,b]);});});return a;})();
+var PRE=[[-.5,0,-.5,.5,0,-.5],[.5,0,-.5,0,1,-.5],[0,1,-.5,-.5,0,-.5],[-.5,0,.5,.5,0,.5],[.5,0,.5,0,1,.5],[0,1,.5,-.5,0,.5],[-.5,0,-.5,-.5,0,.5],[.5,0,-.5,.5,0,.5],[0,1,-.5,0,1,.5]];
+var BP=Builder.prototype;
+BP.push=function(x,y,z,ry){var m=new T.Matrix4().makeRotationY(ry||0);m.setPosition(x||0,y||0,z||0);this.st.push(this.st[this.st.length-1].clone().multiply(m));return this;};
+BP.pop=function(){this.st.pop();return this;};
+BP.raw=function(u,c,x,y,z,sx,sy,sz,rx,ry,rz){
+  _e.set(rx||0,ry||0,rz||0);_q.setFromEuler(_e);_m.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));_m.premultiply(this.st[this.st.length-1]);_n.getNormalMatrix(_m);
+  var r=lin((c>>16)&255),g=lin((c>>8)&255),b=lin(c&255),p=u.p,n=u.n,P=this.P,N=this.N,C=this.C;
+  for(var i=0;i<p.length;i+=3){_v.set(p[i],p[i+1],p[i+2]).applyMatrix4(_m);P.push(_v.x,_v.y,_v.z);_v.set(n[i],n[i+1],n[i+2]).applyMatrix3(_n).normalize();N.push(_v.x,_v.y,_v.z);C.push(r,g,b);}
+  var L=u.e,E=this.minor?this.e:this.E;if(L&&!this.noedge)for(i=0;i<L.length;i++){var s=L[i];_v.set(s[0],s[1],s[2]).applyMatrix4(_m);E.push(_v.x,_v.y,_v.z);_v.set(s[3],s[4],s[5]).applyMatrix4(_m);E.push(_v.x,_v.y,_v.z);}
+  return this;};
+BP.box=function(w,h,d,c,x,y,z,ry){return this.raw(uBox(),c,x||0,(y||0)+h/2,z||0,w,h,d,0,ry||0,0);};
+BP.rbox=function(w,h,d,c,x,y,z,ry){return this.raw(uRb(),c,x||0,(y||0)+h/2,z||0,w,h,d,0,ry||0,0);};
+BP.cyl=function(r,h,c,x,y,z,seg,top){return this.raw(uCyl(seg||10,top==null?1:top),c,x||0,(y||0)+h/2,z||0,r,h,r);};
+BP.sph=function(r,c,x,y,z,sy){return this.raw(uSph(),c,x||0,y||0,z||0,r,r*(sy||1),r);};
+BP.prism=function(w,h,d,c,x,y,z,ry){return this.raw(uPrism(),c,x||0,y||0,z||0,w,h,d,0,ry||0,0);};
+BP.slope=function(w,h,d,c,x,y,z,rx,ry){return this.raw(uBox(),c,x,y,z,w,h,d,rx||0,ry||0,0);};
+BP.geometry=function(){var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.N,3));g.setAttribute('color',new T.Float32BufferAttribute(this.C,3));g.computeBoundingSphere();return g;};
+BP.lines=function(minor,mat){var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(minor?this.e:this.E,3));return new T.LineSegments(g,mat||KIT.LINE);};
+BP.mesh=function(mat){var m=new T.Mesh(this.geometry(),mat||KIT.MAT);return m;};
+
+function shade(c,k){var r=(c>>16)&255,g=(c>>8)&255,b=c&255;if(k>0){r+=(255-r)*k;g+=(255-g)*k;b+=(255-b)*k;}else{r*=1+k;g*=1+k;b*=1+k;}return (Math.round(r)<<16)|(Math.round(g)<<8)|Math.round(b);}
+var seed=11;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+function pick(a){return a[Math.floor(rnd()*a.length)];}
+
+var C={birch:0xdcc39a,oak:0xb98d5a,walnut:0x7a573a,white:0xf3f1ec,off:0xe7e2d8,black:0x2c2e33,grey:0x9aa1a8,dgrey:0x5d646c,steel:0xb9c0c7,
+ blue:0x0a5aa8,yellow:0xffcc00,navy:0x1d3557,green:0x4f8f5b,leaf:0x3f8a4b,red:0xd9463e,sand:0xd9cbb3,rose:0xd9a5a0,teal:0x4a9c9a,mustard:0xd4a437,
+ skin:[0xf1c9a5,0xe0ac7e,0xc98d62,0x9a6844],hair:[0x2a211c,0x3d2b1f,0x15120f,0x6b4a2d,0x9a9a9a],
+ cloth:[0x4a6fa5,0xb85c5c,0x5d8a66,0x8a6fb0,0xd9a441,0x47616e,0xc97b4a,0x6a7f96,0xa64d79,0x3f7f8c,0xe8e4dc,0x30343a],
+ sofa:[0x7f8b97,0x4f6d7a,0xc9b79c,0x8c5a4a,0x55705f,0xb7a1a8,0x3c4a5c,0xd3c7b1,0xa56a3f,0x6f7f5a,0x9c8fb0,0x5a5f66],
+ item:[0xe8590c,0x1c7ed6,0x2f9e44,0xf08c00,0xae3ec9,0xe03131,0x0ca678,0xf6e6c8,0xffffff,0x495057,0xfcc419,0x74c0fc]};
+
+var F={};
+F.legs=function(B,w,d,h,c,r){var x=w/2-.06,z=d/2-.06;[[x,z],[-x,z],[x,-z],[-x,-z]].forEach(function(p){B.cyl(r||.025,h,c,p[0],0,p[1],6);});};
+F.sofa=function(B,o){o=o||{};var w=o.w||2.1,c=o.c||C.sofa[0],n=o.n||3,d=.92,cw=(w-.4)/n,i,x;
+  F.legs(B,w,d,.1,C.black,.03);B.box(w,.2,d,shade(c,-.14),0,.1,0);B.box(w-.36,.5,.16,shade(c,-.08),0,.3,-d/2+.08);
+  for(i=0;i<n;i++){x=-w/2+.2+cw*(i+.5);B.rbox(cw-.03,.2,d-.3,c,x,.29,.08);B.rbox(cw-.05,.42,.22,shade(c,.05),x,.44,-d/2+.26);}
+  B.rbox(.2,.46,d,c,-w/2+.1,.14,0);B.rbox(.2,.46,d,c,w/2-.1,.14,0);
+  if(o.chaise){x=o.chaise*(w/2-.2-cw/2);B.box(cw,.2,.75,shade(c,-.14),x,.1,d/2+.37);B.rbox(cw-.03,.2,.78,c,x,.29,d/2+.36);}
+  if(o.acc){B.rbox(.42,.4,.14,o.acc,-w/2+.5,.46,-.1,.25);B.rbox(.4,.38,.14,shade(o.acc,.3),w/2-.5,.46,-.1,-.3);}};
+F.armchair=function(B,c,frame){frame=frame||C.birch;B.box(.06,.62,.75,frame,-.34,0,0);B.box(.06,.62,.75,frame,.34,0,0);B.rbox(.62,.14,.62,c,0,.3,.02);B.raw(uRb(),c,0,.72,-.3,.62,.7,.14,-.22,0,0);};
+F.pouf=function(B,c){B.rbox(.6,.38,.6,c,0,0,0);};
+F.coffee=function(B,w,d,c){w=w||1.1;d=d||.6;c=c||C.birch;B.box(w,.04,d,c,0,.4,0);B.box(w-.1,.03,d-.1,shade(c,-.1),0,.14,0);F.legs(B,w,d,.4,c,.025);B.box(.22,.03,.3,pick(C.item),.2,.44,0,.3);B.cyl(.06,.1,C.white,-.25,.44,.05,8);};
+F.round=function(B,r,h,c){B.cyl(r,.03,c||C.white,0,h,0,16);B.cyl(.03,h,C.black,0,0,0,6);B.cyl(r*.55,.02,C.black,0,0,0,12);};
+F.rug=function(B,w,d,c,x,z,ry){B.box(w,.015,d,shade(c,-.15),x||0,.05,z||0,ry);B.box(w-.3,.02,d-.3,c,x||0,.05,z||0,ry);};
+F.tv=function(B,w,c){w=w||1.8;c=c||C.white;B.box(w,.42,.4,c,0,.08,0);B.box(w,.02,.42,shade(c,-.08),0,.5,0);for(var i=0;i<3;i++)B.box(.02,.4,.02,shade(c,-.25),-w/2+w*(i+.5)/3+w/6,.09,.2);B.box(1.25,.72,.04,0x15171a,0,.62,-.05);B.box(.3,.1,.14,C.black,0,.52,-.05);};
+F.bookcase=function(B,w,h,c,n){w=w||.8;h=h||2;c=c||C.white;n=n||5;B.box(.03,h,.28,c,-w/2,0,0);B.box(.03,h,.28,c,w/2,0,0);B.box(w,h,.02,shade(c,-.06),0,0,-.13);
+  for(var i=0;i<=n;i++){var y=.06+(h-.09)*i/n;B.box(w-.03,.03,.27,c,0,y,0);if(i<n){var x=-w/2+.06;while(x<w/2-.12){var bw=.03+rnd()*.05,bh=.16+rnd()*.14;if(rnd()<.82)B.box(bw,bh,.19,pick(C.item),x+bw/2,y+.03,0);x+=bw+.004;if(rnd()<.12)x+=.15;}}}};
+F.cube=function(B,nx,ny,c){c=c||C.white;var s=.38,w=nx*s+.04,h=ny*s+.04,i,j;B.box(w,h,.38,shade(c,-.05),0,0,-.005);for(i=0;i<nx;i++)for(j=0;j<ny;j++){var x=-w/2+.02+s*(i+.5),y=.02+s*j;if(rnd()<.45)B.box(s-.05,s-.06,.34,pick([0xd9c7a8,0x6c7a89,0xe7e2d8,0x8aa59a]),x,y+.03,.03);else{B.box(s-.04,s-.04,.02,shade(c,-.3),x,y+.02,.16);if(rnd()<.6)B.box(.2,.2,.2,pick(C.item),x,y+.03,.05);}}};
+F.lampF=function(B,c){B.cyl(.14,.03,C.black,0,0,0,10);B.cyl(.015,1.5,C.black,0,0,0,6);B.cyl(.2,.28,c||0xf5e9c8,0,1.45,0,12,.7);};
+F.lampT=function(B,c,y){B.cyl(.07,.25,C.dgrey,0,y,0,8,.5);B.cyl(.13,.16,c||0xf5e9c8,0,y+.24,0,10,.7);};
+F.plant=function(B,h,pot){h=h||1;B.cyl(.17,.3,pot||C.white,0,0,0,10,.85);B.cyl(.02,h*.5,0x6b4a2d,0,.3,0,5);for(var i=0;i<5;i++){var a=i*1.26;B.sph(.2+rnd()*.1,pick([C.leaf,0x4e9a57,0x2f7a3d]),Math.cos(a)*.16,.3+h*.45+rnd()*h*.3,Math.sin(a)*.16,1.2);}};
+F.art=function(B,w,h,x,y,c){B.box(w,h,.03,C.black,x,y,0);B.box(w-.08,h-.08,.035,c||pick(C.item),x,y+.04,0);};
+F.bed=function(B,w,c,o){o=o||{};var l=2.05,fr=o.frame||C.birch;B.box(w+.08,.26,l+.06,fr,0,.06,0);F.legs(B,w,l,.08,fr,.03);B.box(w+.08,.95,.06,fr,0,0,-l/2-.03);
+  B.rbox(w,.2,l,C.white,0,.3,0);B.rbox(w+.04,.12,l*.68,c,0,.46,l*.16);var n=w>1.2?2:1;for(var i=0;i<n;i++)B.rbox(w/n-.12,.13,.4,o.pillow||C.white,-w/2+w*(i+.5)/n,.48,-l/2+.26);if(o.throw)B.rbox(w+.06,.05,.5,o.throw,0,.57,l/2-.32);};
+F.night=function(B,c){c=c||C.white;B.box(.42,.5,.38,c,0,.06,0);B.box(.36,.2,.01,shade(c,-.1),0,.3,.19);B.box(.36,.2,.01,shade(c,-.1),0,.08,.19);};
+F.wardrobe=function(B,w,h,c,o){c=c||C.white;h=h||2.3;o=o||{};var n=Math.max(1,Math.round(w/.5)),dw=w/n;B.box(w,h,.58,shade(c,-.06),0,0,0);
+  for(var i=0;i<n;i++){var x=-w/2+dw*(i+.5);if(o.open&&i===0){B.box(dw-.02,h-.06,.02,0x3a3f46,x,.03,.28);for(var k=0;k<4;k++)B.box(.05,.7,.3,pick(C.cloth),x-dw/2+.1+k*(dw-.2)/3,1.15,.31);B.box(dw-.06,.02,.04,C.steel,x,1.88,.31);B.box(dw-.08,.03,.06,c,x,.75,.31);B.box(dw-.2,.2,.05,pick(C.item),x,.78,.31);}
+    else{B.box(dw-.015,h-.04,.02,o.mirror&&i%2?0xcfe3ee:c,x,.02,.3);B.box(.015,.22,.03,C.steel,x+(i%2?-1:1)*(dw/2-.05),h*.45,.315);}}};
+F.dresser=function(B,w,n,c){c=c||C.white;var h=n*.2+.08;B.box(w,h,.46,shade(c,-.05),0,0,0);for(var i=0;i<n;i++){B.box(w-.03,.18,.02,c,0,.05+i*.2,.23);B.box(w*.3,.012,.03,C.dgrey,0,.14+i*.2+.03,.245);}B.box(w+.02,.02,.48,c,0,h,0);return h;};
+F.desk=function(B,w,c,leg){w=w||1.4;c=c||C.white;leg=leg||C.dgrey;B.box(w,.03,.7,c,0,.72,0);B.box(.04,.72,.6,leg,-w/2+.06,0,0);B.box(.04,.72,.6,leg,w/2-.06,0,0);B.box(w-.14,.25,.02,leg,0,.44,-.28);};
+F.chairO=function(B,c){c=c||C.dgrey;for(var i=0;i<5;i++){var a=i*1.2566;B.raw(uBox(),C.black,Math.cos(a)*.16,.05,Math.sin(a)*.16,.32,.03,.05,0,-a,0);}B.cyl(.03,.4,C.black,0,.05,0,6);B.rbox(.48,.09,.46,c,0,.43,0);B.raw(uRb(),c,0,.84,-.24,.44,.55,.08,-.12,0,0);B.box(.05,.02,.3,C.black,-.27,.64,-.02);B.box(.05,.02,.3,C.black,.27,.64,-.02);};
+F.monitor=function(B,y,w){w=w||.6;B.box(w,.35,.025,0x16181b,0,y+.14,0);B.box(w-.03,.31,.027,0x3d6fa8,0,y+.16,0);B.box(.05,.14,.03,C.black,0,y,-.02);B.box(.2,.012,.14,C.black,0,y,0);};
+F.chair=function(B,c,seat){c=c||C.birch;F.legs(B,.4,.4,.44,c,.02);B.box(.42,.03,.42,seat||c,0,.44,0);B.box(.4,.3,.025,c,0,.58,-.2);B.cyl(.02,.44,c,-.19,.44,-.2,6);B.cyl(.02,.44,c,.19,.44,-.2,6);};
+F.dining=function(B,w,d,n,c,cc,seat){c=c||C.oak;B.box(w,.04,d,c,0,.72,0);F.legs(B,w-.1,d-.1,.72,c,.035);var per=Math.floor(n/2),i;for(i=0;i<per;i++){var x=-w/2+w*(i+.5)/per;B.push(x,0,d/2+.12,Math.PI);F.chair(B,cc,seat);B.pop();B.push(x,0,-d/2-.12,0);F.chair(B,cc,seat);B.pop();}
+  B.cyl(.11,.02,C.white,-.25,.76,0,10);B.cyl(.11,.02,C.white,.25,.76,0,10);B.cyl(.07,.22,pick([0x7fb3a3,0xd9a441,0xc98d8d]),0,.76,0,8,.6);};
+F.kitchen=function(B,w,c,o){o=o||{};c=c||C.white;var top=o.top||C.oak,n=Math.round(w/.6),dw=w/n,i,x;B.box(w,.1,.52,C.black,0,0,-.02);B.box(w,.78,.58,shade(c,-.05),0,.1,0);B.box(w+.02,.04,.62,top,0,.88,.01);
+  for(i=0;i<n;i++){x=-w/2+dw*(i+.5);B.box(dw-.012,.74,.02,c,x,.12,.29);B.box(dw*.5,.014,.025,C.steel,x,.78,.305);}
+  B.box(.52,.02,.42,C.steel,-w/2+dw*1.5,.905,0);B.cyl(.012,.24,C.steel,-w/2+dw*1.5,.92,-.2,6);B.box(.56,.012,.5,0x1b1d20,w/2-dw*1.5,.921,0);
+  if(o.wall!==false){B.box(w-(o.tall?.62:0),.7,.36,shade(c,-.03),(o.tall?-.31:0),1.5,-.11);for(i=0;i<n-(o.tall?1:0);i++){x=-w/2+dw*(i+.5);B.box(dw-.012,.68,.02,c,x,1.51,.08);}B.box(w-(o.tall?.62:0),.56,.02,o.splash||0xdfe7e4,(o.tall?-.31:0),.93,-.27);}
+  if(o.tall){B.box(.6,2.2,.6,c,w/2+.3-.6,0,.0);B.box(.57,1.2,.02,C.steel,w/2-.3,.95,.3);B.box(.57,.78,.02,C.steel,w/2-.3,.14,.3);}
+  B.cyl(.09,.14,C.steel,0,.92,.05,10);B.box(.3,.02,.2,C.birch,-w/2+dw*2.7,.92,.1);};
+F.island=function(B,w,c,top){c=c||C.white;B.box(w,.84,.8,shade(c,-.05),0,.04,0);B.box(w+.3,.04,1,top||C.oak,0,.88,.08);for(var i=0;i<Math.round(w/.6);i++)B.box(.58,.76,.02,c,-w/2+.3+i*.6,.08,-.4);};
+F.stoolB=function(B,c){B.cyl(.17,.04,c||C.birch,0,.72,0,12);F.legs(B,.34,.34,.72,C.black,.015);};
+F.crib=function(B,c){c=c||C.white;B.box(1.24,.05,.66,c,0,.35,0);B.rbox(1.18,.1,.6,0xfdf6e3,0,.4,0);for(var i=0;i<9;i++){B.box(.02,.5,.02,c,-.6+i*.15,.4,.32);B.box(.02,.5,.02,c,-.6+i*.15,.4,-.32);}B.box(1.24,.03,.03,c,0,.9,.32);B.box(1.24,.03,.03,c,0,.9,-.32);B.box(.03,.9,.66,c,-.62,0,0);B.box(.03,.9,.66,c,.62,0,0);};
+F.kidtable=function(B,c){B.box(.76,.03,.55,c||C.white,0,.47,0);F.legs(B,.7,.5,.47,c||C.white,.02);[[-.2,.5],[.2,.5],[0,-.5]].forEach(function(p,i){B.cyl(.13,.03,pick([C.red,0x4dabf7,C.mustard]),p[0],.28,p[1],10);B.cyl(.02,.28,C.birch,p[0],0,p[1],5);});};
+F.bins=function(B,nx,ny,c){c=c||C.birch;var w=nx*.44+.04,h=ny*.3+.06;B.box(w,h,.42,c,0,0,0);for(var i=0;i<nx;i++)for(var j=0;j<ny;j++)B.box(.4,.24,.04,pick([0xff8787,0x74c0fc,0xffd43b,0x8ce99a,0xffffff,0xb197fc]),-w/2+.02+.44*(i+.5),.05+j*.3,.21);return h;};
+F.toys=function(B,n){for(var i=0;i<n;i++){var c=pick([0xff8787,0x74c0fc,0xffd43b,0x8ce99a,0xb197fc,0xffa94d]),x=(rnd()-.5)*1.2,z=(rnd()-.5)*1.2;if(rnd()<.5){B.sph(.12,c,x,.12,z);B.sph(.07,c,x,.28,z);}else B.box(.14,.14,.14,c,x,0,z,rnd()*3);}};
+F.tent=function(B,c){B.cyl(.75,1.4,c||0xffd8a8,0,0,0,6,0.02);B.cyl(.76,.05,shade(c||0xffd8a8,-.2),0,0,0,6);};
+F.person=function(B,o){o=o||{};var k=o.k||1,top=o.top||pick(C.cloth),bot=o.bot||pick([0x30343a,0x3b4a66,0x5d646c,0x7a6a55]),sk=o.skin||pick(C.skin),hr=o.hair||pick(C.hair);
+  B.push(0,0,0,0);B.box(.13*k,.82*k,.15*k,bot,-.085*k,0,0);B.box(.13*k,.82*k,.15*k,bot,.085*k,0,0);B.rbox(.4*k,.62*k,.24*k,top,0,.8*k,0);B.box(.09*k,.56*k,.1*k,top,-.25*k,.82*k,0);B.box(.09*k,.56*k,.1*k,top,.25*k,.82*k,0);
+  B.cyl(.045*k,.08*k,sk,0,1.4*k,0,6);B.sph(.115*k,sk,0,1.58*k,0,1.1);B.sph(.12*k,hr,0,1.61*k,-.02*k,.95);if(o.bag)B.rbox(.34*k,.3*k,.14*k,C.yellow,.3*k,.72*k,.05*k);B.pop();};
+F.staff=function(B){F.person(B,{top:C.yellow,bot:C.navy});};
+F.tag=function(B,x,y,z){B.box(.16,.11,.012,C.red,x,y,z);B.box(.12,.03,.014,C.white,x,y+.06,z);};
+F.tagStand=function(B){B.cyl(.012,.9,C.steel,0,0,0,5);B.cyl(.1,.015,C.steel,0,0,0,8);B.box(.3,.2,.015,C.white,0,.9,0);B.box(.3,.07,.017,C.yellow,0,1.03,0);B.box(.18,.06,.018,C.red,0,.94,0);};
+F.infoDesk=function(B,staff){B.box(1.6,1,.6,C.birch,0,0,0);B.box(1.7,.04,.7,C.white,0,1,0);B.box(.42,.3,.03,0x16181b,-.35,1.1,-.1);B.box(.1,.12,.05,C.black,-.35,1.04,-.1);B.cyl(.03,2.3,C.steel,.7,0,-.25,6);B.box(.5,.5,.06,C.yellow,.7,2.3,-.25);B.box(.08,.24,.07,C.navy,.7,2.36,-.25);B.box(.08,.08,.07,C.navy,.7,2.66,-.25);if(staff!==false){B.push(.2,0,-.6,0);F.staff(B);B.pop();}};
+F.gondola=function(B,w,h,pal,o){o=o||{};h=h||1.8;var n=o.n||4,i,x;B.box(w,.1,.9,C.dgrey,0,0,0);B.box(w,h,.04,C.off,0,0,0);B.box(.04,h,.9,C.steel,-w/2,0,0);B.box(.04,h,.9,C.steel,w/2,0,0);
+  for(i=0;i<n;i++){var y=.12+i*(h-.2)/n;[-1,1].forEach(function(sg){B.box(w-.06,.025,.4,C.off,0,y,sg*.24);x=-w/2+.1;while(x<w/2-.2){var iw=.14+rnd()*.2,ih=Math.min(.12+rnd()*.24,(h-.2)/n-.06);if(rnd()<.9)B.box(iw,ih,.3,pick(pal),x+iw/2,y+.025,sg*.24);x+=iw+.02;}});}
+  B.box(w,.16,.92,o.band||C.yellow,0,h,0);};
+F.bin=function(B,pal,w){w=w||1.2;B.box(w,.75,w,0xe9e5dc,0,.1,0);B.box(w+.04,.06,w+.04,C.birch,0,.84,0);for(var i=0;i<14;i++)B.box(.22,.16,.22,pick(pal),(rnd()-.5)*(w-.3),.86+rnd()*.14,(rnd()-.5)*(w-.3),rnd()*3);B.cyl(.015,1.1,C.steel,w/2-.06,.85,-w/2+.06,5);B.box(.42,.3,.02,C.yellow,w/2-.06,1.9,-w/2+.06);B.box(.3,.12,.025,C.red,w/2-.06,1.98,-w/2+.06);};
+F.pallet=function(B,o){o=o||{};var c=o.c||pick([0xc9a26b,0xbf975f,0xd4ae78]);B.box(1.2,.03,.8,0xb08a57,0,.11,0);B.box(1.2,.03,.8,0xb08a57,0,0,0);[-.5,0,.5].forEach(function(x){B.box(.1,.08,.8,0xa37c4b,x,.03,0);});
+  if(o.wrap){B.box(1.14,o.h||1,.76,0xdfe4e8,0,.14,0);B.box(1.16,.03,.78,c,0,.14+(o.h||1)*.5,0);}else{var y=.14,n=o.n||5;for(var i=0;i<n;i++){var hh=.07+rnd()*.1;B.box(1.1-rnd()*.15,hh,.72-rnd()*.1,shade(c,(rnd()-.5)*.14),0,y,0);y+=hh+.004;}}};
+F.rack=function(B,len,o){o=o||{};var H=5.6,bay=2.8,n=Math.round(len/bay),i,j,k,dbl=o.double!==false,rows=dbl?[-.62,.62]:[0];
+  rows.forEach(function(rz){for(i=0;i<=n;i++){var x=-len/2+i*bay;B.box(.09,H,.09,C.blue,x,0,rz-.45);B.box(.09,H,.09,C.blue,x,0,rz+.45);B.box(.05,.05,.9,C.blue,x,H-.05,rz);B.box(.05,.05,.9,C.blue,x,2.1,rz);}
+    [2.2,3.7,5].forEach(function(y){B.box(len,.12,.05,0xf08c00,0,y,rz-.45);B.box(len,.12,.05,0xf08c00,0,y,rz+.45);});
+    for(i=0;i<n;i++){var cx=-len/2+(i+.5)*bay;for(j=0;j<2;j++){B.push(cx-.66+j*1.32,0,rz,0);F.pallet(B,{n:6+Math.floor(rnd()*7)});B.pop();for(k=0;k<3;k++){if(rnd()<.86){B.push(cx-.66+j*1.32,[2.32,3.82,5.12][k],rz,0);F.pallet(B,{wrap:true,h:k<2?.9+rnd()*.35:.6+rnd()*.5});B.pop();}}}
+      B.box(.5,.16,.02,C.white,cx,2.02,rz+(rz<=0?-.5:.5));B.box(.14,.1,.025,C.red,cx-.12,2.05,rz+(rz<=0?-.51:.51));}});};
+F.trolley=function(B,load){B.box(1.4,.06,.7,C.yellow,0,.2,0);B.cyl(.02,.95,C.steel,-.66,.2,.3,5);B.cyl(.02,.95,C.steel,-.66,.2,-.3,5);B.box(.03,.03,.64,C.steel,-.66,1.15,0);[[.55,.28],[.55,-.28],[-.55,.28],[-.55,-.28]].forEach(function(p){B.cyl(.07,.06,C.black,p[0],.03,p[1],8);});
+  if(load){var y=.26;for(var i=0;i<load;i++){var h=.08+rnd()*.1;B.box(1.2-rnd()*.3,h,.5+rnd()*.15,pick([0xc9a26b,0xbf975f,0xd4ae78]),.05,y,0);y+=h;}}};
+F.cart=function(B){B.box(.9,.5,.55,C.steel,0,.45,0);B.box(.86,.46,.51,0xdfe4e8,0,.47,0);B.box(.03,.03,.5,C.steel,-.5,1.02,0);F.legs(B,.8,.5,.45,C.steel,.015);for(var i=0;i<4;i++)B.box(.2,.2,.2,pick(C.item),(rnd()-.5)*.5,.9,(rnd()-.5)*.25,rnd());};
+F.checkout=function(B,staff){B.box(.7,.85,3.2,C.off,0,0,0);B.box(.56,.03,2.2,0x30343a,0,.86,-.4);B.box(.74,.05,3.24,C.blue,0,.85,0);B.box(.3,.26,.04,0x16181b,.1,1.12,.9);B.cyl(.02,.3,C.black,.1,.87,.9,5);B.cyl(.03,2.4,C.steel,-.3,0,1.5,6);B.box(.5,.34,.06,C.yellow,-.3,2.4,1.5);if(staff){B.push(.75,0,.9,-Math.PI/2);F.staff(B);B.pop();}};
+F.selfco=function(B){B.box(.6,1,.5,C.off,0,0,0);B.box(.4,.34,.04,0x16181b,0,1.2,-.1);B.box(.44,.38,.03,C.dgrey,0,1.18,-.12);B.box(.6,.04,.5,C.blue,0,1,0);B.box(.7,.5,.6,C.steel,.75,0,0);B.box(.74,.03,.64,C.yellow,.75,.5,0);};
+F.table4=function(B,cc){B.box(1.1,.04,.7,C.white,0,.72,0);B.cyl(.04,.72,C.dgrey,0,0,0,6);B.cyl(.28,.02,C.dgrey,0,0,0,10);[[-.3,.55,Math.PI],[.3,.55,Math.PI],[-.3,-.55,0],[.3,-.55,0]].forEach(function(p){B.push(p[0],0,p[1],p[2]);F.chair(B,cc||C.birch);B.pop();});
+  if(rnd()<.7){B.box(.4,.02,.3,0x8d6e4a,-.25,.76,.1);B.cyl(.1,.02,C.white,-.25,.78,.1,10);B.sph(.05,0x8a4b2a,-.25,.82,.1,.7);}};
+F.car=function(B,c,van){var L=van?4.9:4.3,H=van?1.9:1.42;B.rbox(L,.62,1.78,c,0,.28,0);B.rbox(L*(van?.92:.56),H-.7,1.6,shade(c,-.05),van?.1:-.2,.78,0);B.box(L*(van?.9:.52),H-.92,1.62,0x1e252d,van?.12:-.2,.9,0);
+  [[L*.31,.82],[L*.31,-.82],[-L*.31,.82],[-L*.31,-.82]].forEach(function(p){B.raw(uCyl(12,1),0x1a1a1c,p[0],.32,p[1],.32,.22,.32,Math.PI/2,0,0);});B.box(.04,.14,1.3,0xfff3bf,L/2,.5,0);B.box(.04,.12,1.3,0xc92a2a,-L/2,.52,0);};
+F.tree=function(B,h){h=h||5;B.cyl(.16,h*.4,0x7a5a3c,0,0,0,6);B.sph(h*.3,pick([0x5a9e5f,0x4c8f55,0x6aad68]),0,h*.62,0,1.15);B.sph(h*.22,0x67a866,h*.14,h*.8,.1,1);};
+return {Builder:Builder,F:F,C:C,shade:shade,rnd:rnd,pick:pick,reseed:function(s){seed=s;}};
+})();
+</script>
+<script>/* All text. Every entry is {en, zh}. Facts were checked against the sources listed in SOURCES. */
+var DATA=(function(){
+function S(a,b){return {en:a,zh:b};}
+var UI={
+ title:S('How an IKEA store works','IKEA 賣場如何運作'),
+ sub:S('CM108G Week 11 · customer journey and service blueprint','CM108G 第 11 週｜顧客旅程與服務藍圖'),
+ tabJ:S('Customer journey','顧客旅程'),tabA:S('Why this layout','為什麼這樣配置'),tabB:S('Behind the store','賣場背後'),
+ fam:S('Family with children','帶小孩的家庭'),stu:S('Student','學生'),
+ table:S('Blueprint table','服務藍圖表'),sources:S('Sources','資料來源'),
+ prev:S('Previous','上一站'),next:S('Next','下一站'),auto:S('Play tour','播放導覽'),stop:S('Pause','暫停'),
+ v1:S('Assembled','組裝'),v2:S('Floors apart','樓層拆解'),left:S('Turn left','左轉'),right:S('Turn right','右轉'),top:S('Top view','俯視'),reset:S('Reset','重設'),
+ floors:S('Floor','樓層'),all:S('All','全部'),
+ hCust:S('What the customer does','顧客在做什麼'),hEv:S('What the customer sees','顧客看到什麼'),hFront:S('Who the customer meets','顧客接觸到誰'),hBack:S('Who makes it work, out of sight','看不到的地方由誰負責'),hSup:S('What supports the store','支援賣場的系統'),
+ hWhy:S('Why it is arranged this way','為什麼這樣安排'),hFact:S('Checked against the lecture','與課堂說法核對'),hWhat:S('What happens here','這裡在做什麼'),hLink:S('How it connects to the journey','與顧客旅程的關聯'),hNum:S('Figures','數字'),
+ hint:S('Drag to rotate · scroll to zoom · right-drag to move · click a number to jump','拖曳旋轉・滾輪縮放・右鍵拖曳移動・點選編號跳到該站'),
+ note:S('A compact teaching model of a typical three-level store. It is not the floor plan of a real branch.','這是典型三層樓賣場的精簡教學模型，並非實際分店的平面圖。'),
+ close:S('Close','關閉'),
+ lineI:S('Line of interaction','互動線'),lineV:S('Line of visibility','可見線'),lineN:S('Line of internal interaction','內部互動線'),
+ tblIntro:S('Read each column from top to bottom. Everything above the line of visibility can be seen by the customer. Everything below it has to work for the visit to go well.','每一欄由上往下讀。可見線以上是顧客看得到的部分，可見線以下的每個環節都運作正常，這趟造訪才會順利。'),
+ legendB:S('Self-service and low cost','自助服務與低成本'),legendO:S('Ideas and a longer stay','想法與更長的停留'),legendG:S('The loop','循環')
+};
+var SIGN={
+ l1:S('Level 1 · Car park and entrance','1 樓・停車場與入口'),l2:S('Level 2 · Market hall, self-serve, checkout','2 樓・家居用品區、自助倉儲區、結帳'),l3:S('Level 3 · Showroom and restaurant','3 樓・展示間與餐廳'),
+ living:S('Living room','客廳'),dining:S('Dining','餐廳家具'),kitchen:S('Kitchen','廚房'),work:S('Workspaces','工作區'),bed:S('Bedroom','臥室'),kids:S('Children\'s','兒童房'),
+ sofas:S('Sofas and armchairs','沙發與扶手椅'),storage:S('Living-room storage','客廳收納'),beds:S('Beds and mattresses','床與床墊'),desks:S('Desks and chairs','書桌與椅子'),
+ rest:S('Restaurant','餐廳'),short:S('Shortcut','捷徑'),plan:S('Kitchen planning','廚房規劃'),
+ market:S('Market hall','家居用品區'),cook:S('Cookshop','廚房用品'),textile:S('Textiles','家用織品'),light:S('Lighting','照明'),deco:S('Decoration','裝飾品'),plants:S('Plants','植栽'),organise:S('Home organisation','收納用品'),
+ self:S('Self-serve furniture area','自助倉儲區'),goods:S('Goods in','進貨'),asis:S('As-is','特價品區'),
+ checkout:S('Checkout','結帳'),selfco:S('Self-checkout','自助結帳'),service:S('Delivery and assembly services','運送與組裝服務'),bistro:S('Bistro','美食小站'),food:S('Swedish food market','瑞典食品超市'),exit:S('Exit','出口'),
+ park:S('Car park','停車場'),entrance:S('Entrance','入口'),smaland:S('Småland play area','兒童遊戲區'),loading:S('Loading zone','裝載區'),dock:S('Goods receiving','收貨碼頭'),
+ home:S('The customer\'s home','顧客的家'),online:S('Online','線上'),
+ search:S('Search','搜尋'),video:S('Video','影片'),social:S('Social','社群'),chat:S('Messaging','通訊軟體'),forum:S('Forums and reviews','論壇與評論'),web:S('Website and app','官網與 App'),
+ iis:S('Franchisor','特許授權方'),ios:S('Range and design','產品開發與設計'),supplier:S('Supplier factory','供應商工廠'),dc:S('Distribution centre','物流中心'),fr:S('Franchisee office','加盟經營者辦公室')
+};
+/* ---------- customer journey ---------- */
+var J=[
+{id:'aware',tp:S('Aware','察覺'),n:S('A need appears','需求出現'),e:'💡',
+ cust:S('A life event creates the need: a move, a first rented room, or a daughter who has outgrown her desk. Nobody is a customer yet.','生活事件帶出需求，例如搬家、第一次租屋，或是女兒長高了，原本的書桌不夠用。這時候還沒有人是顧客。'),
+ ev:S('Brand advertising, the website and the app.','品牌廣告、官網與 App。'),
+ front:S('Nobody. Advertising speaks for the brand.','沒有人，由廣告替品牌說話。'),
+ back:S('The franchisee\'s marketing team plans campaigns for its own market. In Taiwan the franchisee is DFI Retail Group.','加盟經營者的行銷團隊為自己的市場規劃行銷活動。台灣的加盟經營者是 DFI 零售集團。'),
+ sup:S('IKEA Marketing & Communication, part of Inter IKEA Group, creates communication content that franchisees buy and adapt.','Inter IKEA 集團旗下的 IKEA Marketing & Communication 製作溝通內容，加盟經營者購買後依市場調整。'),
+ why:S('A need that nothing pushes forward is forgotten the next day. Repeated seasonal advertising is there so that the brand comes to mind at the right moment.','沒有外力推動的需求，隔天就會被忘記。廣告一季一季重複出現，是為了讓顧客在對的時刻想到這個品牌。'),
+ fact:S('Kotler\'s five A\'s are Aware, Appeal, Ask, Act and Advocate. The class used Aware, Ask, Act and Advocate and discussed assembly at home separately. This model shows that step as Use.','Kotler 的 5A 是察覺、吸引、詢問、行動、推薦。課堂使用察覺、詢問、行動、推薦四個階段，並另外討論回家組裝。本模型把回家組裝標示為「使用」。')},
+{id:'ask',tp:S('Ask · TP1','詢問・TP1'),n:S('Search and compare','搜尋與比較'),e:'🔎',
+ cust:S('Searches online, watches videos, reads Dcard and PTT, asks friends and family. Nitori, second-hand furniture and keeping the old desk are all still options.','上網搜尋、看影片、讀 Dcard 和 PTT，也會問親友。宜得利、二手家具，或是繼續用舊書桌，都還是選項。'),
+ ev:S('Search results, posts, reviews, and product pages showing price and stock.','搜尋結果、貼文、評論，以及顯示價格與庫存的商品頁面。'),
+ front:S('Official accounts that reply, and the website and app.','會回覆留言的官方帳號，以及官網與 App。'),
+ back:S('Social media, search (SEO and advertising) and competitor monitoring in the franchisee\'s marketing team. The e-commerce team keeps prices and stock information correct.','加盟經營者行銷團隊中的社群、搜尋（SEO 與廣告）與競爭者監測。電子商務團隊負責讓價格與庫存資訊保持正確。'),
+ sup:S('Advertising tools of each platform, for example Meta Business Suite.','各平台的廣告工具，例如 Meta Business Suite。'),
+ why:S('A touchpoint is anything the customer uses or interacts with. Different generations stand at different touchpoints, so the same message has to be placed in several places.','接觸點是顧客使用或互動的任何對象。不同世代停留在不同的接觸點，因此同一個訊息需要放在好幾個地方。')},
+{id:'park',tp:S('Act · TP2-1','行動・TP2-1'),n:S('Arrive and park','抵達與停車'),e:'🚗',fl:1,
+ cust:S('Drives to the store with the family and looks for a space. On a busy day this is where the visit can begin badly.','開車載全家到賣場找車位。人多的日子，這趟造訪可能從這裡就開始不順利。'),
+ ev:S('Road signs, the car park and the blue building.','道路指標、停車場與藍色的建築。'),
+ front:S('Usually nobody.','通常沒有人。'),
+ back:S('Store management prepares for busy days using the marketing calendar.','賣場管理團隊依照行銷行事曆，為人潮多的日子預先準備。'),
+ sup:S('The franchisee chooses the site and the store format within the IKEA Concept.','加盟經營者在 IKEA Concept 的規範內選擇地點與店型。'),
+ why:S('A customer with a car can take flat packs home the same day. A full-size store needs parking, a showroom and a warehouse on one site, which is why most stand at the edge of a city.','開車來的顧客當天就能把平整包裝的家具載回家。完整店型需要在同一塊土地上容納停車場、展示間與倉儲區，所以大多位於城市邊緣。'),
+ fact:S('Two statements could not be confirmed and were removed: that small city stores "often failed", and the figure of 2,730 parking spaces. Taipei\'s Dunbei store closed in 2021 because its lease ended and reopened as a city store without parking or a furniture showroom. IKEA is opening more small formats, including in China from 2026.','有兩項說法查無佐證，已經移除：鬧區的小型店「經常失敗」，以及 2,730 個車位這個數字。台北敦北店在 2021 年因租約到期結束營業，之後在原址改以城市店重新開幕，沒有專屬停車場，也沒有家具展示間。IKEA 正在增加小型店，中國市場自 2026 年起也是如此。')},
+{id:'entrance',tp:S('Act · TP2-2','行動・TP2-2'),n:S('Entrance and play area','入口與兒童遊戲區'),e:'🧒',fl:1,
+ cust:S('Leaves young children at the supervised play area, picks up a yellow bag, a pencil and a paper tape, and rides up to the showroom.','把年幼的孩子留在有人照顧的兒童遊戲區，拿黃色購物袋、鉛筆與紙尺，搭電扶梯上樓到展示間。'),
+ ev:S('The play area, yellow bags, shopping lists and pencils, the store map.','兒童遊戲區、黃色購物袋、購物清單與鉛筆、賣場地圖。'),
+ front:S('Co-workers at the play area.','兒童遊戲區的工作人員。'),
+ back:S('Customer Relations staffs the play area. Communication and Interior Design produces the maps and signs.','顧客關係部門安排遊戲區人力，溝通與室內設計部門製作地圖與指標。'),
+ sup:S('The play area is part of the store concept that every franchisee follows.','兒童遊戲區是每個加盟經營者都依循的店鋪概念之一。'),
+ why:S('Parents who are free of the children for an hour can look properly. It also makes the store a place families choose for a weekend outing.','家長有一段時間不必顧小孩，才能好好看商品。這也讓賣場成為家庭週末出遊的選擇。'),
+ fact:S('The play area is called Småland and stands near the entrance, before the showroom. The class material had placed it beside the restaurant.','兒童遊戲區稱為 Småland，位於入口附近、展示間之前。課堂教材原本把它放在餐廳旁邊。')},
+{id:'rooms',tp:S('Act · TP2-3','行動・TP2-3'),n:S('Showroom: room settings','展示間：房間布置'),e:'🛋️',fl:3,
+ cust:S('Follows the one-way path through furnished rooms, tries the furniture and writes down article numbers from the tags.','沿著單向動線走過一間間布置好的房間，試用家具，並記下標籤上的商品編號。'),
+ ev:S('Complete rooms, price tags that also give the aisle and bin in the warehouse, and signed shortcuts.','完整的房間、同時標示倉儲區走道與儲位的價格標籤，以及有指標的捷徑。'),
+ front:S('Nobody, unless the customer asks. Co-workers wait at information desks.','除非顧客開口詢問，否則不會有人上前。工作人員在服務台等候。'),
+ back:S('Communication and Interior Design builds and renews the rooms. Sales decides which products each room has to show.','溝通與室內設計部門負責搭建與更新房間，銷售部門決定每個房間要展示哪些商品。'),
+ sup:S('Room solutions are developed centrally and then adapted to how people live locally.','房間的解決方案由總部統一開發，再依照當地的居住方式調整。'),
+ why:S('People often do not know what they want until they see it. A room shows how products work together, and the rooms follow the order of a home: living room, storage, dining, kitchen, workspace, bedroom, children.','人們常常要看到實物，才知道自己想要什麼。房間呈現商品如何搭配使用，而且順序依照一個家來安排：客廳、收納、餐廳、廚房、工作區、臥室、兒童房。'),
+ fact:S('The lecture said "more than 30 showrooms". Reports on individual stores give 39 room settings plus three complete homes in one new store, and more than 50 in others. IKEA calls the route "the long natural way". This model shows 12 rooms.','課堂提到「超過 30 間展示間」。個別分店的報導顯示，一家新開的分店有 39 個房間布置加上 3 個完整住家，其他分店則超過 50 個。IKEA 把這條路線稱為「the long natural way」。本模型呈現 12 個房間。')},
+{id:'sofas',tp:S('Act · TP2-3','行動・TP2-3'),n:S('Showroom: product departments','展示間：商品專區'),e:'🪑',fl:3,
+ cust:S('After the ideas comes the comparison. Sits on one sofa after another, checks covers, sizes and prices.','有了想法之後開始比較。一張一張試坐沙發，確認布套、尺寸與價格。'),
+ ev:S('Sofas lined up side by side, fabric samples and price tags.','並排陳列的沙發、布料樣本與價格標籤。'),
+ front:S('Sales co-workers at a desk. Kitchens and wardrobes can be planned with a co-worker.','坐在服務台的銷售人員。廚房與衣櫃可以請工作人員協助規劃。'),
+ back:S('Sales manages how the range is presented and whether it is in stock.','銷售部門管理商品如何陳列，以及是否有庫存。'),
+ sup:S('The product range itself is developed by IKEA of Sweden.','商品系列本身由 IKEA of Sweden 開發。'),
+ why:S('Rooms sell the idea. Departments let the customer choose the exact product. Not every version is kept in the store: some sofa covers are ordered and delivered.','房間布置提供想法，商品專區讓顧客選定確切的商品。並不是每個款式賣場都有庫存，有些沙發布套需要訂購後配送。'),
+ fact:S('The lecture described rooms "instead of" areas for one type of furniture. Real stores have both, one after the other.','課堂描述 IKEA 以房間布置「取代」單一家具類別的分區。實際的賣場兩者都有，先後出現。')},
+{id:'rest',tp:S('Act · TP2-4','行動・TP2-4'),n:S('Restaurant','餐廳'),e:'🍽️',fl:3,
+ cust:S('Eats after the showroom. The children rest, and the parents talk about what they have seen.','逛完展示間後用餐。孩子休息，家長討論剛才看到的商品。'),
+ ev:S('A restaurant furnished with the store\'s own products and a low-priced menu.','用賣場自家商品布置的餐廳，以及價格平實的菜單。'),
+ front:S('IKEA Food co-workers at the counter and the till.','餐檯與收銀台的 IKEA Food 工作人員。'),
+ back:S('The IKEA Food team in the kitchen. The store manager agrees seasonal dishes and prices with them.','廚房裡的 IKEA Food 團隊。店經理與他們共同訂定季節餐點與價格。'),
+ sup:S('The food range is part of the IKEA offer that franchisees sell.','餐飲品項是加盟經營者販售的 IKEA 商品之一。'),
+ why:S('Ingvar Kamprad served coffee at his first showroom in 1953 and noticed that visitors with full stomachs stay longer and buy more. The first restaurant opened in Älmhult in 1960.','Ingvar Kamprad 於 1953 年在第一個展示場提供咖啡，發現吃飽的訪客停留更久、買得更多。第一家餐廳於 1960 年在 Älmhult 開幕。'),
+ fact:S('The restaurant comes after the showroom and before the market hall. The lecture had placed it after the small items.','餐廳位於展示間之後、家居用品區之前。課堂原本把餐廳排在小物之後。')},
+{id:'market',tp:S('Act · TP2-5','行動・TP2-5'),n:S('Market hall','家居用品區'),e:'🧺',fl:2,
+ cust:S('Takes a trolley and picks up small things: cookware, textiles, lamps, plants. "It is cheap and I need one."','推著購物車拿取小物，例如廚房用品、織品、燈具、植栽。「很便宜，我剛好需要。」'),
+ ev:S('Open shelves, stacks of low-priced items and large price signs.','開放式貨架、堆疊陳列的平價商品與大型價格牌。'),
+ front:S('A few co-workers filling shelves.','少數正在補貨的工作人員。'),
+ back:S('Logistics replenishes the shelves. Sales decides which low-priced items are stacked at the front.','物流部門負責補貨，銷售部門決定哪些平價商品堆放在最前面。'),
+ sup:S('IKEA Supply sources and distributes the range.','IKEA Supply 負責採購與配送商品。'),
+ why:S('Large furniture is rarely bought in one visit. Small items are easy decisions with little pressure, so the same visit still ends in a purchase.','大型家具很少在一次造訪就買下。小物是沒有壓力的簡單決定，因此同一趟造訪仍然會產生消費。'),
+ fact:S('The small items belong mainly to the market hall, which comes after the restaurant. The figures of about 200 kinds at around US$3 could not be confirmed and were removed.','小物主要集中在家居用品區，位置在餐廳之後。「大約 200 種、每件約 3 美元」這組數字查無佐證，已經移除。')},
+{id:'self',tp:S('Act · TP2-6','行動・TP2-6'),n:S('Self-serve furniture area','自助倉儲區'),e:'📦',fl:2,
+ cust:S('Finds the aisle and bin written on the tag and lifts the flat packs onto a trolley.','依照標籤上寫的走道與儲位找到商品，把平整包裝的家具搬上推車。'),
+ ev:S('High racks, aisle and bin numbers, flat packs and flatbed trolleys.','高層貨架、走道與儲位編號、平整包裝的家具與平板推車。'),
+ front:S('A co-worker at the information desk, who also orders items that are not kept on these racks.','服務台的工作人員，同時協助訂購不放在這些貨架上的商品。'),
+ back:S('Logistics receives deliveries, refills the racks and keeps the stock records accurate.','物流部門負責收貨、補滿貨架，並維持庫存紀錄的正確。'),
+ sup:S('The franchisee buys the range from IKEA Supply AG. Packaging is designed together with the product.','加盟經營者向 IKEA Supply AG 購買商品。包裝與產品同時設計。'),
+ why:S('The customer does part of the work, and that is where the low price comes from. The self-service area was introduced after the 1970 fire at the Kungens Kurva store and proved a success.','顧客負責一部分的工作，低價就是這樣來的。自助區是在 1970 年 Kungens Kurva 分店火災之後導入的做法，結果非常成功。'),
+ fact:S('IKEA dates its flat-pack idea to 1956, when the legs were taken off the LÖVET table so that it could be transported.','IKEA 將平整包裝的想法追溯到 1956 年，當時為了方便運送，把 LÖVET 桌子的桌腳拆下。')},
+{id:'checkout',tp:S('Act · TP2-7','行動・TP2-7'),n:S('Checkout and services','結帳與服務'),e:'💳',fl:2,
+ cust:S('Pays at a staffed or self-service checkout. Can book delivery and assembly at the service desk.','在人工或自助結帳櫃台付款，也可以在服務櫃台預約運送與組裝。'),
+ ev:S('Checkouts, the service desk and the As-is corner with second-hand and discontinued products.','結帳櫃台、服務櫃台，以及販售二手與停產商品的特價品區。'),
+ front:S('Customer Relations co-workers.','顧客關係部門的工作人員。'),
+ back:S('Customer Relations runs checkouts, returns and service bookings. Recovery prepares returned products for the As-is corner. Outside partners deliver and assemble.','顧客關係部門負責結帳、退換貨與服務預約。商品回收部門整理退回的商品，送到特價品區。運送與組裝由外部合作夥伴執行。'),
+ sup:S('Contracts with delivery and assembly partners, who also have to follow the supplier code of conduct.','與運送及組裝合作夥伴簽訂的合約，這些夥伴同樣必須遵守供應商行為準則。'),
+ why:S('IKEA says: you can do everything yourself, but you do not have to. Delivery, collection and assembly are priced separately, so customers who do the work themselves pay less.','IKEA 的說法是：你可以全部自己來，但不一定要自己來。運送、取貨與組裝另外計價，所以自己動手的顧客付得比較少。'),
+ fact:S('The lecture said IKEA lacks delivery capacity. Delivery and assembly are in fact standard paid services. The lecturer\'s own paid assembly is an example.','課堂提到 IKEA 的配送能量不足。實際上，運送與組裝是標準的付費服務，老師自己付費請人組裝就是一個例子。')},
+{id:'bistro',tp:S('Act · TP2-8','行動・TP2-8'),n:S('Bistro, food market and loading','美食小站、食品超市與裝載'),e:'🌭',fl:2,
+ cust:S('Has a hot dog or an ice cream, buys the food tasted upstairs, then brings the car round and loads it.','吃一份熱狗或霜淇淋，買回樓上吃過的食物，再把車開過來裝載。'),
+ ev:S('A bistro and a Swedish food market after the checkouts, and a loading zone outside.','結帳之後的美食小站與瑞典食品超市，以及戶外的裝載區。'),
+ front:S('IKEA Food co-workers.','IKEA Food 的工作人員。'),
+ back:S('IKEA Food.','IKEA Food 團隊。'),
+ sup:S('The food range.','餐飲品項。'),
+ why:S('The restaurant lets customers try the food and the market sells it. It is the same pattern as showroom and warehouse: experience first, purchase afterwards.','餐廳讓顧客先試吃，超市負責銷售。這和展示間與倉儲區是同樣的模式：先體驗，再購買。')},
+{id:'use',tp:S('Use','使用'),n:S('Assemble at home','回家組裝'),e:'🛠️',
+ cust:S('Carries the packs indoors and assembles the furniture, alone or with the children.','把包裝搬進屋內，自己或和孩子一起組裝家具。'),
+ ev:S('The flat pack, the assembly instructions and the bag of fittings.','平整包裝、組裝說明書與零件包。'),
+ front:S('Nobody, unless something is missing. Then the customer support centre or the assembly service.','沒有人，除非缺了零件。那時顧客會聯絡客服中心或組裝服務。'),
+ back:S('Customer support, spare parts and assembly partners.','客服、零件補寄與組裝合作夥伴。'),
+ sup:S('Product developers decide how a product is assembled long before it reaches the store.','早在商品進到賣場之前，產品開發人員就已經決定它的組裝方式。'),
+ why:S('The IKEA effect: people value what they have built themselves more highly (Norton, Mochon and Ariely, 2012).','IKEA 效應：人們對自己親手完成的東西會給予更高的評價（Norton、Mochon 與 Ariely，2012）。'),
+ fact:S('The lecture said people love the result even when it wobbles. The study is more careful: the effect appears only when the task is completed successfully and disappears when people fail to finish. A screw that is missing therefore costs twice.','課堂提到，即使成品搖晃，人們仍然喜愛它。這項研究的結論更謹慎：只有在順利完成時才會出現這個效應，沒有完成時效應就消失。因此少一顆螺絲造成的損失是加倍的。')},
+{id:'advocate',tp:S('Advocate','推薦'),n:S('Tell other people','告訴其他人'),e:'📣',
+ cust:S('Writes a review, posts photos of the room, or complains.','寫評論、貼出房間的照片，或是抱怨。'),
+ ev:S('Reviews and posts, seen by the next customer.','評論與貼文，會被下一位顧客看到。'),
+ front:S('Official accounts and the customer support centre.','官方帳號與客服中心。'),
+ back:S('Social listening in the franchisee\'s marketing team.','加盟經營者行銷團隊中的社群聆聽。'),
+ sup:S('IKEA of Sweden studies how people live through home visits, which have been made since the 1970s.','IKEA of Sweden 透過家庭訪問研究人們如何生活，這項做法從 1970 年代持續至今。'),
+ why:S('These posts land in the Ask stage of the next customer. The journey is a loop, so every earlier touchpoint is also marketing.','這些貼文會進入下一位顧客的「詢問」階段。旅程是一個循環，因此前面的每個接觸點同時也是行銷。')}
+];
+/* ---------- behind the store ---------- */
+var BK=[
+{id:'b_fr',n:S('Who owns what: the franchise system','誰擁有什麼：特許授權架構'),e:'🏛️',
+ what:S('Inter IKEA Systems B.V. in the Netherlands owns the IKEA Concept and the brand. It does not run the stores. Franchisees do, and each pays a fee of 3% of net sales. Ingka Group is the largest, with about 90% of worldwide sales. DFI Retail Group holds Taiwan, Hong Kong, Macau and Indonesia.','位於荷蘭的 Inter IKEA Systems B.V. 擁有 IKEA Concept 與品牌，但不負責經營賣場。賣場由加盟經營者經營，每家每年支付淨銷售額 3% 的特許權利金。Ingka 集團是規模最大的加盟經營者，約占全球銷售額的九成。DFI 零售集團負責台灣、香港、澳門與印尼。'),
+ link:S('What the customer experiences as "IKEA" is produced by several companies with different owners. The store manager works for the franchisee, the product comes from Inter IKEA Group, and the rules for the store come from the franchise agreement.','顧客感受到的「IKEA」，其實由好幾家不同股東的公司共同完成。店經理受雇於加盟經營者，商品來自 Inter IKEA 集團，賣場的規範則來自特許授權合約。'),
+ num:S('3% of net sales · franchise system since the mid-1980s · 12 franchisee groups listed in 2020','淨銷售額的 3%・1980 年代中期開始採用特許授權制度・2020 年列出 12 個加盟經營集團'),
+ fact:S('The lecture treated each store as setting its own strategy. In practice the store manager has room to act only inside the franchisee\'s plan for the market and the concept set by the franchisor.','課堂把每家分店視為各自訂定策略。實際上，店經理只能在加盟經營者的市場計畫，以及特許授權方訂定的概念之內採取行動。')},
+{id:'b_dd',n:S('Product development and Democratic Design','產品開發與民主設計'),e:'✏️',
+ what:S('IKEA of Sweden in Älmhult develops the range. Every product is judged on five dimensions: form, function, quality, sustainability and low price. The price is designed first. Designers, engineers, product developers and sourcing specialists work together, often on the supplier\'s factory floor, and the packaging is designed with the product.','位於 Älmhult 的 IKEA of Sweden 負責開發商品系列。每一件產品都以五個面向評估：美觀、實用、品質、永續與低價。最先設計的是價格。設計師、工程師、產品開發人員與採購專員共同作業，經常就在供應商的工廠現場進行，包裝也與產品同時設計。'),
+ link:S('The low price on the tag, the flat pack in the warehouse and the assembly at home are decided here, years before the customer arrives.','標籤上的低價、倉儲區的平整包裝、回家後的組裝，都在這裡決定，比顧客到店早了好幾年。'),
+ num:S('About 2,000 new products a year · 18 in-house designers in 2020, working with freelance designers · home visits since the 1970s','每年約 2,000 件新產品・2020 年有 18 位內部設計師，並與外部設計師合作・1970 年代開始進行家庭訪問'),
+ fact:S('The lecture called it "design for everyone" and said the designs are acceptable rather than exceptional. The term covers more than appearance: a product counts as democratic only when all five dimensions are in balance.','課堂稱之為「給所有人的設計」，並提到設計屬於可以接受、而非特別出色。這個詞涵蓋的不只是外觀：五個面向取得平衡時，才算是民主設計。')},
+{id:'b_sup',n:S('Suppliers and the IWAY code','供應商與 IWAY 行為準則'),e:'🏭',
+ what:S('IKEA Supply buys from independent suppliers, and IKEA Industry is the group\'s own manufacturer. Suppliers are treated as long-term partners. IWAY, the supplier code of conduct, sets requirements for environmental, social and working conditions. It has been in place since 2000, is mandatory for every supplier and service provider, and is checked by audits that are often unannounced.','IKEA Supply 向獨立供應商採購，IKEA Industry 則是集團自有的製造商。供應商被視為長期夥伴。IWAY 是供應商行為準則，對環境、社會與工作條件訂定要求。這套準則自 2000 年開始實施，所有供應商與服務提供者都必須遵守，並以查核確認，查核經常不事先通知。'),
+ link:S('A missing screw, a damaged panel or a report about working conditions reaches the customer through Use and Advocate, far from where it was caused.','少一顆螺絲、板材受損，或是關於工作條件的報導，都會透過「使用」與「推薦」階段影響顧客，而發生原因的地點離顧客很遠。'),
+ num:S('About 2,100 direct suppliers, of which about 800 supply home furnishing · 54 countries · average relationship 11 years','約 2,100 家直接供應商，其中約 800 家供應家具家飾・54 個國家・平均合作 11 年')},
+{id:'b_dc',n:S('Distribution and goods receiving','配送與收貨'),e:'🚚',
+ what:S('IKEA Supply distributes the range through distribution centres to the stores. The franchisee buys its goods from IKEA Supply AG. Trucks arrive at the goods-receiving dock, and the store\'s logistics team moves the pallets into the racks.','IKEA Supply 透過物流中心把商品配送到各賣場。加盟經營者向 IKEA Supply AG 購買商品。貨車抵達收貨碼頭後，賣場的物流團隊把棧板送上貨架。'),
+ link:S('Whether the promoted product is on the rack on Saturday depends on an order placed weeks earlier. The sale of goods to franchisees, not the fee, is the larger part of Inter IKEA Group\'s revenue.','週六時活動主打的商品是否在貨架上，取決於好幾週之前下的訂單。Inter IKEA 集團營收的主要來源是銷售商品給加盟經營者，而不是權利金。'),
+ fact:S('The lecture described a supply chain manager dividing 2,000 units among stores. The allocation is real, yet it happens between the franchisee and IKEA Supply, not inside one store.','課堂描述供應鏈經理把 2,000 件商品分配給各分店。這種分配確實存在，但發生在加盟經營者與 IKEA Supply 之間，而不是在單一分店內部。')},
+{id:'b_fo',n:S('The franchisee\'s office','加盟經營者的辦公室'),e:'🏢',
+ what:S('The franchisee runs the stores and the other sales channels in its market. Its service office holds marketing, e-commerce, the customer support centre and the teams that choose locations and formats, such as the city store in central Taipei.','加盟經營者負責經營所在市場的賣場與其他銷售通路。辦公室裡有行銷、電子商務、客服中心，以及決定地點與店型的團隊，例如台北市中心的城市店。'),
+ link:S('The Aware, Ask and Advocate stages are managed here, not in the store. A campaign planned in this office decides how many cars arrive at the car park.','察覺、詢問、推薦三個階段在這裡管理，而不是在賣場。這間辦公室規劃的行銷活動，決定了有多少車開進停車場。'),
+ num:S('DFI Retail Group: 4 markets (Taiwan, Hong Kong, Macau, Indonesia)','DFI 零售集團：4 個市場（台灣、香港、澳門、印尼）')},
+{id:'b_st',n:S('Inside the store: who does what','賣場內部：誰負責什麼'),e:'👥',
+ what:S('Sales knows the range and looks after each department. Communication and Interior Design builds the rooms, the layout and the signs. Logistics receives goods and refills shelves and racks. Customer Relations runs the play area, checkouts, returns and services. IKEA Food runs the restaurant, bistro and food market. Recovery repairs and resells returned products. The store manager leads them all.','銷售部門熟悉商品，並負責各個商品專區。溝通與室內設計部門負責搭建房間、規劃配置與製作指標。物流部門負責收貨與補貨。顧客關係部門負責兒童遊戲區、結帳、退換貨與各項服務。IKEA Food 負責餐廳、美食小站與食品超市。商品回收部門修復並重新販售退回的商品。店經理帶領所有部門。'),
+ link:S('Co-workers in yellow shirts are few and stay at their desks. The store is designed so that the customer serves himself, which is why most of this work is done before opening or behind the racks.','穿黃色上衣的工作人員人數不多，而且留在服務台。賣場的設計是讓顧客自助，因此這些工作大多在開店之前或貨架後方完成。'),
+ fact:S('The lecture named the store manager, a training department and the chef. The departments listed here are the ones IKEA describes for its own stores.','課堂提到店經理、訓練部門與主廚。這裡列出的是 IKEA 對自家賣場所描述的部門。')},
+{id:'b_risk',n:S('Where coordination can fail','協調可能出問題的地方'),e:'⚡',
+ what:S('1. Campaign and store: marketing in the franchisee\'s office brings a crowd, and the store, its car park and its stock were not prepared. This is the example from the lecture. 2. Promotion and supply: the promoted product was not ordered early enough. 3. Path and patience: a longer route gives more exposure, and poorly signed shortcuts leave hurried customers feeling trapped. 4. Cost and assembly: a cheaper pack or fitting saves money at the factory and spoils the experience at home.','一、行銷活動與賣場：加盟經營者辦公室的行銷活動帶來人潮，但賣場、停車場與庫存沒有預先準備，這是課堂上的例子。二、促銷與供應：活動主打的商品沒有提早訂貨。三、動線與耐心：動線拉長可以增加曝光，捷徑標示不清楚時，趕時間的顧客會覺得被困住。四、成本與組裝：比較便宜的包裝或零件替工廠省下成本，卻破壞了顧客在家裡的體驗。'),
+ link:S('Each failure appears at one touchpoint and is caused at another, usually in a different company. That is the reason for drawing the journey and the organisation on one map.','每一個問題都出現在某個接觸點，原因卻發生在另一個地方，通常還是另一家公司。這就是把旅程與組織畫在同一張圖上的理由。'),
+ fact:S('These four are teaching illustrations built on the lecture\'s example. They are not reports of actual incidents.','這四項是依照課堂的例子延伸的教學說明，並不是實際事件的報導。')}
+];
+/* ---------- activity system ---------- */
+var ACT=[
+{id:'a1',c:'b',a:'site',b:'park',n:S('Land at the edge of the city → room for parking, showroom and warehouse','城市邊緣的土地 → 容納停車場、展示間與倉儲區'),d:S('The full-size format needs all three on one site. The city store in central Taipei shows what happens without the land: no car park and no furniture showroom.','完整店型需要在同一塊土地上同時具備這三者。台北市中心的城市店說明了沒有土地時的結果：沒有停車場，也沒有家具展示間。')},
+{id:'a2',c:'b',a:'park',b:'self',n:S('Arrive by car → take it home today','開車來 → 當天載回家'),d:S('The car park and the self-serve area are one decision. A customer with a car does the last part of the transport.','停車場與自助倉儲區其實是同一個決定。開車來的顧客負責最後一段運送。')},
+{id:'a3',c:'b',a:'ios',b:'self',n:S('Price designed first → flat pack → self-service','先設計價格 → 平整包裝 → 自助服務'),d:S('The product is developed to a target price and its packaging is designed with it, so that it can be stacked, picked by the customer and carried in a car.','產品依照目標價格開發，包裝同時設計，因此能夠堆疊、讓顧客自行取貨，並且放進汽車。')},
+{id:'a4',c:'b',a:'rooms',b:'self',n:S('Tag with aisle and bin → find it yourself','標示走道與儲位的標籤 → 自己找到商品'),d:S('The tag in the showroom carries the location in the warehouse. Pencil and paper replace a salesperson, so few co-workers are needed on the floor.','展示間的標籤上寫著倉儲區的位置。鉛筆與紙取代了銷售人員，因此現場只需要少數工作人員。')},
+{id:'a5',c:'b',a:'self',b:'home',n:S('Your own work → lower price → pride in the result','自己動手 → 價格較低 → 對成品感到驕傲'),d:S('Customers who transport and assemble pay less, and those who finish value the furniture more. Customers who prefer not to can pay for delivery and assembly.','自己運送與組裝的顧客付得比較少，順利完成的人也更喜愛這件家具。不想自己動手的顧客可以付費選擇運送與組裝。')},
+{id:'a6',c:'o',a:'entrance',b:'rooms',n:S('Play area → parents look properly','兒童遊戲區 → 家長好好看商品'),d:S('An hour without the children is an hour in the showroom.','孩子有人照顧的那一小時，就是家長待在展示間的一小時。')},
+{id:'a7',c:'o',a:'rooms',b:'market',n:S('Ideas upstairs → easy purchases downstairs','樓上得到想法 → 樓下輕鬆購買'),d:S('The showroom plants the idea. The market hall offers something to take home today, even when the furniture has to wait.','展示間提供想法。即使家具還要再考慮，家居用品區也有今天就能帶回家的東西。')},
+{id:'a8',c:'o',a:'rooms',b:'rest',n:S('Restaurant → longer stay','餐廳 → 停留更久'),d:S('Visitors with full stomachs stay longer and buy more, as Kamprad observed in 1953.','吃飽的訪客停留更久、買得更多，這是 Kamprad 在 1953 年的觀察。')},
+{id:'a9',c:'g',a:'home',b:'online',n:S('One journey feeds the next','一段旅程帶動下一段旅程'),d:S('What happens at home ends up online, in front of the next customer.','家裡發生的事最後會出現在網路上，被下一位顧客看到。')}
+];
+var SOURCES=[
+['Inter IKEA Group: country-by-country report (franchise fee of 3% on net sales)','https://www.inter.ikea.com/en/how-we-do-business/our-approach-to-tax/country-by-country-report'],
+['Inter IKEA Group financial summary FY20 (overview of franchisees)','https://www.inter.ikea.com/-/media/interikea/igi/newsroom/inter-ikea-group-financial-summary-fy20-03112020.pdf'],
+['Inter IKEA Group financial summary FY24 (franchise system and value chain)','https://www.ikea.com/dk/da/files/pdf/c2/62/c2620160/inter-ikea-group-financial-summary-fy24.pdf'],
+['Ingka Group FAQ (franchise fee)','https://www.ingka.com/?p=4388'],
+['IKEA: the story about the IKEA value chain','https://www.ikea.com/global/en/our-business/how-we-work/the-ikea-value-chain'],
+['IKEA: Democratic Design','https://www.ikea.com/ee/en/this-is-ikea/about-us/democratic-design-pub08b266c0'],
+['Inter IKEA newsroom, 11 March 2020: in-house design department','https://about.ikea.com/en/newsroom/2020/03/11/ikea-invests-in-doubling-its-inhouse-design-department'],
+['IKEA: for suppliers (key figures)','https://www.ikea.com/global/en/our-business/how-we-work/for-suppliers'],
+['Inter IKEA Group: how we work with our suppliers (IWAY)','https://www.inter.ikea.com/en/how-we-do-business/how-we-work-with-our-suppliers'],
+['IKEA: IWAY, responsible sourcing','https://www.ikea.com/global/en/our-business/how-we-work/iway-responsible-sourcing'],
+['IKEA Australia: what is the layout of an IKEA store?','https://www.ikea.com/au/en/customer-service/knowledge/articles/873gg66g-gcec-4bc0-b07c-6e34d29d6111.html'],
+['IKEA Singapore: Alexandra store layout','https://www.ikea.com/sg/en/files/pdf/1a/35/1a35a648/ikea-alexandra-store-layout.pdf'],
+['IKEA Ireland: our services','https://www.ikea.com/ie/en/customer-service/services/'],
+['IKEA Museum: the world\'s biggest restaurant','https://ikeamuseum.com/en/explore/the-story-of-ikea/the-worlds-biggest-restaurant/'],
+['IKEA: our heritage (flat pack, 1956)','https://www.ikea.com/us/en/this-is-ikea/about-us/our-heritage-pubde78e100'],
+['IKEA: key milestones (self-service area after the fire)','https://www.ikea.com/lt/en/this-is-ikea/about-us/key-milestones-in-the-history-of-ikea-pub99ae36c0'],
+['IKEA Switzerland: work areas in a store','https://www.ikea.com/ch/en/this-is-ikea/work-with-us/workareas-pubcfc5ef70'],
+['Norton, Mochon and Ariely (2012), The IKEA effect: when labor leads to love, Journal of Consumer Psychology 22(3)','https://dash.harvard.edu/handle/1/12136084'],
+['Indianapolis Business Journal: Fishers IKEA assembling 39 room settings','https://www.ibj.com/north-of-96th-lindsey-erdody/65223-fishers-ikea-assembling-39-room-settings-for-october-debut'],
+['經理人：IKEA 敦北店回來了（台北城市店小巨蛋）','https://www.managertoday.com.tw/articles/view/64204'],
+['數位時代：IKEA 敦北店正式熄燈','https://www.bnext.com.tw/article/62499/ikea-taipei-store-close'],
+['數位時代：IKEA 桃園店 2.0 開幕','https://www.bnext.com.tw/article/58588/ikea-taoyuan-2.0'],
+['旺得富：宜家中國調整門市並開設小型門市','https://wantrich.chinatimes.com/news/20260107900605-420201'],
+['數位時代：DFI 零售集團（台灣 IKEA 的母公司）','https://www.bnext.com.tw/article/92460/starbucks-asia-1100-stores-dfi-maxims-deal'],
+['Wikipedia: IKEA (store layout)','https://en.wikipedia.org/wiki/IKEA']
+];
+return {UI:UI,SIGN:SIGN,J:J,BK:BK,ACT:ACT,SOURCES:SOURCES,S:S};
+})();
+</script>
+<script>/* Builds the static world: site, three floors, roof, home, online layer, value-chain campus. */
+var WORLD=(function(){
+'use strict';
+var T=THREE,F=KIT.F,C=KIT.C,rnd=KIT.rnd,pick=KIT.pick,shade=KIT.shade,PI=Math.PI;
+var FH=6;
+var P={ // journey polylines in floor-local x,z
+ l3fam:[[-27,10],[-25,8.5],[17,8.5],[17,-8.5],[-14,-8.5],[-20,-9],[-25,-8],[-26.5,-6]],
+ l3stu:[[-27,10],[-25,8.5],[2.8,8.5],[2.8,-8.5],[-14,-8.5],[-22,-6.5],[-26.5,-6]],
+ l2fam:[[-26.5,2],[-22,3.5],[-22,-15.5],[-16,-15.5],[-16,3.5],[-10,3.5],[-10,-15.5],[-4,-15.5],[-4,3.5],[7,3.5],[13.75,3.5],[13.75,-8],[13.75,-16.4],[19.25,-16.4],[19.25,3.5],[14.5,6.5],[14.5,13.5],[10,15.5],[-4,15.5],[-24,14.5],[-29.5,11]],
+ l2stu:[[-26.5,2],[-22,3.5],[7,3.5],[13.75,3.5],[13.75,-8],[13.75,-16.4],[19.25,-16.4],[19.25,3.5],[14.5,6.5],[14.5,13.5],[10,15.5],[-4,15.5],[-24,14.5],[-29.5,11]]
+};
+function make(scene){
+  var G={},A={},signs=[],minor=[],out={G:G,A:A,signs:signs,minor:minor,P:P,FH:FH};
+  function grp(n,x,y,z){var g=new T.Group();g.position.set(x||0,y||0,z||0);g.name=n;scene.add(g);G[n]=g;return g;}
+  function fin(g,B,BT){g.add(B.mesh());g.add(B.lines(false));var m=B.lines(true,KIT.LINE2);g.add(m);minor.push(m);if(BT)g.add(BT.mesh(KIT.GLASS)),g.add(BT.lines(false,KIT.LINE2));}
+  function anc(k,g,x,y,z){A[k]={g:g,p:new T.Vector3(x,y,z)};}
+  function sign(g,x,y,z,key,style){signs.push({g:g,x:x,y:y,z:z,key:key,style:style||'dept'});}
+  function people(B,list){list.forEach(function(p){B.push(p[0],p[3]||0,p[1],p[2]||0);if(p[4]==='staff')F.staff(B);else F.person(B,{k:p[4]||1,bag:p[5]});B.pop();});}
+
+  /* ============ SITE ============ */
+  var S=grp('site'),B=new KIT.Builder();
+  B.box(140,.6,116,0xeef0f2,2,-.6,-1);
+  B.noedge=true;
+  [[-52,-44,30,26],[52,-44,34,26],[54,6,28,22],[-53,34,24,16],[2,54.2,136,3]].forEach(function(g){B.box(g[2],.05,g[3],0xe1ecd9,g[0],0,g[1]);});
+  B.noedge=false;
+  function road(x,z,w,d){B.box(w,.06,d,0xcfd4da,x,0,z);}
+  road(2,48,136,8);road(36,11,8,74);road(-40,10,6,68);road(-4,-24,78,6);road(-4,22,70,5);road(-4,33.5,72,5.5);road(-10,-31,92,4);
+  B.noedge=true;
+  for(var i=-64;i<70;i+=4)B.box(1.8,.02,.16,0xffffff,i,.06,48);
+  for(i=-24;i<44;i+=4)B.box(.16,.02,1.8,0xffffff,36,.06,i);
+  [28.5,38.5].forEach(function(z,r){for(var x=-26;x<=26;x+=2.6)B.box(.12,.02,4.6,0xffffff,x,.06,z);});
+  B.noedge=false;
+  var r;
+  B.minor=true;
+  var carC=[0xf1f3f5,0xadb5bd,0x4a5568,0xc9d6df,0x8aa4b8,0xb85c5c,0x5f8f7a,0xd9b86a,0x7a8fb5,0xe9e2d0];
+  [28.5,38.5].forEach(function(z,row){for(var x=-24.7;x<=25;x+=2.6){if(rnd()<.55){B.push(x,.06,z,row?-PI/2:PI/2);F.car(B,pick(carC),rnd()<.12);B.pop();}}});
+  [[-62,53],[-48,54],[-30,54],[-12,54],[8,54],[26,54],[44,54],[62,54],[-60,40],[-60,28],[64,-20],[66,0],[-64,-28],[-64,-50],[66,-52],[44,-56],[-20,-56],[4,-56],[58,14],[66,22]].forEach(function(p){B.push(p[0],0,p[1],0);F.tree(B,4+rnd()*2.5);B.pop();});
+  /* home */
+  B.minor=false;B.push(54,0,27,0);
+  B.box(15,.08,13,0xdfe9d6,0,.02,2);B.box(9,.12,7,0xe6d6bd,0,.06,0);B.box(9,2.7,.16,0xfaf3e6,0,.1,-3.42);B.box(.16,2.7,7,0xfaf3e6,-4.42,.1,0);B.box(.16,1.1,7,0xfaf3e6,4.42,.1,0);
+  B.prism(9.2,1.9,.2,0xfaf3e6,0,2.8,-3.4,0);B.slope(4.9,.14,1.6,0xc9634b,-2.3,3.75,-3,0,0);B.slope(4.9,.14,1.6,0xc9634b,2.3,3.75,-3,0,0);B.box(3,.06,6,0xcfd4da,0,.03,7.5);
+  B.minor=true;B.push(0,.18,0,0);
+  F.rug(B,3.4,2.4,0x7fa3b8,-1.4,.4);B.push(-1.4,0,-2.6,0);F.sofa(B,{w:2.3,c:0xc9b79c,acc:0x4f6d7a});B.pop();
+  B.push(2.9,0,-3.1,0);F.bookcase(B,.8,2,C.white,5);B.pop();B.box(.03,1.9,.28,C.white,2.2,0,-1.2,0);B.box(.8,.03,.28,C.white,2.4,0,.2,.4);B.box(.8,.03,.28,C.white,3,.03,.6,-.2);
+  B.box(1.9,.14,.5,0xc9a26b,2.6,0,2.2,.25);B.box(1.9,.03,.46,0xd9c7a8,.9,0,2.3,-.5);B.box(.3,.02,.42,C.white,1.6,0,1.1,.3);
+  people(B,[[1.5,-.2,2.4],[2.9,1.3,-2.2],[.6,1.2,1,0,.62]]);B.push(-3.4,0,2.4,0);F.plant(B,1.1);B.pop();B.push(-3.6,0,-2.6,0);F.lampF(B);B.pop();
+  B.pop();B.pop();B.push(60.5,0,21,0);F.tree(B,5);B.pop();
+  anc('home',S,54,0,27);sign(S,54,5.4,27,'home','zone');
+  /* goods receiving dock */
+  B.minor=false;B.box(13,1.1,3,0xbfc5cc,15,0,-19.5);B.box(13,.2,3.4,0x0a5aa8,15,5,-19.7);[9.5,15,20.5].forEach(function(x){B.box(3.4,3.4,.12,0xdfe4e8,x,1.1,-18.1);});
+  B.minor=true;B.push(15,.06,-25,PI/2);B.rbox(2.3,2.4,2.5,0xf3f1ec,3.6,.5,0);B.box(1.6,.9,2.3,0x1e252d,4.2,1.7,0);B.box(7,2.9,2.5,0xf3f1ec,-1.1,.9,0);B.box(7,.3,2.5,C.yellow,-1.1,.9,0);[[3.4,1.2],[3.4,-1.2],[-2.6,1.2],[-2.6,-1.2],[-3.9,1.2],[-3.9,-1.2]].forEach(function(p){B.cyl(.5,.3,0x1a1a1c,p[0],.25,p[1],10);});B.pop();
+  B.push(11,1.1,-19.6,0);F.pallet(B,{wrap:true,h:1.2});B.pop();B.push(13,1.1,-19.4,0);F.pallet(B,{wrap:true,h:.9});B.pop();people(B,[[17,-19.6,PI,1.1,'staff']]);
+  anc('dock',S,15,1.1,-20);sign(S,15,6.2,-20,'dock');
+  /* value-chain campus */
+  function bld(x,z,w,d,h,c,roof){B.minor=false;B.box(w,h,d,c,x,0,z);if(roof==='saw'){for(var k=0;k<3;k++)B.prism(d,1.4,w/3,shade(c,-.12),x-w/3+k*w/3,h,z,PI/2);}else B.box(w+.4,.3,d+.4,shade(c,-.18),x,h,z);B.minor=true;}
+  function windows(x,z,w,h0,n,rows){for(var j=0;j<rows;j++)for(var k=0;k<n;k++)B.box(w/n-.5,1.1,.08,0x9cc3de,x-w/2+w*(k+.5)/n,h0+j*2.6,z);}
+  // franchisor
+  bld(-46,-44,11,9,6.2,0xf4efe6);windows(-46,-39.46,11,1.2,5,2);B.box(1.6,2.3,.1,0x0a5aa8,-46,0,-39.44);B.cyl(.06,8,C.steel,-39,0,-38,6);B.box(1.6,1,.04,0x0a5aa8,-38.2,7,-38);B.box(1.6,.3,.05,C.yellow,-38.2,7.35,-38);
+  anc('iis',S,-46,0,-40);sign(S,-46,8.6,-44,'iis','zone');
+  // range and design studio (open front)
+  B.minor=false;B.box(13,.2,10,0xe9e2d3,-26,0,-44);B.box(13,5,.2,0xf7f4ee,-26,.2,-48.9);B.box(.2,5,10,0xf7f4ee,-32.4,.2,-44);B.box(.2,5,10,0xf7f4ee,-19.6,.2,-44);B.minor=true;
+  B.push(-26,.2,-44,0);B.box(3.2,.05,1.4,C.birch,-2.4,.9,-1);[-3.8,-1].forEach(function(x){B.box(.08,.9,1.2,C.dgrey,x,0,-1);});B.push(-2.4,.95,-1,.4);F.chair(B,C.birch,0xd9463e);B.pop();
+  B.box(4,2,.08,0xfdfaf2,2.6,1.2,-4.7);for(var k=0;k<15;k++)B.box(.5,.5,.04,pick(C.sofa.concat(C.item)),1+(k%5)*.8,1.5+Math.floor(k/5)*.6,-4.64);
+  B.box(2.4,.05,1.2,C.white,2.8,.75,-1.6);[1.8,3.8].forEach(function(x){B.box(.06,.75,1,C.dgrey,x,0,-1.6);});B.push(2.5,.8,-1.6,0);F.monitor(B,0);B.pop();B.box(.9,.5,.6,0xc9a26b,3.4,.8,-1.5,.3);
+  people(B,[[-3.6,.4,1.2],[-.9,-2.4,-.6],[2.6,-.5,3.1],[4.2,-2.9,-1]]);
+  B.cyl(.05,2.6,C.steel,-4.8,0,3.2,6);B.box(1.5,1.1,.08,C.red,-4.8,2.6,3.2);B.box(1.1,.3,.1,C.white,-4.8,3.2,3.2);B.box(.9,.14,.1,C.white,-4.8,2.85,3.2);
+  B.pop();anc('ios',S,-26,0,-42);sign(S,-26,7,-45,'ios','zone');
+  // supplier factory
+  bld(-4,-45,14,8,5,0xdfe3e7,'saw');B.box(3,3.4,.1,0x7d8791,-8,0,-40.96);windows(-2,-40.96,8,1.6,3,1);
+  for(k=0;k<9;k++)B.box(.44,.44,3.4,k%2?0xb98d5a:0xa87f4f,5.2+(k%3)*.5+(Math.floor(k/3)%2)*.25,.06+Math.floor(k/3)*.44,-38.4);
+  [[-9,-38.6],[-7.4,-38.4],[-5.8,-38.7]].forEach(function(p,ix){B.push(p[0],.06,p[1],0);F.pallet(B,{n:7+ix*2});B.pop();});
+  people(B,[[-3.6,-38.6,.5],[-.6,-39.4,-2]]);B.cyl(.5,3.5,0xaab2ba,2.2,5,-47,10);
+  anc('supplier',S,-4,0,-40);sign(S,-4,8.4,-45,'supplier','zone');
+  // distribution centre
+  bld(20,-45,17,10,6.4,0xf4f5f6);B.box(17.2,.5,10.2,0x0a5aa8,20,4.6,-45);[14,18,22,26].forEach(function(x){B.box(2.6,2.8,.12,0xbcc4cc,x,.9,-39.96);B.box(3,.2,1.2,0xbcc4cc,x,.7,-39.4);});
+  [[30.4,-38,0x2f6fb0],[30.4,-35.2,0xc9634b],[30.4,-36.6,0x5f8f7a,2.6]].forEach(function(p){B.box(2.4,2.6,6,p[2],p[0],p[3]||0,p[1]+ -1.4,PI/2);});
+  B.push(18,.06,-36.4,PI/2);B.rbox(2.2,2.3,2.4,0xf3f1ec,3.5,.5,0);B.box(6.6,2.8,2.4,0xf3f1ec,-1,.9,0);B.box(6.6,.3,2.4,0x0a5aa8,-1,.9,0);[[3.3,1.15],[3.3,-1.15],[-2.6,1.15],[-2.6,-1.15]].forEach(function(p){B.cyl(.48,.3,0x1a1a1c,p[0],.2,p[1],10);});B.pop();
+  anc('dc',S,20,0,-40);sign(S,20,8.8,-45,'dc','zone');
+  // franchisee office
+  bld(-53,-4,9,12,9,0xeef1f4);for(var j=0;j<3;j++)for(k=0;k<5;k++)B.box(.08,1.3,1.5,0x9cc3de,-48.46,1.4+j*2.7,-8.8+k*2.4);B.box(.1,2.3,1.6,0x0a5aa8,-48.45,0,1);
+  B.push(-47,0,-4,0);people(B,[[0,2,1.6],[.8,-1,-1.4]]);B.pop();
+  anc('fr',S,-49,0,-4);sign(S,-52,11.4,-4,'fr','zone');
+  anc('site',S,-56,0,46);
+  sign(S,-10,3.2,24.5,'loading','small');anc('loading',S,-24,0,22);
+  B.minor=false;B.noedge=true;for(i=-30;i<-14;i+=1.2)B.box(.5,.02,2.4,C.yellow,i,.07,22,.5);B.noedge=false;
+  fin(S,B);
+
+  /* ============ shared shell ============ */
+  function shell(B,BT,slab,closed){
+    B.minor=false;B.box(56,.3,36,slab,0,-.3,0);B.box(6,.3,10,slab,-31,-.3,13);
+    [[-28,-18],[-14,-18],[0,-18],[14,-18],[28,-18],[-28,18],[-14,18],[0,18],[14,18],[28,18],[-28,0],[28,0]].forEach(function(p){B.box(.5,FH-.3,.5,0xdfe3e8,p[0],0,p[1]);});
+    B.box(56.5,.35,.5,C.blue,0,FH-.65,-18);B.box(56.5,.35,.5,C.blue,0,FH-.65,18);B.box(.5,.35,36,C.blue,-28,FH-.65,0);B.box(.5,.35,36,C.blue,28,FH-.65,0);
+    if(closed){B.box(56,1,.2,C.blue,0,0,-17.9);B.box(56,1,.2,C.blue,0,0,17.9);B.box(.2,1,36,C.blue,27.9,0,0);B.box(.2,1,26,C.blue,-27.9,0,-5);}
+    // entrance tower glass
+    BT.box(6,FH-.3,.12,0,-31,0,8);BT.box(6,FH-.3,.12,0,-31,0,18);BT.box(.12,FH-.3,10,0,-34,0,13);
+    [[-34,8],[-34,18]].forEach(function(p){B.box(.3,FH-.3,.3,C.yellow,p[0],0,p[1]);});
+  }
+  function lane(B,pts,w){B.noedge=true;for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.sqrt(dx*dx+dz*dz),ry=Math.atan2(dx,dz);B.box(w,.02,L+w,0xdfe3e8,(a[0]+b[0])/2,0,(a[1]+b[1])/2,ry);
+      for(var s=2;s<L-1;s+=3.2){var t=s/L,x=a[0]+dx*t,z=a[1]+dz*t;B.push(x,.022,z,ry);B.box(.14,.012,.7,0xffffff,-.2,0,-.1,.5);B.box(.14,.012,.7,0xffffff,.2,0,-.1,-.5);B.pop();}}B.noedge=false;}
+
+  /* ============ LEVEL 1: car park, entrance, play area ============ */
+  var L1=grp('l1',0,0,0),BT=new KIT.Builder();B=new KIT.Builder();BT.noedge=false;
+  shell(B,BT,0xd3d8de,false);
+  [[-21,-12],[-7,-12],[7,-12],[21,-12],[-7,0],[7,0],[21,0],[7,12],[21,12],[-21,0]].forEach(function(p){B.cyl(.32,FH-.3,0xdfe3e8,p[0],0,p[1],12);});
+  B.noedge=true;
+  var bays=[];
+  function row(z,x0,x1,dir){for(var x=x0;x<=x1+.01;x+=2.6){B.box(.1,.02,4.8,0xffffff,x-1.3,0,z);bays.push([x,z,dir]);}B.box(.1,.02,4.8,0xffffff,x-1.3,0,z);}
+  row(-15.4,-24.7,24.7,1);row(-4.6,-22.1,22.1,-1);row(.4,-22.1,22.1,1);row(11.2,-5.2,24.7,-1);
+  [[-10,1],[5.5,-1]].forEach(function(a){for(var x=-20;x<=22;x+=7){B.push(x,.012,a[0],a[1]>0?PI/2:-PI/2);B.box(.16,.012,1.6,0xffffff,0,0,0);B.box(.16,.012,.8,0xffffff,-.25,0,.55,.6);B.box(.16,.012,.8,0xffffff,.25,0,.55,-.6);B.pop();}});
+  B.box(8,.02,5,0xf3e7b3,-13.4,0,5.5);for(var x=-17;x<-9.5;x+=.9)B.box(.4,.022,4.6,0xffffff,x,0,5.5);
+  B.noedge=false;B.minor=true;
+  bays.forEach(function(b){if(Math.abs(b[0]+.1)<1&&Math.abs(b[1]-.4)<1)return;if(rnd()<.6){B.push(b[0],0,b[1]-(b[2]>0?.1:-.1),b[2]>0?-PI/2:PI/2);F.car(B,pick(carC),rnd()<.1);B.pop();}});
+  // lobby
+  B.minor=false;B.noedge=true;B.box(8,.03,10,0xf5efe2,-24,0,13);B.box(6,.03,10,0xf5efe2,-31,0,13);B.noedge=false;
+  BT.box(2.5,FH-.3,.12,0,-26.75,0,8);BT.box(2.5,FH-.3,.12,0,-21.25,0,8);BT.box(.12,FH-.3,2,0,-20,0,9);
+  B.minor=true;
+  B.push(-22.4,0,9.6,0);B.box(1.2,1.3,.5,C.yellow,0,0,0);for(k=0;k<4;k++)B.rbox(.5,.4,.1,C.yellow,-.3+k*.2,1.3,0,.2);B.box(1.2,.5,.04,C.blue,0,1.9,-.2);B.pop();
+  B.push(-26.6,0,9.2,0);B.box(.9,1.1,.5,C.birch,0,0,0);B.box(.8,.7,.04,C.white,0,1.4,-.2);for(k=0;k<6;k++)B.cyl(.012,.16,C.yellow,-.3+k*.12,1.1,.1,5);B.pop();
+  people(B,[[-24.5,11.5,2.2,0,1,1],[-23.6,12.2,2.4,0,.6],[-25.6,14.4,1.4,0,1],[-21.8,15.6,-1.2,0,1,1]]);
+  // Småland
+  B.minor=false;B.noedge=true;B.box(11,.04,8,0xffe9c7,-14.5,0,14);B.box(4,.05,4,0x9ad1f5,-11.5,0,15.5);B.noedge=false;
+  for(x=-20;x<=-9;x+=1.1){B.box(.08,1.1,.08,[C.red,C.yellow,0x4dabf7,0x69db7c][Math.round((x+20)/1.1)%4],x,0,10);}B.box(11,.08,.08,C.white,-14.5,1.02,10);B.box(.08,1.1,8,C.white,-9,0,14);
+  B.minor=true;
+  B.box(3.6,.6,.2,0x4dabf7,-11.5,0,13.6);B.box(.2,.6,3.6,0x4dabf7,-13.4,0,15.5);B.noedge=true;for(k=0;k<90;k++)B.sph(.13,pick([0xff6b6b,0xffd43b,0x4dabf7,0x69db7c,0xffa94d,0xda77f2]),-13.1+rnd()*3.3,.3+rnd()*.25,13.9+rnd()*3.3);B.noedge=false;
+  B.box(1.2,1.6,1.2,0x69db7c,-18,0,16);B.slope(1,.08,3,0xffd43b,-18,1,13.8,.52,0);B.box(.08,.6,3,C.red,-18.5,.6,13.9);B.box(.08,.6,3,C.red,-17.5,.6,13.9);
+  B.push(-16,0,12.2,0);F.kidtable(B);B.pop();B.push(-15.2,0,15.8,0);F.toys(B,6);B.pop();B.push(-12.4,0,11.6,.4);F.tent(B,0xffc9c9);B.pop();
+  people(B,[[-17.6,16.4,2,1.6,.58],[-16.4,13,1,0,.58],[-11.8,15.2,3,.25,.55],[-10.6,16.4,1,.25,.6],[-14.6,16.4,2.6,0,.6]]);
+  B.push(-19.2,0,10.9,PI);F.infoDesk(B,false);B.pop();people(B,[[-19.2,11.8,PI,0,'staff'],[-15,11.2,-1,0,'staff']]);
+  B.push(-3,0,15.6,0);for(k=0;k<3;k++){B.push(k*1.7,0,0,0);F.trolley(B,0);B.pop();}B.pop();
+  people(B,[[-1.3,3.6,PI,0,1],[-.4,3.9,2.6,0,.62],[-2.2,4.4,2.8,0,1],[9,6.2,-1.4,0,1,1],[16,5,1.6,0,1]]);
+  sign(L1,0,3.6,-9,'park');sign(L1,-24,4.4,12,'entrance');sign(L1,-14.5,3.6,14,'smaland');sign(L1,33,1.5,-10,'l1','level');
+  anc('park',L1,-1.3,0,2);anc('entrance',L1,-19,0,12.5);
+  fin(L1,B,BT);
+
+  /* ============ room settings ============ */
+  function room(B,w,d,wall,floor,fn){B.minor=false;B.box(w-.1,.06,d,floor,0,0,0);B.box(w-.1,2.6,.14,wall,0,0,-d/2+.07);B.box(.14,2.6,d-1.6,wall,-w/2+.12,0,-.8);B.box(.14,2.6,d-1.6,wall,w/2-.12,0,-.8);B.minor=true;B.push(0,.06,0,0);fn(B,w/2-.3,-d/2+.16);B.pop();}
+  function at(B,x,z,ry,fn){B.push(x,0,z,ry||0);fn(B);B.pop();}
+  var R={};
+  R.living1=function(B,hx,bz){F.rug(B,3.6,2.6,0x5b7f95,-.3,.2);at(B,-.4,bz+.9,0,function(B){F.sofa(B,{w:2.9,n:3,c:0x8c9aa6,chaise:1,acc:0xd4a437});});at(B,-.4,.5,0,function(B){F.coffee(B,1.2,.65,C.oak);});
+    at(B,hx-.3,.2,-PI/2,function(B){F.tv(B,2,C.white);});at(B,-hx+.7,1.2,PI/2+.5,function(B){F.armchair(B,0xd9cbb3,C.birch);});at(B,-hx+.4,bz+.5,0,function(B){F.lampF(B);});at(B,hx-.5,bz+.5,0,function(B){F.plant(B,1.4);});B.push(0,0,bz+.02,0);F.art(B,1.1,.8,-1.2,1.5,0x4f6d7a);F.art(B,.6,.8,.2,1.5,0xd4a437);B.pop();};
+  R.living2=function(B,hx,bz){F.rug(B,2.6,2,0xc97b4a,-1,.6);at(B,-1.2,bz+.8,0,function(B){F.sofa(B,{w:1.9,n:2,c:0x55705f,acc:0xe7e2d8});});at(B,-1.2,.7,0,function(B){F.round(B,.38,.42,C.birch);});at(B,.6,bz+.25,0,function(B){F.cube(B,2,4,C.white);});
+    at(B,2.1,.2,0,function(B){F.dining(B,1.1,.75,2,C.white,C.birch,0x55705f);});at(B,hx-.25,bz+.9,-PI/2,function(B){F.bookcase(B,.8,2,C.birch,5);});at(B,-hx+.4,2,0,function(B){F.plant(B,1);});B.push(0,0,bz+.02,0);F.art(B,.9,.6,-1.3,1.6);B.pop();};
+  R.living3=function(B,hx,bz){for(var i=0;i<5;i++)at(B,-1.9+i*.82,bz+.16,0,function(B){F.bookcase(B,.8,i%2?2.2:2,C.white,5);});at(B,hx-.6,bz+.5,0,function(B){F.lampF(B,0xf5d9a8);});F.rug(B,3,2.2,0xb7a1a8,0,.9);
+    at(B,-1,1,.5,function(B){F.armchair(B,0x4f6d7a,C.oak);});at(B,1,1,-.5,function(B){F.armchair(B,0x4f6d7a,C.oak);});at(B,0,1.4,0,function(B){F.round(B,.3,.5,C.oak);});at(B,-hx+.45,bz+.5,0,function(B){F.plant(B,1.5);});at(B,0,2.2,0,function(B){F.pouf(B,0xd4a437);});};
+  R.dining=function(B,hx,bz){F.rug(B,3.4,2.6,0xd9cbb3,0,.5);at(B,0,.5,0,function(B){F.dining(B,2,.95,6,C.oak,C.black,0x30343a);});at(B,-1.2,bz+.25,0,function(B){var h=F.dresser(B,1.8,3,C.white);F.lampT(B,0xf5e9c8,h);B.cyl(.12,.3,0x7fb3a3,.5,h,0,8,.7);});
+    at(B,hx-.5,bz+.5,0,function(B){F.plant(B,1.6);});at(B,1.4,bz+.2,0,function(B){F.cube(B,2,3,C.oak);});B.push(0,0,bz+.02,0);F.art(B,1.4,.9,-1.2,1.5,0x8aa59a);B.pop();};
+  R.kitchen1=function(B,hx,bz){at(B,-.3,bz+.32,0,function(B){F.kitchen(B,4.2,C.white,{tall:true,top:C.oak,splash:0xd7e3e0});});at(B,0,.6,0,function(B){F.island(B,1.8,0x4f6d7a,C.oak);});at(B,-.5,1.5,0,function(B){F.stoolB(B);});at(B,.5,1.5,0,function(B){F.stoolB(B);});
+    at(B,hx-.5,1.8,0,function(B){F.plant(B,.9);});B.box(.5,.04,.3,C.birch,0,.98,.6);B.cyl(.1,.12,C.red,.5,.98,.5,8);};
+  R.kitchen2=function(B,hx,bz){at(B,0,bz+.32,0,function(B){F.kitchen(B,3.6,0x55705f,{top:C.white,splash:0xf3f1ec});});at(B,-hx+.35,.2,PI/2,function(B){F.kitchen(B,2.4,0x55705f,{top:C.white,wall:false});});
+    at(B,1.1,1,0,function(B){F.dining(B,1.3,.8,4,C.birch,C.white,0xd4a437);});at(B,hx-.5,bz+.5,0,function(B){F.wardrobe(B,.6,2.2,0x55705f);});F.rug(B,2.2,1.6,0xe7e2d8,1.1,1);};
+  R.office=function(B,hx,bz){F.rug(B,2.8,2,0x6a7f96,-.6,.3);at(B,-.9,bz+.5,0,function(B){F.desk(B,1.6,C.white,C.black);B.push(-.2,0,0,0);F.monitor(B,.75,.7);B.pop();F.lampT(B,C.yellow,.75);B.box(.4,.02,.14,C.black,-.2,.75,.2);});at(B,-.9,bz+1.3,PI,function(B){F.chairO(B,0x30343a);});
+    B.box(1.6,.9,.03,C.birch,-.9,1.2,bz+.03);for(var i=0;i<6;i++)B.box(.14,.14,.06,pick(C.item),-1.5+i*.24,1.5,bz+.07);
+    at(B,1.5,bz+.16,0,function(B){F.bookcase(B,.8,2,C.white,5);});at(B,2.32,bz+.16,0,function(B){F.bookcase(B,.8,2,C.white,5);});at(B,hx-.6,1.4,-PI/2-.3,function(B){F.armchair(B,0xd4a437,C.birch);});at(B,-hx+.5,1.6,0,function(B){F.plant(B,1.2);});};
+  R.gaming=function(B,hx,bz){F.rug(B,2.6,2,0x30343a,-.8,.4);at(B,-.8,bz+.5,0,function(B){F.desk(B,1.6,0x2c2e33,0x2c2e33);B.push(-.35,0,0,0);F.monitor(B,.75,.62);B.pop();B.push(.33,0,0,-.2);F.monitor(B,.75,.62);B.pop();B.box(.45,.02,.16,C.red,-.1,.75,.22);B.box(.2,.42,.42,0x2c2e33,.62,0,.05);B.box(.02,.3,.3,0x4dabf7,.73,.06,.05);});
+    at(B,-.8,bz+1.35,PI,function(B){F.chairO(B,C.red);});B.box(1.4,.04,.22,0x2c2e33,-.8,1.55,bz+.12);for(var i=0;i<5;i++)B.box(.16,.2,.14,pick([C.red,0x4dabf7,0xfcc419,0xffffff]),-1.3+i*.26,1.59,bz+.12);
+    at(B,2.1,bz+1.2,0,function(B){F.bed(B,.9,0x3c4a5c,{frame:0x2c2e33,pillow:0xdfe4e8});});at(B,-hx+.4,bz+.4,0,function(B){F.lampF(B,0x74c0fc);});at(B,1.2,1.9,0,function(B){F.pouf(B,C.red);});};
+  R.study=function(B,hx,bz){F.rug(B,2.4,1.8,0xf2b5c0,-.9,.5);at(B,-1.1,bz+.5,0,function(B){F.desk(B,1.2,C.white,C.white);F.lampT(B,0xf2b5c0,.75);B.box(.3,.02,.22,0x74c0fc,-.1,.75,.05,.2);B.box(.24,.02,.3,0xfcc419,-.38,.75,.1,-.2);});at(B,-1.1,bz+1.25,PI,function(B){F.chairO(B,0xf2b5c0);});
+    B.box(1.2,.03,.22,C.white,-1.1,1.5,bz+.12);for(var i=0;i<5;i++)B.box(.06,.22,.16,pick(C.item),-1.5+i*.08,1.53,bz+.12);
+    at(B,1.9,bz+1.2,0,function(B){F.bed(B,.9,0xf2b5c0,{frame:C.white,throw:0x8fb8d8});});at(B,.4,bz+.3,0,function(B){F.wardrobe(B,1,2.2,C.white,{mirror:true});});at(B,-hx+.45,1.6,0,function(B){F.bins(B,1,3,C.white);});at(B,1.2,1.9,.4,function(B){F.pouf(B,0x8fb8d8);});
+    B.push(0,0,bz+.02,0);F.art(B,.5,.7,1.9,1.5,0xffd43b);B.pop();};
+  R.bedroom1=function(B,hx,bz){F.rug(B,3.2,2.4,0xd9cbb3,-.4,.6);at(B,-.4,bz+1.15,0,function(B){F.bed(B,1.6,0x4f6d7a,{frame:C.oak,throw:0xd4a437});});[-1.6,.8].forEach(function(x){at(B,x,bz+.25,0,function(B){F.night(B,C.white);F.lampT(B,0xf5e9c8,.56);});});
+    at(B,hx-.35,.3,-PI/2,function(B){F.wardrobe(B,2,2.3,C.white,{mirror:true});});at(B,-hx+.3,1.3,PI/2,function(B){F.dresser(B,1.2,4,C.oak);});B.push(0,0,bz+.02,0);F.art(B,1.2,.6,-.4,1.7,0xb7a1a8);B.pop();};
+  R.bedroom2=function(B,hx,bz){F.rug(B,2.4,1.8,0x8aa59a,-.9,.8);at(B,-1,bz+1.15,0,function(B){F.bed(B,1.4,0xe7e2d8,{frame:C.white,throw:0x55705f,pillow:0x8aa59a});});at(B,-2.1,bz+.25,0,function(B){F.night(B,C.birch);});
+    at(B,1.6,bz+.34,0,function(B){F.wardrobe(B,2,2.3,C.birch,{open:true});});at(B,hx-.6,1.4,-PI/2,function(B){F.armchair(B,0xc9b79c,C.birch);});at(B,-hx+.4,1.8,0,function(B){F.plant(B,1.3);});at(B,.4,1.6,0,function(B){F.lampF(B);});};
+  R.kids=function(B,hx,bz){F.rug(B,2.8,2.2,0xffd43b,.3,.8);at(B,-1.8,bz+1.1,0,function(B){F.bed(B,.8,0x74c0fc,{frame:C.white,pillow:0xffd43b});});at(B,-.2,bz+.25,0,function(B){F.bins(B,3,3,C.birch);});at(B,1.9,bz+.9,-.4,function(B){F.tent(B,0xffc9c9);});
+    at(B,.6,1,0,function(B){F.kidtable(B);});at(B,-1.4,1.6,0,function(B){F.toys(B,7);});at(B,hx-.3,1.6,-PI/2,function(B){F.bookcase(B,.8,1.1,C.white,3);});B.push(0,0,bz+.02,0);F.art(B,.6,.6,-1.8,1.6,0xff8787);F.art(B,.5,.5,1.2,1.7,0x69db7c);B.pop();};
+  function tags(B,xs,z){xs.forEach(function(x){B.push(x,0,z,0);F.tagStand(B);B.pop();});}
+
+  /* ============ LEVEL 3: showroom and restaurant ============ */
+  var L3=grp('l3',0,2*FH,0);B=new KIT.Builder();BT=new KIT.Builder();
+  shell(B,BT,0xf2efe9,true);lane(B,P.l3fam,2.4);
+  B.noedge=true;B.box(1.6,.021,17,0xffd8a8,2.8,0,0);B.noedge=false;
+  var WALLS=[0xdfe7ee,0xf1e3c2,0xe6ecdf,0xf3ece2,0xf7f4ee],FL=[0xd9c7a8,0xe6d9c3,0xcdb894,0xe9e2d3];
+  [['living1',-21,0xdbe6ee,FL[0]],['living2',-14,0xf3e2bd,FL[1]],['living3',-7,0xe3e9dc,FL[2]],['dining',0,0xf3e6dc,FL[0]],['kitchen1',7,0xf7f4ee,FL[3]]].forEach(function(r){B.push(r[1],0,14.5,PI);room(B,7,7,r[2],r[3],R[r[0]]);B.pop();});
+  [['kitchen2',11,0xeef0e6,FL[3]],['office',4,0xdde6ea,FL[1]]].forEach(function(r){B.push(24.4,0,r[1],-PI/2);room(B,7,7,r[2],r[3],R[r[0]]);B.pop();});
+  [['gaming',21,0x56606e,0xbfb4a3],['study',14,0xf6e1e6,FL[1]],['bedroom1',7,0xdbe3ee,FL[0]],['bedroom2',0,0xe9efe4,FL[2]],['kids',-7,0xfff0c2,FL[1]]].forEach(function(r){B.push(r[1],0,-14.5,0);room(B,7,7,r[2],r[3],R[r[0]]);B.pop();});
+  // partition between the two department rows
+  B.minor=false;B.box(24,2.6,.16,0xf7f4ee,-10,0,-.1);B.box(8.2,2.6,.16,0xf7f4ee,7.9,0,-.1);B.noedge=true;B.box(24,.08,5.4,0xe8e2d6,-10,0,2.8);B.box(8.2,.08,5.4,0xe2e7ea,7.9,0,2.8);B.box(12,.08,5.2,0xe2e7ea,-4,0,-2.9);B.box(8.2,.08,5.2,0xe8e2d6,7.9,0,-2.9);B.noedge=false;B.minor=true;
+  // sofa department
+  B.push(0,.08,0,0);
+  var sx=[-20.3,-17.2,-14.2,-11.2,-8.3,-5.4],sw=[2.3,2.1,2.5,1.8,2.1,2.3];
+  sx.forEach(function(x,i){at(B,x,1.1,0,function(B){F.sofa(B,{w:sw[i],n:i%3===2?3:(sw[i]<2?2:3),c:C.sofa[i],acc:i%2?C.sofa[(i+5)%12]:0,chaise:i===2?1:0});});});
+  [-20.6,-18.4,-16,-13.4].forEach(function(x,i){at(B,x,3.6,(i%2?.25:-.25),function(B){F.armchair(B,C.sofa[i+6],i%2?C.oak:C.birch);});});
+  at(B,-10.6,3.7,0,function(B){F.sofa(B,{w:1.9,n:2,c:C.sofa[10]});});at(B,-7.6,3.7,0,function(B){F.sofa(B,{w:1.9,n:2,c:C.sofa[11],acc:0xd4a437});});
+  [-19.5,-17.2,-14.7,-12].forEach(function(x,i){at(B,x,4.6,0,function(B){F.pouf(B,C.sofa[(i*3+1)%12]);});});
+  tags(B,[-21.7,-18.6,-15.7,-12.4,-9.6,-6.8],2);tags(B,[-11.8,-8.8],4.7);
+  B.box(3.4,1.5,.06,0xfdfaf2,-3.4,.8,.05);for(k=0;k<24;k++)B.box(.34,.34,.05,C.sofa[k%12],-4.85+(k%8)*.42,1+Math.floor(k/8)*.42,.1);
+  at(B,-2.6,3.6,0,function(B){F.infoDesk(B);});
+  people(B,[[-17.2,2.3,PI,0,1],[-14.6,3,2.4,0,1,1],[-8.3,2.4,PI,0,1],[-5.2,3,-2.6,0,.6],[-19.8,5,.4,0,1]]);
+  // living-room storage
+  for(k=0;k<6;k++)at(B,4.6+k*.84,.25,0,function(B){F.bookcase(B,.8,k%2?2.2:1.9,[C.white,C.birch,0x3c4a5c][k%3],5);});at(B,10.6,.3,0,function(B){F.cube(B,3,4,C.white);});
+  at(B,5.6,3,0,function(B){F.tv(B,1.8,C.birch);});at(B,8.2,3,0,function(B){F.tv(B,1.6,C.white);});at(B,10.8,3.2,0,function(B){F.cube(B,2,2,C.oak);});tags(B,[4.6,7.1,9.6],4.4);
+  // beds and mattresses (faces lane 2)
+  [-8.6,-6,-3.6,-1.2].forEach(function(x,i){at(B,x,-1.5,PI,function(B){F.bed(B,i===1?1.6:(i===3?.9:1.4),[0x4f6d7a,0xe7e2d8,0xb7a1a8,0x55705f][i],{frame:[C.oak,C.white,C.birch,0x2c2e33][i],throw:i%2?0xd4a437:0});});});
+  tags(B,[-9.6,-7.1,-4.6,-2],-3.4);at(B,.9,-1,PI,function(B){for(var q=0;q<4;q++)B.rbox(.9,.2,2,[0xffffff,0xf3f1ec,0xe7eef3,0xffffff][q],0,q*.21,0);});at(B,.9,-3.6,PI,function(B){F.tagStand(B);});
+  people(B,[[-6,-4,0,0,1],[-2.6,-4.4,.8,0,1,1]]);
+  // desks and chairs
+  [4.9,7,9.1].forEach(function(x,i){at(B,x,-1,PI,function(B){F.desk(B,1.4,[C.white,C.birch,0x2c2e33][i],C.dgrey);B.push(0,0,0,0);F.monitor(B,.75);B.pop();});at(B,x,-1.9,0,function(B){F.chairO(B,[0x30343a,0x4f6d7a,C.red][i]);});});
+  [5,6.4,7.8,9.2,10.6].forEach(function(x,i){at(B,x,-3.9,(i-2)*.2,function(B){F.chairO(B,C.sofa[i+3]);});});at(B,11,-1.4,PI,function(B){F.infoDesk(B);});tags(B,[4,6.2,8.3],-2.9);
+  B.pop();
+  // kitchen planning desk near the kitchens
+  at(B,15,13.5,PI,function(B){B.box(3.2,.05,1,C.white,0,.75,0);[-1.4,1.4].forEach(function(x){B.box(.06,.75,.9,C.dgrey,x,0,0);});[-.8,.8].forEach(function(x){B.push(x,0,0,0);F.monitor(B,.8,.7);B.pop();B.push(x,0,.9,PI);F.chairO(B,0x4f6d7a);B.pop();});});
+  people(B,[[14.2,14.6,PI,0,'staff'],[15.4,12,0,0,1],[16.2,12.2,.3,0,1]]);
+  B.box(3.4,2.2,.1,0xfdfaf2,15,.0,16.6);for(k=0;k<10;k++)B.box(.5,.7,.06,[C.white,0x55705f,C.oak,0x2c2e33,0xd7e3e0][k%5],13.6+(k%5)*.66,.6+Math.floor(k/5)*.8,16.5);
+  // restaurant
+  B.minor=false;B.noedge=true;B.box(17,.03,17,0xf7ecd6,-19.5,0,-9.5);B.noedge=false;B.box(.16,2.6,7,0xf7f4ee,-11,0,-14.5);B.box(.16,2.6,5,0xf7f4ee,-11,0,-3.5);B.box(13,2.6,.16,0xf7f4ee,-17.5,0,-1);B.minor=true;
+  B.box(12,.9,.9,C.white,-19.5,0,-16.6);B.box(12,.05,1.3,C.steel,-19.5,.9,-16.4);B.box(12,.04,.35,C.steel,-19.5,.8,-15.55);B.box(12,.5,.06,0xcfe3ee,-19.5,1.1,-16.05);
+  for(k=0;k<8;k++)B.box(1,.12,.6,[0xc97b4a,0x8a4b2a,0x6aad68,0xf6e6c8,0xd9463e,0xfcc419,0xf6e6c8,0x8a4b2a][k],-24.6+k*1.45,.95,-16.6);B.box(12,2.4,.12,0x0a5aa8,-19.5,0,-17.7);B.box(5,.9,.05,C.yellow,-19.5,2.6,-17.6);
+  B.box(1.2,.95,.8,C.white,-12.6,0,-15.2);B.box(.4,.3,.05,0x16181b,-12.6,1.1,-15.2);
+  people(B,[[-23,-17.2,0,0,'staff'],[-18,-17.2,0,0,'staff'],[-12.6,-16,0,0,'staff'],[-21,-14.8,PI,0,1],[-19.6,-14.8,PI,0,.6],[-16,-14.8,PI,0,1,1],[-13.6,-14.4,PI/2,0,1]]);
+  [[-24.6,-12],[-21,-12],[-17.4,-12],[-13.8,-12],[-24.6,-8.2],[-21,-8.2],[-17.4,-8.2],[-22.6,-4.4],[-19,-4.4],[-15.4,-4.4]].forEach(function(p,i){at(B,p[0],p[1],0,function(B){F.table4(B,[C.birch,C.white,0x4f6d7a][i%3]);});});
+  at(B,-13,-3,0,function(B){F.plant(B,1.6);});at(B,-12.4,-9.6,0,function(B){B.box(.8,1.6,.6,C.steel,0,0,0);for(var q=0;q<5;q++)B.box(.7,.03,.5,0x8d6e4a,0,.3+q*.26,0);});
+  sign(L3,-21,3.6,9.4,'living');sign(L3,-9,3.6,5.6,'sofas');sign(L3,8,3.6,5.6,'storage');sign(L3,0,3.6,9.6,'dining');sign(L3,9,3.6,9.8,'kitchen');sign(L3,15,3.9,14.2,'plan','small');sign(L3,19.4,3.6,3,'work');
+  sign(L3,10,3.6,-9.6,'bed');sign(L3,-4,3.6,-5.6,'beds');sign(L3,8,3.6,-5.6,'desks');sign(L3,-7,3.6,-9.8,'kids');sign(L3,-19.5,4.2,-9,'rest');sign(L3,2.8,3,0,'short','small');sign(L3,33,1.5,-10,'l3','level');
+  anc('rooms',L3,-17.5,0,12);anc('sofas',L3,-12,0,3);anc('rest',L3,-19.5,0,-10);anc('short',L3,2.8,0,0);
+  fin(L3,B,BT);
+
+  /* ============ LEVEL 2: market hall, self-serve, checkout ============ */
+  var L2=grp('l2',0,FH,0);B=new KIT.Builder();BT=new KIT.Builder();
+  shell(B,BT,0xeceae4,true);lane(B,P.l2fam,2.2);
+  B.minor=false;B.box(34.4,2.8,.16,0xf7f4ee,-10.8,0,7);B.box(.16,3,19.4,0xf7f4ee,6.4,0,-8.3);B.box(.16,3,3,0xf7f4ee,6.4,0,6.9);B.minor=true;
+  var PAL=[[0xe8590c,0xf08c00,0xfcc419,0xffffff,0x495057],[0x1c7ed6,0x74c0fc,0xffffff,0xe7eef3,0x3c4a5c],[0x2f9e44,0x8ce99a,0xf6e6c8,0xffffff,0x5f8f7a],[0xae3ec9,0xf2b5c0,0xffffff,0xd9cbb3,0xe03131],[0xd9cbb3,0xb98d5a,0xf6e6c8,0x7a573a,0xffffff],[0xfcc419,0xffffff,0x0ca678,0xe8590c,0x74c0fc]];
+  [-19,-13,-7].forEach(function(x,bi){[-11.6,-7.7,-3.8,.1].forEach(function(z,zi){at(B,x,z,PI/2,function(B){F.gondola(B,3.6,1.8,PAL[(bi*2+zi)%6],{band:zi%2?C.yellow:C.blue});});});});
+  [-12.6,-8.6,-4.6,-.6].forEach(function(z,zi){at(B,-27.3,z,PI/2,function(B){F.gondola(B,3.6,2.2,PAL[(zi+3)%6],{band:C.blue});});at(B,5.7,z-1.2,PI/2,function(B){F.gondola(B,3.6,2.2,PAL[(zi+1)%6],{band:C.yellow});});});
+  [[-19,-14.6],[-13,2.6],[-7,-14.6],[-24.6,-17],[-12,-17],[-1,-17],[2.6,-12],[2.6,-6],[-1,5.4],[-13,5.4],[-25,5.6]].forEach(function(p,i){at(B,p[0],p[1],0,function(B){F.bin(B,PAL[i%6],1.3);});});
+  // lighting and plants corner
+  for(k=0;k<5;k++)at(B,.6+k*.9,.6+((k%2)*.8),0,function(B){F.lampF(B,[0xf5e9c8,0xffd8a8,0xffffff,0xd7e3e0,0xf2b5c0][k]);});
+  for(k=0;k<7;k++)at(B,.4+(k%4)*1.2,-1.6-Math.floor(k/4)*1.2,0,function(B){F.plant(B,.7+rnd()*.8,[C.white,0xc97b4a,0x8aa59a][k%3]);});
+  people(B,[[-22,-9,0,0,1,1],[-20.8,-9.6,.4,0,.6],[-16,-4,PI,0,1],[-10,-12,0,0,1,1],[-4,-2,PI,0,1],[-9.2,-6,-PI/2,0,'staff'],[2.4,-3.6,1,0,1,1]]);
+  at(B,-15.2,-4.6,PI,function(B){F.cart(B);});at(B,-9.4,-12.6,0,function(B){F.cart(B);});at(B,-3.3,-2.6,PI,function(B){F.cart(B);});at(B,-24.8,3.4,PI/2,function(B){for(var q=0;q<3;q++){B.push(q*.5,0,0,0);F.cart(B);B.pop();}});
+  // self-serve furniture area
+  [11,16.5,22].forEach(function(x){at(B,x,-7,PI/2,function(B){F.rack(B,16.8);});});at(B,27.25,-5,PI/2,function(B){F.rack(B,11.2,{double:false});});
+  at(B,8.6,5.6,0,function(B){for(var q=0;q<3;q++){B.push(q*.25,q*.0,q*.8-.8,0);F.trolley(B,0);B.pop();}});at(B,9.4,1.2,PI/2,function(B){F.infoDesk(B);});
+  at(B,13.9,-6.4,PI/2,function(B){F.trolley(B,4);});at(B,19.3,-2,-PI/2,function(B){F.trolley(B,6);});at(B,24.6,-9,PI/2,function(B){F.trolley(B,3);});
+  people(B,[[13.2,-7.6,PI/2,0,1],[14.3,-8.6,-PI/2,0,.62],[19.2,-3.4,PI,0,1],[24.6,-10.4,0,0,1],[19.8,-11,PI/2,0,1,1]]);
+  // goods in
+  B.minor=false;B.box(3,3.4,2.6,0xbfc5cc,26.2,0,-16.4);B.minor=true;B.box(2.4,2.8,.08,0x7d8791,26.2,0,-15.06);
+  at(B,24.8,-13.2,-.5,function(B){B.rbox(1.1,1,1.9,C.yellow,0,.25,0);B.box(1,.9,1,0x30343a,0,1.25,-.2);B.box(.12,2.6,.12,0x30343a,-.35,.1,1);B.box(.12,2.6,.12,0x30343a,.35,.1,1);B.box(.12,.06,1.1,C.steel,-.3,.3,1.55);B.box(.12,.06,1.1,C.steel,.3,.3,1.55);[[.5,.6],[-.5,.6],[.5,-.6],[-.5,-.6]].forEach(function(p){B.cyl(.22,.2,0x1a1a1c,p[0],.1,p[1],8);});});
+  at(B,26.6,-12.6,0,function(B){F.pallet(B,{wrap:true,h:1.3});});people(B,[[25.8,-14.2,PI,0,'staff']]);
+  // as-is corner
+  B.minor=false;B.noedge=true;B.box(3.6,.03,7.6,0xfff3bf,26,0,9.4);B.noedge=false;B.minor=true;
+  at(B,26.6,6.6,-PI/2,function(B){F.armchair(B,0xb7a1a8,C.oak);});at(B,26.8,8.6,-PI/2,function(B){F.dresser(B,.8,4,C.white);});at(B,26.6,10.4,-PI/2,function(B){F.chairO(B,C.red);});at(B,27,12,-PI/2,function(B){F.bookcase(B,.8,1.6,C.birch,4);});at(B,25,7.2,0,function(B){F.pouf(B,0x55705f);});at(B,24.9,11.4,0,function(B){F.bin(B,PAL[4],1);});
+  // checkouts
+  [9.5,12.5,15.5].forEach(function(x,i){at(B,x,10,0,function(B){F.checkout(B,i<3);});});
+  [19,21,23].forEach(function(x){at(B,x,8.8,PI,function(B){F.selfco(B);});at(B,x,12,0,function(B){F.selfco(B);});});
+  people(B,[[14.6,9.2,0,0,1],[14.3,7.4,0,0,.6],[11.7,8,0,0,1,1],[20,10.4,PI,0,1],[8.6,10,0,0,1]]);at(B,14.6,8.2,PI/2,function(B){F.trolley(B,5);});at(B,11.6,9.2,PI/2,function(B){F.cart(B);});
+  // delivery and assembly services desk
+  at(B,2.6,9.2,0,function(B){B.box(5,1,.7,C.birch,0,0,0);B.box(5.1,.05,.8,C.white,0,1,0);[-1.4,1.4].forEach(function(x){B.box(.42,.3,.04,0x16181b,x,1.12,-.1);});B.box(5,1.3,.1,C.blue,0,1.5,-1.2);B.box(2.2,.5,.06,C.yellow,0,2,-1.12);B.box(.08,2.8,.08,C.steel,-2.4,0,-1.2);B.box(.08,2.8,.08,C.steel,2.4,0,-1.2);});
+  people(B,[[1.4,8.4,0,0,'staff'],[3.8,8.4,0,0,'staff'],[2,10.6,PI,0,1],[3.2,10.8,PI,0,1,1]]);
+  // bistro and food market
+  B.box(8,1,.8,C.white,-2,0,17);B.box(8,.05,.9,C.steel,-2,1,17);B.box(8,1.2,.1,C.yellow,-2,2.2,17.6);for(k=0;k<5;k++)B.box(.9,.5,.5,[0xd9463e,0xfcc419,0xf6e6c8,0x8a4b2a,0xffffff][k],-5+k*1.5,1.05,17.1);B.cyl(.16,.9,C.steel,1.4,1.05,17,10);
+  [[-4,13.2],[-1,13.4],[2,13]].forEach(function(p){at(B,p[0],p[1],0,function(B){F.round(B,.4,1.05,C.white);});});
+  people(B,[[-3,17.6,PI,0,'staff'],[0,17.6,PI,0,'staff'],[-4.6,13.6,1,0,1],[-1.5,14,-1,0,.6],[2.6,13.4,2.6,0,1,1],[-2.4,15.9,PI,0,1]]);
+  for(k=0;k<4;k++)at(B,-16+k*2,17.3,0,function(B){B.box(1.9,2,.7,C.white,0,0,0);B.box(1.8,1.6,.04,0xcfe3ee,0,.3,-.36);for(var q=0;q<3;q++)for(var m=0;m<5;m++)B.box(.28,.3,.3,pick(PAL[(k+q)%6]),-.7+m*.35,.4+q*.5,-.1);});
+  at(B,-13,12.6,0,function(B){F.gondola(B,3.6,1.4,PAL[5],{band:C.blue,n:3});});at(B,-13,10.4,0,function(B){F.gondola(B,3.6,1.4,PAL[0],{band:C.yellow,n:3});});
+  people(B,[[-11.4,14.6,PI,0,1,1],[-15,15.2,0,0,1],[-23,14.2,-PI/2,0,1,1],[-21.8,13.4,-PI/2,0,.6]]);at(B,-22.4,15,-PI/2,function(B){F.trolley(B,5);});
+  sign(L2,-13,3.6,-6,'market');sign(L2,-19,2.9,-13.6,'cook','small');sign(L2,-13,2.9,-13.6,'textile','small');sign(L2,-7,2.9,-13.6,'organise','small');sign(L2,2.4,2.9,1.2,'light','small');sign(L2,2,2.9,-3,'plants','small');
+  sign(L2,17,6.6,-7,'self');sign(L2,26.2,4.2,-15,'goods','small');sign(L2,26,3,9.4,'asis','small');sign(L2,12.5,3.6,10,'checkout');sign(L2,21,2.9,10.4,'selfco','small');sign(L2,2.6,3.6,8.2,'service','small');sign(L2,-2,3.9,16.6,'bistro');sign(L2,-13,3.6,16.4,'food');sign(L2,-26.5,3,14,'exit','small');
+  sign(L2,13.75,5.9,2.6,'01','aisle');sign(L2,19.25,5.9,2.6,'02','aisle');sign(L2,24.6,5.9,2.6,'03','aisle');sign(L2,33,1.5,-10,'l2','level');
+  anc('market',L2,-13,0,-6);anc('self',L2,15,0,-7);anc('checkout',L2,13,0,10);anc('bistro',L2,-5,0,14.5);
+  fin(L2,B,BT);
+
+  /* ============ ROOF ============ */
+  var RF=grp('roof',0,3*FH,0);B=new KIT.Builder();
+  B.box(57,.5,37,C.blue,0,-.3,0);B.box(6.4,.4,10.4,0x8fc1ea,-31,-.3,13);B.box(57.2,1.2,.3,C.blue,0,.2,18.4);B.box(57.2,1.2,.3,C.blue,0,.2,-18.4);B.box(.3,1.2,37,C.blue,28.4,.2,0);B.box(.3,1.2,37,C.blue,-28.4,.2,0);
+  B.box(14,2.6,.4,C.yellow,-14,1.6,18.6);B.box(.4,2.6,10,C.yellow,-28.6,1.6,8);
+  B.minor=true;[[-10,-6],[6,-6],[18,4],[-18,6]].forEach(function(p){B.box(4,1.3,2.6,0xdfe3e8,p[0],.2,p[1]);B.cyl(.7,.3,0xbfc5cc,p[0]-1,1.5,p[1],12);B.cyl(.7,.3,0xbfc5cc,p[0]+1,1.5,p[1],12);});
+  for(k=0;k<3;k++)for(j=0;j<6;j++)B.slope(3.4,.08,1.9,0x3c5a80,-22+j*4,.9,-14+k*2.6,-.3,0);
+  fin(RF,B);
+
+  /* ============ ONLINE layer ============ */
+  var SK=grp('sky',-50,15,30);B=new KIT.Builder();
+  B.noedge=true;B.cyl(9.4,.16,0xe8e2f7,0,-.5,0,40);B.noedge=false;
+  function screen(x,z,ry,kind,key){B.push(x,0,z,ry);B.minor=false;B.rbox(3,5,.3,0x2c2e33,0,0,0);B.noedge=true;B.box(2.6,4.4,.05,0xffffff,0,.3,.14);B.minor=true;var q;
+    if(kind==='search'){B.box(2.2,.4,.05,0xe7eef3,0,4,.17);B.cyl(.14,.06,0x4dabf7,-.85,4.13,.2,10);for(q=0;q<4;q++){B.box(1.5,.14,.05,0x1c7ed6,-.35,3.3-q*.75,.17);B.box(2.1,.1,.05,0xced4da,-.05,3.08-q*.75,.17);B.box(1.7,.1,.05,0xced4da,-.25,2.9-q*.75,.17);}}
+    if(kind==='video'){B.box(2.4,1.5,.05,0x30343a,0,2.9,.17);B.prism(.5,.5,.06,0xff6b6b,0,3.4,.2,0);for(q=0;q<3;q++){B.box(.9,.55,.05,[0x74c0fc,0xffd43b,0x8ce99a][q],-.75,2-q*.7,.17);B.box(1.3,.12,.05,0xced4da,.45,2.35-q*.7,.17);B.box(1,.1,.05,0xdee2e6,.3,2.12-q*.7,.17);}}
+    if(kind==='social'){for(q=0;q<2;q++){B.cyl(.18,.05,0xda77f2,-.95,4.1-q*2.1,.2,10);B.box(1.2,.12,.05,0xced4da,.05,4.2-q*2.1,.17);B.box(2.4,1.3,.05,[0xffd8a8,0xb2f2bb][q],0,2.75-q*2.1,.17);B.sph(.12,0xff6b6b,-.95,2.55-q*2.1,.2,.4);}}
+    if(kind==='chat'){for(q=0;q<5;q++){B.rbox(1.5-(q%2)*.3,.42,.06,q%2?0x8ce99a:0xe7eef3,q%2?.4:-.4,4-q*.72,.17);}}
+    if(kind==='forum'){for(q=0;q<4;q++){B.box(2.3,.8,.05,0xf8f9fa,0,3.7-q*1,.17);for(var m=0;m<5;m++)B.box(.16,.16,.06,m<4-q%2?0xfcc419:0xdee2e6,-.95+m*.22,4.25-q*1,.2);B.box(1.9,.1,.05,0xced4da,-.1,3.95-q*1,.2);B.box(1.5,.1,.05,0xced4da,-.3,3.78-q*1,.2);}}
+    if(kind==='web'){B.box(2.6,.5,.05,0x0a5aa8,0,4.2,.17);B.box(.9,.22,.06,C.yellow,-.7,4.34,.2);for(q=0;q<4;q++){B.box(1.1,1.1,.05,[0xe7eef3,0xf3e6dc,0xe6ecdf,0xf1e3c2][q],-.62+(q%2)*1.24,2.85-Math.floor(q/2)*1.5,.17);B.box(.6,.14,.06,C.red,-.85+(q%2)*1.24,2.85-Math.floor(q/2)*1.5+.06,.2);}}
+    B.noedge=false;B.pop();anc(key,SK,x,2.6,z);}
+  screen(-7,-2,.9,'search','search');screen(-4.2,-6,.5,'video','video');screen(0,-7.6,0,'social','social');screen(4.2,-6,-.5,'chat','chat');screen(7,-2,-.9,'forum','forum');screen(0,1.5,0,'web','web');
+  B.minor=true;B.push(0,-.4,5,0);people(B,[[-1.2,0,PI],[0,.3,PI,0,.62],[1.2,0,PI]]);B.pop();
+  B.sph(.7,0xffd43b,0,3.6,5,1);B.cyl(.25,.4,C.steel,0,2.7,5,8);
+  anc('online',SK,0,0,0);anc('aware2',SK,0,3.6,5);sign(SK,0,7.4,-4,'online','zone');
+  fin(SK,B);
+  out.bays=bays;
+  return out;
+}
+return {make:make,P:P,FH:FH};
+})();
+</script>
+<script>(function(){
+'use strict';
+var T=THREE,UI=DATA.UI,J=DATA.J,BK=DATA.BK,ACT=DATA.ACT,S=DATA.S,PI=Math.PI,F=KIT.F;
+var LANG='en';function tr(o){return o==null?'':(typeof o==='string'?o:(o[LANG]||o.en));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var TXT={
+ introJ:S('Follow one family from the moment a need appears to the moment they tell someone else. The store visit is one touchpoint, TP2, made of eight smaller ones. Step through the numbers, or press Play tour.','跟著一個家庭，從需求出現的那一刻，走到他們告訴其他人的那一刻。到店是一個接觸點（TP2），由八個較小的接觸點組成。請依編號逐站查看，或按「播放導覽」。'),
+ introA:S('The areas of the store are not independent. Each one exists because of another. Choose a link to see which two parts depend on each other, and why.','賣場的各個區域並不是各自獨立，每一區都因為另一區而存在。請選擇一條連結，查看哪兩個部分互相依賴，以及原因。'),
+ introB:S('The lecture drew the departments behind the journey. This view adds what the board left out: who owns the brand, how products are developed, how suppliers are managed, and who is responsible inside the store.','課堂畫出了旅程背後的部門。這個檢視補上板書沒有涵蓋的部分：誰擁有品牌、產品如何開發、供應商如何管理，以及賣場內部由誰負責。'),
+ fee:S('3% of net sales','淨銷售額 3%'),agree:S('Franchise agreement','特許授權合約'),goods:S('Goods','商品'),camp:S('Campaigns bring visitors','行銷活動帶來訪客'),
+ stage:S('Stage','階段'),tpAll:S('Customer journey: 13 steps','顧客旅程：13 個步驟'),bkAll:S('Behind the store: 7 topics','賣場背後：7 個主題'),actAll:S('Activity system: 9 links','活動系統：9 條連結')
+};
+
+/* ---------- renderer ---------- */
+var canvas=$('c'),renderer;
+try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true});}catch(e){$('err').style.display='flex';return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setClearColor(0xf6f7f8);renderer.outputEncoding=T.sRGBEncoding;
+var scene=new T.Scene();
+var VH=120,camera=new T.OrthographicCamera(-1,1,1,-1,-600,1200);
+var controls=new T.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.14;controls.minPolarAngle=.12;controls.maxPolarAngle=1.36;controls.minZoom=.55;controls.maxZoom=9;controls.screenSpacePanning=true;controls.zoomSpeed=1.1;
+scene.add(new T.HemisphereLight(0xffffff,0xd5dbe2,.78));
+var sun=new T.DirectionalLight(0xffffff,.5);sun.position.set(-60,120,80);scene.add(sun);
+var sun2=new T.DirectionalLight(0xffffff,.12);sun2.position.set(80,40,-60);scene.add(sun2);
+KIT.MAT=new T.MeshLambertMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+KIT.LINE=new T.LineBasicMaterial({color:0x2a3542,transparent:true,opacity:.62});
+KIT.LINE2=new T.LineBasicMaterial({color:0x2a3542,transparent:true,opacity:.42});
+KIT.GLASS=new T.MeshLambertMaterial({color:0xa9d2f2,transparent:true,opacity:.22,depthWrite:false,side:T.DoubleSide});
+var W=WORLD.make(scene),G=W.G,A=W.A,FH=W.FH;
+
+/* ---------- state ---------- */
+var st={tab:'J',seg:'fam',step:-1,e:0,cut:0,roof:true,floor:0,play:false,act:-1};
+function wp(k,out){var a=A[k];out=out||new T.Vector3();return out.copy(a.p).add(a.g.position);}
+
+/* ---------- signs ---------- */
+var SG=DATA.SIGN,signObjs=[];
+function drawSign(o){var t=SG[o.key]?tr(SG[o.key]):o.key,st0=o.style,cv=o.cv||(o.cv=document.createElement('canvas')),x=cv.getContext('2d'),fs=st0==='small'?40:52,pad=26;
+  x.font='600 '+fs+'px "Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';var w=Math.ceil(x.measureText(t).width)+pad*2,h=fs+34;if(st0==='aisle'){w=h=110;}
+  cv.width=w;cv.height=h;x=cv.getContext('2d');x.font='600 '+fs+'px "Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  var bg={dept:'#0a5aa8',small:'#ffffff',zone:'#ffffff',level:'#1d2b3a',aisle:'#ffcc00'}[st0],fg={dept:'#ffffff',small:'#1d2b3a',zone:'#0a5aa8',level:'#ffffff',aisle:'#1d2b3a'}[st0],r=st0==='zone'||st0==='level'?h/2:10;
+  x.beginPath();x.moveTo(r,2);x.lineTo(w-r,2);x.quadraticCurveTo(w-2,2,w-2,r);x.lineTo(w-2,h-r);x.quadraticCurveTo(w-2,h-2,w-r,h-2);x.lineTo(r,h-2);x.quadraticCurveTo(2,h-2,2,h-r);x.lineTo(2,r);x.quadraticCurveTo(2,2,r,2);x.closePath();
+  x.fillStyle=bg;x.fill();if(st0==='small'||st0==='zone'){x.lineWidth=4;x.strokeStyle=st0==='zone'?'#0a5aa8':'#8a96a3';x.stroke();}
+  x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';if(st0==='aisle')x.font='700 64px "Segoe UI",sans-serif';x.fillText(t,w/2,h/2+2);
+  if(!o.sp){var tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;o.sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false,depthTest:st0!=='level'&&st0!=='zone'}));o.g.add(o.sp);o.sp.position.set(o.x,o.y,o.z);o.sp.renderOrder=5;}
+  else{o.sp.material.map.dispose();o.sp.material.map=new T.CanvasTexture(cv);o.sp.material.map.encoding=T.sRGBEncoding;}
+  var H={dept:1.25,small:.8,zone:3.2,level:3.6,aisle:1.1}[st0];o.sp.scale.set(H*w/h,H,1);o.H=H;o.ar=w/h;}
+W.signs.forEach(function(o){signObjs.push(o);});
+function textSprite(text,style,g,x,y,z){var o={key:'__',style:style,g:g,x:x,y:y,z:z,txt:text};SG.__=text;drawSign(o);delete SG.__;return o;}
+
+/* ---------- escalators ---------- */
+var escM=new T.MeshLambertMaterial({color:0xaeb8c2});
+function connector(){var m=new T.Mesh(new T.BoxGeometry(1,1,1),escM);m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry),KIT.LINE));scene.add(m);return m;}
+var ESC=[{m:connector(),a:['l1',-32.5,16.5],b:['l3',-32.5,9.5]},{m:connector(),a:['l3',-26.5,-6],b:['l2',-26.5,2]},{m:connector(),a:['l2',-30,10.5],b:['l1',-30,16.5]}];
+var _a=new T.Vector3(),_b=new T.Vector3();
+
+/* ---------- journey path ---------- */
+var L3F=[[-27,10],[-25,8.5],[-17.5,8.5,4],[-10,8.5,5],[17,8.5],[17,-8.5],[-14,-8.5],[-20,-9,6],[-25,-8],[-26.5,-6]],
+    L3S=[[-27,10],[-25,8.5],[-17.5,8.5,4],[-10,8.5,5],[2.8,8.5],[2.8,-8.5],[-14,-8.5,6],[-22,-6.5],[-26.5,-6]],
+    L2F=[[-26.5,2],[-22,3.5],[-22,-15.5],[-16,-15.5],[-16,-6,7],[-16,3.5],[-10,3.5],[-10,-15.5],[-4,-15.5],[-4,3.5],[7,3.5],[13.75,3.5],[13.75,-8,8],[13.75,-16.4],[19.25,-16.4],[19.25,3.5],[14.5,6.5],[14.5,10,9],[14.5,13.5],[10,15.5],[-4,15.5,10],[-24,14.5],[-29.5,11]],
+    L2S=[[-26.5,2],[-22,3.5],[-13,3.5,7],[7,3.5],[13.75,3.5],[13.75,-8,8],[13.75,-16.4],[19.25,-16.4],[19.25,3.5],[14.5,6.5],[14.5,10,9],[14.5,13.5],[10,15.5],[-4,15.5,10],[-24,14.5],[-29.5,11]],
+    CARIN=[[54,35],[54,46],[34,46],[34,5.5],[-1.3,5.5],[-1.3,2,2]],WALKIN=[[-1.3,3.4],[-1.3,5.5],[-24,5.5],[-24,9],[-22,12.5,3],[-31,15],[-32.5,16.5]],
+    WALKOUT=[[-30,16.5],[-24,13],[-24,9],[-24,5.5],[-1.3,5.5],[-1.3,3.4]],CAROUT=[[-1.3,2],[-1.3,5.5],[-25,5.5],[-25,-10],[38,-10],[38,22],[-24,22],[-40,22],[-40,50],[54,50],[54,35]];
+var N=[],stopIdx=[],rib=[];
+var ribTex=(function(){var c=document.createElement('canvas');c.width=96;c.height=64;var x=c.getContext('2d');x.fillStyle='#e6007e';x.fillRect(0,0,96,64);x.strokeStyle='#ffffff';x.lineWidth=9;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(34,12);x.lineTo(58,32);x.lineTo(34,52);x.stroke();var t=new T.CanvasTexture(c);t.wrapS=T.RepeatWrapping;t.encoding=T.sRGBEncoding;return t;})();
+var ribMat=new T.MeshBasicMaterial({map:ribTex,transparent:true,opacity:.92,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+function ribbon(g,pts,y,w,ph){var pos=[],uv=[],d=0,i;for(i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.sqrt(dx*dx+dz*dz);if(L<.01)continue;var nx=-dz/L*w/2,nz=dx/L*w/2,ex=dx/L*w*.5,ez=dz/L*w*.5,ax=a[0]-(i?ex:0),az=a[1]-(i?ez:0),u0=d/1.5,u1=(d+L)/1.5;
+    pos.push(ax+nx,y,az+nz,ax-nx,y,az-nz,b[0]+nx,y,b[1]+nz, ax-nx,y,az-nz,b[0]-nx,y,b[1]-nz,b[0]+nx,y,b[1]+nz);uv.push(u0,1,u0,0,u1,1,u0,0,u1,0,u1,1);d+=L;}
+  var ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(pos,3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));var m=new T.Mesh(ge,ribMat);m.renderOrder=3;m.userData.ph=ph;g.add(m);rib.push(m);return m;}
+function buildPath(){
+  rib.forEach(function(m){m.parent.remove(m);m.geometry.dispose();});rib=[];N=[];stopIdx=[];
+  function add(g,arr,mode,y){arr.forEach(function(a){N.push({g:G[g],x:a[0],y:y,z:a[1],mode:mode,stop:a[2]});});}
+  N.push({g:G.site,x:54,y:.3,z:27.6,mode:'walk',stop:0});N.push({g:G.sky,x:0,y:2.4,z:3,mode:'air',stop:1});N.push({g:G.site,x:54,y:.2,z:35,mode:'air'});
+  add('site',CARIN.slice(1),'car',.1);add('site',WALKIN,'walk',.1);
+  var l3=st.seg==='fam'?L3F:L3S,l2=st.seg==='fam'?L2F:L2S;
+  add('l3',[[-32.5,9.5],[-30,9.8]].concat(l3),'walk',.1);add('l2',l2,'walk',.1);add('site',WALKOUT,'walk',.1);add('site',CAROUT,'car',.1);
+  N.push({g:G.site,x:54,y:.3,z:27.6,mode:'walk',stop:11});N.push({g:G.sky,x:6.2,y:2.4,z:-.6,mode:'air',stop:12});
+  N.forEach(function(n,i){if(n.stop!=null)stopIdx[n.stop]=i;});
+  ribbon(G.site,CARIN,.12,.8,'in');ribbon(G.site,WALKIN,.1,.55,'in');ribbon(G.l3,[[-32.5,9.5],[-30,9.8]].concat(l3),.08,.6,'l3');ribbon(G.l2,l2,.08,.6,'l2');ribbon(G.site,WALKOUT,.1,.55,'out');ribbon(G.site,CAROUT,.12,.8,'out');
+}
+function nodePos(i,out){var n=N[i];return out.set(n.x,n.y,n.z).add(n.g.position);}
+
+/* hero */
+var hero=new T.Group();scene.add(hero);
+(function(){var B=new KIT.Builder();KIT.reseed(5);B.push(-.35,0,0,0);F.person(B,{top:0xe6007e,bot:0x30343a});B.pop();B.push(.35,0,.1,0);F.person(B,{top:0xff8ac2,bot:0x3b4a66});B.pop();B.push(0,0,.5,0);F.person(B,{k:.62,top:0xffd43b,bot:0x4a6fa5});B.pop();
+  var g=new T.Group();g.add(B.mesh());g.add(B.lines(false));hero.add(g);hero.fam=g;
+  B=new KIT.Builder();F.car(B,0xe6007e);g=new T.Group();g.add(B.mesh());g.add(B.lines(false));hero.add(g);hero.car=g;
+  var pin=new T.Mesh(new T.ConeGeometry(.4,.95,16),new T.MeshBasicMaterial({color:0xe6007e}));pin.rotation.x=PI;pin.position.y=3.6;hero.add(pin);hero.pin=pin;
+  var dot=new T.Mesh(new T.SphereGeometry(.7,16,12),new T.MeshBasicMaterial({color:0xe6007e}));hero.add(dot);hero.dot=dot;})();
+var hu=0,hTarget=0,_p0=new T.Vector3(),_p1=new T.Vector3();
+function placeHero(){if(!N.length)return;var i=Math.max(0,Math.min(Math.floor(hu),N.length-2)),f=Math.min(1,hu-i),n=N[i+1];nodePos(i,_p0);nodePos(i+1,_p1);var m=f<.002?N[i].mode:n.mode;
+  hero.position.lerpVectors(_p0,_p1,f);if(m==='air')hero.position.y+=Math.sin(f*PI)*14;
+  var dx=_p1.x-_p0.x,dz=_p1.z-_p0.z;if(Math.abs(dx)+Math.abs(dz)>.01){hero.car.rotation.y=-Math.atan2(dz,dx);hero.fam.rotation.y=Math.atan2(dx,dz);}
+  hero.car.visible=m==='car';hero.fam.visible=m==='walk';hero.dot.visible=m==='air';hero.pin.position.y=m==='car'?3:(m==='air'?1.6:3.2);
+  var ng=f<.5?N[i].g:n.g;hero.visible=st.tab==='J'&&ng.visible;}
+
+/* ---------- ambient movement ---------- */
+function poly(pts){var L=[0];for(var i=1;i<pts.length;i++)L[i]=L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return {p:pts,L:L,len:L[L.length-1]};}
+function along(pl,d,out){d=((d%pl.len)+pl.len)%pl.len;var i=1;while(i<pl.L.length-1&&pl.L[i]<d)i++;var a=pl.p[i-1],b=pl.p[i],f=(d-pl.L[i-1])/Math.max(pl.L[i]-pl.L[i-1],1e-6);out.x=a[0]+(b[0]-a[0])*f;out.z=a[1]+(b[1]-a[1])*f;out.dx=b[0]-a[0];out.dz=b[1]-a[1];return out;}
+var movers=[],carC=[0xf1f3f5,0xadb5bd,0x4a5568,0x8aa4b8,0xb85c5c,0x5f8f7a,0xd9b86a,0x7a8fb5,0xe9e2d0,0x3c4a5c];
+function mover(g,pl,d,speed,kind,opt){var B=new KIT.Builder(),o=new T.Group();
+  if(kind==='car')F.car(B,KIT.pick(carC),opt==='van');
+  else if(kind==='truck'){B.rbox(2.3,2.4,2.5,0xf3f1ec,3.6,.5,0);B.box(1.6,.9,2.3,0x1e252d,4.2,1.7,0);B.box(7,2.9,2.5,0xf3f1ec,-1.1,.9,0);B.box(7,.3,2.5,opt||0x0a5aa8,-1.1,.9,0);[[3.4,1.2],[3.4,-1.2],[-2.6,1.2],[-2.6,-1.2],[-3.9,1.2],[-3.9,-1.2]].forEach(function(p){B.cyl(.5,.3,0x1a1a1c,p[0],.25,p[1],10);});}
+  else F.person(B,{k:opt&&opt.k||1,bag:opt&&opt.bag});
+  o.add(B.mesh());o.add(B.lines(false,KIT.LINE2));g.add(o);movers.push({o:o,pl:pl,d:d,v:speed,kind:kind,y:kind==='walk'?.08:.07});}
+KIT.reseed(77);
+var RT={mw:poly([[72,46],[-68,46]]),me:poly([[-68,50],[72,50]]),
+ cov:poly([[72,46],[34,46],[34,5.5],[-25,5.5],[-25,-10],[38,-10],[38,50],[72,50]]),
+ sur:poly([[72,46],[34,46],[34,33.5],[-40,33.5],[-40,50],[72,50]]),
+ load:poly([[72,46],[38,46],[38,22],[-40,22],[-40,50],[72,50]]),
+ trk:poly([[72,46],[34,46],[34,-24],[-40,-24],[-40,50],[72,50]]),
+ sup:poly([[34,-31],[34,46],[-68,46]])};
+[0,34,71,103].forEach(function(d,i){mover(G.site,RT.mw,d,9+i%2,'car');});[10,48,80,118].forEach(function(d,i){mover(G.site,RT.me,d,9.5-i%2,'car',i===2?'van':0);});
+[0,60,130,190].forEach(function(d){mover(G.site,RT.cov,d,6.5,'car');});[30,120].forEach(function(d){mover(G.site,RT.sur,d,6,'car');});[80,200].forEach(function(d){mover(G.site,RT.load,d,5.5,'car',d>100?'van':0);});
+mover(G.site,RT.trk,40,5,'truck',0xffcc00);mover(G.site,RT.sup,10,5.5,'truck',0x0a5aa8);
+var W3=poly(L3F.map(function(p){return [p[0],p[1]];})),W2=poly(L2F.map(function(p){return [p[0],p[1]];})),W1=poly(WALKIN.concat([[-31,15],[-24,13],[-24,9],[-24,5.5],[-1.3,5.5]]));
+for(var i=0;i<16;i++)mover(G.l3,W3,i*W3.len/16+KIT.rnd()*3,1.5+KIT.rnd()*.8,'walk',{k:KIT.rnd()<.22?.62:1,bag:KIT.rnd()<.4});
+for(i=0;i<16;i++)mover(G.l2,W2,i*W2.len/16+KIT.rnd()*3,1.5+KIT.rnd()*.8,'walk',{k:KIT.rnd()<.2?.62:1,bag:KIT.rnd()<.5});
+for(i=0;i<5;i++)mover(G.site,W1,i*W1.len/5,1.6,'walk',{k:i===2?.62:1,bag:i%2});
+var _o={};
+function moveAll(dt){movers.forEach(function(m){m.d+=m.v*dt;along(m.pl,m.d,_o);var off=m.kind==='walk'?.9:0,l=Math.hypot(_o.dx,_o.dz)||1;m.o.position.set(_o.x-_o.dz/l*off,m.y,_o.z+_o.dx/l*off);m.o.rotation.y=m.kind==='walk'?Math.atan2(_o.dx,_o.dz):-Math.atan2(_o.dz,_o.dx);});}
+
+/* ---------- pins ---------- */
+var pins=[],pinG=new T.Group();scene.add(pinG);
+function pinTex(label,on){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.beginPath();x.arc(64,64,54,0,6.3);x.fillStyle=on?'#e6007e':'#ffffff';x.fill();x.lineWidth=8;x.strokeStyle=on?'#ffffff':'#1d2b3a';x.stroke();x.fillStyle=on?'#ffffff':'#1d2b3a';x.font='700 '+(label.length>2?46:58)+'px "Segoe UI",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(label,64,68);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;}
+var JA=['home','online','park','entrance','rooms','sofas','rest','market','self','checkout','bistro','home','online'],JOFF=[[-3,1.5,8],[-5,0,8],[6,4,0],[0,4.5,0],[0,4,0],[0,4,0],[0,4.5,0],[0,4,0],[0,7,0],[0,4,0],[0,4.5,0],[3,1.5,8],[5,0,8]];
+var BA=['iis','ios','supplier','dc','fr','checkout','short'],BOFF=[[0,2,6],[0,2,6],[0,2,5],[0,2,5],[6,2,6],[-13,9,-10],[-2,16,0]];
+function list(){return st.tab==='J'?J:(st.tab==='B'?BK:ACT);}
+function buildPins(){pins.forEach(function(p){pinG.remove(p.sp);p.sp.material.map.dispose();});pins=[];if(st.tab==='A')return;
+  list().forEach(function(s,i){var lab=(st.tab==='B'?'B':'')+(i+1),sp=new T.Sprite(new T.SpriteMaterial({map:pinTex(lab,i===st.step),depthTest:false,transparent:true,sizeAttenuation:false}));sp.renderOrder=20;sp.userData.i=i;pinG.add(sp);pins.push({sp:sp,i:i,lab:lab});});placePins();}
+function placePins(){pins.forEach(function(p){var k=st.tab==='J'?JA[p.i]:BA[p.i],o=st.tab==='J'?JOFF[p.i]:BOFF[p.i];wp(k,p.sp.position);p.sp.position.x+=o[0];p.sp.position.y+=o[1];p.sp.position.z+=o[2];var fl=st.tab==='J'?(J[p.i].fl||0):0,covered=fl>1&&st.e===0&&G.roof.visible;p.sp.visible=A[k].g.visible&&!covered&&(st.step<0||p.i===st.step);});}
+function pinScale(){var s=44/canvas.clientHeight*(camera.top-camera.bottom)/camera.zoom;pins.forEach(function(p){var k=p.i===st.step?1.25:1;p.sp.scale.set(s*k,s*k,1);});}
+
+/* ---------- activity arcs + backstage flows ---------- */
+var arcG=new T.Group();scene.add(arcG);var arcs=[],ACOL={b:0x1c7ed6,o:0xe8770c,g:0x2f9e44};
+ACT.forEach(function(a,i){var m=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:ACOL[a.c],transparent:true,opacity:.95}));m.renderOrder=4;arcG.add(m);var sp=new T.Sprite(new T.SpriteMaterial({map:pinTex(String(i+1),false),depthTest:false,transparent:true,sizeAttenuation:false}));sp.renderOrder=21;sp.userData.i=i;arcG.add(sp);arcs.push({m:m,sp:sp,a:a});});
+var flowG=new T.Group();scene.add(flowG);var flows=[];
+function flow(a,b,c,lift,txt){var m=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.9}));flowG.add(m);var o={m:m,a:a,b:b,lift:lift,txt:txt,lab:textSprite(tr(txt),'small',flowG,0,0,0)};o.lab.sp.material.depthTest=false;flows.push(o);}
+flow('iis','fr',0xe8a300,14,TXT.agree);flow('fr','iis',0x2f9e44,24,TXT.fee);flow('ios','supplier',0x1c7ed6,8,null);flow('supplier','dc',0x1c7ed6,8,null);flow('dc','dock',0x1c7ed6,10,TXT.goods);flow('fr','entrance',0xe8a300,12,TXT.camp);
+function arcGeo(m,a,b,lift,r){var mid=a.clone().add(b).multiplyScalar(.5);mid.y=Math.max(a.y,b.y)+lift;var q=new T.QuadraticBezierCurve3(a,mid,b);m.geometry.dispose();m.geometry=new T.TubeGeometry(q,40,r,6,false);return q.getPoint(.5);}
+
+/* ---------- layout ---------- */
+function layout(){
+  var e=st.e;G.l2.position.y=FH+e*15;G.l3.position.y=2*FH+e*30;G.roof.position.y=3*FH+e*45;G.sky.position.y=15+e*10;
+  var f=st.floor,c=st.cut;G.site.visible=f<2;G.sky.visible=!f;G.l1.visible=!f||f===1;G.l2.visible=(!f||f===2)&&(!c||c>=2);G.l3.visible=(!f||f===3)&&(!c||c>=3);G.roof.visible=st.roof&&!f&&!c;
+  ESC.forEach(function(x){_a.set(x.a[1],.15,x.a[2]).add(G[x.a[0]].position);_b.set(x.b[1],.15,x.b[2]).add(G[x.b[0]].position);x.m.position.copy(_a).add(_b).multiplyScalar(.5);x.m.lookAt(_b);x.m.scale.set(1.3,.35,_a.distanceTo(_b));x.m.visible=G[x.a[0]].visible&&G[x.b[0]].visible&&!st.floor;});
+  scene.updateMatrixWorld(true);
+  arcG.visible=st.tab==='A';if(st.tab==='A')arcs.forEach(function(o,i){var p=arcGeo(o.m,wp(o.a.a),wp(o.a.b),o.a.c==='g'?26:(10+i*1.6),st.act===i?.6:.36);o.sp.position.copy(p);o.m.material.opacity=st.act<0||st.act===i?.95:.18;o.sp.material.opacity=st.act<0||st.act===i?1:.35;});
+  flowG.visible=st.tab==='B';if(st.tab==='B')flows.forEach(function(o){var p=arcGeo(o.m,wp(o.a).setY(wp(o.a).y+3),wp(o.b).setY(wp(o.b).y+2),o.lift,.13);o.lab.sp.position.copy(p);o.lab.sp.position.y+=1.4;o.lab.sp.visible=!!o.txt&&camera.zoom>1.4;});
+  var sp=st.step,ph=sp<0?null:(sp<=3?'in':(sp<=6?'l3':(sp<=9?'l2':'out')));rib.forEach(function(m){var p=m.userData.ph;m.visible=st.tab==='J'&&(!ph||p===ph||(sp===10&&p==='l2'));});placePins();placeHero();
+}
+
+/* ---------- camera ---------- */
+var view={az:-.62,el:.6,zoom:1,t:new T.Vector3(0,9,2)},fly=null;
+function applyView(v){var d=300;camera.position.set(v.t.x+Math.sin(v.az)*Math.cos(v.el)*d,v.t.y+Math.sin(v.el)*d,v.t.z+Math.cos(v.az)*Math.cos(v.el)*d);controls.target.copy(v.t);camera.zoom=v.zoom;camera.updateProjectionMatrix();camera.lookAt(v.t);}
+function curView(){var o=camera.position.clone().sub(controls.target),r=o.length();return {az:Math.atan2(o.x,o.z),el:Math.asin(o.y/r),zoom:camera.zoom,t:controls.target.clone()};}
+function flyTo(v,ms){var a=curView(),daz=v.az-a.az;while(daz>PI)daz-=2*PI;while(daz<-PI)daz+=2*PI;fly={a:a,b:{az:a.az+daz,el:v.el,zoom:v.zoom,t:v.t.clone()},s:performance.now(),ms:ms||1300};}
+function deg(x){return x*PI/180;}
+function V(key,az,el,h,dx,dy,dz){return function(){var t=wp(key);t.x+=dx||0;t.y+=dy||0;t.z+=dz||0;return {az:deg(az),el:deg(el),zoom:VH/h,t:t};};}
+var JV=[V('home',38,30,26,0,1,1),V('online',-8,20,32,0,3.5,-1),V('park',-32,36,54,-8,0,4),V('entrance',24,34,36,-3,1,0),V('rooms',158,32,31,2,1,-2),V('sofas',-24,32,33,0,1,1),V('rest',42,40,36,0,1,0),V('market',-32,40,42,2,1,0),V('self',14,30,40,1,2.4,-1),V('checkout',-34,38,34,2,1,0),V('bistro',160,36,36,-1,1,0),V('home',38,32,19,0,1,1),V('online',14,20,32,0,3.5,-1)];
+var BV=[V('iis',-30,30,60,6,4,16),V('ios',-56,36,26,0,2.4,-2),V('supplier',-58,38,30,0,2.4,-3),V('dc',58,34,44,-3,2,6),V('fr',-34,28,62,2,6,20),V('checkout',-36,32,96,-13,6,-10),V('short',-36,32,128,0,4,0)];
+var OVER={az:deg(-36),el:deg(32),zoom:VH/150,t:new T.Vector3(0,8,-4)};
+
+/* ---------- UI ---------- */
+function sec(h,t,cls){return t?'<h4>'+esc(tr(h))+'</h4><p'+(cls?' class="'+cls+'"':'')+'>'+esc(tr(t))+'</p>':'';}
+function card(){
+  var h='',L=list(),i=st.step;
+  if(st.tab==='J'){
+    if(i<0)h='<span class="tag">'+esc(tr(TXT.tpAll))+'</span><h3>'+esc(tr(UI.tabJ))+'</h3><p>'+esc(tr(TXT.introJ))+'</p><p class="note">'+esc(tr(UI.note))+'</p>';
+    else{var s=J[i];h='<span class="tag">'+(i+1<10?'0':'')+(i+1)+' · '+esc(tr(s.tp))+'</span><h3>'+esc(tr(s.n))+'</h3>'+sec(UI.hCust,s.cust)+sec(UI.hWhy,s.why)+
+      '<div class="bp"><div class="bpl">'+esc(tr(UI.table))+'</div>'+sec(UI.hEv,s.ev)+sec(UI.hFront,s.front)+'<div class="vis">'+esc(tr(UI.lineV))+'</div>'+sec(UI.hBack,s.back)+sec(UI.hSup,s.sup)+'</div>'+sec(UI.hFact,s.fact,'fact');}
+  }else if(st.tab==='B'){
+    if(i<0)h='<span class="tag">'+esc(tr(TXT.bkAll))+'</span><h3>'+esc(tr(UI.tabB))+'</h3><p>'+esc(tr(TXT.introB))+'</p>';
+    else{var b=BK[i];h='<span class="tag dark">B'+(i+1)+'</span><h3>'+esc(tr(b.n))+'</h3>'+sec(UI.hWhat,b.what)+sec(UI.hLink,b.link)+sec(UI.hNum,b.num,'num')+sec(UI.hFact,b.fact,'fact');}
+  }else{
+    h='<span class="tag">'+esc(tr(TXT.actAll))+'</span><h3>'+esc(tr(UI.tabA))+'</h3><p>'+esc(tr(TXT.introA))+'</p><div class="legend"><span><i style="background:#1c7ed6"></i>'+esc(tr(UI.legendB))+'</span><span><i style="background:#e8770c"></i>'+esc(tr(UI.legendO))+'</span><span><i style="background:#2f9e44"></i>'+esc(tr(UI.legendG))+'</span></div><div class="links">'+
+      ACT.map(function(a,k){return '<button class="lk'+(st.act===k?' on':'')+'" data-act="'+k+'"><b style="background:'+['#1c7ed6','#e8770c','#2f9e44'][{b:0,o:1,g:2}[a.c]]+'">'+(k+1)+'</b><span>'+esc(tr(a.n))+'</span>'+(st.act===k?'<em>'+esc(tr(a.d))+'</em>':'')+'</button>';}).join('')+'</div>';
+  }
+  if(st.tab!=='A')h+='<div class="nav"><button data-go="-1"'+(i<=0?' disabled':'')+'>← '+esc(tr(UI.prev))+'</button><button data-go="1" class="pri"'+(i>=L.length-1?' disabled':'')+'>'+esc(tr(i<0?UI.auto:UI.next))+' →</button></div>';
+  $('card').innerHTML=h;$('card').scrollTop=0;
+}
+function strip(){var L=list(),h='';
+  if(st.tab==='A'){$('strip').innerHTML='';$('strip').style.display='none';return;}$('strip').style.display='';
+  h='<button class="play" data-play="1">'+esc(tr(st.play?UI.stop:UI.auto))+'</button>';
+  L.forEach(function(s,i){h+='<button class="chip'+(i===st.step?' on':'')+(st.tab==='J'&&s.fl?' in':'')+'" data-step="'+i+'"><i>'+(st.tab==='B'?'B':'')+(i+1)+'</i><span>'+esc(tr(s.n))+'</span></button>';});
+  $('strip').innerHTML=h;var on=$('strip').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});}
+function chrome(){
+  document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';document.title=tr(UI.title)+' · CM108G';
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=tr(UI[el.getAttribute('data-t')]);});
+  [].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tab')===st.tab);});
+  [].forEach.call(document.querySelectorAll('[data-seg]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-seg')===st.seg);});
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG);});
+  [].forEach.call(document.querySelectorAll('[data-e]'),function(b){b.setAttribute('aria-pressed',(+b.getAttribute('data-e'))===(st.e>0?1:0)&&!st.cut);});
+  [].forEach.call(document.querySelectorAll('[data-floor]'),function(b){b.setAttribute('aria-pressed',(+b.getAttribute('data-floor'))===st.floor);});
+  $('segs').style.display=st.tab==='J'?'':'none';card();strip();
+}
+function relabel(){signObjs.forEach(drawSign);flows.forEach(function(o){if(o.txt){SG.__=tr(o.txt);drawSign(o.lab);delete SG.__;}});}
+function setTab(t){st.tab=t;st.step=-1;st.play=false;st.cut=0;st.floor=0;st.act=-1;st.roof=t!=='A';st.e=t==='A'?1:0;hu=0;buildPins();layout();chrome();
+  flyTo(t==='B'?{az:deg(-30),el:deg(30),zoom:VH/150,t:new T.Vector3(-4,6,-12)}:(t==='A'?{az:deg(-36),el:deg(30),zoom:VH/150,t:new T.Vector3(2,22,-4)}:OVER),1200);}
+var arriveAt=0;
+function go(i,jump){var L=list();if(i<0||i>=L.length)return;var prev=st.step;st.step=i;st.floor=0;st.cut=0;
+  if(st.tab==='J'){st.cut=0;st.floor=J[i].fl||0;st.e=0;st.roof=true;var a=stopIdx[i];if(!jump&&prev>=0&&i===prev+1){hTarget=a;}else{hu=hTarget=a;}}
+  else{st.cut=0;st.roof=i<5;st.e=i>=5?1:0;}
+  pins.forEach(function(p){p.sp.material.map.dispose();p.sp.material.map=pinTex(p.lab,p.i===i);});
+  layout();chrome();flyTo((st.tab==='J'?JV:BV)[i](),1500);arriveAt=performance.now()+1500;}
+document.body.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var d=b.dataset;
+  if(d.tab)setTab(d.tab);
+  else if(d.seg){st.seg=d.seg;buildPath();if(st.step>=0)hu=hTarget=stopIdx[st.step];layout();chrome();}
+  else if(d.lang){LANG=d.lang;relabel();chrome();if($('ov').style.display==='flex')overlay($('ov').dataset.kind);}
+  else if(d.step!=null)go(+d.step,true);
+  else if(d.go){if(st.step<0){st.play=true;go(0,true);}else go(st.step+(+d.go));}
+  else if(d.play){st.play=!st.play;if(st.play&&(st.step<0||st.step>=list().length-1))go(0,true);else strip();}
+  else if(d.act!=null){st.act=st.act===+d.act?-1:+d.act;layout();card();}
+  else if(d.e!=null){st.e=+d.e;st.cut=0;st.floor=0;st.roof=true;layout();chrome();}
+  else if(d.floor!=null){st.floor=+d.floor;st.cut=0;layout();chrome();if(st.floor){var t=new T.Vector3(0,G['l'+st.floor].position.y+1,0);flyTo({az:curView().az,el:deg(42),zoom:VH/72,t:t},900);}}
+  else if(d.turn){var v=curView();v.az+=(+d.turn)*PI/4;flyTo(v,500);}
+  else if(d.topv){var v2=curView();v2.el=deg(82);flyTo(v2,600);}
+  else if(d.zoom){var v3=curView();v3.zoom=Math.max(.55,Math.min(9,v3.zoom*(+d.zoom>0?1.35:1/1.35)));flyTo(v3,300);}
+  else if(d.reset){st.cut=0;st.floor=0;layout();chrome();flyTo(OVER,800);}
+  else if(d.ov)overlay(d.ov);
+  else if(d.close!=null){$('ov').style.display='none';}
+});
+function overlay(kind){var h='';$('ov').dataset.kind=kind;
+  if(kind==='src'){h='<h2>'+esc(tr(UI.sources))+'</h2><ol class="src">'+DATA.SOURCES.map(function(s){return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>';}).join('')+'</ol>';}
+  else{var rows=[['hEv','ev'],['hCust','cust'],['L','lineI'],['hFront','front'],['L','lineV'],['hBack','back'],['L','lineN'],['hSup','sup']];
+    h='<h2>'+esc(tr(UI.table))+'</h2><p>'+esc(tr(UI.tblIntro))+'</p><div class="tw"><table><thead><tr><th></th>'+J.map(function(s,i){return '<th><button data-step="'+i+'" data-close="1"><i>'+(i+1)+'</i>'+esc(tr(s.n))+'<small>'+esc(tr(s.tp))+'</small></button></th>';}).join('')+'</tr></thead><tbody>'+
+      rows.map(function(r){return r[0]==='L'?'<tr class="ln"><td colspan="'+(J.length+1)+'"><span>'+esc(tr(UI[r[1]]))+'</span></td></tr>':'<tr><th>'+esc(tr(UI[r[0]]))+'</th>'+J.map(function(s){return '<td>'+esc(tr(s[r[1]]))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+  $('ovb').innerHTML=h;$('ov').style.display='flex';}
+$('ov').addEventListener('click',function(ev){if(ev.target===$('ov'))$('ov').style.display='none';var b=ev.target.closest('button[data-step]');if(b){$('ov').style.display='none';if(st.tab!=='J'){setTab('J');}go(+b.dataset.step,true);ev.stopPropagation();}});
+
+/* picking */
+var ray=new T.Raycaster(),mouse=new T.Vector2(),down=null;
+canvas.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];st.play&&0;});
+canvas.addEventListener('pointerup',function(e){if(!down)return;var dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(dx*dx+dy*dy>30)return;var r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
+  var hit=ray.intersectObjects(st.tab==='A'?arcs.map(function(a){return a.sp;}):pins.map(function(p){return p.sp;}))[0];if(!hit)return;if(st.tab==='A'){st.act=hit.object.userData.i;layout();card();}else go(hit.object.userData.i,true);});
+controls.addEventListener('start',function(){fly=null;});
+
+/* ---------- loop ---------- */
+function resize(){var w=window.innerWidth,h=window.innerHeight,a=w/h;renderer.setSize(w,h,false);camera.left=-VH*a/2;camera.right=VH*a/2;camera.top=VH/2;camera.bottom=-VH/2;
+  var off=w>980?112:0,offy=w>980?-6:-(h*.16);if(window.__viewOffset){var vo=window.__viewOffset(w,h);off=vo[0];offy=vo[1];}camera.setViewOffset(w,h,off,-offy,w,h);camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+var SPX={dept:24,small:19,zone:26,level:26,aisle:24};
+var last=performance.now(),_t=new T.Vector3(),SPEED={walk:13,car:30,air:36};
+function tick(now){
+  var dt=Math.min((now-last)/1000,.05);last=now;
+  if(fly){var k=Math.min((now-fly.s)/fly.ms,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=fly.a,b=fly.b;view.az=a.az+(b.az-a.az)*e;view.el=a.el+(b.el-a.el)*e;view.zoom=Math.exp(Math.log(a.zoom)+(Math.log(b.zoom)-Math.log(a.zoom))*e);view.t.lerpVectors(a.t,b.t,e);applyView(view);if(k>=1)fly=null;}
+  else{controls.update();if(controls.target.y<0){controls.target.y=0;}}
+  if(st.tab==='J'&&Math.abs(hTarget-hu)>1e-4){var i=Math.max(0,Math.min(Math.floor(hu),N.length-2));nodePos(i,_p0);nodePos(i+1,_p1);var L=Math.max(_p0.distanceTo(_p1),.5),v=SPEED[N[i+1].mode]*(hTarget-hu>14?2.2:1);hu=Math.min(hTarget,hu+dt*v/L);placeHero();if(Math.abs(hTarget-hu)<=1e-4)arriveAt=Math.max(arriveAt,now);}
+  if(st.play&&!fly&&Math.abs(hTarget-hu)<=1e-4&&now-arriveAt>5200){if(st.step<list().length-1)go(st.step+1);else{st.play=false;strip();}}
+  moveAll(dt);ribTex.offset.x-=dt*1.1;hero.pin.position.y+=Math.sin(now/260)*.012;
+  var z=camera.zoom;W.minor.forEach(function(m){m.visible=z>1.5;});
+  var pxw=VH/z/canvas.clientHeight;signObjs.forEach(function(o){var s=o.style,vis=s==='dept'?z>1.7:(s==='small'||s==='aisle'?z>2.4:(s==='zone'?z<2.6:(z<1.7&&st.e>0)));o.sp.visible=vis;if(vis){var hh=SPX[s]*pxw;o.sp.scale.set(hh*o.ar,hh,1);}});flows.forEach(function(o){var hh=18*pxw;o.lab.sp.scale.set(hh*o.lab.ar,hh,1);});
+  pinScale();if(st.tab==='A'){var s2=40/canvas.clientHeight*VH/z;arcs.forEach(function(o){o.sp.scale.set(s2,s2,1);});}
+  renderer.render(scene,camera);requestAnimationFrame(tick);
+}
+resize();buildPath();buildPins();relabel();layout();chrome();applyView(OVER);view.az=OVER.az;view.el=OVER.el;view.zoom=OVER.zoom;view.t.copy(OVER.t);
+window.__app={st:st,go:go,setTab:setTab,flyTo:flyTo,layout:layout,chrome:chrome,curView:curView,controls:controls,OVER:OVER,deg:deg,resize:resize,
+ setE:function(e){st.e=e;st.cut=0;st.floor=0;st.roof=true;layout();chrome();},
+ setLang:function(l){LANG=l;relabel();chrome();},
+ setPlay:function(p){st.play=p;}};
+window.dispatchEvent(new Event('ikea-ready'));
+requestAnimationFrame(tick);
+})();
+</script>
+
+<script src="https://537sonic.cc/share/ikea-3d-voice-tour-20261117/tour-data.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

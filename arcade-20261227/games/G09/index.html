@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><script src="https://demo2.537sonic.cc/arcade-20261227/src/bridge14.js"></script><style>#stage-wrap{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;border:none!important} html:not(.deck-autoplay) .site-topbar, html:not(.deck-autoplay) .site-footer,html:not(.deck-autoplay) .wrap>:not(#stage-wrap){display:none!important} html,body{overflow:hidden;margin:0} .play-touch{display:none} @media (pointer:coarse),(max-width:850px){html:not(.deck-autoplay) .play-touch{display:flex;gap:3px;position:fixed;bottom:8px;left:7px;right:7px;z-index:90;pointer-events:none}.play-touch button{pointer-events:auto;background:#201d2da8;color:white;border:1px solid #fff9;border-radius:20px;min-width:clamp(30px,9vw,44px);height:43px;padding:0 5px;font-weight:bold;font-size:16px;touch-action:none;user-select:none}.play-touch button:nth-child(3){margin-right:auto} .hud-bottom{display:none!important}}</style>
+<!-- Google tag (gtag.js), added at deploy by .github/scripts/inject_ga4_tag.py -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山城五三七中學：下課五秒搶麻辣牛肉麵｜Campus Noodle Rush｜吳相勲</title>
+  <meta name="description" content="第一人稱校園搶食競速 3D 網頁遊戲：從致遠樓四樓教室讀秒彈射起步，穿梭迴旋樓梯、半山涼亭窄橋與跨棟風雨走廊，搶下十八號餐廳限量麻辣牛肉麵後端碗逆流衝回原座位。" />
+  <link rel="icon" href="data:," />
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "https://537sonic.cc/share/campus-noodle-rush-20261122/cinema-shader-fx.js":"./cinema-shader-fx.js","three": "./three.module.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #595959;
+      --line: #E3E3E3;
+      --blue: #1A8FD6;
+      --red: #C8281E;
+      --amber: #C96A12;
+      --serif: "Noto Serif TC", "PMingLiU", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --mono: "JetBrains Mono", Consolas, "SFMono-Regular", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-underline-offset: 4px;
+    }
+    a:hover {
+      color: var(--blue);
+    }
+
+    /* 全站統一頂端列：64px、下緣 1px 黑線 */
+    .site-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #111111;
+    }
+    .site-topbar-in {
+      max-width: 1320px;
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .site-brand {
+      font: 900 19px/1.2 var(--serif);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .site-nav::-webkit-scrollbar {
+      display: none;
+    }
+    .site-nav a {
+      text-decoration: none;
+    }
+
+    /* 主內容殼層 */
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px clamp(16px, 3vw, 40px) 56px;
+    }
+
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .hero-head h1 {
+      margin: 0;
+      font: 900 clamp(26px, 3.1vw, 40px)/1.3 var(--serif);
+      letter-spacing: -0.02em;
+    }
+    .hero-wave {
+      position: relative;
+      display: inline-block;
+    }
+    .hero-wave svg {
+      position: absolute;
+      left: 0;
+      bottom: -0.06em;
+      width: 100%;
+      height: 0.16em;
+      overflow: visible;
+    }
+    .hero-wave path {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      vector-effect: non-scaling-stroke;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-wave path {
+        stroke-dashoffset: 1;
+        animation: wave-draw 1.1s ease-out 0.25s forwards;
+      }
+    }
+    @keyframes wave-draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 54em;
+    }
+
+    /* 舞台上方控制列（方正細線按鈕，禁用圓角膠囊與黑框硬陰影） */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      margin-bottom: 12px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+    .ctrl-btn, .ctrl-select, .ctrl-input {
+      appearance: none;
+      border-radius: 0;
+      box-shadow: none;
+      border: 1px solid #111111;
+      background: #FFFFFF;
+      color: #111111;
+      font: 500 13.5px/1.4 var(--sans);
+      padding: 7px 13px;
+      cursor: pointer;
+    }
+    .ctrl-input {
+      width: 112px;
+      font-family: var(--mono);
+      cursor: text;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .ctrl-btn.primary {
+      background: #111111;
+      color: #FFFFFF;
+    }
+    .ctrl-btn.primary:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      border-bottom: 3px solid var(--blue);
+      font-weight: 700;
+    }
+
+    /* 3D 遊戲畫布主舞台 */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 460px;
+      max-height: min(74vh, 660px);
+      border: 1px solid #111111;
+      background: #C8D4E3;
+      overflow: hidden;
+      user-select: none;
+    }
+    .deck-autoplay, .deck-autoplay body { margin: 0; overflow: hidden; }
+    .deck-autoplay .site-topbar, .deck-autoplay .site-footer,
+    .deck-autoplay .wrap > :not(#stage-wrap), .deck-autoplay #end-modal .modal-actions { display: none; }
+    .deck-autoplay #stage-wrap {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      min-height: 0; max-height: none; border: 0; aspect-ratio: auto;
+    }
+    /* In the deck's automatic run, leave the course visible behind the clock and stock count. */
+    .deck-autoplay .hud-bottom, .deck-autoplay #wayfinder-bar,
+    .deck-autoplay #hud-modifiers, .deck-autoplay .hud-buldak-win { display: none; }
+    .deck-autoplay .hud-top .hud-box { padding: 5px 8px; min-width: 0; }
+    .deck-autoplay .hud-buldak-count { font-size: 18px; }
+    .stage-wrap:fullscreen {
+      max-height: none;
+      height: 100vh;
+      border: none;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #game-canvas:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* 畫布內 HUD 疊層（銳利方框，無膠囊圓角） */
+    .hud-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px;
+    }
+    .hud-layer.is-hidden {
+      display: none;
+    }
+    .hud-top, .hud-bottom {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hud-bottom {
+      align-items: flex-end;
+    }
+    .hud-box {
+      position: relative;
+      background: linear-gradient(155deg, rgba(252, 247, 234, 0.94), rgba(242, 234, 214, 0.92));
+      border: 2px solid #1B1713;
+      padding: 10px 14px;
+      color: #1B1713;
+      filter: url(#ink-wobble);
+    }
+    .stage-wrap.style-cel .hud-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #111111;
+      color: #111111;
+      filter: none;
+    }
+    .hud-phase {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+    .hud-phase.is-return {
+      color: var(--red);
+    }
+    .hud-zone {
+      font: 700 17px/1.3 var(--serif);
+    }
+    .hud-clock {
+      font: 700 14px/1.4 var(--mono);
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .hud-mod-line {
+      font-size: 12px;
+      color: #333333;
+      margin-top: 4px;
+      max-width: 340px;
+    }
+
+    .hud-buldak {
+      text-align: right;
+      min-width: 190px;
+    }
+    .hud-buldak-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .hud-buldak-count {
+      font: 900 28px/1.15 var(--mono);
+      color: var(--red);
+    }
+    .hud-buldak-win {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111111;
+      margin-top: 3px;
+    }
+
+    /* 體力、火氣與紅油穩定度量表 */
+    .meters-panel {
+      min-width: 268px;
+    }
+    .meter-row {
+      margin-bottom: 7px;
+    }
+    .meter-row:last-child {
+      margin-bottom: 0;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .meter-track {
+      width: 100%;
+      height: 9px;
+      background: #E9ECEF;
+      border: 1px solid #111111;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      background: #111111;
+      transition: width 0.08s linear;
+    }
+    .meter-fill.stamina { background: #1A8FD6; }
+    .meter-fill.grit { background: #D97706; }
+    .meter-fill.sauce { background: #C8281E; }
+
+    .status-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      min-height: 18px;
+    }
+
+    .keys-panel {
+      font-size: 12px;
+      line-height: 1.65;
+      text-align: right;
+    }
+    .keys-panel kbd {
+      font: 700 11.5px/1 var(--mono);
+      border: 1px solid #111111;
+      padding: 1px 5px;
+      background: #FFFFFF;
+      margin: 0 2px;
+    }
+
+    .look-controls {
+      border-top: 1px solid rgba(17, 17, 17, 0.24);
+      margin-top: 6px;
+      padding-top: 5px;
+    }
+    .look-status {
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+    .look-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px 6px;
+    }
+    .look-actions .ctrl-btn {
+      padding: 3px 6px;
+      font-size: 12px;
+      pointer-events: auto;
+    }
+    .look-sensitivity {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .look-sensitivity select {
+      border: 1px solid #111111;
+      border-radius: 0;
+      padding: 2px 4px;
+      background: #FFFFFF;
+      color: #111111;
+      font: inherit;
+      pointer-events: auto;
+    }
+    .look-sensitivity select:disabled {
+      opacity: 0.62;
+    }
+
+    /* 中央頂端可開關空間導引列（等權多分支標示，不偏袒推薦單一路線） */
+    .wayfinder-bar {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      max-width: min(520px, 46%);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .wayfinder-bar.is-hidden {
+      display: none;
+    }
+    .wf-item {
+      background: linear-gradient(155deg, rgba(252, 247, 234, 0.95), rgba(242, 234, 214, 0.93));
+      border: 2px solid #1B1713;
+      padding: 5px 10px;
+      font: 700 12.5px/1.3 var(--serif);
+      color: #1B1713;
+      white-space: nowrap;
+      filter: url(#ink-wobble);
+    }
+    .stage-wrap.style-cel .wf-item {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #111111;
+      font: 700 12.5px/1.3 var(--sans);
+      color: #111111;
+      filter: none;
+    }
+    .wf-item .wf-dir {
+      font-family: var(--mono);
+      color: var(--blue);
+      margin-right: 4px;
+    }
+    .wf-item .wf-dist {
+      font-family: var(--mono);
+      color: var(--muted);
+      margin-left: 5px;
+    }
+
+    /* 中央動態字卡、風紀吹哨與 QTE 覆蓋 */
+    .center-banner {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      text-align: center;
+      z-index: 25;
+    }
+    .shout-card {
+      background: #FFFFFF;
+      border: 2px solid #111111;
+      padding: 10px 22px;
+      font: 900 clamp(20px, 2.5vw, 30px)/1.3 var(--serif);
+      color: #111111;
+      letter-spacing: 0.03em;
+    }
+    .shout-card.warn {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .shout-card.is-hidden, .qte-box.is-hidden {
+      display: none;
+    }
+
+    .qte-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--red);
+      padding: 10px 18px;
+      min-width: 280px;
+    }
+    .qte-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    /* 準星 */
+    .crosshair {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .crosshair::before, .crosshair::after {
+      content: "";
+      position: absolute;
+      background: rgba(17, 17, 17, 0.72);
+    }
+    .crosshair::before { left: 4px; top: 0; width: 2px; height: 10px; }
+    .crosshair::after { left: 0; top: 4px; width: 10px; height: 2px; }
+
+    /* 開場選單與結算成績單覆蓋層 */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-hidden {
+      display: none;
+    }
+    .modal-card {
+      width: min(680px, 100%);
+      max-height: 92%;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid #111111;
+      padding: 24px 28px;
+    }
+    .modal-card h2 {
+      margin: 0 0 8px;
+      font: 900 26px/1.35 var(--serif);
+    }
+    .modal-card p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: #222222;
+    }
+    .scenario-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .scenario-opt {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .scenario-opt.is-selected {
+      border-color: #111111;
+      border-top: 3px solid #111111;
+    }
+    .scenario-opt b {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .scenario-opt small {
+      display: block;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid #111111;
+      border-bottom: 1px solid #111111;
+      margin: 14px 0;
+    }
+    .score-cell {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .score-cell:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+    .score-cell span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .score-cell strong {
+      font: 700 16px/1.4 var(--mono);
+    }
+
+    /* 舞台下方四欄即時數據列 */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-top: none;
+      background: #FFFFFF;
+    }
+    .tele-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--line);
+    }
+    .tele-cell:last-child {
+      border-right: none;
+    }
+    .tele-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tele-val {
+      display: block;
+      font: 700 14px/1.45 var(--mono);
+      margin-top: 2px;
+      color: #111111;
+    }
+
+    /* 下方說明與操控索引區 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid #111111;
+    }
+    .info-grid h2 {
+      margin: 0 0 12px;
+      font: 700 22px/1.4 var(--serif);
+    }
+    .info-grid p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: #222222;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    table.spec-table th, table.spec-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 9px 10px 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    table.spec-table th {
+      border-top: 1px solid #111111;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 相關作品與頁尾 */
+    .related-sec {
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid #111111;
+    }
+    .related-sec h2 {
+      margin: 0 0 18px;
+      font: 700 22px/1.4 var(--serif);
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .related-item {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .related-item a {
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+    }
+    .related-item p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer.site-footer {
+      border-top: 1px solid #111111;
+      padding: 22px clamp(16px, 3vw, 40px);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-in {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    .footer-in nav {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .scenario-list, .info-grid, .related-grid {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+<link rel="canonical" href="https://537sonic.cc/share/campus-noodle-rush-20261122/" data-sonic-canonical>
+</head>
+<body>
+  <header class="site-topbar">
+    <div class="site-topbar-in">
+      <a class="site-brand" href="https://537sonic.cc/">SONIC｜吳相勲</a>
+      <nav class="site-nav" aria-label="主導覽">
+        <a href="#stage-section">遊戲舞台</a>
+        <a href="#design-notes">路線與機制</a>
+        <a href="https://537sonic.cc/share/blog/">Blog</a>
+        <a href="https://537sonic.cc/works/">作品索引</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head" id="stage-section">
+      <div>
+        <h1>
+          山城五三七中學：下課五秒<span class="hero-wave">搶麻辣牛肉麵<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 Q 30 2, 60 8 T 118 7"/></svg></span>
+        </h1>
+        <p class="hero-sub">
+          中午下課前五秒，你在致遠樓 403 教室盯著電話錶。鐘一響就往十八號學生餐廳跑，搶到限量麻辣牛肉麵，再雙手端穩熱湯回到原座位。
+        </p>
+        <p class="hero-sub">
+          遊戲靈感來自網路上的一段實拍影片。中國大陸一所學校的學生一邊跑，一邊錄下自己趕往學校食堂搶麵的過程。
+          <a href="https://www.bilibili.com/zh-Hans/video/BV1xMgLzbEgy/" target="_blank" rel="noopener noreferrer">觀看 Bilibili 原始影片</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="toolbar" role="region" aria-label="遊戲控制列">
+      <div class="toolbar-group">
+        <label for="seed-input" style="font-size:13px;font-weight:700;">本局種子</label>
+        <input id="seed-input" class="ctrl-input" type="text" value="537-BULDAK" aria-label="地圖與學生隨機生成種子碼" />
+        <button id="btn-reroll-seed" class="ctrl-btn" type="button">換一組路況種子</button>
+        <button id="btn-restart" class="ctrl-btn" type="button">重回 403 座位開局</button>
+        <button id="btn-autodemo" class="ctrl-btn" type="button" aria-pressed="false">AI 自動示範試跑</button>
+      </div>
+      <div class="toolbar-group">
+        <button id="btn-render-style" class="ctrl-btn" type="button" aria-pressed="true">畫風：手繪水彩墨線</button>
+        <button id="btn-wayfinder" class="ctrl-btn" type="button" aria-pressed="true">方向導引：開</button>
+        <button id="btn-comfort" class="ctrl-btn" type="button" aria-pressed="false">低晃動防暈：關</button>
+        <button id="btn-audio" class="ctrl-btn" type="button" aria-pressed="true">合成音效：開</button>
+        <button id="btn-fullscreen" class="ctrl-btn primary" type="button">全螢幕遊玩</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <canvas id="game-canvas" tabindex="0" aria-label="遊戲畫面" aria-describedby="keys-panel"></canvas>
+      <canvas id="fx-canvas"></canvas>
+
+      <div class="hud-layer is-hidden" id="hud-layer">
+        <div class="hud-top">
+          <div class="hud-box">
+            <div class="hud-phase" id="hud-phase">上半場｜衝向十八號學生餐廳</div>
+            <div class="hud-zone" id="hud-zone">4F 致遠樓 403 教室</div>
+            <div class="hud-clock" id="hud-clock">11:59:55 · 剩餘限時 02:45</div>
+            <div class="hud-mod-line" id="hud-modifiers">當日路況：載入中</div>
+          </div>
+
+          <div class="hud-box hud-buldak">
+            <div class="hud-buldak-label">今日限量麻辣牛肉麵</div>
+            <div class="hud-buldak-count" id="hud-buldak-count">12 碗</div>
+            <div class="hud-buldak-win" id="hud-buldak-win">供餐窗口：3 號</div>
+          </div>
+        </div>
+
+        <div class="wayfinder-bar" id="wayfinder-bar" aria-label="可選路線空間方向導引"></div>
+
+        <div class="center-banner">
+          <div class="shout-card is-hidden" id="comic-shout">借過一下，牛肉麵快賣完了</div>
+          <div class="qte-box is-hidden" id="qte-box">
+            <div class="qte-title" id="qte-title">拉扯糾纏中 — 連按 [F] 或 [Space] 掙脫搶位</div>
+            <div class="meter-track"><div class="meter-fill sauce" id="qte-fill" style="width:45%"></div></div>
+          </div>
+        </div>
+
+        <div class="crosshair" aria-hidden="true"></div>
+
+        <div class="hud-bottom">
+          <div class="hud-box meters-panel">
+            <div class="meter-row">
+              <div class="meter-head"><span>體力（Stamina）</span><span id="val-stamina">100%</span></div>
+              <div class="meter-track"><div class="meter-fill stamina" id="bar-stamina"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>火氣／腎上腺素（Grit）</span><span id="val-grit">0%</span></div>
+              <div class="meter-track"><div class="meter-fill grit" id="bar-grit" style="width:0%"></div></div>
+            </div>
+            <div class="meter-row" id="row-sauce" style="display:none;">
+              <div class="meter-head"><span>湯汁剩餘量（不可低於 50%）</span><span id="val-sauce">100%</span></div>
+              <div class="meter-track"><div class="meter-fill sauce" id="bar-sauce"></div></div>
+            </div>
+            <div class="status-hint" id="hud-hint">盯緊左手電話錶，12:00:00 瞬間按 Space 彈射起步</div>
+          </div>
+
+          <div class="hud-box keys-panel" id="keys-panel">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 · <kbd>Shift</kbd> 衝刺</div>
+            <div><kbd>J</kbd><kbd>L</kbd> 左右轉向 · <kbd>I</kbd><kbd>K</kbd> 抬頭／低頭</div>
+            <div><kbd>Space</kbd> 彈射起步／跳階／撐跳餐桌</div>
+            <div><kbd>E</kbd> 架肘推擠 · <kbd>Q</kbd> 開噴讓路 · <kbd>F</kbd> 拉包／掙脫</div>
+            <div class="look-controls" id="look-controls" hidden>
+              <p class="look-status" id="look-status" role="status"></p>
+              <div class="look-actions">
+                <button type="button" class="ctrl-btn" id="btn-pointer-lock">重新鎖定滑鼠</button>
+                <button type="button" class="ctrl-btn" id="btn-keyboard-only" aria-pressed="false">純鍵盤：關</button>
+                <label class="look-sensitivity" for="mouse-sensitivity">
+                  滑鼠靈敏度
+                  <select id="mouse-sensitivity">
+                    <option value="45">45%</option>
+                    <option value="70">70%</option>
+                    <option value="100" selected>100%</option>
+                    <option value="130">130%</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 開場選單覆蓋層 -->
+      <div class="modal-backdrop" id="start-modal">
+        <div class="modal-card">
+          <h2>山城五三七中學：午餐時間搶麻辣牛肉麵</h2>
+          <p>
+            離中午十二點下課還有五秒。十八號學生餐廳今天供應限量麻辣牛肉麵。買到後，雙手端穩熱湯，閃過迎面而來的同學，回到 403 教室的原座位就過關。
+          </p>
+          <div class="scenario-list" id="scenario-list">
+            <button type="button" class="scenario-opt is-selected" data-scenario="standard">
+              <b>標準下課（12 碗）</b>
+              <small>全校準時下課，三條中段路線任選，適合熟悉山城地形與返程護麵手感。</small>
+            </button>
+            <button type="button" class="scenario-opt" data-scenario="hell_senior">
+              <b>天崩開局：高三提早下課</b>
+              <small>高三學長姐已經跑在前面，一開局只剩 7 碗。</small>
+            </button>
+            <button type="button" class="scenario-opt" data-scenario="daily_random">
+              <b>當日隨機路況局</b>
+              <small>路況依種子變動，可能遇到樓梯剛拖過、店門口堆了包裹、午後陣雨，或換窗口供餐。</small>
+            </button>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="ctrl-btn primary" id="btn-start-play">坐進 403 教室開局（滑鼠＋鍵盤）</button>
+            <button type="button" class="ctrl-btn" id="btn-start-keyboard">純鍵盤開局</button>
+            <button type="button" class="ctrl-btn" id="btn-start-demo">觀摩 AI 第一人稱自動搶麵</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 結算通知單覆蓋層 -->
+      <div class="modal-backdrop is-hidden" id="end-modal">
+        <div class="modal-card">
+          <h2 id="end-title">午餐競速成績單</h2>
+          <p id="end-summary"></p>
+          <div class="score-grid" id="end-stats"></div>
+          <div class="modal-actions">
+            <button type="button" class="ctrl-btn primary" id="btn-play-again">同種子再戰一局</button>
+            <button type="button" class="ctrl-btn" id="btn-next-seed">換新路況種子重開</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-strip" aria-label="即時引擎與路網指標">
+      <div class="tele-cell">
+        <span class="tele-label">即時渲染與角色負載</span>
+        <span class="tele-val" id="tele-fps">60 FPS · 48 名學生</span>
+      </div>
+      <div class="tele-cell">
+        <span class="tele-label">校園中段路線</span>
+        <span class="tele-val" id="tele-routes">涼亭窄橋／風雨長廊／外環道</span>
+      </div>
+      <div class="tele-cell">
+        <span class="tele-label">玩家速度與尾流狀態</span>
+        <span class="tele-val" id="tele-speed">0.0 m/s · 教室待命</span>
+      </div>
+      <div class="tele-cell">
+        <span class="tele-label">危險動作紀錄（肘擊／開噴／拉扯）</span>
+        <span class="tele-val" id="tele-actions">0 / 0 / 0（糾察攔停 0 次）</span>
+      </div>
+    </div>
+
+    <section class="info-grid" id="design-notes">
+      <div>
+        <h2>立體山城路網與去返雙半場設計</h2>
+        <p>
+          校園主幹高差達 21.6 公尺（致遠樓 403 教室位於海拔 22.8 公尺，十八號學生餐廳位於 1.6 公尺）。出教室門後先面臨「東側近梯（路短擁擠）」與「西側遠梯（多跑 15 公尺但適合跳階）」抉擇；一樓廣場再分岔為最短卻極易被併排同學堵死的「半山涼亭鐵欄杆窄橋」、雨天平直好跟尾流的「跨棟風雨走廊」，以及毫無卡位風險但總長多出兩成的「運動場外環車道」。
+        </p>
+        <p>
+          人物模型採用 6.8 至 7.3 頭身錐台切面骨架與單側鏡像生成，雖統一穿著藍白紅寬鬆運動校服，仍可從五種高矮胖瘦體態（直接連動膠囊碰撞半徑與抗推重量）、四種外套穿法、八款動態髮型、雙肩書包顏色與左臂紅臂章（風紀糾察隊，靠近時開噴會被吹哨罰站 4 秒）一眼分辨前方競爭者。
+        </p>
+      </div>
+      <div>
+        <h2>電腦鍵鼠戰術動作一覽</h2>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>按鍵</th>
+              <th>戰術動作</th>
+              <th>收益與風險代價</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Space</code></td>
+              <td>彈射起步／跨階／撐桌</td>
+              <td>12:00 鐘響瞬間起跑獲爆發加速；提早超過 0.8 秒被老師留下來 3 秒；端麵跳階會灑出熱湯。</td>
+            </tr>
+            <tr>
+              <td><code>E</code></td>
+              <td>架肘硬擠（就肘開）</td>
+              <td>消耗體力頂開窄橋併排慢走同學；硬擠敦實重裝型體育生會反彈失速。</td>
+            </tr>
+            <tr>
+              <td><code>Q</code></td>
+              <td>開噴震懾讓路</td>
+              <td>消耗火氣震開前方 5 公尺人潮並回氣 15%；若周圍有紅臂章風紀糾察會被吹哨攔停。</td>
+            </tr>
+            <tr>
+              <td><code>F</code></td>
+              <td>拉背包／護麵掙脫</td>
+              <td>拉住前方搶麵勁敵背包減速，或於對峙時連按掙脫避免熱湯灑出。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="related-sec">
+      <h2>相關作品</h2>
+      <div class="related-grid">
+        <div class="related-item">
+          <a href="https://537sonic.cc/works/campus-rush/">同學，上課啦！（元智像素趕課遊戲）↗</a>
+          <p>從校外隨機起點出發，依最短路徑反推點名限時並穿插街頭突發事件的趕課作品。</p>
+        </div>
+        <div class="related-item">
+          <a href="https://537sonic.cc/share/taiwan-rider-20261121/">台灣街頭騎車探險（第一人稱雙版本）↗</a>
+          <p>結合三層防暈震動、血壓開噴與路邊對峙系統的台灣街景騎乘遊戲。</p>
+        </div>
+        <div class="related-item">
+          <a href="https://537sonic.cc/share/swarm-3d-trilogy-20261122/">純程式碼 3D 與省配額蜂群實作三部曲 ↗</a>
+          <p>彙整前置數學契約、單側鏡像體素與輕量整合員閘門三套零外部模型實作方法。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-in">
+      <span>元智大學終身教育部 吳相勲</span>
+      <nav aria-label="頁尾連結">
+        <a href="https://537sonic.cc/">個人網站</a>
+        <a href="https://537sonic.cc/works/">作品索引</a>
+        <a href="https://537sonic.cc/share/blog/">Blog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="ink-wobble" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <script type="module" src="./main.js?v=20261209"></script>
+</body>
+</html>

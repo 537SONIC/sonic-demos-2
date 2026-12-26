@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><script src="https://demo2.537sonic.cc/arcade-20261227/src/bridge14.js"></script>
+<!-- Google tag (gtag.js), added at deploy by .github/scripts/inject_ga4_tag.py -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 末世校園奔襲｜精靈堆疊版</title>
+  <meta name="description" content="帶著手機與課本闖過失控的街區和審核機器，一路走到企業核心。">
+  <meta property="og:title" content="AI 末世校園奔襲｜精靈堆疊版">
+  <meta property="og:description" content="帶著手機與課本闖過失控的街區和審核機器，一路走到企業核心。">
+  <meta property="og:url" content="https://537sonic.cc/share/ai-apocalypse-campus-run-20260527/">
+  <link rel="canonical" href="https://537sonic.cc/share/ai-apocalypse-campus-run-20260527/">
+  <link rel="stylesheet" href="./components/sprite-stage/stage.css?v=depth-4">
+  <link rel="modulepreload" href="./play.js?v=depth-4">
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://537sonic.cc/share/ai-apocalypse-campus-run-20260527/art/atlas.webp?v=depth-4">
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://537sonic.cc/share/ai-apocalypse-campus-run-20260527/art/depth.webp?v=depth-4">
+  <link rel="preload" as="fetch" href="https://537sonic.cc/share/ai-apocalypse-campus-run-20260527/art/atlas.json?v=depth-4" crossorigin="anonymous">
+  <link rel="modulepreload" href="./components/sprite-stage/stack.js?v=depth-4">
+  <script type="module" src="./components/sprite-stage/session.js?v=depth-4"></script>
+</head>
+<body data-theme="campus">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">SONIC｜吳相勲</a>
+      <nav aria-label="網站導覽"><a href="./prototype.html">初期開發版</a><a href="/works/">作品索引</a></nav>
+    </div>
+  </div>
+  <main>
+    <header class="hero">
+      <h1>AI 末世校園奔襲</h1>
+      <p>帶著手機與課本闖過失控的街區和審核機器，一路走到企業核心。 角色與場景由細緻的體素橫切片堆疊，以 35° 俯角與左高右低的路線呈現三個卷軸關卡。</p>
+    </header>
+    <div class="game-layout">
+      <section aria-label="遊戲" class="game-column">
+        <div class="game-view">
+          <canvas width="1792" height="1008" tabindex="0" aria-label="AI 末世校園奔襲遊戲畫面" aria-describedby="stage-objective"></canvas>
+          <div id="game-message" class="game-message">
+            <h2 id="message-heading">載入關卡</h2>
+            <p id="message-detail"></p>
+            <button class="primary" id="game-action" type="button" disabled>開始遊戲</button>
+              <button class="game-restart" id="game-restart" type="button" hidden>從本關起點重來</button>
+          <noscript><p>請啟用 JavaScript 後遊玩。</p></noscript>
+          </div>
+        </div>
+        <div class="game-bar">
+          <span id="stage-progress" class="stage-progress" aria-live="polite"></span>
+          <span id="game-status" class="stats"></span>
+          <button type="button" id="pause" disabled>暫停</button>
+        </div>
+        <p class="game-hint" id="game-hint" hidden></p>
+        <div class="touch" id="touch-controls" role="group" aria-label="觸控操作"></div>
+      </section>
+      <aside aria-label="關卡與操作">
+        <section>
+          <h2>關卡</h2>
+          <ol class="chapters" id="chapters">
+            <li>崩壞街區</li>
+            <li>實習審核區</li>
+            <li>企業核心</li>
+          </ol>
+          <p class="objective" id="stage-objective"></p>
+        </section>
+        <section>
+          <h2>鍵盤操作</h2>
+          <dl class="controls">
+            <dt>移動</dt><dd>← → 或 A / D</dd>
+            <dt>跳躍</dt><dd>空白鍵、↑ 或 W</dd>
+            <dt>手機脈衝</dt><dd>Z 或 J</dd>
+            <dt>課本紙張</dt><dd>X 或 K</dd>
+            <dt>暫停</dt><dd>Esc</dd>
+          </dl>
+        </section>
+      </aside>
+    </div>
+    <section class="related">
+      <h2>相關作品</h2>
+      <ul>
+        <li><a href="../npust-speed-professor/">屏科大高速教授</a></li>
+        <li><a href="../voxel-sprite-lab/">體素與精靈堆疊實驗室</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <span>元智大學終身教育部 吳相勲</span>
+      <nav aria-label="頁尾導覽"><a href="/">個人網站</a><a href="/works/">作品索引</a><a href="/share/blog/">Blog</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><script src="https://demo2.537sonic.cc/arcade-20261227/src/bridge14.js"></script>
+<!-- Google tag (gtag.js), added at deploy by .github/scripts/inject_ga4_tag.py -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex,follow" />
+  <title>我也不知道自己做這個要幹嘛…趣味捏臉小教室｜互動舞台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d98c66'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://537sonic.cc/share/terracotta-face-pinch-lab-20261127/play/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div id="stage-frame" class="stage-frame" aria-label="唐俑捏臉互動畫布">
+      <div id="canvas-mount" class="canvas-mount"></div>
+
+      <!-- 畫布上方的筆刷範圍微光圈 -->
+      <div id="brush-ring" class="brush-ring" aria-hidden="true"></div>
+
+      <!-- 載入中狀態 -->
+      <div id="loading-overlay" class="loading-overlay" aria-live="polite">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+    <!-- 客製化擬真捏臉手部游標（張開／捏合雙態實拍素材） -->
+    <div id="pinch-hand" class="pinch-hand" aria-hidden="true">
+      <div class="pinch-hand-inner">
+        <img id="hand-img-open" class="hand-img hand-img-open" src="https://537sonic.cc/share/terracotta-face-pinch-lab-20261127/play/assets/hand-open.webp" alt="" draggable="false" />
+        <img id="hand-img-pinch" class="hand-img hand-img-pinch" src="https://537sonic.cc/share/terracotta-face-pinch-lab-20261127/play/assets/hand-pinch.webp" alt="" draggable="false" />
+      </div>
+    </div>
+
+    <!-- 底部單排浮動控制列 -->
+    <nav class="control-dock" aria-label="操控面板">
+      <!-- 遠近縮放區 -->
+      <div class="dock-group zoom-group">
+        <button id="btn-zoom-out" class="dock-btn" type="button" title="拉遠至全身遠景">遠景</button>
+        <input id="zoom-slider" class="zoom-slider" type="range" min="0" max="1000" value="1000" aria-label="鏡頭遠近縮放" />
+        <button id="btn-zoom-in" class="dock-btn is-active" type="button" title="推近至臉部大特寫">特寫</button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- 捏拉範圍大小 -->
+      <div class="dock-group segmented" role="group" aria-label="捏拉範圍">
+        <button class="seg-btn" data-size="sm" type="button">小</button>
+        <button class="seg-btn is-active" data-size="md" type="button">中</button>
+        <button class="seg-btn" data-size="lg" type="button">大</button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- 物理模式 -->
+      <div class="dock-group segmented" role="group" aria-label="變形模式">
+        <button class="seg-btn is-active" data-mode="clay" type="button">黏土</button>
+        <button class="seg-btn" data-mode="jelly" type="button">Q彈</button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <!-- 還原、復原、存圖 -->
+      <div class="dock-group action-group">
+        <button id="btn-undo" class="dock-icon-btn" type="button" title="還原上一步" disabled aria-label="還原上一步">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+          </svg>
+        </button>
+        <button id="btn-reset" class="dock-icon-btn" type="button" title="一鍵復原原貌" disabled aria-label="一鍵復原">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+        <button id="btn-export" class="dock-icon-btn" type="button" title="下載 PNG 成品圖" aria-label="下載圖片">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <script src="https://537sonic.cc/share/terracotta-face-pinch-lab-20261127/play/vendor/pixi.min.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

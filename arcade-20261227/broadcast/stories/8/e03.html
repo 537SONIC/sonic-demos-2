@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google tag (gtag.js), added at deploy by .github/scripts/inject_ga4_tag.py -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>走路閒聊談個案：Sarvam 與印度的主權 AI</title>
+<meta name="description" content="吳相勲邊走邊聊哈佛商學院個案 Sarvam：四季八段，約 22 分鐘。走在點狀的路上，迎面而來的人和物、真實的照片與資料圖，跟著課堂的討論一起出現。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="走路閒聊談個案：Sarvam 與印度的主權 AI">
+<meta property="og:description" content="吳相勲邊走邊聊哈佛商學院個案 Sarvam：四季八段，約 22 分鐘。迎面而來的人和物、真實的照片與資料圖，跟著課堂的討論一起出現。">
+<meta property="og:image" content="https://537sonic.cc/works/casewalk-sarvam/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+<style>
+/* 白底、藍點、方角；橘紅只標示「此刻」與重點 */
+:root{--ink:#22407f;--ink2:#3d6fc4;--accent:#e8502e;--teal:#1f7a74;--paper:#fdfcfa;--line:rgba(34,64,127,.26);--dot:radial-gradient(circle,var(--ink) 1.15px,transparent 1.5px);--top:86px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;line-break:strict;overflow-wrap:normal}
+.w{white-space:nowrap}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+.num,kbd{font-family:"DotGothic16","Noto Sans TC",monospace}
+.ic{display:inline-block;width:18px;height:18px;vertical-align:-4px;flex:none}.ic svg{display:block;width:100%;height:100%}
+.frame{background:var(--paper);border:3px dotted var(--ink);box-shadow:6px 6px 0 var(--line)}
+
+/* 上方：季節、段落名稱、播放工具 */
+.hud{position:fixed;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;z-index:6}
+.hud>*{pointer-events:auto}
+.stat{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.tiles{display:flex;gap:8px}.tile{width:56px;height:56px;display:grid;place-items:center;padding:0}.tile canvas{display:block;max-width:84%;height:auto}
+.meta{font-size:12px;letter-spacing:.12em;line-height:1.55;text-shadow:0 0 6px var(--paper),0 0 6px var(--paper),0 0 3px var(--paper);min-width:0}
+.meta #epNo{font-family:"DotGothic16","Noto Sans TC",monospace;font-size:13px;color:var(--ink2)}
+.meta #epTitle{display:block;font-family:"Noto Serif TC",serif;font-weight:600;font-size:16px;letter-spacing:.06em;max-width:min(470px,40vw)}
+.meta .series{display:block;font-size:11.5px;opacity:.75;margin-top:2px}
+.tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.key{display:flex;align-items:center;gap:6px;white-space:nowrap;border:2px dotted var(--ink);background:var(--paper);padding:6px 10px;font-size:12.5px;letter-spacing:.1em;box-shadow:3px 3px 0 var(--line)}
+.key:hover,.btn:hover,.li:hover{background:var(--ink);color:var(--paper)}.key:active,.btn:active{transform:translate(2px,2px);box-shadow:none}
+.key.pri{background:var(--ink);color:var(--paper);border-style:solid}
+.key.off{opacity:.55}.key.off .lb{text-decoration:line-through;text-decoration-style:dotted}
+.key:focus-visible,.btn:focus-visible,.li:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 下方：字幕與進度 */
+#cc{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:58px;transform:translateY(8px);max-width:min(980px,calc(100% - 28px));padding:8px 18px 9px;opacity:0;transition:opacity .25s,transform .25s;z-index:5;pointer-events:none;text-align:center;
+  background:rgba(253,252,250,.93);border:2px dotted var(--ink);box-shadow:4px 4px 0 var(--line)}
+#cc.show{opacity:1;transform:none}
+#cc span{font-family:"Noto Serif TC",serif;font-weight:500;font-size:clamp(17px,2.05vw,25px);line-height:1.55;letter-spacing:.04em}
+#cc.stu{border-color:var(--teal);color:var(--teal)}#cc.stu::before{content:"同學";display:block;font-size:11px;letter-spacing:.24em;margin-bottom:1px;font-family:"Noto Sans TC",sans-serif}
+.track{position:fixed;left:16px;right:16px;bottom:16px;height:26px;display:flex;align-items:center;gap:12px;z-index:6}
+.track .rail{flex:1;height:12px;cursor:pointer;background:radial-gradient(circle,var(--line) 2px,transparent 2.4px) 0 50%/8px 12px repeat-x;position:relative}
+.track .rail i{display:block;height:100%;width:0;background:radial-gradient(circle,var(--accent) 2.6px,transparent 3px) 0 50%/8px 12px repeat-x}
+#clock{font-size:13px;white-space:nowrap;text-shadow:0 0 6px var(--paper),0 0 4px var(--paper)}
+
+/* 章名（每段開頭四秒） */
+#chapter{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;max-width:calc(100% - 28px);top:22%;transform:translateY(-10px);padding:18px 30px 18px;text-align:center;opacity:0;transition:opacity .6s,transform .6s;z-index:5;pointer-events:none}
+#chapter.show{opacity:1;transform:none}
+#chSeason{font-size:12.5px;letter-spacing:.24em;color:var(--ink2)}
+#chTitle{display:block;margin:10px auto 8px;max-width:80vw;height:auto}
+#chSub{font-family:"Noto Serif TC",serif;font-size:clamp(16px,1.8vw,20px);letter-spacing:.08em}
+
+/* 主角名牌、迎面物件的標籤、同學的對話泡泡 */
+#nametag{position:fixed;transform:translate(-50%,-100%);padding:3px 10px;font-size:12.5px;letter-spacing:.14em;white-space:nowrap;opacity:0;transition:opacity .5s;z-index:4;pointer-events:none;box-shadow:3px 3px 0 var(--line);border-width:2px}
+#nametag.show{opacity:1}#nametag b{color:var(--accent);font-weight:700}
+.plabels{position:fixed;inset:0;pointer-events:none;z-index:3}
+.plabel{opacity:0}.plabel.show{opacity:1}
+.plabel{position:absolute;transform:translate(-50%,-100%);background:var(--paper);border:2px dotted var(--ink);padding:2px 9px;font-size:13px;letter-spacing:.08em;white-space:nowrap;box-shadow:3px 3px 0 var(--line);transition:opacity .3s}
+.plabel.big{font-family:"Noto Serif TC",serif;font-weight:600;font-size:clamp(16px,1.7vw,21px);padding:5px 14px;border-color:var(--accent)}
+.bubble{position:absolute;transform:translate(-50%,-100%);width:max-content;max-width:min(330px,70vw);background:var(--paper);border:2px dotted var(--teal);color:var(--teal);padding:6px 12px 7px;font-family:"Noto Serif TC",serif;font-size:15.5px;line-height:1.6;box-shadow:3px 3px 0 rgba(31,122,116,.25);opacity:0;transition:opacity .25s}
+.bubble.show{opacity:1}.bubble b{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:11px;letter-spacing:.24em}
+
+/* 紀錄片圖卡：照片與資料圖 */
+#deck{position:fixed;inset:0;pointer-events:none;z-index:4}
+.card{position:absolute;top:var(--top);margin:0;width:min(450px,40vw);padding:14px 16px 13px;background:var(--paper);border:3px dotted var(--ink);box-shadow:6px 6px 0 var(--line);opacity:0;transform:translateY(-12px);transition:opacity .55s,transform .55s;max-height:calc(100% - var(--top) - 150px);overflow:hidden}
+.card.show{opacity:1;transform:none}
+.card.side-r{right:18px}.card.side-l{left:18px}
+.card.doc{padding:10px 10px 9px}.card.doc.wide{width:min(600px,48vw)}
+.card .ph{aspect-ratio:16/10;background:#eef2f8;overflow:hidden;border:1px solid rgba(34,64,127,.18)}
+.card.wide .ph{aspect-ratio:16/9}
+.card .ph img{display:block;width:100%;height:100%;transform:scale(calc(1.06 - var(--u,0) * .06));transform-origin:50% 40%}
+.card figcaption{display:flex;flex-direction:column;gap:3px;padding:8px 4px 0}
+.card .cap{font-family:"Noto Serif TC",serif;font-weight:600;font-size:16px;line-height:1.5}
+.card .src{font-size:11px;letter-spacing:.04em;opacity:.7;line-height:1.5;margin-top:6px}
+.card.doc .src{margin-top:0}
+.info [data-at]{opacity:.08;transform:translateY(4px);transition:opacity .45s,transform .45s}
+.info [data-at].on{opacity:1;transform:none}
+.info .ct{font-family:"Noto Serif TC",serif;font-weight:600;font-size:17.5px;line-height:1.45;margin:0 0 10px;padding-bottom:8px;background:var(--dot) 0 100%/6px 3px repeat-x}
+.info .kick{font-size:12px;letter-spacing:.24em;color:var(--ink2);margin-bottom:8px}
+.info .logo{display:block;height:44px;margin:4px 0 12px}
+.info .meta{font-size:12.5px;line-height:1.7;text-shadow:none;letter-spacing:.04em}
+.info .note{font-size:13.5px;line-height:1.65;margin-top:10px;padding:6px 10px;border-left:4px solid var(--accent);background:#fbf3ef}
+.info .steps{display:flex;align-items:stretch;gap:8px}.info .st{flex:1;border:2px dotted var(--ink);padding:8px 10px}
+.info .st b{display:block;font-size:15px}.info .st em{display:block;font-style:normal;font-size:11.5px;opacity:.7}.info .st p{margin:6px 0 0;font-size:13px;line-height:1.55}
+.info .ar{align-self:center;font-size:18px;color:var(--accent)}
+.info ol.lv,.info ul.offer,.info ol.tl{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.info ol.lv li,.info ul.offer li,.info ol.tl li{font-size:13.5px;line-height:1.6;padding:6px 0 7px;background:radial-gradient(circle,var(--line) 1.1px,transparent 1.5px) 0 100%/6px 3px repeat-x}
+.info ol.lv li b,.info ul.offer li b,.info ol.tl li b{display:block;font-size:14.5px;color:var(--ink)}
+.info ol.tl li b.num{font-size:17px;color:var(--accent)}
+.info .q{font-family:"Noto Serif TC",serif;font-weight:600;font-size:19px;line-height:1.65;margin:4px 0 10px}
+.info .by{font-size:12.5px;opacity:.8;text-align:right}
+.info .tg{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;margin:7px 0}.info .tg b{display:block;font-size:14.5px}
+.info .sw{flex:none;width:34px;height:18px;border:2px solid var(--ink);position:relative;margin-top:3px;background:var(--ink)}
+.info .sw::after{content:"";position:absolute;top:2px;left:17px;width:11px;height:10px;background:var(--paper);transition:left .5s}
+.info .tg.on .sw{background:var(--paper)}.info .tg.on .sw::after{left:2px;background:var(--ink)}
+.info .pp{display:flex;gap:12px;align-items:flex-start}.info .av{flex:none;width:58px;height:58px;padding:5px;border:2px dotted var(--ink)}.info .av svg{display:block;width:100%;height:100%;fill:var(--ink2)}
+.info .nm{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px}.info .en{font-size:12px;opacity:.75;letter-spacing:.04em;margin-bottom:6px}
+.info .pp ul{margin:0;padding:0 0 0 1.05em;font-size:13.5px;line-height:1.65}
+.info .br{display:grid;grid-template-columns:minmax(92px,38%) 1fr auto;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.info .bl{line-height:1.35}.info .bt{height:12px;background:radial-gradient(circle,var(--line) 1.6px,transparent 2px) 0 50%/6px 12px repeat-x}
+.info .bt i{display:block;height:100%;width:0;background:var(--ink2);transition:width 1s}
+.info .br.on .bt i{width:var(--w)}
+.info .br.hot .bt i{background:var(--accent)}.info .br.new .bt i{background:var(--teal)}
+.info .bv{font-size:14px;white-space:nowrap}.info .br.hot .bv{color:var(--accent)}
+.info .stk{display:flex;flex-direction:column;gap:5px}.info .ly{border:2px dotted var(--ink);padding:6px 10px;font-size:12.5px;line-height:1.5;transition:background .5s,color .5s}
+.info .ly b{display:block;font-size:14px}.info .ly.done{background:#eef2f8}.info .ly.hi{background:var(--ink);color:var(--paper);border-style:solid}
+.info .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.info .col{border:2px dotted var(--ink);padding:8px}.info .col b{display:block;color:var(--accent);font-size:15px}.info .col p{margin:5px 0 0;font-size:13px;line-height:1.55}
+.info table.cmp{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.5}
+.info .cmp th{text-align:left;font-size:13.5px;padding:4px 6px;border-bottom:2px solid var(--ink)}.info .cmp td{padding:6px;vertical-align:top;background:radial-gradient(circle,var(--line) 1.1px,transparent 1.5px) 0 100%/6px 3px repeat-x}
+.info .cmp td:first-child{font-weight:700;white-space:nowrap}
+.info .grid{display:grid;gap:3px;margin:2px 0 10px}.info .grid i{display:block;aspect-ratio:1;border-radius:50%;background:var(--line)}.info .grid i.lit{background:var(--accent)}
+.info .mo{font-size:13px;line-height:1.6;margin:5px 0}.info .mo b{margin-right:6px}
+.info .tk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0 10px}.info .tk em{flex-basis:100%;font-style:normal;font-size:12px;opacity:.75}
+.info .tk>span{border:2px solid var(--ink2);padding:1px 6px;font-size:14px}.info .tk.bad>span{border-color:var(--accent);padding:1px 3px}
+.info .stats{display:grid;gap:9px}.info .stats b{display:block;font-size:20px;color:var(--accent)}.info .stats div>span{font-size:13px;line-height:1.5}
+.info .bun{display:flex;flex-wrap:wrap;gap:8px}.info .bun>span{border:2px dotted var(--ink);padding:6px 12px;font-size:15px}
+.info .sl{border:2px solid var(--ink);padding:12px 14px;background:#fff}.info .sg{font-size:12px;letter-spacing:.2em;color:var(--ink2)}
+.info .stt{font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;margin:4px 0 8px;color:var(--accent)}.info .sl ul{margin:0;padding-left:1.1em;font-size:13.5px;line-height:1.65}
+
+/* 開始畫面、目錄、資料來源、接著播放 */
+.veil{position:fixed;inset:0;background:var(--dot) 0 0/9px 9px,var(--paper);display:none;align-items:flex-start;justify-content:center;z-index:10;padding:18px;overflow:auto;-webkit-overflow-scrolling:touch}
+.veil::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.9}
+.veil.show{display:flex}.veil>*{position:relative;margin:auto}
+.panel{width:min(760px,100%);padding:22px 24px}
+.panel h2{display:flex;align-items:center;gap:8px;font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.2em;font-size:19px;margin:0 0 6px}
+.panel h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.panel p.sub{font-size:13.5px;opacity:.85;margin:0 0 14px;line-height:1.75}
+.start{text-align:center;width:min(780px,100%)}
+.start canvas{display:block;margin:0 auto 6px;max-width:100%;height:auto}
+.start .kick{font-size:13px;letter-spacing:.3em;color:var(--ink2);margin-bottom:12px}
+.start .case{font-family:"Noto Serif TC",serif;font-weight:600;font-size:clamp(18px,2.4vw,24px);margin:6px 0 8px;letter-spacing:.06em}
+.start p.lead{font-size:14.5px;line-height:1.95;margin:0 auto 16px;max-width:620px}
+.list{display:grid;gap:6px;text-align:left;margin:0 auto 18px}
+.li{display:grid;grid-template-columns:34px 42px 1fr auto;align-items:center;gap:10px;border:2px dotted var(--ink);background:var(--paper);padding:8px 12px;font-size:14.5px;text-align:left;box-shadow:3px 3px 0 var(--line)}
+.li .no{font-size:16px;color:var(--accent)}.li .se{font-size:12.5px;letter-spacing:.14em;opacity:.8}
+.li .tt{font-family:"Noto Serif TC",serif;font-weight:600;line-height:1.5}.li .tt small{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:12.5px;opacity:.8;margin-top:2px}
+.li .du{font-size:13px;opacity:.8}.li.on{border-style:solid;border-color:var(--accent)}
+.li:hover .no{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:2px dotted var(--ink);background:var(--paper);padding:8px 16px;font-size:14px;letter-spacing:.1em;box-shadow:3px 3px 0 var(--line)}
+.btn.pri{background:var(--ink);border-style:solid;color:var(--paper)}.btn.pri:hover{background:var(--ink2)}
+.start .btn.pri{font-size:16px;padding:11px 30px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.by{font-size:12.5px;letter-spacing:.1em;line-height:1.9;margin:18px 0 0;opacity:.85}
+.by a{color:var(--ink);text-decoration:none;border-bottom:2px dotted var(--ink)}
+.cred{font-size:12.5px;line-height:1.7}.cred h3{font-size:13px;letter-spacing:.16em;color:var(--ink2);margin:16px 0 6px;font-weight:500}
+.cred ul{margin:0;padding-left:1.1em}.cred li{margin:3px 0}.cred a{color:var(--ink)}
+.cred p{margin:4px 0}
+#nextNote,#endNote{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);padding:14px 20px;opacity:0;transition:opacity .4s,transform .4s;z-index:8;pointer-events:none;text-align:center;width:min(520px,calc(100% - 28px))}
+#nextNote.show,#endNote.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#nextNote .k,#endNote .k{font-size:12px;letter-spacing:.24em;color:var(--ink2)}
+#nextTitle,#endNote .t{display:block;font-family:"Noto Serif TC",serif;font-weight:600;font-size:18px;margin:6px 0 10px;line-height:1.5}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border:2px dotted var(--paper);outline:3px solid var(--ink);padding:6px 14px;font-size:13px;letter-spacing:.1em;opacity:0;transition:opacity .4s;z-index:20;pointer-events:none}
+.toast.show{opacity:1}
+
+/* 視角名稱：切換時在畫面上方出現一下 */
+#viewName{position:fixed;left:50%;top:84px;transform:translate(-50%,-6px);padding:5px 14px;font-size:13px;letter-spacing:.2em;opacity:0;transition:opacity .3s,transform .3s;z-index:7;pointer-events:none;border-width:2px;box-shadow:3px 3px 0 var(--line)}
+#viewName.show{opacity:1;transform:translate(-50%,0)}
+/* 錄影模式：只留畫面、圖卡與字幕 */
+body.rec .hud,body.rec .track,body.rec #nextNote,body.rec #endNote,body.rec .toast,body.rec #viewName{display:none!important}
+body.rec #cc{bottom:34px}
+
+@media (max-width:760px){
+  :root{--top:118px}
+  .tile{width:42px;height:42px}.tiles{gap:5px}
+  .meta #epTitle{font-size:14px;max-width:none}
+  .meta .series{display:none}
+  .hud{flex-direction:column;align-items:stretch;gap:8px}
+  .tools{justify-content:flex-start;gap:5px}.key{padding:5px 7px}.key .lb{display:none}
+  .card,.card.doc.wide{left:10px!important;right:10px!important;width:auto;max-height:44vh;padding:10px 12px}
+  .card .cap{font-size:14.5px}.info .ct{font-size:15.5px;margin-bottom:6px}
+  .info ol.lv li,.info ul.offer li,.info ol.tl li,.info .pp ul,.info .mo,.info .tg{font-size:12.5px}
+  .info .cols{grid-template-columns:1fr}
+  #cc{bottom:50px;padding:6px 10px}#cc span{font-size:clamp(14px,3.9vw,18px)}
+  .bubble{font-size:14px;max-width:62vw}
+  .li{grid-template-columns:28px 1fr auto}.li .se{display:none}
+  #chapter{top:30%;padding:14px 18px}
+}
+@media (prefers-reduced-motion:reduce){.card,#cc,#chapter,.bubble,.toast{transition:none}}
+</style>
+
+<script src="../clock.js"></script><style>html,body{margin:0;overflow:hidden}#ui,#start,#ctl,#gate,#pausemark,#pauseNote,.sk-actions{display:none!important}</style><script>window.slotSearch="?ep=e03&part=3&rec"</script></head>
+<body>
+<canvas id="c" aria-label="點狀的步行畫面"></canvas>
+<div class="hud">
+  <div class="stat">
+    <div class="tiles"><div class="tile frame"><canvas id="season" aria-label="季節"></canvas></div><div class="tile frame"><canvas id="wx" aria-label="天氣"></canvas></div></div>
+    <div class="meta"><span id="epNo"></span><span id="epTitle"></span><span class="series">走路閒聊談個案｜Sarvam：為印度打造主權 AI</span></div>
+  </div>
+  <div class="tools">
+    <button class="key" id="bList" aria-label="目錄"><i class="ic" data-ic="list"></i><span class="lb">目錄</span></button>
+    <button class="key" id="bPrev" aria-label="上一段"><i class="ic" data-ic="prev"></i><span class="lb">上一段</span></button>
+    <button class="key pri" id="bPlay" aria-label="播放"><i class="ic" data-ic="play"></i><span class="lb">播放</span></button>
+    <button class="key" id="bNext" aria-label="下一段"><i class="ic" data-ic="next"></i><span class="lb">下一段</span></button>
+    <button class="key" id="bCC" aria-label="字幕"><i class="ic" data-ic="cc"></i><span class="lb">字幕</span></button>
+    <button class="key" id="bMusic" aria-label="配樂"><i class="ic" data-ic="note"></i><span class="lb">配樂開</span></button>
+    <button class="key" id="bAuto" aria-label="連續播放"><i class="ic" data-ic="auto"></i><span class="lb">連播</span></button>
+    <button class="key" id="bView" aria-label="自動運鏡"><i class="ic" data-ic="cam"></i><span class="lb">自動運鏡</span></button>
+    <button class="key" id="bInfo" aria-label="資料與圖片來源"><i class="ic" data-ic="book"></i><span class="lb">來源</span></button>
+  </div>
+</div>
+
+<div id="deck"></div>
+<div id="nametag" class="frame"><b>●</b> 吳相勲｜邊走邊聊</div>
+<div id="viewName" class="frame" role="status" aria-live="polite"></div>
+<div id="chapter" class="frame"><div id="chSeason"></div><canvas id="chTitle" role="img"></canvas><div id="chSub"></div></div>
+<div id="cc" role="status" aria-live="polite"><span></span></div>
+<div class="track"><div class="rail" id="track" title="點一下跳到這個時間"><i id="bar"></i></div><span id="clock" class="num">0:00 / 0:00</span></div>
+
+<div class="frame" id="nextNote"><span class="k">接下來</span><span id="nextTitle"></span><div class="row"><span class="num" style="align-self:center"><span id="nextSec">6</span> 秒後播放</span><button class="btn" id="nextCancel">先停在這裡</button></div></div>
+<div class="frame" id="endNote"><span class="k">八段都走完了</span><span class="t">謝謝你一起走完這一年四季</span><div class="row"><button class="btn pri" id="endAgain">從第一段再走一次</button></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="veil show" id="vStart"><div class="start">
+  <div class="kick">走路閒聊談個案</div>
+  <canvas id="title" role="img" aria-label="走路閒聊談個案"></canvas>
+  <div class="case">Sarvam：為印度打造主權 AI</div>
+  <p class="lead">一邊走，一邊聊一個哈佛商學院個案。<br>內容來自研究所課堂的講述與討論，經過事實查核後重新整理；路上迎面而來的人和物、真實的照片與資料圖，會跟著討論出現。<br>四季八段，約 22 分鐘，播完會自動接下一段。鏡頭會跟著討論切換視角，也可以按「自動運鏡」或 V 鍵自己選。</p>
+  <div class="list" id="startList"></div>
+  <div class="row"><button class="btn pri" id="bStart"><i class="ic" data-ic="play"></i><span>從這一段開始走</span></button><button class="btn" id="bCred2"><i class="ic" data-ic="book"></i><span>資料與圖片來源</span></button></div>
+  <p class="by">講述：吳相勲（元智大學管理學院）｜旁白使用 Gemini TTS 與講者本人的複製聲線<br>課堂上的同學已去識別，由 AI 預設聲線代為發言</p>
+</div></div>
+
+<div class="veil" id="vList"><div class="panel frame">
+  <h2>八段目錄</h2>
+  <p class="sub">點任一段直接開始。快速鍵：空白鍵播放或暫停，←／→ 前後 5 秒，N／P 下一段、上一段，C 字幕，V 切換視角（自動運鏡、追隨、斜角、後方、側面、正面、俯瞰）。</p>
+  <div class="list" id="listBody"></div>
+  <div class="row"><button class="btn pri" id="listClose">回到路上</button></div>
+</div></div>
+
+<div class="veil" id="vInfo"><div class="panel frame cred">
+  <h2>資料與圖片來源</h2>
+  <div id="credBody"></div>
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="infoClose">回到路上</button></div>
+</div></div>
+
+<script src="https://537sonic.cc/works/casewalk-sarvam/data/timeline.js"></script>
+<script src="https://537sonic.cc/works/casewalk-sarvam/data/cues.js"></script>
+<script src="https://537sonic.cc/works/casewalk-sarvam/media.js"></script>
+<script src="https://537sonic.cc/works/casewalk-sarvam/data/credits.js"></script>
+<script src="https://537sonic.cc/works/casewalk-sarvam/cards.js"></script>
+<script>
+(function () {
+  const v = document.getElementById('vInfo');
+  const open = () => { const b = document.getElementById('credBody'); if (!b.dataset.done) { b.innerHTML = window.CREDITS_HTML || ''; if (window.wrapWords) window.wrapWords(b); b.dataset.done = 1; } v.classList.add('show'); };
+  document.getElementById('bInfo').addEventListener('click', open);
+  document.getElementById('bCred2').addEventListener('click', open);
+  document.getElementById('infoClose').addEventListener('click', () => v.classList.remove('show'));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') v.classList.remove('show'); });
+})();
+</script>
+<script type="module" src="./film.js"></script>
+</body>
+</html>

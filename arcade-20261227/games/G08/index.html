@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head><script src="https://demo2.537sonic.cc/arcade-20261227/src/bridge14.js"></script><style></style>
+<!-- Google tag (gtag.js), added at deploy by .github/scripts/inject_ga4_tag.py -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0d1220">
+    <title>同學，上課啦！｜SONIC 吳相勲</title>
+    <meta name="description" content="「同學，上課啦！」是以元智 3D 校園為基礎的像素風小遊戲：學生隨機出現在校內或校外，要在鐘響前趕到下一堂課所在館別的門口。校園外圍是虛構街景，不是真實地圖。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1220'/%3E%3Cpath d='M3 3h10v10H3z' fill='%23f2702a'/%3E%3Cpath d='M6 6h4v4H6z' fill='%23f8e060'/%3E%3C/svg%3E">
+    <link rel="preload" href="https://537sonic.cc/works/campus-rush/fonts/fusion-pixel-12px-proportional-zh_hant.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://537sonic.cc/works/campus-rush/rush.css?v=20261225-93">
+    <script>
+      if (new URLSearchParams(location.search).get('deck') === 'explore') {
+        document.documentElement.classList.add('deck-explore');
+      }
+    </script>
+    <style>
+      .deck-explore .topbar a.back, .deck-explore .topbar h1,
+      .deck-explore #rush[data-phase="explore"] .phone,
+      .deck-explore #rush[data-phase="explore"] .notice { display: none; }
+    </style>
+  <link rel="canonical" href="https://537sonic.cc/works/campus-rush/" data-sonic-canonical>
+  <style>.home-link,[href*="works/"],[href="../"],[href="/works/"]{display:none!important}</style></head>
+  <body>
+    <main class="rush" id="rush" data-phase="title">
+      <div class="stage"><canvas id="rush-canvas" tabindex="0" aria-label="像素風的元智校園與虛構的外圍街景。方向鍵或 WASD 移動，Shift 衝刺，V 切換追尾與第一人稱視角，拖曳畫面可以轉動視角。"></canvas></div>
+
+      <header class="topbar">
+        <a class="back" href="../">← 作品索引</a>
+        <h1>同學，上課啦！</h1>
+        <button type="button" class="back" id="sound-button" aria-pressed="true">聲音：開</button>
+        <button type="button" class="back" id="settings-button" aria-haspopup="dialog">設定</button>
+        <button type="button" class="back" id="shot-button" title="截圖（快速鍵 P）">截圖</button>
+        <button type="button" class="back" id="photo-button" aria-pressed="false" title="拍照模式（快速鍵 O）：暫停並隱藏介面，拖曳轉動鏡頭、滾輪拉遠拉近">拍照模式</button>
+      </header>
+
+      <aside class="phone" id="phone" aria-label="手機畫面：下一堂課、倒數時間、體力、小地圖與學校的方位">
+        <div class="phone-status"><span id="phone-clock">08:00</span><span>元智校園</span></div>
+        <div class="phone-note" id="phone-note"><span class="label" id="room-label">下一堂課</span><strong id="room">----</strong></div>
+        <div class="phone-time"><span class="label" id="time-label">距離上課</span><strong id="countdown" aria-live="off">--:--</strong></div>
+        <div class="phone-bar"><span class="label">體力</span><div class="track"><div id="stamina"></div></div></div>
+        <canvas id="minimap" width="120" height="120" aria-hidden="true"></canvas>
+        <p class="school-hint" id="school-hint">學校：在校園內</p>
+      </aside>
+
+      <div class="name-tags" id="name-tags" aria-hidden="true"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <p class="toast" id="toast" role="status" hidden></p>
+
+      <section class="dialog" id="title-dialog" aria-labelledby="title-heading">
+        <h2 id="title-heading">下一堂課要遲到了</h2>
+        <p>你會出現在校內或校外的某個地方。看懂教室代號，在鐘響前跑到那一館的門口。</p>
+        <p class="small">教室代號：第一碼是館別，接著是樓層，最後兩碼是教室。例如 2305 是二館三樓。樓層越高，要留越多時間爬樓梯。</p>
+        <div class="row" role="group" aria-label="難度">
+          <span class="row-label">難度</span>
+          <div class="seg" id="difficulty-seg">
+            <button type="button" data-difficulty="easy" aria-pressed="false">簡單</button>
+            <button type="button" data-difficulty="normal" aria-pressed="true">普通</button>
+            <button type="button" data-difficulty="hard" aria-pressed="false">困難</button>
+          </div>
+        </div>
+        <button type="button" class="primary" id="start-button">開始趕課</button>
+        <button type="button" class="plain" id="explore-button">自由探索（不計時，隨意閒逛）</button>
+        <button type="button" class="plain" id="album-button">名稱圖鑑（已收集 0 個）</button>
+        <p class="small keys">方向鍵或 WASD 移動・Shift 衝刺・V 切換視角・P 截圖・拖曳畫面轉動視角</p>
+        <p class="small">難度越高，街上的建物越密，要繞的路越多。路上有車子、公車、行人、小動物，還有遊行、廟會神轎、舞龍舞獅、廣場舞、垃圾車、道路施工、放學的路隊等各種街頭活動，偶爾還有恐龍、巨大機器人、大猩猩、飛碟與瘋狂科學家。在車道上奔跑或闖紅燈，可能會被警察攔下來。每一局的電子合成音樂都是隨機編曲，左上角可以關閉。</p>
+        <p class="small">校園外圍是虛構街景，不是真實地圖。</p>
+      </section>
+
+      <section class="dialog" id="result-dialog" aria-labelledby="result-grade" hidden>
+        <h2 id="result-grade">準時</h2>
+        <p id="result-text"></p>
+        <dl id="result-stats"></dl>
+        <p class="small" id="result-names" hidden></p>
+        <button type="button" class="primary" id="again-button">再來一局</button>
+        <button type="button" class="plain" id="menu-button">回到開始畫面</button>
+      </section>
+
+      <section class="dialog settings" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-heading" hidden>
+        <h2 id="settings-heading">遊戲設定</h2>
+        <form id="settings-form">
+          <fieldset>
+            <legend>聲音</legend>
+            <div class="set-row"><label for="set-master">整體音量</label><input type="range" id="set-master" min="0" max="100" step="5"><output for="set-master" id="out-master">80</output><label class="check"><input type="checkbox" id="set-enabled">開啟</label></div>
+            <div class="set-row"><label for="set-music">背景音樂</label><input type="range" id="set-music" min="0" max="100" step="5"><output for="set-music" id="out-music">70</output><label class="check"><input type="checkbox" id="set-music-on">開啟</label></div>
+            <div class="set-row"><label for="set-sfx">動作音效</label><input type="range" id="set-sfx" min="0" max="100" step="5"><output for="set-sfx" id="out-sfx">80</output><label class="check"><input type="checkbox" id="set-sfx-on">開啟</label></div>
+            <div class="set-row"><label for="set-ambience">場景音效</label><input type="range" id="set-ambience" min="0" max="100" step="5"><output for="set-ambience" id="out-ambience">70</output><label class="check"><input type="checkbox" id="set-ambience-on">開啟</label></div>
+            <p class="small">動作音效是撞擊、哨音、鐘聲與提示音。場景音效是街頭活動的鼓聲與人聲、廟會、垃圾車的音樂、警笛、施工與尖叫聲，離得越近越大聲。拖動音量時會播放一小段試聽。</p>
+          </fieldset>
+          <fieldset>
+            <legend>畫面</legend>
+            <div class="row" role="group" aria-label="閃爍處理"><span class="row-label wide">閃爍處理</span><div class="seg" id="flicker-seg"><button type="button" data-flicker="0">關</button><button type="button" data-flicker="1">低</button><button type="button" data-flicker="2">中</button><button type="button" data-flicker="3">高</button></div></div>
+            <div class="set-row names-row"><label for="set-names">隨機名稱</label><span class="small">走近店家、廟宇、動物與角色時浮現名稱</span><span></span><label class="check"><input type="checkbox" id="set-names">顯示</label></div>
+            <div class="row" role="group" aria-label="畫質"><span class="row-label wide">畫質</span><div class="seg" id="quality-seg"><button type="button" data-quality="low">精簡</button><button type="button" data-quality="high">完整</button></div></div>
+            <p class="small">畫質決定車輛、行人的數量與載入的範圍，手機預設是精簡。改了之後要重新整理頁面才會生效。</p>
+            <div class="row" role="group" aria-label="時間"><span class="row-label wide">時間</span><div class="seg" id="time-seg"><button type="button" data-time="auto">自動</button><button type="button" data-time="day">白天</button><button type="button" data-time="dusk">黃昏</button><button type="button" data-time="night">夜晚</button></div></div>
+            <div class="row" role="group" aria-label="視角"><span class="row-label wide">視角</span><div class="seg" id="view-seg"><button type="button" data-view="chase">追尾</button><button type="button" data-view="first">第一人稱</button></div></div>
+          </fieldset>
+          <details class="about" id="about">
+            <summary>關於遊戲與開發者</summary>
+            <h3>遊戲源起</h3>
+            <p>「同學，上課啦！」是 537sonic.cc 首頁那座元智 3D 校園的延伸。校園模型原本只能看，這個遊戲讓它可以跑：你是一位快要遲到的學生，要在鐘響前趕到教室所在的那一館。</p>
+            <p>校園依元智大學的配置製作。校園外面的街道、店家、廟宇與所有名稱都是虛構的，不是真實地圖。</p>
+            <h3>惡趣味</h3>
+            <ul>
+              <li>開發者是大學老師，所以遊戲的主題是「不要遲到」。</li>
+              <li>店名與廟名由 500 個常見中文字隨機拼出來，例如「慢慢來大廟」「好棒棒雞排」。如果湊巧像某個真實的名字，純屬巧合。</li>
+              <li>路上有恐龍、巨大機器人、大猩猩與飛碟，牠們不會讓路。</li>
+              <li>垃圾車播的是〈給愛麗絲〉，追不追得上要看你的腳程。</li>
+              <li>被警察攔下來問話的時間，不會還給你。</li>
+              <li>瘋狂科學家的藥水有時讓你變快，有時讓你變慢，喝之前不會知道。</li>
+              <li>看到好笑的畫面，按 P 截圖，或按 O 進入拍照模式。</li>
+            </ul>
+            <h3>製作</h3>
+            <p>吳相勲（SONIC）構想與試玩，與 Claude 以對話方式協作完成，2026 年 11 月。畫面用 Three.js 繪製，音樂與音效用 Web Audio 即時合成，沒有使用音檔。點陣字型是 Fusion Pixel，依 <a href="fonts/OFL.txt" target="_blank" rel="noopener">SIL OFL 1.1 授權</a>使用。</p>
+            <h3>537SONIC 相關連結</h3>
+            <ul class="links">
+              <li><a href="https://537sonic.cc/" target="_blank" rel="noopener">537sonic.cc 首頁</a></li>
+              <li><a href="https://537sonic.cc/works/" target="_blank" rel="noopener">作品索引</a></li>
+              <li><a href="https://537sonic.cc/works/campus-3d/" target="_blank" rel="noopener">元智 3D 校園實驗室</a></li>
+              <li><a href="https://linktr.ee/sonicwu" target="_blank" rel="noopener">Linktree：SONIC 的所有連結</a></li>
+              <li><a href="https://vocus.cc/salon/sonicwu" target="_blank" rel="noopener">方格子</a></li>
+              <li><a href="https://www.cm.yzu.edu.tw/ch/page/Teacher.aspx?ID=sonicwu" target="_blank" rel="noopener">元智大學管理學院教師頁面</a></li>
+            </ul>
+          </details>
+          <button type="button" class="primary" id="settings-close">完成</button>
+          <button type="button" class="plain" id="settings-reset">恢復預設值</button>
+          <p class="small">計時中打開設定時，遊戲會暫停。設定會記在這台裝置的瀏覽器裡。</p>
+        </form>
+      </section>
+
+      <section class="dialog settings" id="album-dialog" role="dialog" aria-modal="true" aria-labelledby="album-heading" hidden>
+        <h2 id="album-heading">名稱圖鑑</h2>
+        <p class="small" id="album-summary"></p>
+        <ul class="album-list" id="album-list"></ul>
+        <button type="button" class="primary" id="album-close">關閉</button>
+        <button type="button" class="plain" id="album-clear">清空圖鑑</button>
+      </section>
+      <p class="photo-hint" id="photo-hint" hidden>拍照模式：拖曳轉動鏡頭・滾輪或雙指拉遠拉近・P 截圖・O 或 Esc 離開</p>
+
+      <div class="explore-bar" id="explore-bar">
+        <button type="button" class="back" id="auto-button" aria-pressed="false">自動閒逛：關</button>
+        <button type="button" class="back" id="exit-button">結束探索</button>
+      </div>
+
+      <div class="touch" id="touch" aria-hidden="true">
+        <div class="stick" id="stick"><span class="knob" id="knob"></span></div>
+        <button type="button" class="touch-btn" id="touch-view">視角</button>
+        <button type="button" class="touch-btn sprint" id="touch-sprint">衝刺</button>
+      </div>
+
+      <p class="notice">校園外圍是虛構街景，不是真實地圖。</p>
+      <p class="stats" id="stats" hidden></p>
+      <div class="loading" id="loading" role="status">載入中</div>
+    </main>
+    <script type="importmap">
+      { "imports": { "https://537sonic.cc/components/sonic-voxel-campus-hero/models/campus-collision.js":"./components/sonic-voxel-campus-hero/models/campus-collision.js", "https://537sonic.cc/components/sonic-voxel-campus-hero/models/campus-map.js":"./components/sonic-voxel-campus-hero/models/campus-map.js", "three": "./three.module.js" } }
+    </script>
+    <script type="module" src="rush-main.js?v=20261209"></script>
+  </body>
+</html>

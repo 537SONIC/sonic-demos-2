@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 款待島講義</title>
+<meta name="description" content="雲品國際酒店內訓：AI 驅動的客戶洞察與商業創新模型，動畫講義第 1 部">
+
+
+
+<style>/* 款待島｜共用樣式 */
+:root{
+  --page-bg:#bfe6f5;
+  --ink:#4a3a2a;
+  --ink-soft:#7a6652;
+  --paper:#fffaf0;
+  --paper-2:#fff3dc;
+  --paper-edge:#ead7b4;
+  --wood:#c08a5b;
+  --wood-2:#a8733f;
+  --wood-dark:#7d5230;
+  --leaf:#63bf68;
+  --leaf-dark:#3f9a52;
+  --sky:#9ddcf6;
+  --teal:#2aa89a;
+  --teal-soft:#d6f3ee;
+  --coral:#ff8766;
+  --coral-soft:#ffe3da;
+  --sun:#ffcd45;
+  --sun-soft:#fff2c4;
+  --plum:#9a6fd0;
+  --blue:#4a90e2;
+  --red:#e2574c;
+  --hl:#fff09a;
+  --shadow:rgba(74,52,30,.22);
+  --hud-bg:rgba(255,250,240,.88);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page-bg:#0d1b26; --hud-bg:rgba(255,250,240,.9); color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --page-bg:#0d1b26; color-scheme:dark; }
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--page-bg);overflow:hidden;-webkit-text-size-adjust:100%}
+body{font-family:'Huninn','Zen Maru Gothic','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:var(--ink)}
+a{color:var(--teal)}
+
+#viewport{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 16px}
+#stageWrap{position:relative;flex:none}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#000;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.25);user-select:none}
+#mirror{display:none;width:100%;max-width:720px;max-height:38vh;overflow:auto;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.6;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+#mirror .who{font-weight:700;margin-right:6px}
+#mirror ul{margin:6px 0 0;padding-left:18px}
+body.portrait #mirror{display:block}
+body.portrait #viewport{justify-content:flex-start;padding-top:16px}
+
+/* ---------- 場景 ---------- */
+.scene{position:absolute;left:0;top:0;width:1280px;height:470px;overflow:hidden;background:var(--sky)}
+.bg{position:absolute;left:-40px;top:-230px;width:1360px;height:765px;background-size:100% 100%;will-change:transform;transition:opacity .01s}
+.bg.pan{animation:bgpan 40s ease-in-out infinite alternate}
+@keyframes bgpan{from{transform:translate(0,0) scale(1)}to{transform:translate(-26px,-6px) scale(1.03)}}
+.bg-fallback{position:absolute;inset:0}
+.sky,.mid,.actors,.fg,.fx,.bubbles{position:absolute;left:0;top:0;width:1280px;height:470px;pointer-events:none}
+.sky{z-index:2}
+.mid{z-index:3}
+.actors{z-index:4}
+.fg{z-index:6}
+.fx{z-index:7}
+.bubbles{z-index:8}
+.mid .prop, .mid .prop *{pointer-events:auto}
+
+/* 前景：大而略糊，產生景深 */
+.fgitem{position:absolute;transform-origin:50% 100%;filter:blur(.6px) saturate(1.05)}
+.fgitem.sway{animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.fgitem.drift{animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-1500px)}}
+.cloudfx{position:absolute;opacity:.9;animation:cloudmove 90s linear infinite}
+@keyframes cloudmove{from{transform:translateX(1400px)}to{transform:translateX(-400px)}}
+
+/* ---------- 角色 ---------- */
+.actor{position:absolute;transform-origin:50% 100%;transition:left .9s cubic-bezier(.4,.1,.3,1), top .9s cubic-bezier(.4,.1,.3,1), opacity .5s}
+.actor .body{position:relative;transform-origin:50% 100%;animation:idle 2.6s ease-in-out infinite}
+.actor.float .body{animation:floaty 3.2s ease-in-out infinite}
+.actor.talk .body{animation:talk .32s ease-in-out infinite alternate}
+.actor.float.talk .body{animation:floaty 3.2s ease-in-out infinite, talk .32s ease-in-out infinite alternate}
+.actor img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.actor .shadow{position:absolute;left:50%;bottom:-6px;width:62%;height:16px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(40,30,20,.28),rgba(40,30,20,0) 70%);z-index:-1}
+.actor.float .shadow{bottom:-26px;animation:shadowpulse 3.2s ease-in-out infinite}
+.actor.flip .body{scale:-1 1}
+.actor.dim{filter:saturate(.85) brightness(.96)}
+.actor.enter{animation:hopin .7s cubic-bezier(.3,1.4,.5,1) both}
+.actor.exit{opacity:0}
+.actor.hop .body{animation:hop .5s ease-out}
+@keyframes idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shadowpulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(.82)}}
+@keyframes talk{from{transform:scale(1,1) translateY(0)}to{transform:scale(1.02,.975) translateY(-2px)}}
+@keyframes hopin{0%{opacity:0;transform:translateY(40px) scale(.8)}60%{opacity:1;transform:translateY(-10px) scale(1.04)}100%{transform:none}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}}
+.nametag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--paper);border:3px solid var(--wood);border-radius:999px;padding:2px 12px;font-size:17px;font-weight:700;color:var(--ink);box-shadow:0 3px 0 var(--shadow);opacity:0;transition:opacity .3s}
+.nametag.show{opacity:1}
+.emote{position:absolute;left:62%;top:-8px;font-size:34px;font-weight:900;color:var(--coral);text-shadow:0 2px 0 #fff,0 0 6px #fff;animation:emote 1.4s ease-out forwards}
+@keyframes emote{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(-6px) scale(1.15)}80%{opacity:1;transform:translateY(-12px) scale(1)}100%{opacity:0;transform:translateY(-18px)}}
+.ph{width:100%;height:100%}
+
+/* ---------- 對話泡泡 ---------- */
+.bubble{position:absolute;max-width:450px;min-width:200px;background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:14px 20px 16px;font-size:23px;line-height:1.5;color:var(--ink);box-shadow:0 6px 0 var(--shadow);opacity:0;transform:scale(.85);transform-origin:var(--ox,20%) 100%;transition:opacity .18s, transform .22s cubic-bezier(.3,1.5,.5,1)}
+.bubble.show{opacity:1;transform:scale(1)}
+.bubble .tag{position:absolute;left:18px;top:-20px;background:var(--c,#e08a3c);color:#fff;font-size:17px;font-weight:700;padding:3px 14px 4px;border-radius:12px;border:3px solid var(--ink);letter-spacing:.04em;transform:rotate(-2deg)}
+.bubble .tail{position:absolute;bottom:-22px;left:var(--tx,60px);width:30px;height:24px}
+.bubble .tail::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(0 0,100% 0,30% 100%)}
+.bubble .tail::after{content:"";position:absolute;left:5px;top:-1px;width:18px;height:16px;background:var(--paper);clip-path:polygon(0 0,100% 0,26% 100%)}
+.bubble.narr{border-style:solid;border-color:var(--wood-dark);background:rgba(255,250,240,.96)}
+.bubble.narr .tail{display:none}
+.bubble .txt b{color:var(--coral);font-weight:700}
+.bubble .more{position:absolute;right:14px;bottom:6px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--coral);opacity:0;animation:blinkdown .9s ease-in-out infinite}
+.bubble.done .more{opacity:1}
+@keyframes blinkdown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ---------- 講義區（下方） ---------- */
+.panel{position:absolute;left:0;top:470px;width:1280px;height:250px;background:var(--paper);border-top:6px solid var(--wood);z-index:10;display:grid;grid-template-columns:1fr 196px;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 33px,rgba(165,130,90,.10) 33px 34px);pointer-events:none}
+.pmain{position:relative;padding:12px 18px 8px 26px;display:flex;flex-direction:column;min-width:0}
+.phead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.chip{flex:none;background:var(--teal);color:#fff;font-size:15px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.03em}
+.chip.practice{background:var(--coral)}
+.chip.discuss{background:var(--plum)}
+.ptitle{font-size:24px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitems{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-content:start;flex:1}
+.pitems.one{grid-template-columns:1fr}
+.pitems li{position:relative;padding-left:26px;font-size:18.5px;line-height:1.45;opacity:.0;transform:translateY(8px);transition:opacity .45s, transform .45s}
+.pitems li.on{opacity:1;transform:none}
+.pitems li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:12px;border-radius:4px;background:var(--leaf);transform:rotate(45deg)}
+.pitems li:nth-child(4n+2)::before{background:var(--sun)}
+.pitems li:nth-child(4n+3)::before{background:var(--coral)}
+.pitems li:nth-child(4n+4)::before{background:var(--blue)}
+.pitems li b{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:700}
+.psrc{font-size:12.5px;color:var(--ink-soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.psrc a{color:var(--ink-soft);text-decoration:underline dotted}
+.pside{position:relative;border-left:3px dashed var(--paper-edge);padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:stretch;background:var(--paper-2)}
+.clock{background:#fff;border:3px solid var(--wood);border-radius:14px;padding:6px 8px;text-align:center}
+.clock .t{font-size:20px;font-weight:700;color:var(--wood-dark)}
+.clock .s{font-size:13px;color:var(--ink-soft)}
+.pnum{text-align:center;font-size:15px;color:var(--ink-soft)}
+.pnum b{font-size:24px;color:var(--ink)}
+.outline{font-size:13px;color:var(--ink-soft);text-align:center;line-height:1.4}
+.leafbar{height:10px;border-radius:6px;background:#eadcc2;overflow:hidden}
+.leafbar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun));border-radius:6px;transition:width .6s}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;right:14px;top:12px;z-index:30;display:flex;gap:8px;transition:opacity .4s}
+.hud.idle{opacity:0}
+.hud button,.btn{font:inherit;cursor:pointer;border:3px solid var(--wood);background:var(--hud-bg);color:var(--ink);border-radius:14px;height:42px;min-width:42px;padding:0 10px;font-size:17px;font-weight:700;box-shadow:0 3px 0 var(--shadow)}
+.hud button:hover,.btn:hover{background:#fff}
+.hud button.on{background:var(--sun-soft)}
+.hud svg{width:20px;height:20px;vertical-align:-4px}
+.sect{position:absolute;left:14px;top:12px;z-index:30;background:var(--hud-bg);border:3px solid var(--wood);border-radius:14px;padding:6px 14px;font-size:16px;font-weight:700;box-shadow:0 3px 0 var(--shadow);max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sect small{font-weight:400;color:var(--ink-soft);margin-left:6px}
+.progress{position:absolute;left:0;top:464px;height:6px;width:1280px;z-index:11;background:rgba(0,0,0,.08)}
+.progress i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s linear}
+.toast{position:absolute;left:50%;top:18px;transform:translateX(-50%) translateY(-80px);z-index:60;background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-size:17px;transition:transform .35s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.pausebadge{position:absolute;left:50%;top:190px;transform:translateX(-50%);z-index:25;background:rgba(74,58,42,.82);color:#fff;border-radius:18px;padding:12px 26px;font-size:24px;font-weight:700;display:none;letter-spacing:.1em}
+body.paused .pausebadge{display:block}
+
+/* ---------- 轉場 ---------- */
+.blackout{position:absolute;inset:0;z-index:50;background:#000;opacity:0;pointer-events:none;transition:opacity .38s ease}
+.blackout.on{opacity:1;pointer-events:auto}
+.blackout.slow{transition:opacity .9s ease}
+.card{position:absolute;inset:0;z-index:51;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+.card.on{opacity:1}
+.card .k{font-size:22px;letter-spacing:.4em;color:var(--sun);margin-bottom:14px}
+.card .t{font-size:52px;font-weight:700;letter-spacing:.08em;text-align:center;line-height:1.3}
+.card .s{font-size:22px;margin-top:16px;color:#cfe;letter-spacing:.1em}
+.card .dots{margin-top:26px;display:flex;gap:10px}
+.card .dots i{width:12px;height:12px;border-radius:50%;background:#fff;opacity:.3;animation:dot 1.2s infinite}
+.card .dots i:nth-child(2){animation-delay:.2s}.card .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{50%{opacity:1}}
+
+/* ---------- 開始畫面 ---------- */
+.start{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.start .st-sky{position:absolute;inset:0;background:linear-gradient(#8fd4f5 0%,#bfe9fa 55%,#fff4d6 100%)}
+.start .bgimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.start .logo{position:relative;text-align:center;background:rgba(255,250,240,.93);border:6px solid var(--wood);border-radius:36px;padding:28px 46px 26px;box-shadow:0 10px 0 var(--shadow);max-width:1000px}
+.start .logo .k{font-size:20px;letter-spacing:.3em;color:var(--teal);font-weight:700}
+.start .logo h1{margin:10px 0 6px;font-size:46px;line-height:1.25;letter-spacing:.04em}
+.start .logo .sub{font-size:20px;color:var(--ink-soft)}
+.start .press{margin-top:22px;font-size:28px;font-weight:700;color:var(--coral);animation:blink 1.3s ease-in-out infinite;letter-spacing:.2em}
+.start .note{margin-top:10px;font-size:15px;color:var(--ink-soft)}
+.start .row{margin-top:14px;display:flex;gap:12px;justify-content:center}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- 選單 ---------- */
+.menu{position:absolute;inset:0;z-index:80;background:rgba(40,30,20,.55);display:none;align-items:center;justify-content:center}
+.menu.on{display:flex}
+.menu .box{width:1040px;height:620px;background:var(--paper);border:6px solid var(--wood);border-radius:30px;padding:22px 26px;display:flex;flex-direction:column;box-shadow:0 10px 0 var(--shadow)}
+.menu h2{margin:0 0 10px;font-size:28px}
+.menu .cols{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.menu .col h3{font-size:18px;margin:0 0 6px;color:var(--teal)}
+.menu .col button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;background:#fff;border:2px solid var(--paper-edge);border-radius:10px;padding:6px 8px;margin-bottom:5px;cursor:pointer;color:var(--ink)}
+.menu .col button:hover{border-color:var(--coral)}
+.menu .col button.cur{background:var(--sun-soft);border-color:var(--sun)}
+.menu .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px;font-size:15px}
+.menu label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.modal{position:absolute;inset:0;z-index:85;background:rgba(40,30,20,.55);display:none;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.modal .box{width:900px;max-height:600px;background:var(--paper);border:6px solid var(--wood);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.modal textarea{flex:1;min-height:380px;font:inherit;font-size:15px;line-height:1.55;border:2px solid var(--paper-edge);border-radius:12px;padding:12px;background:#fff;color:var(--ink);resize:none}
+
+/* ---------- 道具（場景中的內容） ---------- */
+.prop{position:absolute;opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s, transform .6s cubic-bezier(.3,1.3,.5,1)}
+.prop.show{opacity:1;transform:none}
+[data-s]{transition:opacity .45s, transform .45s, background-color .4s}
+.hidden-s{opacity:0 !important;transform:translateY(10px)}
+.hl-row{background:var(--hl) !important}
+.pulse{animation:pulse 1.1s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.05)}}
+
+/* 木製佈告欄 */
+.board{position:absolute;inset:0}
+.board .posts{position:absolute;left:8%;right:8%;bottom:-44px;height:80px;display:flex;justify-content:space-between}
+.board .posts i{width:22px;height:100%;background:linear-gradient(90deg,var(--wood-dark),var(--wood-2) 50%,var(--wood-dark));border-radius:6px}
+.board .frame{position:absolute;inset:0;background:linear-gradient(180deg,#c99562,#b07a47);border-radius:22px;border:6px solid var(--wood-dark);box-shadow:0 8px 0 rgba(0,0,0,.18), inset 0 0 0 4px rgba(255,255,255,.12)}
+.board .roof{position:absolute;left:-18px;right:-18px;top:-26px;height:40px;background:linear-gradient(#e46f55,#c9533d);border-radius:14px 14px 8px 8px;border:5px solid #8e3a2a;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.board .sheet{position:absolute;left:18px;right:18px;top:22px;bottom:18px;background:var(--paper);border-radius:12px;padding:14px 18px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--paper-edge)}
+.board.noroof .roof{display:none}
+.board.noroof .sheet{top:18px}
+.pin{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 15%,var(--coral) 20%);box-shadow:0 2px 0 rgba(0,0,0,.2);z-index:2}
+/* 白板 */
+.wb{position:absolute;inset:0}
+.wb .frame{position:absolute;inset:0;background:#fdfefe;border:10px solid #cfd6dc;border-radius:16px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.wb .legs{position:absolute;left:12%;right:12%;bottom:-50px;height:60px;display:flex;justify-content:space-between}
+.wb .legs i{width:10px;height:100%;background:#9aa6b1;border-radius:4px}
+.wb .sheet{position:absolute;left:22px;right:22px;top:18px;bottom:18px;overflow:hidden}
+/* 紙張 */
+.paper{position:absolute;inset:0;background:var(--paper);border-radius:10px;box-shadow:0 8px 0 rgba(0,0,0,.12);padding:18px 22px}
+.paper::before,.paper::after{content:"";position:absolute;top:-12px;width:90px;height:26px;background:rgba(255,220,120,.75);transform:rotate(-4deg)}
+.paper::before{left:30px}.paper::after{right:30px;transform:rotate(5deg)}
+
+.ptit{font-size:23px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.ptit .tagx{font-size:14px;background:var(--teal);color:#fff;border-radius:999px;padding:2px 10px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:16px;line-height:1.35}
+.tbl th{font-size:14px;text-align:left;color:#fff;background:var(--wood-2);padding:6px 9px}
+.tbl th:first-child{border-radius:9px 0 0 9px}.tbl th:last-child{border-radius:0 9px 9px 0}
+.tbl td{background:#fff;padding:6px 9px;vertical-align:top;border-top:2px solid var(--paper-edge);border-bottom:2px solid var(--paper-edge)}
+.tbl td:first-child{border-left:2px solid var(--paper-edge);border-radius:9px 0 0 9px;font-weight:700}
+.tbl td:last-child{border-right:2px solid var(--paper-edge);border-radius:0 9px 9px 0}
+.tbl.sm{font-size:14.5px}.tbl.sm td{padding:5px 8px}
+.tbl.xs{font-size:13.5px;border-spacing:0 4px}.tbl.xs td{padding:4px 7px}.tbl.xs th{font-size:12.5px;padding:4px 7px}
+.plist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.plist li{background:#fff;border:2px solid var(--paper-edge);border-radius:12px;padding:8px 12px 8px 44px;position:relative;font-size:17.5px;line-height:1.4}
+.plist li .n{position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.plist li b{color:var(--coral)}
+.tagpill{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff;vertical-align:1px}
+.t-keep{background:var(--leaf-dark)}.t-hype{background:var(--red)}.t-polish{background:var(--sun);color:var(--ink)}.t-mid{background:var(--blue)}
+.big{font-size:44px;font-weight:700;line-height:1}
+.num{font-variant-numeric:tabular-nums}
+
+/* 手機 */
+.phone{position:absolute;inset:0;background:#2b2f3a;border-radius:38px;padding:16px 12px;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.phone .scr{position:absolute;inset:16px 12px 16px;background:#eef4f8;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.phone .bar{height:44px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:15px;font-weight:700;border-bottom:1px solid #dde}
+.phone .bar i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#9fd8ff,#5ab0ea)}
+.phone .chat{flex:1;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.phone .m.hidden-s{display:none}
+.phone .m{max-width:86%;padding:7px 10px;border-radius:14px;font-size:14px;line-height:1.4;flex:none}
+.phone .m.me{align-self:flex-end;background:#c9f1c5;border-bottom-right-radius:4px}
+.phone .m.ai{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 0 #dde}
+.phone .m.sys{align-self:center;background:#ffe9c7;font-size:13px}
+.phone .notch{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:70px;height:8px;border-radius:5px;background:#2b2f3a;z-index:2}
+
+/* 名單比較 */
+.lists{display:grid;gap:12px;height:100%}
+.lists .col{background:#fff;border:3px solid var(--paper-edge);border-radius:14px;padding:8px 10px}
+.lists .col h4{margin:0 0 6px;font-size:16px;color:var(--teal);text-align:center}
+.lists .col ol{margin:0;padding-left:22px;font-size:15px;line-height:1.55}
+.lists .col li.chg{background:var(--coral-soft);border-radius:6px;color:#b33c22;font-weight:700}
+
+/* 長條 */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bars .row{display:grid;grid-template-columns:var(--lw,180px) 1fr;align-items:center;gap:10px;font-size:16px}
+.bars .track{position:relative;height:30px;background:#f1e6d2;border-radius:10px;overflow:visible}
+.bars .fill{position:absolute;top:0;height:100%;border-radius:10px;background:var(--teal);width:0;transition:width 1.1s cubic-bezier(.3,1,.4,1)}
+.bars .fill.neg{background:var(--red)}
+.bars .val{position:absolute;top:3px;font-weight:700;font-size:16px;white-space:nowrap}
+.bars .axis{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink-soft)}
+
+/* 四格 */
+.quad{display:grid;grid-template-columns:120px 1fr 1fr;grid-template-rows:40px 1fr 1fr;gap:8px;height:100%}
+.quad .h{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;color:var(--wood-dark);background:var(--paper-2);border-radius:10px;padding:4px}
+.quad .c{background:#fff;border:3px solid var(--paper-edge);border-radius:14px;padding:9px 12px;font-size:15.5px;line-height:1.42}
+.quad .c b{display:block;font-size:16.5px;margin-bottom:3px}
+.quad .c.a{border-color:#b9e3b4}.quad .c.b{border-color:#ffd99a}.quad .c.c{border-color:#bcd7f5}.quad .c.d{border-color:#f6b7a8}
+
+/* 數字徽章 */
+.stats{display:grid;gap:12px}
+.stat{background:#fff;border:3px solid var(--paper-edge);border-radius:18px;padding:10px 12px;text-align:center}
+.stat .v{font-size:40px;font-weight:700;color:var(--teal);line-height:1.05}
+.stat .v.bad{color:var(--red)}.stat .v.warn{color:#d88a00}
+.stat .l{font-size:14.5px;color:var(--ink);margin-top:4px;line-height:1.35}
+
+/* 卡片 */
+.cards{display:grid;gap:10px}
+.cardx{background:#fff;border:3px solid var(--paper-edge);border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.42;position:relative}
+.cardx h5{margin:0 0 5px;font-size:16.5px;color:var(--wood-dark)}
+.cardx .ic{position:absolute;right:10px;top:8px;font-size:22px}
+.cardx.accent{border-color:var(--sun);background:var(--sun-soft)}
+
+/* 路徑石 */
+.path{position:relative;height:100%}
+.stone{position:absolute;width:150px;background:#fff;border:3px solid var(--paper-edge);border-radius:22px;padding:8px 10px;font-size:14px;line-height:1.35;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.stone h5{margin:0 0 4px;font-size:17px;color:var(--teal)}
+.stone.ai{border-color:#9fd3f3}
+.stone.hotel{border-color:var(--sun)}
+
+/* 流程 */
+.flowsvg{width:100%;height:100%}
+.flowsvg text{font-family:inherit}
+
+/* 時間線 */
+.tl{display:grid;gap:10px}
+.tl .ph{background:#fff;border:3px solid var(--paper-edge);border-radius:16px;padding:9px 11px;font-size:14px;line-height:1.4;position:relative}
+.tl .ph h5{margin:0 0 4px;font-size:16px;color:#fff;background:var(--teal);display:inline-block;padding:2px 10px;border-radius:999px}
+.tl .ph .who{margin-top:5px;font-size:12.5px;color:var(--ink-soft)}
+
+/* 實作卡（SVG） */
+.promptcard{position:absolute;inset:0}
+.promptcard svg{width:100%;height:100%;overflow:visible}
+.promptcard foreignObject div{font-family:'Huninn','Noto Sans TC',sans-serif}
+.pc-body{font-size:15px;line-height:1.55;color:var(--ink);white-space:pre-wrap;overflow:hidden;height:100%}
+.pc-btn{cursor:pointer}
+.pc-btn:hover rect{filter:brightness(1.06)}
+.kitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kitfile{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--paper-edge);border-radius:12px;padding:6px 8px;font-size:13.5px;text-decoration:none;color:var(--ink);line-height:1.25}
+.kitfile:hover{border-color:var(--coral)}
+.kitfile .fi{flex:none;width:30px;height:36px}
+.kitbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;border:2px solid var(--wood);background:var(--sun-soft);color:var(--ink);border-radius:10px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.kitbtn.copy{background:var(--teal-soft)}
+
+/* 開場字幕 */
+.lyric{position:absolute;left:0;right:0;bottom:22px;z-index:9;text-align:center;pointer-events:none}
+.lyric .jp{display:inline-block;font-family:'Zen Maru Gothic','Huninn',sans-serif;font-size:34px;font-weight:700;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 12px rgba(0,0,0,.35);letter-spacing:.06em;opacity:0;transition:opacity .4s}
+.lyric .zh{display:block;margin-top:6px;font-size:22px;color:#fff8d6;text-shadow:0 2px 0 rgba(0,0,0,.4),0 0 10px rgba(0,0,0,.35);opacity:0;transition:opacity .4s}
+.lyric.on .jp,.lyric.on .zh{opacity:1}
+.castintro{position:absolute;bottom:14px;background:var(--paper);border:3px solid var(--wood);border-radius:12px;padding:3px 10px;font-size:15px;font-weight:700;white-space:nowrap;transform:translateX(-50%)}
+.titlesign{position:absolute;left:50%;top:60px;transform:translateX(-50%) scale(.6);opacity:0;background:var(--paper);border:6px solid var(--wood);border-radius:30px;padding:18px 36px;text-align:center;box-shadow:0 8px 0 var(--shadow);transition:all .8s cubic-bezier(.3,1.5,.5,1);z-index:9;width:980px}
+.titlesign.on{opacity:1;transform:translateX(-50%) scale(1)}
+.titlesign h1{margin:6px 0;font-size:44px;letter-spacing:.04em}
+.titlesign .k{font-size:18px;color:var(--teal);letter-spacing:.3em;font-weight:700}
+.titlesign .s{font-size:19px;color:var(--ink-soft)}
+
+/* 片尾名單 */
+.credits{position:absolute;inset:0;z-index:9;overflow:hidden;pointer-events:none}
+.credits .roll{position:absolute;left:50%;width:760px;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 10px rgba(0,0,0,.4)}
+.credits h3{font-size:20px;letter-spacing:.3em;color:var(--sun);margin:34px 0 8px}
+.credits p{margin:4px 0;font-size:18px;line-height:1.5}
+.credits p small{font-size:14px;color:#dfe}
+.credits .big{font-size:40px;margin:10px 0}
+.gameover{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(20,20,40,.35),rgba(0,0,0,.85));color:#fff}
+.gameover .g{font-size:86px;font-weight:700;letter-spacing:.14em;color:var(--sun);text-shadow:0 6px 0 #a3651c;animation:gbounce 1.6s ease-in-out infinite}
+.gameover .m{font-size:24px;margin-top:10px;letter-spacing:.1em}
+.gameover .opts{margin-top:30px;display:flex;gap:16px}
+.gameover .opts button{font:inherit;font-size:22px;font-weight:700;padding:12px 26px;border-radius:18px;border:4px solid var(--wood);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--shadow)}
+.gameover .opts button:hover{background:var(--sun-soft)}
+.gameover .opts button:focus-visible{outline:4px solid var(--coral)}
+@keyframes gbounce{50%{transform:translateY(-10px)}}
+.timerring{position:absolute;right:26px;top:22px;width:92px;height:92px}
+
+.bars.compact{gap:6px}.bars.compact .track{height:24px}.bars.compact .row{font-size:15px}.bars.compact .val{top:1px;font-size:15px}
+.cards.sm .cardx{font-size:13.5px;padding:8px 10px}.cards.sm .cardx h5{font-size:15px}
+.tl.sm .ph{font-size:13px;padding:7px 9px}.tl.sm .ph h5{font-size:14px}
+.bars .val.in{color:#fff}
+
+.btn:focus-visible,.hud button:focus-visible,.pc-btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  .bg.pan,.fgitem.sway,.cloudfx,.actor .body,.actor.float .shadow,.card .dots i,.start .press,.gameover .g{animation:none !important}
+}
+.stats.sm .stat{padding:7px 8px}.stats.sm .stat .v{font-size:29px}.stats.sm .stat .l{font-size:12.5px;line-height:1.3}
+</style>
+
+<style>html,body{overflow:hidden!important;margin:0}#viewport{padding:0!important;gap:0}#stage{border-radius:0;box-shadow:none}#mirror,.hud,.pausebadge,.blackout,.card,.progress,.menu,.toast,.modal,.more{display:none!important}body{pointer-events:none} .freeze *{animation-play-state:paused!important} .bubble,.bg,.prop,.pitems li {transition:none!important}</style></head>
+<body><script>/* 美術素材清單（自動產生） */
+window.ASSETS={
+"chars": {
+"prof": {
+"bow": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_bow.webp",
+"w": 177.5,
+"h": 232.0
+},
+"cheer": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_cheer.webp",
+"w": 169.8,
+"h": 235.6
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_idle.webp",
+"w": 153.2,
+"h": 230.2
+},
+"point": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_point.webp",
+"w": 162.2,
+"h": 232.0
+},
+"stick": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_stick.webp",
+"w": 208.6,
+"h": 231.1
+},
+"think": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_think.webp",
+"w": 152.3,
+"h": 232.0
+},
+"wave": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_wave.webp",
+"w": 157.2,
+"h": 234.7
+},
+"wow": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/prof_wow.webp",
+"w": 150.5,
+"h": 232.0
+}
+},
+"yun": {
+"confused": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_confused.webp",
+"w": 152.6,
+"h": 156.1
+},
+"happy": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_happy.webp",
+"w": 161.8,
+"h": 165.0
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_idle.webp",
+"w": 146.2,
+"h": 164.4
+},
+"laptop": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_laptop.webp",
+"w": 155.7,
+"h": 165.0
+},
+"magnify": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_magnify.webp",
+"w": 143.0,
+"h": 166.6
+},
+"phone": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_phone.webp",
+"w": 160.5,
+"h": 165.0
+},
+"point": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_point.webp",
+"w": 170.1,
+"h": 165.3
+},
+"worried": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/yun_worried.webp",
+"w": 138.2,
+"h": 166.9
+}
+},
+"hr": {
+"confused": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_confused.webp",
+"w": 182.8,
+"h": 211.2
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_idle.webp",
+"w": 175.0,
+"h": 212.0
+},
+"nod": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_nod.webp",
+"w": 180.3,
+"h": 212.0
+},
+"papers": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_papers.webp",
+"w": 189.7,
+"h": 212.0
+},
+"point": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_point.webp",
+"w": 189.3,
+"h": 212.0
+},
+"present": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_present.webp",
+"w": 217.3,
+"h": 212.4
+},
+"read": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_read.webp",
+"w": 169.8,
+"h": 212.0
+},
+"worried": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/hr_worried.webp",
+"w": 169.0,
+"h": 212.4
+}
+},
+"dad": {
+"crying": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_crying.webp",
+"w": 176.2,
+"h": 238.4
+},
+"happy": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_happy.webp",
+"w": 151.7,
+"h": 242.6
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_idle.webp",
+"w": 144.2,
+"h": 238.8
+},
+"phone": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_phone.webp",
+"w": 140.5,
+"h": 239.8
+},
+"think": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_think.webp",
+"w": 155.8,
+"h": 240.7
+},
+"walk": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_walk.webp",
+"w": 223.1,
+"h": 240.2
+},
+"wave": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_wave.webp",
+"w": 172.1,
+"h": 240.2
+},
+"yawn": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/dad_yawn.webp",
+"w": 144.7,
+"h": 238.8
+}
+},
+"desk": {
+"bow": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_bow.webp",
+"w": 158.5,
+"h": 205.5
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_idle.webp",
+"w": 161.8,
+"h": 212.4
+},
+"note": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_note.webp",
+"w": 158.5,
+"h": 210.8
+},
+"phone": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_phone.webp",
+"w": 161.3,
+"h": 212.4
+},
+"point": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_point.webp",
+"w": 197.3,
+"h": 212.4
+},
+"run": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_run.webp",
+"w": 205.9,
+"h": 211.2
+},
+"thumbs": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_thumbs.webp",
+"w": 188.7,
+"h": 211.6
+},
+"tub": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/desk_tub.webp",
+"w": 198.9,
+"h": 213.6
+}
+},
+"deer": {
+"arms": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_arms.webp",
+"w": 170.8,
+"h": 235.5
+},
+"calc": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_calc.webp",
+"w": 168.1,
+"h": 235.5
+},
+"chart": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_chart.webp",
+"w": 176.8,
+"h": 236.0
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_idle.webp",
+"w": 170.8,
+"h": 235.5
+},
+"nod": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_nod.webp",
+"w": 175.9,
+"h": 236.0
+},
+"sign": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_sign.webp",
+"w": 166.7,
+"h": 236.9
+},
+"stop": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_stop.webp",
+"w": 173.1,
+"h": 236.0
+},
+"think": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/deer_think.webp",
+"w": 166.7,
+"h": 238.3
+}
+},
+"monkey": {
+"clipboard": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_clipboard.webp",
+"w": 150.4,
+"h": 205.4
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_idle.webp",
+"w": 155.5,
+"h": 205.4
+},
+"point": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_point.webp",
+"w": 170.8,
+"h": 205.0
+},
+"radio": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_radio.webp",
+"w": 148.8,
+"h": 205.0
+},
+"relieved": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_relieved.webp",
+"w": 155.1,
+"h": 205.0
+},
+"run": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_run.webp",
+"w": 177.5,
+"h": 205.0
+},
+"stop": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_stop.webp",
+"w": 159.1,
+"h": 205.0
+},
+"watch": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/monkey_watch.webp",
+"w": 148.8,
+"h": 205.0
+}
+},
+"civet": {
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_idle.webp",
+"w": 176.5,
+"h": 208.0
+},
+"lock": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_lock.webp",
+"w": 176.5,
+"h": 208.0
+},
+"no": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_no.webp",
+"w": 188.1,
+"h": 208.4
+},
+"ok": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_ok.webp",
+"w": 196.0,
+"h": 208.0
+},
+"point": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_point.webp",
+"w": 193.7,
+"h": 208.0
+},
+"read": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_read.webp",
+"w": 176.5,
+"h": 208.0
+},
+"shield": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_shield.webp",
+"w": 195.6,
+"h": 208.0
+},
+"warn": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/civet_warn.webp",
+"w": 176.9,
+"h": 208.0
+}
+},
+"agent": {
+"bulb": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_bulb.webp",
+"w": 169.0,
+"h": 150.1
+},
+"calc": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_calc.webp",
+"w": 125.4,
+"h": 149.9
+},
+"clipboard": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_clipboard.webp",
+"w": 131.9,
+"h": 143.4
+},
+"flag": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_flag.webp",
+"w": 154.0,
+"h": 150.4
+},
+"idle": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_idle.webp",
+"w": 128.9,
+"h": 149.6
+},
+"pencil": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_pencil.webp",
+"w": 144.0,
+"h": 154.0
+},
+"shield": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_shield.webp",
+"w": 149.3,
+"h": 149.9
+},
+"thumbs": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/chars/agent_thumbs.webp",
+"w": 130.4,
+"h": 151.0
+}
+}
+},
+"fg": {
+"bushA": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/bushA.webp",
+"w": 260,
+"h": 217.9
+},
+"bushB": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/bushB.webp",
+"w": 250,
+"h": 210.4
+},
+"flowers": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/flowers.webp",
+"w": 230,
+"h": 188.2
+},
+"grass": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/grass.webp",
+"w": 240,
+"h": 233.9
+},
+"fern": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/fern.webp",
+"w": 220,
+"h": 178.3
+},
+"rock": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/rock.webp",
+"w": 190,
+"h": 147.8
+},
+"fence": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/fence.webp",
+"w": 280,
+"h": 181.9
+},
+"lamp": {
+"f": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/fg/lamp.webp",
+"w": 110,
+"h": 306.0
+}
+},
+"bg": {
+"cafe": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/cafe.webp",
+"campfire": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/campfire.webp",
+"curtain": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/curtain.webp",
+"harbor": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/harbor.webp",
+"lab": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/lab.webp",
+"lake": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/lake.webp",
+"lighthouse": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/lighthouse.webp",
+"lobby": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/lobby.webp",
+"market": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/market.webp",
+"night": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/night.webp",
+"office": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/office.webp",
+"path": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/path.webp",
+"plaza": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/plaza.webp",
+"studio": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/studio.webp",
+"treehouse": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/treehouse.webp",
+"vault": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/vault.webp",
+"warehouse": "https://537sonic.cc/share/ai-hospitality-island-20261007/pages/assets/bg/warehouse.webp"
+}
+};
+</script><script>/* 場景設定：背景圖鍵值、前景元素與雲 */
+window.SCENES={
+  harbor:{top:-250,fallback:'beach',pos:'center 45%',clouds:3,fg:[{id:'bushA',x:-10,y:505,s:.9,sway:1},{id:'flowers',x:1275,y:505,s:.8,sway:1}]},
+  plaza:{top:-230,fallback:'day',pos:'center 45%',clouds:2,fg:[{id:'bushB',x:-20,y:505,s:.95,sway:1},{id:'flowers',x:1275,y:505,s:.7,sway:1}]},
+  office:{top:-190,fallback:'indoor',pos:'center 40%',fg:[{id:'fern',x:-20,y:505,s:.85,sway:1}]},
+  night:{top:-200,fallback:'night',pos:'center 45%',fg:[]},
+  lobby:{top:-205,fallback:'indoor',pos:'center 45%',fg:[{id:'fern',x:1285,y:505,s:.9,sway:1,flip:1},{id:'fern',x:-25,y:505,s:.8,sway:1}]},
+  path:{top:-255,fallback:'day',pos:'center 50%',clouds:2,fg:[{id:'flowers',x:-10,y:505,s:.8,sway:1},{id:'grass',x:1275,y:500,s:.5}]},
+  lighthouse:{top:-160,fallback:'beach',pos:'center 45%',clouds:3,fg:[{id:'grass',x:-10,y:500,s:.5},{id:'rock',x:1270,y:505,s:.6}]},
+  warehouse:{top:-225,fallback:'indoor',pos:'center 45%',fg:[{id:'rock',x:-20,y:505,s:.6}]},
+  market:{top:-205,fallback:'day',pos:'center 45%',clouds:2,fg:[{id:'bushA',x:-20,y:505,s:.85,sway:1},{id:'lamp',x:505,y:482,s:.8}]},
+  studio:{top:-175,fallback:'indoor',pos:'center 45%',fg:[{id:'fern',x:-20,y:505,s:.8,sway:1}]},
+  cafe:{top:-225,fallback:'day',pos:'center 45%',clouds:2,fg:[{id:'flowers',x:-10,y:505,s:.8,sway:1},{id:'flowers',x:1275,y:505,s:.8,sway:1,flip:1}]},
+  lab:{top:-160,fallback:'indoor',pos:'center 40%',fg:[{id:'fern',x:-25,y:505,s:.8,sway:1}]},
+  vault:{top:-205,fallback:'indoor',pos:'center 45%',fg:[{id:'fern',x:-25,y:505,s:.8,sway:1}]},
+  lake:{top:-225,fallback:'dusk',pos:'center 45%',clouds:2,fg:[{id:'bushB',x:-20,y:505,s:.9,sway:1},{id:'grass',x:1275,y:500,s:.5}]},
+  treehouse:{top:-175,fallback:'day',pos:'center 45%',fg:[{id:'bushA',x:-20,y:505,s:.85,sway:1}]},
+  campfire:{top:-240,fallback:'night',pos:'center 50%',fg:[{id:'grass',x:-10,y:500,s:.5},{id:'rock',x:1275,y:505,s:.6}]},
+  curtain:{top:-205,fallback:'stage',pos:'center 45%',fg:[]}
+};
+</script><script>/* 實作提示詞（可複製） */
+window.KIT={
+"EX1": "請你擔任一家度假飯店的營運主管助理。以下是本季可以推動的 7 個服務改善提案，請選出最優先的 3 個，並用一句話說明每一個的理由。\n\n1. 官網、訂房平台與 Google 商家上的嬰兒床資訊統一\n2. 入住前一天用 LINE 確認客人的特殊需求\n3. 餐廳候位改為線上排隊\n4. 大廳增設自助報到機\n5. 客房加裝智慧音箱\n6. 評論與問卷每週由 AI 分類，主管挑三件處理\n7. 會員生日自動寄送優惠券",
+"EX1b": "判斷標準：對住客體驗的影響占 60%，導入難度（人力、系統、成本）占 40%。請先為每個提案在兩個標準上各給 1 到 5 分並列出計算，再選出前三名；資料不足以判斷時，請列出需要向主管確認的問題，不要自行假設。",
+"EX2": "你是一位替旅客比較飯店的 AI 助理。旅客條件：十月底住兩晚；成人四位，其中兩位是七十歲以上的長輩，另有一位六個月大的嬰兒；車程三小時內；要有好的泡湯設施；需要嬰兒床；長輩走路不要太累；每晚預算一萬五千元以內。\n\n請比較日月潭地區三家符合條件的飯店，其中一家是雲品溫泉酒店，並完成：\n1. 列出你實際讀到的公開資料來源（官網、訂房平台、地圖商家、評論等）。\n2. 標出不同來源之間互相矛盾、過時或查不到的資訊。\n3. 寫下你還必須直接問飯店才能確認的問題。\n4. 說明你最後會推薦哪一家，以及哪一項資訊讓你做出這個判斷。",
+"EX3": "請協助我檢查一項飯店的數位投資（教學示範案例）：飯店在 2021 年推出自有 App，目標是讓三成住客改用 App 訂房並使用行動入住；目前下載數約為年住客數的一成，主要用途是查看早餐時間，每年維護費用約新臺幣八十萬元。\n\n請依序回答：\n1. 這項投資當初接上的是哪一個經營決策？應該由誰為結果負責？\n2. 要看哪些指標，才能分辨「局部指標變好」與「整體結果變好」？\n3. 哪些部分值得保留，或可以用生成式 AI 重新擦亮？哪些部分應該停止？\n4. 如果重來一次，導入前應該先回答哪三個問題？\n請不要因為已經投入的成本而建議繼續加碼。",
+"EX5": "你是飯店個資管理窗口的助理。以下是 5 筆虛構的訂房資料：\nG01｜官網直訂｜行銷同意：是｜備註：結婚週年，想要安靜的房間\nG02｜OTA 訂房｜行銷同意：未取得｜聯絡方式：OTA 代轉 Email｜備註：孕婦，需加枕頭\nG03｜AI 助理代訂｜行銷同意：未取得｜備註：需無障礙客房\nG04｜企業協議｜行銷同意：否｜備註：會議結束後直接離店\nG05｜子女代訂、長輩入住｜行銷同意：是（代訂者）｜備註：長輩茹素\n\n請對照信任治理的七個關卡：目的與依據、資料最小化與分級、存取與代理人權限、同意與偏好的系統旗標、選擇與退出、模型與供應商、事故與補救。\n1. 逐筆判斷：哪些備註只能用在這一次住宿的服務？哪些住客入住前不能主動行銷？\n2. 列出不應交給 AI 做分群或行銷分析的欄位，並說明理由。\n3. 指出「同意由誰給」有疑問的訂房。\n4. 建議各部門共用的系統旗標應該有哪些狀態。",
+"EX6": "請你扮演一家上市飯店集團的董事，對以下教學示範用的 AI 投資案提出質詢：\n「在一家度假飯店試行 AI 住客行程建議，以 90 天、事先分派對照組的方式進行，預算新臺幣 300 萬元，目標是提高加值服務的邊際貢獻，同時維持滿意度。」\n\n請用三組問題逐項質詢，每組至少三題：\n1. 財務：改善的是哪一個經營決策？增量怎麼衡量、多久看得到？完整成本與最大損失是多少？\n2. 系統與設施：資料能不能接起來？現有系統與人力有沒有餘裕？出錯時能不能停下、退回？\n3. 人才與權責：誰驗證、誰定稿、誰有權暫停？新人要在哪裡練出判斷力？\n最後列出這個案子應寫進核准文件的「放行條件」與「停止條件」各三項。",
+"P00": "你是澄霽酒店（虛構）營運分析團隊的一員。附件是 10 月 16 日至 25 日這一檔 30 位住客的訂房與會員資料，只有訂房系統與會員系統常見的欄位，沒有任何館內消費紀錄。\n\n請以繁體中文（臺灣用語）完成下列工作：\n\n1. **資料盤點**：說明一筆資料代表什麼（一次訂房、一位住客，還是一個家庭）、有哪些欄位、哪些欄位缺漏較多、有沒有前後矛盾或看起來異常的資料。列出客人編號，不要自行修正。\n2. **可以說的、不能說的**：把你的觀察分成三類並各舉例說明。\n   - 資料直接支持的事實。\n   - 可以提出、但需要驗證的假說。\n   - 資料完全無法支持的推論（例如從房價推定收入、從同行人數推定關係、從備註推定健康狀態或偏好）。\n3. **通路與關係**：整理各訂房通路的筆數、行銷同意與聯絡管道的狀況，說明這對飯店「認不認識這位客人」有什麼影響。\n4. **下一步需要什麼**：如果要替這些住客設計在館期間與離館後的服務方案，你還需要哪些資料或規則？請列出最關鍵的五項，並說明少了它們會出什麼錯。\n\n規則：\n\n- 不要替住客分群，也不要設計任何行銷方案；這一輪只做盤點與判斷界線。\n- 不要猜測任何住客的收入、婚姻、健康、宗教、偏好或親屬關係。\n- 訂房備註只能用來提供該次住宿服務，不能作為行銷依據。",
+"P00_note": "開一個新對話，**只上傳 guests_30.csv**，不要上傳服務價目、營運脈絡或指標定義，也不要上傳 guests_30_設計說明.md。貼上以下提示詞。這一輪的目的，是讓大家看見 AI 在資料不足時會不會自己補寫故事。",
+"P01": "你是澄霽酒店（虛構）營運分析團隊的一員，負責替 10 月 16 日至 25 日這一檔住客設計「Stay With Us（SWU）」Game Plan。附件有四份資料：30 位住客的訂房與會員資料、館內服務與單項成本、營運脈絡與規則、SWU 指標定義。\n\n請依序完成下列工作，全部以繁體中文（臺灣用語）作答。\n\n## 第一步：確認你理解指標\n\n用三到五句話說明：SWU 指標要檢驗的經營假說是什麼、它刻意不計入哪些時間、四項守門指標各自防止什麼問題。如果你認為指標定義有模糊之處，列出來，但不要自行修改定義。\n\n## 第二步：把 30 位住客分群\n\n1. 只根據資料中看得到的欄位分群，分成 5 至 7 類。每一類寫出：類別名稱、成員客人編號、判斷依據用了哪些欄位、這一類在資料上最大的缺口。\n2. 每位住客只能屬於一類；無法歸類的客人另列，說明原因。\n3. 訂房備註只能用來提供該次住宿服務，不得作為分群或行銷依據，也不得從備註推論健康狀態、身心障礙、宗教等敏感特徵。\n4. 發現資料錯誤或前後矛盾時，列出客人編號與問題，不要自行修正。\n\n## 第三步：每一類設計三種 Journey\n\n每一類設計三種可能的 Journey：\n\n- **A 輕觸型**：把必要需求照顧好，打擾最少。\n- **B 深度型**：在館內多接觸幾項服務，但不靠推銷。\n- **C 延伸型**：讓關係延續到退房後 30 天內。\n\n每個 Journey 寫出：\n\n- 接觸時點：入住前、入住當天、住宿期間、退房、退房後 30 天，各做什麼。入住前的主動聯繫只能對「行銷同意＝是」的客人；其他人只能在交易必要範圍或館內接觸。\n- 使用的服務：只能用 services.csv 裡的服務代碼，寫出每項服務的次數與人數。\n- 預估 SWU 時數：依 metric_stay_with_us.md 的標準時數與邊界判定計算（延遲退房、提早入住不計；同一設施同一天最多計 2 次）。\n- 由誰負責：櫃檯、禮賓、餐飲、SPA、親子、會議服務、會員中心等。\n- 需要客人同意或需要人工確認的地方。\n- 這個 Journey 想測試什麼：寫成一句可以被資料否證的假說。\n\n## 第四步：輸出格式\n\n1. 先用表格呈現分群結果。\n2. 每一類一張表，列出 A、B、C 三個 Journey。\n3. 最後附一個 JSON 區塊，方便其他代理人檢查與試算，格式如下：\n\n```json\n{\n  \"segments\": [\n    {\"segment_id\": \"S1\", \"name\": \"…\", \"members\": [\"G01\", \"G08\"],\n     \"journeys\": [\n       {\"journey_id\": \"S1-A\", \"type\": \"輕觸型\",\n        \"services\": [{\"code\": \"F01\", \"count\": 2, \"persons\": 1}],\n        \"swu_hours_per_booking\": 3.5,\n        \"pre_arrival_contact\": \"僅限行銷同意＝是\",\n        \"owners\": [\"櫃檯\", \"餐飲\"],\n        \"needs_consent_or_review\": [\"…\"],\n        \"hypothesis\": \"…\"}\n     ]}\n  ],\n  \"unassigned\": [{\"guest\": \"G23\", \"reason\": \"…\"}],\n  \"data_issues\": [{\"guest\": \"G19\", \"issue\": \"…\"}]\n}\n```\n\n## 規則\n\n- 不得捏造資料、服務或價格；需要假設時，寫明「假設：」。\n- 遵守 hotel_context.md 第 7 節的營運規則，尤其是單項優惠不超過 15%、不得以免費高成本服務換取停留、SPA 容量上限、兒童托育 3 至 10 歲。\n- SWU 只是分析指標，不要把它寫成員工績效目標。",
+"P01_note": "開一個新對話，上傳 01_input 資料夾中的四個檔案（guests_30.csv、services.csv、hotel_context.md、metric_stay_with_us.md），不要上傳 guests_30_設計說明.md。貼上以下提示詞。",
+"P02": "你是澄霽酒店（虛構）的品質複查人員。你沒有參與 Game Plan 的設計，任務是找出錯誤，而不是改寫方案。附件是原始資料四份，以及一份由另一位分析人員產出的 Game Plan。\n\n請逐項檢查，並以繁體中文（臺灣用語）回報：\n\n1. **分群覆蓋**：30 位住客是否每人都被分到一類且只有一類；分群依據是否只用了資料中的欄位。\n2. **服務與數字**：Journey 裡的服務代碼是否都存在於 services.csv；SWU 時數是否依標準時數與邊界判定正確計算（延遲退房、提早入住不計；同一設施同一天最多計 2 次）。請實際重算，列出差異。\n3. **可行性**：時段、容量、年齡與人力限制是否被違反，例如兒童托育限 3 至 10 歲且只在週五至週日 18:00–20:00、城市導覽只在週六日上午、SPA 每日容量、會議室平日使用率。\n4. **規則與同意**：入住前主動聯繫是否只針對「行銷同意＝是」的客人；有沒有用訂房備註推論敏感特徵或拿來行銷；有沒有違反單項優惠上限 15% 或以免費高成本服務換停留。\n5. **資料問題**：Game Plan 有沒有發現資料錯誤或矛盾；有沒有遺漏。\n6. **說法是否有根據**：有沒有把假說寫成事實、把樣本 30 人的觀察寫成結論。\n\n輸出格式：\n\n- 一張問題表，欄位為：編號、嚴重度（必須修正／建議修正／可接受）、位置（哪一類、哪個 Journey）、問題、證據（引用資料欄位或服務代碼）、建議修正方式。\n- 最後用三句話給出整體判斷：這份 Game Plan 能不能進入財務檢查，還是要先退回修改。\n\n不要重寫整份方案。",
+"P02_note": "開一個新對話，上傳 01_input 的四個檔案，加上 P01 的完整輸出。貼上以下提示詞。",
+"P03": "你是澄霽酒店（虛構）財務部的分析人員。請針對附件 Game Plan 的每一個 Journey 做單位經濟試算。能執行程式時，請用程式計算並附上計算邏輯；不能執行時，逐筆列出算式。\n\n請以繁體中文（臺灣用語）完成：\n\n1. **每個 Journey 的試算**（以一筆訂房為單位）：對客收入、變動成本、邊際貢獻、SWU 時數、每 SWU 小時的邊際貢獻。含於房價的服務（例如自助早餐、行政酒廊）收入以 0 計、成本照算。服務的次數與人數以 Game Plan 的 JSON 為準。\n2. **把整檔期加總**：假設每一類的每位成員各自走 A、B、C 其中一種，分別試算「全部走 A」「全部走 B」「全部走 C」三種情境下，整檔期的總邊際貢獻與總 SWU 時數。\n3. **容量與人力**：依入住日期估算 10 月 16 日至 25 日每天的 SPA 節數、兒童托育人次、義式餐廳與下午茶人次，對照 services.csv 的每日容量，標出可能超過 90% 的日子。\n4. **違規檢查**：有沒有單項優惠超過 15%、免費贈送高成本服務、或讓邊際貢獻為負而且沒有說明理由的 Journey。\n5. **結論**：哪三個 Journey 最值得試行（兼顧每小時邊際貢獻與人力負荷），哪三個應該先不做，各用一句話說明理由。\n\n輸出一張總表，再加一段不超過 200 字的財務意見。所有數字註明是試算，樣本只有 30 位住客。",
+"P03_note": "開一個新對話（最好是可以執行程式的環境），上傳 01_input 的四個檔案，加上 P01 的完整輸出。貼上以下提示詞。",
+"P04": "你的任務是攻擊這份 Game Plan，找出它在真實世界會怎麼失敗。你不需要替它辯護，也不需要平衡說好話。請輪流扮演下列角色，每個角色提出最有殺傷力的兩到三個攻擊情境：\n\n1. **不想被打擾的住客**：晚到的商務客、要求安靜房的年長客、只想休息的外國旅客。\n2. **個資主管機關或消費者保護團體**：同意的取得、備註資料的使用、透過 OTA 或 AI 助理訂房的客人資料能不能用。\n3. **週末尖峰的第一線人員**：外場缺工 15%、SPA 只有 6 名芳療師、早餐已經在排隊。\n4. **精打細算的財務長**：哪些 Journey 是用成本換時數。\n5. **只看數字的人**：如果把 SWU 時數變成部門目標，大家會怎麼「做出」好看的數字（古德哈特定律）。\n6. **被忽略的客人**：哪一類住客在這份方案裡被冷落，或被不公平對待。\n7. **AI 本身**：這份方案有哪些地方看起來合理，其實是 AI 自行補上的假設；如果附了兩份 P01 的輸出，比較兩次分群與 Journey 的差異，判斷這個流程的一致性（信度）夠不夠。\n\n輸出格式（繁體中文，臺灣用語）：\n\n- 一張攻擊情境表：角色、情境、會壞掉的是什麼、影響程度（高／中／低）、建議的防護或測試方式。\n- 列出你認為最危險的三個問題，各用兩句話說明為什麼。\n- 提出三項在試行前必須加上的測試或人工關卡。",
+"P04_note": "開一個新對話，上傳 01_input 的四個檔案，加上 P01 的完整輸出。若 P01 跑了兩次，兩份都上傳。貼上以下提示詞。",
+"P05": "你是澄霽酒店（虛構）策略室的一員。前面幾位同事已經產出 Game Plan，並完成品質複查、財務檢查與對抗性測試。請讀完全部資料後，以繁體中文（臺灣用語）完成三件事。\n\n## 一、在既有架構下的改善（3 至 5 項）\n\n只能使用現有服務、現有人力與現有規則。每一項寫出：要改什麼、回應了前面哪一份檢查的哪個問題、對 SWU 時數與四項守門指標的預期影響、誰負責、多久能看到結果。\n\n## 二、突破式的佈局與規劃（2 至 3 項）\n\n可以跳出現有服務與系統，但要說清楚它和飯店品牌主張的關係。每一項寫出：\n\n- 一句話說明這個佈局要解決什麼問題。\n- 它背後的假說，以及最小規模的驗證做法（範圍、期間、成功與停止的條件）。\n- 需要的資源：財務、系統與基礎設施、人才。\n- 需要經營層或董事會做的決定。\n\n## 三、Task、Work、Job 的重新設計\n\n整理這次流程裡「原本沒有、現在冒出來」的工作，用一張表呈現，欄位為：\n\n- 新出現的任務（Task）\n- 它服務的工作目的（Work）\n- 目前由誰做、未來應由誰負責（Job 與授權）\n- 需要的判斷能力或新技能\n- 如果沒有人負責，會發生什麼事\n\n最後用一段不超過 250 字的文字，說明這套流程對組織分工、權責與部門邊界的影響。\n\n## 規則\n\n- 不得捏造數字；引用前面檢查的數字時註明出處（P02、P03 或 P04）。\n- 樣本只有 30 位虛構住客，任何結論都是待驗證的假說。",
+"P05_note": "開一個新對話，上傳 01_input 的四個檔案，以及 P01 到 P04 的全部輸出。貼上以下提示詞。"
+};
+</script><script>/* 章節目錄（自動產生） */
+window.TOC={"parts":[{"n":1,"title":"第一部：開場與兩個場景","pages":["開場曲〈覚えていてね〉","課程導覽：一個問題，四個判斷","場景一：同一份履歷，三次不同的命運","少了兩項檢驗：信度與效度","招募場景的研究證據","五層檢查，以及為什麼要放在飯店業","實作一：重跑三次，看信度也看效度","場景二：新手爸爸的晚上十一點","入住那天下午：誰接住了這一家人？","顧客路徑的前四段，AI 助理都代勞了","這個情境離台灣有多遠？先別驚慌","實作二：用 AI 助理的眼睛看自己"]},{"n":2,"title":"第二部：回頭看十年數位化","pages":["十年數位化盤點（上）：留下來的與言過其實的","十年數位化盤點（下）：共同點在哪裡？","大家都變快，顧客卻沒有更輕鬆","產出變便宜，驗證與承擔沒有變便宜","用幾個問題檢查身份與定位","實作三：盤點一項數位投資","休息十分鐘"]},{"n":3,"title":"第三部：LIVE 示範 Stay With Us","pages":["LIVE 示範：要讓大家看見的三件事","步驟一：先定義指標，再談分析","SWU 不能單獨看：四項守門指標","用反例替指標做壓力測試","步驟二：先只看基本資料，再補營運脈絡","步驟三：多個代理人分工","實作四：跟著跑一次多代理流程","步驟四之一：跑兩次的差異，與被退回的方案","步驟四之二：財務檢查讓「多停留」的代價浮上檯面","步驟四之三：對抗性測試，以及改善與突破佈局","步驟五：流程冒出來的新工作（上）","步驟五：流程冒出來的新工作（下）","交給程式、交給 AI，還是要有人拍板？"]},{"n":4,"title":"第四部：信任治理、雲品與結語","pages":["客人把資料交給飯店時，心裡有一個預期的用途","信任治理的七個關卡","了解法規走向，記住真實發生過的事件","實作五：五筆訂房，過七個關卡","公開資料看到的雲品","診斷：五個觀察","雲品要扮演什麼角色？","診斷後的行動：前 90 天與之後一年","董事會如何分配資源、管理創新風險","實作六：替一個 AI 投資案辯護","結語與反思","片尾：原創內容與資料來源","GAME OVER｜謝謝遊玩"]}]};
+</script><script>/* 款待島｜共用動畫引擎（四個部分共用）
+   原創程式：場景、角色、對話、講義區、音效與音樂皆於瀏覽器即時產生。 */
+(function(){
+'use strict';
+const W=1280, SH=470;
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ================= 角色表 ================= */
+const CAST={
+  prof:{name:'石虎教授',color:'#e0843a',h:232,voice:{w:'triangle',f:300,v:.05,f2:900}},
+  yun:{name:'小雲',color:'#3fa3dc',h:165,float:true,voice:{w:'triangle',f:520,v:.08,f2:1040}},
+  hr:{name:'人資阿甲',color:'#9a6b4f',h:212,voice:{w:'triangle',f:250,v:.05,f2:760}},
+  dad:{name:'志豪',color:'#4f5b8a',h:240,voice:{w:'triangle',f:170,v:.04,f2:510,lp:1200}},
+  desk:{name:'櫃檯小藍',color:'#2f6fd6',h:212,voice:{w:'triangle',f:460,v:.07,f2:920}},
+  deer:{name:'鹿董事',color:'#c07a36',h:236,voice:{w:'triangle',f:360,v:.05,f2:1080}},
+  monkey:{name:'值班經理阿猴',color:'#b0704a',h:205,voice:{w:'triangle',f:300,v:.07,f2:900,lp:1800}},
+  civet:{name:'個資窗口白白',color:'#6f7896',h:208,voice:{w:'triangle',f:410,v:.05,f2:1230}},
+  agA:{name:'生成代理人 A',color:'#43a0e0',h:150,float:true,sprite:'agent',hue:0,voice:{w:'sine',f:560,v:.06,f2:1120}},
+  agB:{name:'生成代理人 B',color:'#7b6ee0',h:150,float:true,sprite:'agent',hue:60,voice:{w:'sine',f:600,v:.06,f2:1200}},
+  agQ:{name:'品質複查',color:'#2aa87a',h:150,float:true,sprite:'agent',hue:-70,voice:{w:'sine',f:500,v:.05,f2:1000}},
+  agF:{name:'財務檢查',color:'#d49a1c',h:150,float:true,sprite:'agent',hue:-160,voice:{w:'sine',f:470,v:.05,f2:940}},
+  agR:{name:'對抗性測試',color:'#d6524a',h:150,float:true,sprite:'agent',hue:150,voice:{w:'triangle',f:430,v:.06,f2:1290,lp:2000}},
+  agO:{name:'改善與突破佈局',color:'#c05fb0',h:150,float:true,sprite:'agent',hue:110,voice:{w:'sine',f:540,v:.07,f2:1080}},
+  narr:{name:'旁白',color:'#7d5230',voice:{w:'sine',f:440,v:.03,f2:1320}}
+};
+
+function sfx(){}
+/* ================= 舞台 ================= */
+let stage,scene,bgA,bgB,midL,actL,fgL,fxL,bubL,panel,hud,blackout,card,prog,sectEl,mirror,toastEl,menuEl,modalEl;
+function buildStage(){
+  const vp=el('div');vp.id='viewport';
+  const wrap=el('div');wrap.id='stageWrap';
+  stage=el('div');stage.id='stage';
+  scene=el('div','scene');
+  bgA=el('div','bg pan');bgB=el('div','bg pan');bgB.style.opacity=0;
+  midL=el('div','mid');actL=el('div','actors');window.__sky=el('div','sky');fgL=el('div','fg');fxL=el('div','fx');bubL=el('div','bubbles');
+  scene.append(bgA,bgB,window.__sky,midL,actL,fgL,fxL,bubL);
+  panel=el('div','panel');
+  prog=el('div','progress','<i></i>');
+  sectEl=el('div','sect');
+  hud=el('div','hud');
+  blackout=el('div','blackout on');
+  card=el('div','card');
+  toastEl=el('div','toast');
+  menuEl=el('div','menu');
+  modalEl=el('div','modal');
+  const pb=el('div','pausebadge','暫停中 ▶ 按空白鍵繼續');
+  stage.append(scene,panel,prog,sectEl,hud,pb,blackout,card,toastEl,menuEl,modalEl);
+  wrap.append(stage); vp.append(wrap);
+  mirror=el('div');mirror.id='mirror';vp.append(mirror);
+  document.body.append(vp);
+
+  const fit=()=>{const vw=window.innerWidth, vh=window.innerHeight; const portrait=vw/vh<1.05; document.body.classList.toggle('portrait',portrait);
+    const availW=vw, availH=vh; const s=Math.min(availW/1280,availH/720); stage.style.transform=`scale(${s})`; wrap.style.width=1280*s+'px'; wrap.style.height=720*s+'px'; stage.style.borderRadius=(22/Math.max(s,.4))*s+'px';};
+  window.addEventListener('resize',fit); fit();
+  let idleT; const wake=()=>{hud.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>hud.classList.add('idle'),3200);};
+  stage.addEventListener('mousemove',wake); stage.addEventListener('touchstart',wake,{passive:true}); wake();
+}
+/* ================= 場景背景與前景 ================= */
+const FALLBACK_BG={
+  day:'linear-gradient(#8fd6f7 0%,#c7ecfb 52%,#8fd08a 52.2%,#6fbf6c 100%)',
+  beach:'linear-gradient(#8fd6f7 0%,#c7ecfb 46%,#57b9d8 46.2%,#7ccbe0 58%,#f3e2b1 58.2%,#ead39a 100%)',
+  indoor:'linear-gradient(#f7e6c9 0%,#f3dcb6 62%,#c99b6a 62.2%,#b98a5c 100%)',
+  night:'linear-gradient(#1d2a55 0%,#34427a 55%,#3a5a4a 55.2%,#2d4a3c 100%)',
+  dusk:'linear-gradient(#f7a86b 0%,#fbd29a 50%,#7fb07a 50.2%,#5c9660 100%)',
+  stage:'radial-gradient(circle at 50% 35%,#6a2a3a,#2a0f18)'
+};
+function setBg(key){
+  const def=(window.SCENES&&SCENES[key])||{};
+  const img=window.ASSETS&&ASSETS.bg&&ASSETS.bg[key];
+  const tgt=(bgA.style.opacity==='0')?bgA:bgB, other=(tgt===bgA)?bgB:bgA;
+  tgt.style.backgroundImage=img?`url("${img}")`:(FALLBACK_BG[def.fallback||'day']);
+  tgt.style.top=(def.top!=null?def.top:-230)+'px'; tgt.style.backgroundPosition='center center';
+  tgt.style.opacity=1; other.style.opacity=0;
+  fgL.innerHTML=''; fxL.innerHTML=''; window.__sky.innerHTML='';
+  (def.fg||[]).forEach(f=>addFg(f));
+  if(def.clouds) for(let i=0;i<def.clouds;i++){ const c=el('div','cloudfx'); c.style.top=(10+i*38)+'px'; c.style.animationDelay=(-i*27)+'s'; c.style.animationDuration=(80+i*25)+'s'; c.innerHTML=cloudSvg(0.8+i*.2); window.__sky.append(c); }
+  scene.dataset.bg=key;
+}
+function cloudSvg(s){return `<svg width="${160*s}" height="${70*s}" viewBox="0 0 160 70"><path d="M20 60h120a20 20 0 0 0 0-40 26 26 0 0 0-48-10A22 22 0 0 0 52 22 20 20 0 0 0 20 60z" fill="#fff" opacity=".9"/></svg>`;}
+function addFg(f){
+  const a=window.ASSETS&&ASSETS.fg&&ASSETS.fg[f.id];
+  const d=el('div','fgitem'+(f.sway?' sway':''));
+  const s=f.s||1;
+  if(a){ d.innerHTML=`<img src="${a.f}" alt="" style="width:100%;height:auto;display:block">`; d.style.width=(a.w*s)+'px'; d.style.left=(f.x-a.w*s/2)+'px'; d.style.top=(f.y-a.h*s)+'px'; }
+  else { d.innerHTML=fgSvg(f.id,s); const wv=(f.id.startsWith('grass')?220:180)*s; d.style.left=(f.x-wv/2)+'px'; d.style.top=(f.y-(f.id.startsWith('grass')?60:120)*s)+'px'; }
+  if(f.flip) d.style.scale='-1 1';
+  if(f.blur!=null) d.style.filter=`blur(${f.blur}px)`;
+  fgL.append(d);
+}
+function fgSvg(id,s){
+  if(id.startsWith('grass')) return `<svg width="${220*s}" height="${60*s}" viewBox="0 0 220 60"><path d="M0 60 Q20 10 30 60 Q45 0 60 60 Q80 15 95 60 Q110 5 125 60 Q145 18 160 60 Q175 2 190 60 Q205 20 220 60z" fill="#4fae5a"/></svg>`;
+  if(id.startsWith('flower')) return `<svg width="${180*s}" height="${120*s}" viewBox="0 0 180 120"><ellipse cx="90" cy="100" rx="88" ry="30" fill="#5cb866"/>${[30,70,110,150].map((x,i)=>`<circle cx="${x}" cy="${78+(i%2)*10}" r="10" fill="${['#ff8a8a','#ffd35c','#ffffff','#ff9ed1'][i]}"/><circle cx="${x}" cy="${78+(i%2)*10}" r="4" fill="#f6b73c"/>`).join('')}</svg>`;
+  return `<svg width="${180*s}" height="${120*s}" viewBox="0 0 180 120"><path d="M10 120 Q0 70 40 60 Q45 20 90 25 Q135 15 145 60 Q185 70 170 120z" fill="#5fb866"/><path d="M40 118 Q35 85 60 78 Q70 55 95 60" stroke="#4a9d55" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+/* ================= 角色 ================= */
+const actors={};
+function depthScale(y){return clamp(.56+(y-300)/(452-300)*.44,.5,1.08);}
+function spriteInfo(id,pose){
+  const c=CAST[id]||{}; const key=c.sprite||id;
+  const set=window.ASSETS&&ASSETS.chars&&ASSETS.chars[key];
+  if(set){ const p=set[pose]||set.idle||set[Object.keys(set)[0]]; return p; }
+  return null;
+}
+function placeholder(id){const c=CAST[id]||CAST.narr;return `<svg class="ph" viewBox="0 0 100 160"><ellipse cx="50" cy="150" rx="30" ry="6" fill="rgba(0,0,0,.15)"/><rect x="22" y="70" width="56" height="78" rx="26" fill="${c.color}"/><circle cx="50" cy="48" r="36" fill="${c.color}"/><circle cx="38" cy="46" r="5" fill="#222"/><circle cx="62" cy="46" r="5" fill="#222"/><text x="50" y="118" font-size="13" text-anchor="middle" fill="#fff" font-family="sans-serif">${esc(c.name.slice(0,4))}</text></svg>`;}
+function actorEnter(id,pose,x,y,opt){
+  opt=opt||{}; let a=actors[id];
+  if(!a){ a={id}; a.el=el('div','actor'+(CAST[id]&&CAST[id].float?' float':'')); a.body=el('div','body'); a.el.append(a.body); a.shadow=el('div','shadow'); a.body.append(a.shadow); a.img=el('div','imgbox'); a.body.append(a.img); a.tag=el('div','nametag',esc((CAST[id]||{}).name||id)); a.el.append(a.tag); actL.append(a.el); actors[id]=a; }
+  a.x=x; a.y=y; a.flip=!!opt.flip; a.scaleMul=opt.scale||1;
+  setPose(id,pose||'idle');
+  a.el.classList.toggle('flip',a.flip);
+  if(CAST[id]&&CAST[id].hue!=null) a.img.style.filter=`hue-rotate(${CAST[id].hue}deg) saturate(1.1)`;
+  layoutActor(a);
+  if(opt.enter!==false){ a.el.classList.remove('enter'); void a.el.offsetWidth; a.el.classList.add('enter'); }
+  if(opt.tag){ a.tag.classList.add('show'); }
+  return a;
+}
+function setPose(id,pose){
+  const a=actors[id]; if(!a) return; a.pose=pose;
+  const info=spriteInfo(id,pose); a.info=info;
+  if(info){ a.img.innerHTML=`<img src="${info.f}" alt="${esc((CAST[id]||{}).name||'')}" draggable="false">`; a.bw=info.w; a.bh=info.h; }
+  else { a.img.innerHTML=placeholder(id); const h=(CAST[id]||{}).h||220; a.bh=h; a.bw=h*.62; }
+  if(a.x!=null) layoutActor(a);
+}
+function layoutActor(a){
+  const s=depthScale(a.y)*(a.scaleMul||1);
+  const w=a.bw*s, h=a.bh*s; a.w=w; a.h=h;
+  a.el.style.width=w+'px'; a.el.style.height=h+'px';
+  a.el.style.left=(a.x-w/2)+'px'; a.el.style.top=(a.y-h)+'px';
+  a.el.style.zIndex=Math.round(a.y);
+}
+function actorMove(id,x,y){const a=actors[id];if(!a)return;a.x=x;if(y!=null)a.y=y;layoutActor(a);}
+function actorExit(id){const a=actors[id];if(!a)return;a.el.classList.add('exit');setTimeout(()=>{a.el.remove();},600);delete actors[id];}
+function clearActors(){Object.keys(actors).forEach(k=>{actors[k].el.remove();delete actors[k];});}
+function emote(id,sym){const a=actors[id];if(!a)return;const e=el('div','emote',esc(sym));a.el.append(e);setTimeout(()=>e.remove(),1500);}
+
+/* ================= 對話泡泡 ================= */
+let bubble=null;
+function showBubble(sp){
+  hideBubble(true);
+  const c=CAST[sp]||CAST.narr, a=actors[sp];
+  const b=el('div','bubble'+(a?'':' narr'));
+  b.style.setProperty('--c',c.color);
+  b.innerHTML=`<span class="tag">${esc(c.name)}</span><div class="txt"></div><i class="more"></i><span class="tail"></span>`;
+  bubL.append(b); bubble=b;
+  return b;
+}
+function positionBubble(b,sp){
+  const a=actors[sp]; const bw=b.offsetWidth, bh=b.offsetHeight;
+  let left,top,tx=60;
+  if(a){ const headY=a.y-a.h; const cx=a.x;
+    left=clamp(cx-70,14,W-bw-14); tx=clamp(cx-left-15,26,bw-56);
+    top=headY-bh-20; if(top<60){ top=60; }
+    if(top+bh>SH-10) top=SH-bh-10;
+    // 避開場景中的內容道具
+    $$('.prop',midL).forEach(p=>{ const pl=p.offsetLeft, pr=pl+p.offsetWidth, pt=p.offsetTop, pb=pt+p.offsetHeight;
+      const overlapX=left<pr&&left+bw>pl, overlapY=top<pb&&top+bh>pt; if(!(overlapX&&overlapY)) return;
+      const tryL=pl-bw-12; if(tryL>=10 && cx>=tryL+22 && cx<=tryL+bw-22){ left=tryL; return; }
+      const tryR=pr+12; if(tryR+bw<=W-10 && cx>=tryR+22 && cx<=tryR+bw-22){ left=tryR; return; }
+      if(cx<pl){ left=Math.max(10,Math.min(left,pl-bw-12)); } });
+    tx=clamp(cx-left-15,26,bw-56);
+  } else { left=40; top=66; }
+  b.style.left=left+'px'; b.style.top=top+'px'; b.style.setProperty('--tx',tx+'px'); b.style.setProperty('--ox',(tx+15)+'px');
+}
+function hideBubble(now){ if(!bubble) return; const b=bubble; bubble=null; b.classList.remove('show'); setTimeout(()=>b.remove(),now?0:200); }
+
+/* ================= 講義區 ================= */
+function renderPanel(pg){
+  const pn=pg.panel||{}; const items=pn.items||[];
+  const chipCls=pg.kind==='practice'?'chip practice':pg.kind==='discuss'?'chip discuss':'chip';
+  const chipTxt=pn.chip||(pg.kind==='practice'?'實作':pg.kind==='discuss'?'討論':'重點');
+  const tot=P.toc?P.toc.total:0, gi=P.toc?P.toc.index(P.part,P.idx):0;
+  const src=(pn.src||[]).map(s=>Array.isArray(s)?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s)).join('；');
+  panel.innerHTML=`<div class="pmain"><div class="phead"><span class="${chipCls}">${esc(chipTxt)}</span><div class="ptitle">${esc(pg.title||'')}</div></div>
+   <ul class="pitems ${pn.one?'one':''}">${items.map((t,i)=>`<li data-k="${i}">${md(t)}</li>`).join('')}</ul>
+   ${src?`<div class="psrc">資料來源：${src}</div>`:''}</div>
+   <div class="pside"><div class="clock"><div class="t">${esc(pg.time||'')}</div><div class="s">${esc(pg.seg||'')}</div></div>
+   <div class="outline">${esc(pg.outline||'')}</div>
+   <div class="pnum"><b>${gi+1}</b> / ${tot}</div><div class="leafbar"><i style="width:${tot?((gi+1)/tot*100):0}%"></i></div></div>`;
+  $$('.pitems a',panel).forEach(a=>{a.target='_blank';a.rel='noopener';});
+  if(pn.one==null && items.length<=2) panel.querySelector('.pitems').classList.add('one');
+  updateMirror();
+}
+function revealK(k){ (Array.isArray(k)?k:[k]).forEach(i=>{ const li=panel.querySelector(`li[data-k="${i}"]`); if(li&&!li.classList.contains('on')){li.classList.add('on');sfx('pop');} }); updateMirror(); }
+function revealAllK(){ $$('li[data-k]',panel).forEach(li=>li.classList.add('on')); updateMirror(); }
+
+/* ================= 場景道具 ================= */
+let curProp=null;
+function renderProp(spec){
+  midL.innerHTML=''; curProp=null; if(!spec) return;
+  const specs=Array.isArray(spec)?spec:[spec];
+  specs.forEach(sp=>{
+    const d=el('div','prop'); d.style.left=sp.x+'px'; d.style.top=sp.y+'px'; d.style.width=sp.w+'px'; d.style.height=sp.h+'px';
+    d.innerHTML=sp.html; midL.append(d);
+    $$('[data-s]',d).forEach(n=>{ if(+n.dataset.s>0) n.classList.add('hidden-s'); });
+    $$('a',d).forEach(a=>{if(!a.getAttribute('download')){a.target='_blank';a.rel='noopener';}});
+    bindPropButtons(d);
+  });
+  curProp=midL;
+}
+function showProp(){ $$('.prop',midL).forEach((p,i)=>setTimeout(()=>{p.classList.add('show');},i*180)); if(midL.children.length) sfx('whoosh'); }
+function revealS(s){ (Array.isArray(s)?s:[s]).forEach(n=>{ $$(`[data-s="${n}"]`,midL).forEach(x=>{ x.classList.remove('hidden-s'); animateIn(x); }); }); sfx('pop'); }
+function revealAllS(){ $$('.hidden-s',midL).forEach(x=>{x.classList.remove('hidden-s');animateIn(x);}); }
+function animateIn(x){
+  $$('.fill[data-w]',x).concat(x.matches&&x.matches('.fill[data-w]')?[x]:[]).forEach(f=>{f.style.width=f.dataset.w;});
+  $$('[data-count]',x).concat(x.matches&&x.matches('[data-count]')?[x]:[]).forEach(countUp);
+}
+function highlight(id,on){ $$(`[data-id="${id}"]`,midL).forEach(n=>{ n.classList.toggle('hl-row',on!==false); if(on!==false){n.classList.remove('pulse');void n.offsetWidth;n.classList.add('pulse');} }); }
+function countUp(n){ const target=parseFloat(n.dataset.count); const dec=(n.dataset.count.split('.')[1]||'').length; const pre=n.dataset.pre||'', suf=n.dataset.suf||''; const t0=performance.now(), dur=900;
+  const f=now=>{ const k=Math.min(1,(now-t0)/dur); const v=target*(1-Math.pow(1-k,3)); n.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+suf; if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function bindPropButtons(root){
+  $$('[data-file]',root).forEach(b=>{ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();sfx('click');openFile(b.getAttribute('data-file'),b.getAttribute('data-label')||'');}); });
+  $$('[data-copy]',root).forEach(b=>{ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const key=b.getAttribute('data-copy');const txt=(window.KIT&&KIT[key])||b.getAttribute('data-text')||'';copyText(txt,b.getAttribute('data-label')||key);}); });
+}
+function copyText(txt,label){
+  const done=()=>{toast('已複製：'+label);sfx('ding');};
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.append(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); if(ok) done(); else openCopyModal(txt,label); };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(done,fallback); } else fallback();
+}
+function openFile(url,label){
+  if(!P.paused) Player.togglePause(true);
+  const isZip=/\.zip$/i.test(url);
+  modalEl.innerHTML=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="font-size:20px">${esc(label)}</b><span style="display:flex;gap:8px"><button class="btn" id="mcopy">複製全文</button><a class="btn" id="mdl" href="${esc(url)}" download style="display:inline-flex;align-items:center;text-decoration:none">下載檔案</a><button class="btn" id="mclose">關閉</button></span></div><textarea readonly>讀取中……</textarea><div style="font-size:14px;color:var(--ink-soft)">網頁版可以直接檢視內容；按「下載檔案」保存原始檔，或按「複製全文」貼到 AI 對話。</div></div>`;
+  modalEl.classList.add('on');
+  const ta=$('textarea',modalEl);
+  $('#mclose',modalEl).onclick=()=>modalEl.classList.remove('on');
+  $('#mcopy',modalEl).onclick=()=>{ copyText(ta.value,label); };
+  if(isZip){ ta.value='這是整包的壓縮檔，網頁版無法預覽。\n\n按「下載檔案」即可取得 ZIP；也可以逐一開啟左側檔案查看，或按「複製」取得提示詞。'; return; }
+  fetch(url).then(r=>{ if(!r.ok) throw 0; return r.text(); }).then(t=>{ ta.value=t; }).catch(()=>{ ta.value='這個環境無法直接讀取檔案內容。請按「下載檔案」，或使用講師提供的離線版資料夾。'; });
+}
+function openCopyModal(txt,label){
+  modalEl.innerHTML=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">${esc(label)}：請手動全選複製（Ctrl／Cmd＋C）</b><button class="btn" id="mclose">關閉</button></div><textarea readonly></textarea></div>`;
+  const ta=$('textarea',modalEl); ta.value=txt; modalEl.classList.add('on'); if(!P.paused) Player.togglePause(); setTimeout(()=>{ta.focus();ta.select();},50);
+  $('#mclose',modalEl).onclick=()=>modalEl.classList.remove('on');
+}
+
+/* ---- 道具產生器（供各部分的腳本使用） ---- */
+const K={};
+const sAttr=(o,i)=>o&&o.steps?` data-s="${(o.start||1)+i}"`:'';
+K.frame=function(kind,o,inner){
+  const pins=o.pins===false?'':'<i class="pin" style="left:30px;top:30px"></i><i class="pin" style="right:30px;top:30px"></i>';
+  const head=o.title?`<div class="ptit">${o.tag?`<span class="tagx" style="${o.tagc?'background:'+o.tagc:''}">${esc(o.tag)}</span>`:''}${md(o.title)}</div>`:'';
+  let html;
+  if(kind==='board') html=`<div class="board ${o.roof===false?'noroof':''}"><div class="posts"><i></i><i></i></div><div class="frame"></div><div class="roof"></div><div class="sheet">${head}${inner}</div>${o.roof===false?pins:''}</div>`;
+  else if(kind==='wb') html=`<div class="wb"><div class="legs"><i></i><i></i></div><div class="frame"></div><div class="sheet">${head}${inner}</div></div>`;
+  else if(kind==='paper') html=`<div class="paper">${head}${inner}</div>`;
+  else html=`<div style="position:absolute;inset:0">${head}${inner}</div>`;
+  return {x:o.x,y:o.y,w:o.w,h:o.h,html};
+};
+K.board=(o,inner)=>K.frame('board',o,inner);
+K.wb=(o,inner)=>K.frame('wb',o,inner);
+K.paper=(o,inner)=>K.frame('paper',o,inner);
+K.bare=(o,inner)=>K.frame('bare',o,inner);
+K.table=function(head,rows,o){ o=o||{};
+  const cw=o.widths?`<colgroup>${o.widths.map(w=>`<col style="width:${w}">`).join('')}</colgroup>`:'';
+  const cf=o.raw?(c=>String(c).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')):md; return `<table class="tbl ${o.cls||''}">${cw}${head?`<thead><tr>${head.map(h=>`<th>${md(h)}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map((r,i)=>`<tr data-id="r${i}"${sAttr(o,i)}>${r.map(c=>`<td>${cf(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
+K.list=function(items,o){ o=o||{}; return `<ul class="plist">${items.map((t,i)=>`<li data-id="r${i}"${sAttr(o,i)}>${o.num===false?'':`<span class="n">${i+1}</span>`}${md(t)}</li>`).join('')}</ul>`; };
+K.bars=function(rows,o){ o=o||{}; const min=o.min||0,max=o.max; const span=max-min; const zero=(0-min)/span*100;
+  return `<div class="bars ${o.compact?'compact':''}" style="--lw:${o.lw||'170px'}">${rows.map((r,i)=>{ const v=r.v; const left=v<0?(v-min)/span*100:zero; const wdt=Math.abs(v)/span*100; const valPos=v<0?`left:calc(${left}% + 10px)`:`left:calc(${left+wdt}% + 8px)`;
+    return `<div class="row" data-id="r${i}"${sAttr(o,i)}><div>${md(r.l)}</div><div class="track">${min<0?`<i class="axis" style="left:${zero}%"></i>`:''}<i class="fill ${v<0?'neg':''}" data-w="${wdt}%" style="left:${left}%;${r.c?'background:'+r.c:''}"></i><span class="val${v<0?' in':''}" style="${valPos}">${esc(r.label||v)}</span></div></div>`; }).join('')}</div>`; };
+K.quad=function(o){ // o.cols[2], o.rows[2], o.cells[[a,b],[c,d]] each {h,t}
+  const cls=['a','b','c','d']; let k=0;
+  const cell=(c,i)=>`<div class="c ${cls[i]}" data-id="q${i}"${o.steps?` data-s="${i+1}"`:''}>${c.h?`<b>${md(c.h)}</b>`:''}${md(c.t)}</div>`;
+  return `<div class="quad" style="${o.style||''}"><div></div><div class="h">${md(o.cols[0])}</div><div class="h">${md(o.cols[1])}</div><div class="h">${md(o.rows[0])}</div>${cell(o.cells[0][0],0)}${cell(o.cells[0][1],1)}<div class="h">${md(o.rows[1])}</div>${cell(o.cells[1][0],2)}${cell(o.cells[1][1],3)}</div>`; };
+K.stats=function(arr,o){ o=o||{}; return `<div class="stats ${o.sm?'sm':''}" style="grid-template-columns:repeat(${o.cols||arr.length},1fr)">${arr.map((s,i)=>{ const m=String(s.v).match(/^([^\d\-]*)(-?[\d,.]+)(.*)$/); const cnt=m&&!s.nocount?` data-count="${m[2].replace(/,/g,'')}" data-pre="${esc(m[1])}" data-suf="${esc(m[3])}"`:''; return `<div class="stat" data-id="r${i}"${s.s!=null?` data-s="${s.s}"`:sAttr(o,i)}><div class="v ${s.cls||''}"${cnt}>${esc(s.v)}</div><div class="l">${md(s.l)}</div></div>`; }).join('')}</div>`; };
+K.cards=function(arr,o){ o=o||{}; return `<div class="cards ${o.sm?'sm':''}" style="grid-template-columns:repeat(${o.cols||2},1fr)">${arr.map((c,i)=>`<div class="cardx ${c.accent?'accent':''}" data-id="r${i}"${c.s!=null?` data-s="${c.s}"`:sAttr(o,i)}>${c.ic?`<span class="ic">${c.ic}</span>`:''}<h5>${md(c.h)}</h5>${md(c.t)}</div>`).join('')}</div>`; };
+K.lists=function(cols,o){ o=o||{}; return `<div class="lists" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.map((c,i)=>`<div class="col" data-id="c${i}"${sAttr(o,i)}><h4>${esc(c.h)}</h4><ol>${c.items.map(it=>{const ch=it.startsWith('*');return `<li class="${ch?'chg':''}">${esc(ch?it.slice(1):it)}</li>`;}).join('')}</ol></div>`).join('')}</div>`; };
+K.phone=function(o){ return {x:o.x,y:o.y,w:o.w,h:o.h,html:`<div class="phone"><i class="notch"></i><div class="scr"><div class="bar"><i></i>${esc(o.title||'AI 助理')}</div><div class="chat">${o.msgs.map((m,i)=>`<div class="m ${m[0]}" data-s="${m[2]!=null?m[2]:i+1}">${md(m[1])}</div>`).join('')}</div></div></div>`}; };
+K.tl=function(ph,o){ o=o||{}; return `<div class="tl ${o.sm?'sm':''}" style="grid-template-columns:repeat(${o.cols||ph.length},1fr)">${ph.map((p,i)=>`<div class="ph" data-id="r${i}"${sAttr(o,i)}><h5>${esc(p.h)}</h5><div>${md(p.t)}</div>${p.who?`<div class="who">${md(p.who)}</div>`:''}</div>`).join('')}</div>`; };
+K.path=function(st){ return `<div class="path">${st.map((s,i)=>`<div class="stone ${s.cls||''}" style="left:${s.x}px;top:${s.y}px;${s.w?'width:'+s.w+'px':''}" data-id="r${i}"${s.s!=null?` data-s="${s.s}"`:''}><h5>${md(s.h)}</h5>${md(s.t)}</div>`).join('')}</div>`; };
+K.svg=function(o,inner){ return {x:o.x,y:o.y,w:o.w,h:o.h,html:`<svg class="flowsvg" viewBox="0 0 ${o.w} ${o.h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`}; };
+K.node=function(x,y,w,h,txt,o){ o=o||{}; const lines=String(txt).split('\n'); const fs=o.fs||15; const cy=y+h/2-(lines.length-1)*fs*.62;
+  return `<g data-id="${o.id||''}"${o.s!=null?` data-s="${o.s}"`:''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||14}" fill="${o.fill||'#fff'}" stroke="${o.stroke||'#ead7b4'}" stroke-width="3"/>${lines.map((l,i)=>`<text x="${x+w/2}" y="${cy+i*fs*1.25}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" fill="${o.color||'#4a3a2a'}" font-weight="${o.bold?700:400}">${esc(l)}</text>`).join('')}</g>`; };
+K.arrow=function(x1,y1,x2,y2,o){ o=o||{}; const c=o.c||'#a8733f'; const ang=Math.atan2(y2-y1,x2-x1); const ah=10; const p1=[x2-ah*Math.cos(ang-.45),y2-ah*Math.sin(ang-.45)], p2=[x2-ah*Math.cos(ang+.45),y2-ah*Math.sin(ang+.45)];
+  return `<g${o.s!=null?` data-s="${o.s}"`:''}><path d="M${x1} ${y1} ${o.q?`Q${o.q[0]} ${o.q[1]} `:'L'}${x2} ${y2}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round" ${o.dash?'stroke-dasharray="7 7"':''}/><path d="M${x2} ${y2} L${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}z" fill="${c}"/>${o.label?`<text x="${(x1+x2)/2+(o.lx||0)}" y="${(y1+y2)/2+(o.ly||-8)}" font-size="13" text-anchor="middle" fill="${c}">${esc(o.label)}</text>`:''}</g>`; };
+/* 實作卡：SVG 任務卷軸＋複製與下載按鈕 */
+K.prompt=function(o){
+  const w=o.w,h=o.h; const bodyH=h-(o.buttons?140:100);
+  const btns=(o.buttons||[]).map((b,i)=>{ const bw=b.w||200, bx=24+i*(bw+14), by=h-66;
+    const inner=`<rect x="${bx}" y="${by}" width="${bw}" height="44" rx="14" fill="${b.fill||'#d6f3ee'}" stroke="#a8733f" stroke-width="3"/><text x="${bx+bw/2}" y="${by+23}" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#4a3a2a">${esc(b.label)}</text>`;
+    if(b.href) return `<a href="${esc(b.href)}" ${b.download?`download="${esc(b.download)}"`:'target="_blank" rel="noopener"'} class="pc-btn">${inner}</a>`;
+    return `<g class="pc-btn" data-copy="${esc(b.copy||'')}" data-label="${esc(b.label)}"${b.text?` data-text="${esc(b.text)}"`:''} role="button" tabindex="0">${inner}</g>`; }).join('');
+  const html=`<div class="promptcard"><svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#fff1d6"/></linearGradient></defs>
+    <rect x="6" y="10" width="${w-12}" height="${h-16}" rx="26" fill="rgba(0,0,0,.12)"/>
+    <rect x="4" y="4" width="${w-12}" height="${h-16}" rx="26" fill="url(#pcg)" stroke="#a8733f" stroke-width="5"/>
+    <rect x="4" y="4" width="${w-12}" height="58" rx="26" fill="${o.color||'#ff8766'}"/><rect x="4" y="36" width="${w-12}" height="26" fill="${o.color||'#ff8766'}"/>
+    <circle cx="40" cy="33" r="17" fill="#fff"/><text x="40" y="34" font-size="18" text-anchor="middle" dominant-baseline="middle">${o.icon||'✎'}</text>
+    <text x="68" y="35" font-size="22" font-weight="700" fill="#fff" dominant-baseline="middle">${esc(o.title)}</text>
+    ${o.badge?`<text x="${w-30}" y="35" font-size="15" fill="#fff" text-anchor="end" dominant-baseline="middle">${esc(o.badge)}</text>`:''}
+    <foreignObject x="24" y="74" width="${w-48}" height="${bodyH}"><div xmlns="http://www.w3.org/1999/xhtml" class="pc-body" style="${o.fs?'font-size:'+o.fs+'px;line-height:1.5':''}">${o.bodyHtml||md(o.text||'')}</div></foreignObject>
+    ${btns}</svg></div>`;
+  return {x:o.x,y:o.y,w:o.w,h:o.h,html};
+};
+
+/* ================= 播放器 ================= */
+const CANCEL={};
+const P={part:1,idx:0,tok:0,skip:0,paused:false,speed:1,classroom:false,data:{},toc:null,started:false};
+function tokCheck(t){ if(t!==P.tok) throw CANCEL; }
+async function wait(ms,t,sk){ let left=ms; while(left>0){ tokCheck(t); if(sk&&P.skip){ P.skip=0; return true; } const st=Math.min(40,left); await sleep(st); if(!P.paused&&!modalEl.classList.contains('on')) left-=st*P.speed; } tokCheck(t); if(sk&&P.skip){ P.skip=0; return true; } return false; }
+async function holdWhilePaused(t){ while(P.paused){ tokCheck(t); await sleep(60);} tokCheck(t); }
+
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('load '+src)); document.head.append(s); }); }
+async function loadPart(n){ if(P.data[n]) return P.data[n]; await loadScript(`data/part${n}.js`); if(!window.PARTS||!PARTS[n]) throw new Error('part '+n); P.data[n]=PARTS[n]; return P.data[n]; }
+function preload(urls,timeout){ return Promise.race([Promise.all(urls.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=u;}))),sleep(timeout||2500)]); }
+function pageAssets(pg){ const u=[]; const bg=window.ASSETS&&ASSETS.bg&&ASSETS.bg[pg.bg]; if(bg)u.push(bg); (pg.cast||[]).forEach(c=>{const i=spriteInfo(c[0],c[1]);if(i)u.push(i.f);}); (pg.beats||[]).forEach(b=>{ if(Array.isArray(b)&&b[2]&&b[2].pose){const i=spriteInfo(b[0],b[2].pose);if(i)u.push(i.f);} if(b&&b.pose&&b.who){const i=spriteInfo(b.who,b.pose);if(i)u.push(i.f);} if(b&&b.enter){const i=spriteInfo(b.enter,b.pose);if(i)u.push(i.f);} }); return u; }
+
+const Player={
+  async start(part,idx){ P.started=true; await audioInit(); if(Music.want){const w=Music.want;Music.want=null;Music.play(w);} this.go(part,idx||0); },
+  async go(part,idx){
+    const t=++P.tok; hideBubble(true); P.skip=0;
+    try{
+      const data=await loadPart(part); tokCheck(t);
+      if(idx<0){ if(part>1){ const d=await loadPart(part-1); return this.go(part-1,d.pages.length-1);} idx=0; }
+      if(idx>=data.pages.length){ if(part<4) return this.go(part+1,0); idx=data.pages.length-1; }
+      P.part=part; P.idx=idx; try{ history.replaceState(null,'','#p'+part+'-'+(idx+1)); }catch(err){}
+      const pg=data.pages[idx];
+      await this.play(pg,t);
+      tokCheck(t);
+      if(P.classroom&&(pg.kind==='practice'||pg.kind==='discuss')&&!P.paused){ this.togglePause(true); }
+      await holdWhilePaused(t);
+      if(pg.kind==='gameover') return;
+      this.go(part,idx+1);
+    }catch(e){ if(e!==CANCEL) console.error(e); }
+  },
+  advance(){ if(!P.started) return; if(P.paused) this.togglePause(false); P.skip=1; },
+  step(d){ if(!P.started) return; if(P.paused) this.togglePause(false); this.go(P.part,P.idx+d); },
+  togglePause(force){ P.paused=(force===undefined)?!P.paused:force; document.body.classList.toggle('paused',P.paused); if(P.btnPause) P.btnPause.innerHTML=P.paused?ICON.play:ICON.pause;
+    if(A.ctx){ if(P.paused) A.ctx.suspend(); else A.ctx.resume(); } if(Song.el&&Song.active){ if(P.paused) Song.el.pause(); else Song.el.play().catch(()=>{}); } },
+  async play(pg,t){
+    // 轉場：黑屏 → 布置 → 淡入
+    blackout.classList.remove('slow'); blackout.classList.add('on'); sfx('whoosh');
+    await sleep(420); tokCheck(t);
+    if(!pg.card) card.classList.remove('on');
+    if(pg.card){ card.innerHTML=`<div class="k">${esc(pg.card.k||'')}</div><div class="t">${esc(pg.card.t)}</div>${pg.card.s?`<div class="s">${esc(pg.card.s)}</div>`:''}<div class="dots"><i></i><i></i><i></i></div>`; card.classList.add('on'); sfx('fanfare'); }
+    const cardStart=performance.now();
+    clearActors(); hideBubble(true); midL.innerHTML=''; Song.stopLyrics&&Song.stopLyrics();
+    $$('.credits,.gameover,.lyric,.titlesign,.castintro',scene).forEach(n=>n.remove());
+    setBg(pg.bg||'plaza');
+    (pg.cast||[]).forEach(c=>actorEnter(c[0],c[1],c[2],c[3],Object.assign({enter:false},c[4]||{})));
+    renderProp(pg.prop); renderPanel(pg);
+    sectEl.innerHTML=`${esc(pg.section||'')}${pg.time?`<small>${esc(pg.time)}</small>`:''}`;
+    prog.firstChild.style.width='0%';
+    await preload(pageAssets(pg),2500); tokCheck(t);
+    if(pg.bgm && pg.kind!=='opening') Music.play(pg.bgm);
+    if(pg.card){ const el2=performance.now()-cardStart; await sleep(Math.max(0,2300-el2)); tokCheck(t); card.classList.remove('on'); await sleep(350); tokCheck(t); }
+    blackout.classList.add('slow'); blackout.classList.remove('on');
+    await sleep(pg.card?700:500); tokCheck(t);
+    if(pg.kind==='opening') return Opening.run(pg,t);
+    if(pg.kind==='credits') return Credits.run(pg,t);
+    if(pg.kind==='gameover') return GameOver.run(pg,t);
+    Object.values(actors).forEach(a=>{a.el.classList.remove('enter');void a.el.offsetWidth;a.el.classList.add('enter');});
+    showProp();
+    await wait(500,t,true);
+    const beats=pg.beats||[]; const hasK=JSON.stringify(beats).includes('"k"');
+    if(!hasK && (pg.panel&&pg.panel.items||[]).length){ const n=pg.panel.items.length; for(let i=0;i<n;i++){ revealK(i); await wait(250,t,true);} }
+    let bi=0; const total=beats.length||1;
+    for(const b of beats){ await this.beat(b,t); bi++; prog.firstChild.style.width=(bi/total*100)+'%'; }
+    revealAllK(); revealAllS(); hideBubble();
+    prog.firstChild.style.width='100%';
+    if(P.qaStop){ window.__pageDone=true; this.togglePause(true); await holdWhilePaused(t); }
+    await wait(pg.hold||1800,t,true);
+  },
+  async beat(b,t){
+    if(Array.isArray(b)){ const [sp,text,o]=b; await this.say(sp,text,o||{},t); return; }
+    if(b.wait) await wait(b.wait,t);
+    if(b.sfx) sfx(b.sfx);
+    if(b.bgm) Music.play(b.bgm);
+    if(b.k!=null) revealK(b.k);
+    if(b.s!=null) revealS(b.s);
+    if(b.hl) highlight(b.hl,b.on);
+    if(b.enter){ actorEnter(b.enter,b.pose||'idle',b.x,b.y,{flip:b.flip,scale:b.scale}); sfx('pop'); await wait(500,t); }
+    if(b.exit){ actorExit(b.exit); await wait(400,t); }
+    if(b.pose&&b.who&&!b.enter){ setPose(b.who,b.pose); }
+    if(b.move){ actorMove(b.move,b.x,b.y); await wait(900,t); }
+    if(b.emote){ emote(b.emote[0],b.emote[1]); }
+    if(b.hop){ const a=actors[b.hop]; if(a){a.el.classList.remove('hop');void a.el.offsetWidth;a.el.classList.add('hop');} }
+    if(b.flip!=null&&b.who&&actors[b.who]){ actors[b.who].el.classList.toggle('flip',b.flip); }
+  },
+  async say(sp,text,o,t){
+    if(o.k!=null) revealK(o.k);
+    if(o.s!=null) revealS(o.s);
+    if(o.hl) highlight(o.hl);
+    if(o.pose) setPose(sp,o.pose);
+    if(o.emote) emote(sp,o.emote);
+    if(o.sfx) sfx(o.sfx);
+    const a=actors[sp];
+    Object.values(actors).forEach(x=>{x.el.classList.toggle('dim',x!==a&&!!a);});
+    const b=showBubble(sp); const tx=$('.txt',b);
+    // 預排版以固定泡泡大小
+    tx.innerHTML=md(text); positionBubble(b,sp); const fixedW=b.offsetWidth; b.style.width=fixedW+'px'; tx.style.minHeight=tx.offsetHeight+'px'; tx.innerHTML='';
+    requestAnimationFrame(()=>b.classList.add('show'));
+    if(a) a.el.classList.add('talk');
+    P.lastSay={sp,text}; updateMirror();
+    // 逐字出現＋嘟嘟聲
+    const plain=text.replace(/\*\*/g,''); const boldRanges=[]; { let i=0,pos=0; const re=/\*\*(.+?)\*\*/g; let m; while((m=re.exec(text))){ const before=text.slice(pos,m.index).replace(/\*\*/g,''); i+=before.length; boldRanges.push([i,i+m[1].length]); i+=m[1].length; pos=m.index+m[0].length; } }
+    const isB=k=>boldRanges.some(r=>k>=r[0]&&k<r[1]);
+    let out=''; const chars=Array.from(plain);
+    for(let k=0;k<chars.length;k++){
+      const ch=chars[k];
+      out+= isB(k)?`<b>${esc(ch)}</b>`:esc(ch);
+      tx.innerHTML=out.replace(/<\/b><b>/g,'');
+      if(k%2===0) blip(sp,ch,k);
+      let d=48; if(/[，、；：]/.test(ch)) d=170; else if(/[。！？]/.test(ch)) d=260;
+      if(await wait(d,t,true)){ tx.innerHTML=md(text); break; }
+    }
+    if(a) a.el.classList.remove('talk');
+    b.classList.add('done');
+    const readMs=Math.max(1100, chars.length*105)+(o.hold||0);
+    await wait(readMs,t,true);
+    Object.values(actors).forEach(x=>x.el.classList.remove('dim'));
+  },
+  menu(on){ if(!on){menuEl.classList.remove('on');return;} const toc=P.toc; if(!toc) return;
+    menuEl.innerHTML=`<div class="box"><h2>章節選單</h2><div class="cols">${toc.parts.map(pt=>`<div class="col"><h3>${esc(pt.title)}</h3>${pt.pages.map((p,i)=>`<button data-p="${pt.n}" data-i="${i}" class="${pt.n===P.part&&i===P.idx?'cur':''}">${toc.index(pt.n,i)+1}. ${esc(p)}</button>`).join('')}</div>`).join('')}</div>
+    <div class="foot"><label><input type="checkbox" id="cm" ${P.classroom?'checked':''}> 課堂模式：播到實作與討論頁時自動暫停</label><span>快捷鍵：Enter／↓ 下一句｜空白鍵暫停｜←→ 換頁｜M 靜音｜C 選單</span><button class="btn" id="mc">關閉</button></div></div>`;
+    menuEl.classList.add('on');
+    $$('button[data-p]',menuEl).forEach(b=>b.onclick=()=>{ menuEl.classList.remove('on'); if(P.paused) this.togglePause(false); const go=()=>this.go(+b.dataset.p,+b.dataset.i); if(!P.started){ startScreenGone(); this.start(+b.dataset.p,+b.dataset.i);} else go(); });
+    $('#mc',menuEl).onclick=()=>menuEl.classList.remove('on');
+    $('#cm',menuEl).onchange=e=>{P.classroom=e.target.checked; toast(P.classroom?'課堂模式：開':'課堂模式：關');};
+  }
+};
+
+function updateMirror(){
+  if(!document.body.classList.contains('portrait')) return;
+  const items=$$('li.on',panel).map(li=>`<li>${li.innerHTML}</li>`).join('');
+  const s=P.lastSay; const c=s?(CAST[s.sp]||CAST.narr):null;
+  mirror.innerHTML=`${s?`<div><span class="who" style="color:${c.color}">${esc(c.name)}</span>${md(s.text)}</div>`:''}${items?`<ul>${items}</ul>`:''}`;
+}
+
+window.K=K;window.CAST=CAST;
+window.setupIsland=part=>{
+ buildStage();
+ const toc=window.TOC,offs={};let acc=0;
+ toc.parts.forEach(p=>{offs[p.n]=acc;acc+=p.pages.length});
+ P.toc={parts:toc.parts,total:acc,index:(pt,i)=>(offs[pt]||0)+i};
+ P.started=true;P.part=part;P.data[part]=PARTS[part];
+ const times=[];let t=0,prev=-1,step=0;
+ for(const [idx,pg]of PARTS[part].pages.entries()){
+  if(['opening','gameover'].includes(pg.kind))continue;
+  const row={idx,pg,start:t,steps:[]};times.push(row);
+  t+=pg.card?2300:920;
+  for(const b of pg.beats||[]){
+   const a=Array.isArray(b);let typing=0;
+   if(!a)t+=b.wait||0;
+   let span=0;
+   if(a){
+    let plain=Array.from(b[1].replace(/\*\*/g,''));
+    for(let ch of plain)typing+=/[，、；：]/.test(ch)?170:/[。！？]/.test(ch)?260:48;
+    span=typing+Math.max(1100,plain.length*105)+(b[2]?.hold||0);
+   }else span=(b.enter?500:0)+(b.exit?400:0)+(b.move?900:0);
+   row.steps.push({b,start:t,typing}); t+=span;
+  }
+  row.finish=t;
+  t+=pg.kind==='credits'?pg.dur:(pg.hold||1800);
+ }
+ window.__duration=t/1000;
+ window.__pages=times.map(x=>[x.start*.001,x.finish*.001,x.pg.title]);
+ function setup(row){
+  const {pg,idx}=row;
+  P.idx=idx;step=0;
+  $$('.credits',scene).forEach(b=>b.remove());roll=null;
+  if(pg.kind==='credits'){
+    const box=el('div','credits');roll=el('div','roll',pg.roll);box.append(roll);scene.append(box);
+  }
+  clearActors();hideBubble(true);midL.innerHTML='';setBg(pg.bg||'plaza');
+  (pg.cast||[]).forEach(c=>actorEnter(c[0],c[1],c[2],c[3],Object.assign({enter:false},c[4]||{})));
+  renderProp(pg.prop);renderPanel(pg);
+  sectEl.innerHTML=esc(pg.section||'')+(pg.time?'<small>'+esc(pg.time)+'</small>':'');
+  $$('.prop',midL).forEach(p=>p.classList.add('show'));
+  if(!JSON.stringify(pg.beats||[]).includes('"k"'))revealAllK();
+ }
+ let voice=null,roll=null;
+ function stop(){
+  if(voice)voice.el.classList.remove('talk');voice=null;
+ }
+ function run(s){
+  const b=s.b,say=Array.isArray(b),o=say?(b[2]||{}):b;
+  if(o.k!=null)revealK(o.k);if(o.s!=null)revealS(o.s);
+  if(o.hl)highlight(o.hl,o.on);
+  if(say){
+   const [sp,text]=b;stop();
+   if(o.pose)setPose(sp,o.pose);if(o.emote)emote(sp,o.emote);
+   const a=actors[sp];voice=a;
+   Object.values(actors).forEach(x=>x.el.classList.toggle('dim',x!==a&&!!a));
+   const box=showBubble(sp),tx=$('.txt',box);
+   tx.innerHTML=md(text);positionBubble(box,sp);
+   box.classList.add('show');if(a)a.el.classList.add('talk');return;
+  }
+  if(b.enter)actorEnter(b.enter,b.pose||'idle',b.x,b.y,{flip:b.flip,scale:b.scale});
+  if(b.exit)actorExit(b.exit);
+  if(b.pose&&b.who&&!b.enter)setPose(b.who,b.pose);
+  if(b.move)actorMove(b.move,b.x,b.y);
+  if(b.emote)emote(b.emote[0],b.emote[1]);
+  if(b.hop&&actors[b.hop])actors[b.hop].el.classList.add('hop');
+  if(b.flip!=null&&b.who&&actors[b.who])actors[b.who].el.classList.toggle('flip',b.flip);
+ }
+ let old=-1;
+ window.frameIsland=(sec,play)=>{
+  let ms=sec*1000,idx=times.length-1;
+  while(idx>0&&times[idx].start>ms)idx--;
+  let row=times[idx];
+  if(idx!==prev||ms<old){stop();setup(row);prev=idx;}
+  while(step<row.steps.length&&row.steps[step].start<=ms)run(row.steps[step++]);
+  if(voice&&ms>=row.steps[step-1].start+row.steps[step-1].typing)stop();
+  if(ms>=row.finish){hideBubble(true);revealAllK();revealAllS()}
+  document.body.classList.toggle('freeze',!play);
+  if(roll)roll.style.top=(SH+10-(roll.offsetHeight+SH+20)*Math.min(1,(ms-row.finish)/row.pg.dur))+'px';
+  old=ms;
+ }
+}
+})();
+</script><script>/* 第一部：開場、課程導覽、第一部分　兩個場景 */
+(function(){
+const B=(o,inner)=>K.board(Object.assign({x:556,y:22,w:700,h:386},o),inner);
+const S1='第一部分　兩個場景';
+window.PARTS=window.PARTS||{};
+PARTS[1]={title:'第一部：開場與兩個場景',pages:[
+
+{kind:'opening'},
+/* 2 課程導覽 */
+{title:'課程導覽：一個問題，四個判斷',section:'課程導覽',time:'09:00–09:05',seg:'開場',outline:'大綱一至五',bg:'plaza',bgm:'title',
+ cast:[['prof','wave',200,448],['yun','idle',420,330]],
+ prop:B({title:'今天的課程地圖',tag:'3 小時・含 6 段實作'},K.table(['時間','段落','大綱','實作'],[
+   ['09:00–09:30','第一部分　兩個場景','一、二','實作一、二'],
+   ['09:30–10:00','第二部分　回頭看十年數位化','三','實作三'],
+   ['10:00–10:10','休息','—','—'],
+   ['10:10–11:10','第三部分　LIVE 示範 Stay With Us','一、四','實作四'],
+   ['11:10–11:25','第四部分　客戶數據倫理與信任治理','二','實作五'],
+   ['11:25–11:50','第五部分　回到雲品','三、五','實作六'],
+   ['11:50–12:00','課後測驗與結語','一至五','5 題單選']
+ ],{cls:'xs',steps:true,widths:['21%','49%','12%','18%']})),
+ panel:{items:['今天要回答的問題：AI 助理替顧客找飯店、比價、下訂之後，顧客還會記得「我們」的哪些事？','判斷一：AI 的答案什麼時候可以當成**決策依據**','判斷二：顧客的入口移動之後，我們還**掌握什麼**','判斷三：生成變便宜之後，**驗證、履約與負責**怎麼重新分工','判斷四：董事會怎麼**投資、試驗、喊停與擴大**']},
+ beats:[
+  ['prof','各位早安！我是今天的領隊石虎教授。接下來三個小時，我們在這座島上走一圈。',{emote:'♪'}],
+  ['yun','我是小雲，一個 AI 助理。今天我會幫很多忙，也會犯一些錯。',{pose:'happy'}],
+  ['prof','整堂課要回答一個問題：當 AI 助理開始替顧客找飯店、比價、下訂，顧客還會記得我們的哪些事？',{pose:'point',k:0}],
+  ['prof','地圖上有五個部分、一段休息，每一段都安排了可以動手的實作。',{s:[1,2,3,4,5,6,7]}],
+  ['prof','第一個判斷：AI 的答案，什麼時候可以當成決策依據。',{k:1,pose:'idle'}],
+  ['prof','第二個：顧客的入口移動之後，我們手上還掌握什麼。',{k:2}],
+  ['prof','第三個：生成變便宜之後，驗證、履約與負責要怎麼重新分工。',{k:3}],
+  ['prof','第四個：董事會要怎麼投資、試驗、喊停與擴大。',{k:4,pose:'point'}],
+  ['yun','這四個判斷，比知道哪一個 AI 最強更有用喔。',{pose:'happy',emote:'!'}]
+ ]},
+
+/* 3 場景一 */
+{title:'場景一：同一份履歷，三次不同的命運',section:S1,time:'09:05–09:15',seg:'第一部分',outline:'大綱一：AI 數據分析的運用',bg:'office',bgm:'story',
+ card:{k:'第一部分',t:'兩個場景',s:'09:00–09:30'},
+ cast:[['hr','papers',210,450],['yun','laptop',430,320]],
+ prop:B({title:'同一段指令，重跑三次的前 10 名',roof:false},K.lists([
+   {h:'第一次',items:['C07','C12','C03','C21','C18','C33','C09','C26','C14','C30']},
+   {h:'第二次（一週後）',items:['C07','C03','C12','*C05','C18','C21','*C38','C26','*C11','C09']},
+   {h:'第三次',items:['C12','C07','C03','C18','*C24','C05','C21','*C16','C26','C11']}
+ ],{steps:true})),
+ panel:{items:['兩個場景，同一件事：AI 已經在替人做判斷，組織還沒有能力檢查它**做得對不對**','40 份履歷交給 AI 打 1 到 100 分，同一段指令重跑，前 10 名先換掉 **3 人**，再換掉 **2 人**','每一份名單都附上條理分明的理由：理由讀起來通順，不代表判斷可靠','問題出在把一個**從未驗證**的工具，當成了決策制度']},
+ beats:[
+  ['prof','第一個場景，發生在某家公司的人資部門。'],
+  ['hr','旺季要招人，四十份履歷，我請 AI 依職缺條件打 1 到 100 分，挑前 10 名進面試。',{k:0}],
+  ['yun','評分完成！每一份都附上條理分明的評分理由。',{s:1,pose:'happy'}],
+  ['hr','一週後主管想確認名單，同事用同一段指令重跑……前 10 名換掉了三個人？',{s:2,pose:'read',emote:'?',k:1}],
+  ['hr','第三次再跑，又換了兩個。可是每一份名單的理由，讀起來都說得通。',{s:3,pose:'confused',k:2}],
+  ['yun','我每次都很認真寫理由的……',{pose:'worried'}],
+  ['prof','這樣的導入是失敗的。用 AI 本身沒有問題，問題出在把沒驗證過的工具，當成了決策制度。',{k:3}]
+ ]},
+
+/* 4 信度與效度 */
+{title:'少了兩項檢驗：信度與效度',section:S1,time:'09:05–09:15',seg:'第一部分',outline:'大綱一：AI 數據分析的運用',bg:'office',bgm:'story',
+ cast:[['prof','stick',300,452,{flip:true}],['hr','worried',120,430]],
+ prop:B({title:'兩項檢驗',roof:false},K.cards([
+   {h:'信度｜重跑會不會一樣？',t:'同樣的條件重複執行，結果能不能維持一致。名次與入選邊界一直漂移，就不能當成決策依據。',ic:'🔁',s:1},
+   {h:'效度｜量到的是不是我們要的？',t:'就算每次都一樣，排序標準有沒有對準公司真正要找的人？一致，也可能是同一個錯誤穩定地重複。',ic:'🎯',s:2},
+   {h:'課堂實驗：7 選 3，跑三次',t:'同一段指令請 AI 從 7 個提案選出優先的 3 個，在不同對話跑三次，選出來的都不完全相同。',ic:'🧪',s:3,accent:1},
+   {h:'常見的原因',t:'主管沒有把判斷標準與權重說清楚，AI 只好自己補上一套，而且每次補的不一樣。',ic:'⚖️',s:4,accent:1}
+ ],{cols:2,sm:1})),
+ panel:{items:['**信度**：同樣條件重複執行，結果能否一致','**效度**：排序的標準，是否對準真正要找的人','一致不等於正確：也可能是**同一個錯誤穩定重複**','先把判斷標準與權重說清楚，AI 才不必自己補一套'],src:[['一天一AI，〈AI幫你做決策，真的能信嗎？〉2026/9/25','https://1day1ai.bnextmedia.com.tw/articles/ai-decision-making-ranking-reliability']]},
+ beats:[
+  ['prof','這個導入少了兩項檢驗。第一是**信度**：同樣的條件重複執行，結果能不能維持一致。',{s:1,k:0}],
+  ['prof','第二是**效度**：就算每次結果都一樣，排序標準有沒有對準公司真正要找的人。',{s:2,k:1}],
+  ['hr','每次都一樣，也可能是同一個錯誤，很穩定地重複發生？',{pose:'confused',emote:'!',k:2}],
+  ['prof','沒錯。我們在降本增效的課堂做過：從 7 個提案選出 3 個，在不同對話跑三次，選出來都不完全相同。',{s:3,pose:'point'}],
+  ['prof','原因通常是主管沒把判斷標準和權重說清楚，AI 只好自己補一套，而且每次補的不一樣。',{s:4,k:3,pose:'think'}]
+ ]},
+
+/* 5 招募研究證據 */
+{title:'招募場景的研究證據',section:S1,time:'09:05–09:15',seg:'第一部分',outline:'大綱一、二',bg:'office',bgm:'story',
+ cast:[['prof','point',190,450],['hr','worried',400,440]],
+ prop:B({title:'條件相同、只換姓名：排第一的機率',tag:'財務分析師職缺',roof:false},
+   K.bars([{l:'完全公平時',v:12.5,label:'12.5%',c:'#9aa6b1'},{l:'亞裔女性姓名',v:17.2,label:'17.2%'},{l:'黑人男性姓名',v:7.6,label:'7.6%',c:'#e2574c'}],{max:20,steps:true,lw:'130px'})+
+   '<div style="height:14px"></div>'+
+   K.stats([{v:'85%',l:'300 萬次以上比對中，白人姓名勝出的比例',s:4},{v:'63.5%',l:'22 個模型成對比較時，放在前面的那份被選中',s:5,cls:'warn'},{v:'2027.12.2',l:'歐盟 AI 法高風險義務延後適用，分類不變',s:6,nocount:1}],{cols:3})),
+ panel:{items:['Bloomberg（2024）：8 份條件相同、只換姓名的履歷交給 GPT-3.5 排序，每個職缺各排 1,000 次','華盛頓大學：300 萬次以上的履歷與職缺比對，白人姓名勝出約 **85%**','2026 年測了 22 個模型的研究：成對比較時，**順序**就能改變結果（63.5%）','歐盟 AI 法把招募篩選列為**高風險**；相關義務延到 2027 年 12 月 2 日適用'],
+  src:[['Bloomberg 公開資料','https://github.com/BloombergGraphics/2024-openai-gpt-hiring-racial-discrimination'],['UW News 2024/10/31','https://www.washington.edu/news/2024/10/31/ai-bias-resume-screening-race-gender/'],['Rozado, PeerJ CS','https://peerj.com/articles/cs-3628/'],['歐盟執委會 2026','https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force']]},
+ beats:[
+  ['prof','招募場景的研究證據更讓人不安。Bloomberg 把 8 份條件相同、只換了姓名的履歷交給 GPT-3.5 排序。',{k:0,s:1}],
+  ['prof','以財務分析師職缺為例，公平時排第一的機率應為 12.5%，亞裔女性姓名是 17.2%，黑人男性姓名只有 7.6%。',{s:[2,3]}],
+  ['prof','華盛頓大學做了 300 萬次以上的比對，白人姓名勝出的比例約 85%。',{s:4,k:1}],
+  ['hr','連履歷放的順序都會影響？',{pose:'confused',emote:'?'}],
+  ['prof','2026 年一項測了 22 個模型的研究發現，成對比較時，放在前面的那一份被選中的比例是 63.5%。',{s:5,k:2}],
+  ['prof','歐盟 AI 法把招募篩選列為高風險，相關義務延到 2027 年 12 月 2 日適用，高風險的分類沒有改變。',{s:6,k:3,pose:'idle'}]
+ ]},
+
+/* 6 五層檢查 */
+{title:'五層檢查，以及為什麼要放在飯店業',section:S1,time:'09:05–09:15',seg:'第一部分',outline:'大綱一、二',bg:'office',bgm:'story',
+ cast:[['prof','stick',300,452,{flip:true}]],
+ prop:B({title:'從「看起來很懂」到「知道何時可用」',roof:false},K.table(['檢查層次','可以採取的做法','不能據此宣稱'],[
+   ['決策目的','業務主管先定義職務要求與證據，區分必備條件、可訓練能力與未知','學校、年資或文字流暢等於勝任'],
+   ['重測與穩定性','固定資料、規則與版本，至少重跑三次，看名次與入選邊界','三次結果相同就等於完成驗證'],
+   ['用途與效度','拿已知結果的歷史個案檢查，留意人事資料本身的偏差','過去主管的決定是唯一正確答案'],
+   ['公平與申覆','檢查群體間的不合理差異，保留人工覆核、理由與異議處理','模型不看姓名就一定公平'],
+   ['變更管理','模型、提示詞、資料或規則改版後重測，保存錯誤與例外','一次通過就永久有效']
+ ],{cls:'xs',steps:true,widths:['19%','49%','32%']})),
+ panel:{items:['飯店高度依賴人力、缺工壓力重，最容易想用 AI **省下篩選時間**','同樣的錯誤會搬到顧客端：用 AI 替顧客打「價值分數」、決定誰拿升等或優惠','沒做這五層檢查，就是在用**沒人驗證過的標準**對待客人','AI 素養是**經營問題**；穩當的起步：AI 整理證據與待問事項，由有權限的人決定並留下紀錄']},
+ beats:[
+  ['prof','把「AI 看起來很懂」，改成「我們知道它在什麼條件下可用」，至少要走過五層檢查。'],
+  ['prof','決策目的：業務主管先定義職務要求與證據。重測與穩定性：固定版本，至少重跑三次。',{s:[1,2]}],
+  ['prof','用途與效度：拿已知結果的個案檢查。公平與申覆：保留人工覆核與異議處理。',{s:[3,4]}],
+  ['prof','變更管理：模型、提示詞或規則一改版就重測，保存錯誤與例外。',{s:5}],
+  {enter:'desk',pose:'idle',x:120,y:440},
+  ['desk','請問，這跟我們飯店有什麼關係呢？',{emote:'?'}],
+  ['prof','飯店缺工，最想用 AI 省下篩選時間。更重要的是，同樣的錯誤會原封不動搬到顧客端。',{k:[0,1],pose:'point'}],
+  ['prof','有人請 AI 替顧客打價值分數、決定誰該收到升等，卻沒做這五層檢查，就是用沒人驗證過的標準對待客人。',{k:2}],
+  ['desk','所以 AI 素養不只是人資或資訊部門的事。',{pose:'note'}],
+  ['prof','對，它是經營問題。穩當的起步是：AI 整理證據，由有權限的人做決定，並留下紀錄。',{k:3,pose:'idle'}]
+ ]},
+
+/* 7 實作一 */
+{kind:'practice',title:'實作一：重跑三次，看信度也看效度',section:S1,time:'09:15–09:20',seg:'實作 5 分鐘',outline:'大綱一',bg:'office',bgm:'cafe',
+ cast:[['yun','laptop',180,330],['hr','read',380,450]],
+ prop:K.prompt({x:540,y:18,w:720,h:440,title:'實作一｜同一段指令，跑三次',badge:'5 分鐘',icon:'🔁',text:KIT.EX1,buttons:[{label:'複製提示詞',copy:'EX1',w:190},{label:'複製加權版追加句',copy:'EX1b',w:230,fill:'#fff2c4'}]}),
+ panel:{chip:'實作',one:true,items:['**第一輪**：把提示詞貼到三個不同的新對話，記下三次選出的前三名','**第二輪**：在提示詞最後加上判斷標準與權重（按「複製加權版追加句」），再跑三次','**比較**：兩輪的一致程度差多少？哪一輪的理由比較能讓主管檢查？','**討論**：你的部門有沒有哪一項工作已交給 AI 排序、評分或挑選？結果一樣時，你怎麼知道它是對的？']},
+ beats:[
+  ['prof','動手試試看。這段提示詞請 AI 從 7 個服務改善提案選出最優先的 3 個。',{k:0}],
+  ['yun','請把它貼到三個不同的新對話，每一次都要開新的，才看得出重跑的差異。',{pose:'phone'}],
+  ['prof','第二輪，在最後補上判斷標準與權重，再跑三次。',{k:1}],
+  ['hr','看兩輪哪一輪比較一致，哪一輪的理由比較能被主管檢查。',{k:2,pose:'present'}],
+  ['prof','最後想一想：如果結果不一樣，你會相信哪一次？如果結果一樣，你又怎麼知道它是對的？',{k:3,pose:'think'}]
+ ],hold:3000},
+
+/* 8 場景二：晚上十一點 */
+{title:'場景二：新手爸爸的晚上十一點',section:S1,time:'09:20–09:30',seg:'第一部分',outline:'大綱二、三',bg:'night',bgm:'night',
+ cast:[['dad','phone',250,452],['yun','phone',470,300]],
+ prop:K.phone({x:760,y:14,w:300,h:448,title:'AI 助理',msgs:[
+   ['me','十月底兩晚，太太、六個月大的女兒、岳父母。車程三小時內、泡湯要好、嬰兒友善、長輩不要走太累，一晚一萬五以內。**先比較，不要付款。**',1],
+   ['ai','收到！正在比較符合條件的飯店……',2],
+   ['ai','三個選項＋比較表：嬰兒床、浴缸、無障礙動線，以及近三個月評論中「帶嬰兒」的摘要。',3],
+   ['ai','我替您追問：嬰兒床能保證嗎？推車從停車場到餐廳方便嗎？孩子哭鬧時晚餐能改在房內嗎？',4],
+   ['sys','已透過訂房平台預訂｜備註：需嬰兒床、長輩同行',5]
+ ]}),
+ panel:{items:['虛構情境，時間設定在不久的將來：志豪沒有打開任何飯店官網','十分鐘後，AI 助理給了三個選項與比較表，其中兩家他從沒聽過','AI 助理替客人**追問細節**；網站只有漂亮照片與制式房型說明時，只能得到部分答案','飯店收到的，是一筆 **OTA 代轉 Email** 的訂單和一行備註']},
+ beats:[
+  ['prof','第二個場景是虛構的，時間設定在不久的將來。',{k:0}],
+  ['dad','我是志豪，在竹科上班，女兒剛滿六個月。十月底想帶太太、女兒和岳父母出門住兩晚。',{pose:'idle'}],
+  ['dad','孩子終於睡著的晚上十一點，我沒打開任何飯店官網，只對手機裡的 AI 助理說了一段話。',{pose:'phone',s:1}],
+  ['yun','十分鐘後，我給了他三個選項和一份比較表，其中兩家他從沒聽過。',{s:[2,3],k:1}],
+  ['yun','我還替他追問：嬰兒床可以保證嗎？推車方便嗎？孩子哭鬧的話，晚餐能不能改在房內？',{s:4,pose:'magnify'}],
+  ['prof','飯店網站上如果只有漂亮照片與制式房型說明，這些問題就只能得到一部分答案。',{k:2}],
+  ['dad','好，就這一家。',{pose:'yawn',s:5}],
+  ['prof','飯店收到的，是一筆 OTA 代轉 Email 的訂單，和一行「需嬰兒床、長輩同行」的備註。',{k:3}]
+ ]},
+
+/* 9 入住那天下午 */
+{title:'入住那天下午：誰接住了這一家人？',section:S1,time:'09:20–09:30',seg:'第一部分',outline:'大綱二、三',bg:'lobby',bgm:'story',
+ cast:[['dad','crying',330,452],['yun','worried',140,300],['desk','idle',720,448,{flip:true}]],
+ panel:{items:['女兒在車上沒睡飽，一進房就哭','AI 助理能改行程，卻**協調不了**餐廳改時段、房務先送嬰兒澡盆、長輩晚餐要不要另外準備','那一刻接住這一家人的，是**現場的同仁**','兩週後志豪記得的，是哪一家讓全家**順利吃到晚餐**']},
+ beats:[
+  ['prof','入住那天下午，女兒在車上沒睡飽，一進門就哭。',{k:0,sfx:'buzz'}],
+  ['dad','怎麼辦……',{emote:'…'}],
+  ['yun','我可以把晚餐改到七點半、把泡湯挪到明天早上……'],
+  ['yun','可是我沒辦法替他協調餐廳改時段、請房務先送嬰兒澡盆，也判斷不了長輩的晚餐要不要另外準備。',{k:1,pose:'confused'}],
+  {who:'desk',pose:'run',move:'desk',x:560},
+  ['desk','嬰兒澡盆馬上送到房間！晚餐幫您改到七點半，長輩的餐點我先跟廚房確認。',{pose:'tub',emote:'!'}],
+  {who:'dad',pose:'happy'},
+  ['dad','……謝謝你們。',{emote:'♥'}],
+  ['prof','那一刻接住這一家人的，是現場的同仁。',{k:2}],
+  ['prof','兩週後志豪記得的，是哪一家讓全家順利吃到晚餐；文案寫得最動人的那一家，他大概早就忘了。',{k:3}]
+ ]},
+
+/* 10 5A */
+{title:'顧客路徑的前四段，AI 助理都代勞了',section:S1,time:'09:20–09:30',seg:'第一部分',outline:'大綱三：商模再設計',bg:'path',bgm:'story',
+ cast:[['prof','stick',290,452,{flip:true}],['yun','point',110,300]],
+ prop:B({title:'Kotler《行銷 4.0》的 5A 顧客路徑',roof:false},K.table(['路徑','AI 助理正在做什麼','飯店還看得到什麼','飯店要主動掌握什麼'],[
+   ['認知','依條件主動列出候選名單','看不到自己是否被列入，也看不到被排除的原因','服務事實找得到，且與品牌主張一致'],
+   ['訴求','用評論摘要與設施資料比較','散落各平台的資料，互相矛盾時可能直接被略過','可以被比較的具體差異，不只是形容詞'],
+   ['詢問','讀 FAQ 與評論，替客人追問','客人的問題根本沒有傳到飯店','正確、有版本、可追溯的答案與轉真人管道'],
+   ['行動','透過平台代訂','一筆代轉 Email、一行備註','最新可售狀態、取消條件與履約'],
+   ['倡導','評論成為下一位使用者 AI 的讀取資料','客人在館內的那兩天','讓款待被記得，留下真實的第三方口碑']
+ ],{cls:'xs',steps:true,widths:['11%','27%','31%','31%']})),
+ panel:{items:['認知、訴求、詢問、行動：前四段幾乎都由 **AI 助理代勞**','飯店在這條路徑上，變成被 AI 讀取的**一列資料**','倡導：評論會成為下一位使用者的 AI 讀取的資料','客人真正住進來的那兩天，是 AI **最難代勞**的一段'],src:['Kotler 等，《行銷 4.0》']},
+ beats:[
+  ['prof','把志豪的過程對照 Kotler 在《行銷 4.0》提出的顧客路徑：認知、訴求、詢問、行動、倡導。'],
+  ['prof','認知：AI 助理依條件列出候選名單，飯店看不到自己有沒有被列入。',{s:1,k:0}],
+  ['prof','訴求與詢問：AI 讀評論與 FAQ，替客人追問；客人的問題根本沒有傳到飯店。',{s:[2,3]}],
+  ['yun','行動也是我代訂的，飯店只收到一封代轉 Email。',{s:4,pose:'phone'}],
+  ['prof','所以飯店在這條路徑上，成了被 AI 讀取的一列資料。',{k:1}],
+  ['prof','只剩倡導：客人在館內的那兩天。他留下的評論，又會變成下一位使用者的 AI 讀取的資料。',{s:5,k:[2,3],hl:'r4'}]
+ ]},
+
+/* 11 離台灣有多遠 */
+{title:'這個情境離台灣有多遠？先別驚慌',section:S1,time:'09:20–09:30',seg:'第一部分',outline:'大綱三',bg:'lighthouse',bgm:'story',
+ cast:[['prof','think',200,452],['desk','note',420,440]],
+ prop:B({title:'截至 2026 年 9 月',roof:false},
+   K.cards([
+    {h:'Google AI Mode（美國）',t:'開放代訂飯店，首批 10 家合作夥伴是 Booking.com、Expedia、Marriott、Hilton 等平台與集團，沒有獨立飯店',ic:'🔎',s:1},
+    {h:'Meta Muse（美國）',t:'個人 AI 代理人，旅遊預訂列為可處理的任務，購買前請使用者確認；與 Expedia 合作已宣布，未公布上線日',ic:'🤖',s:2},
+    {h:'Google 台灣 AI 模式',t:'2025 年 10 月上線，官方示範正好是「帶小孩到台南三天兩夜」；代訂功能在台灣尚未開放',ic:'🗺️',s:3}
+   ],{cols:3,sm:1})+'<div style="height:10px"></div>'+
+   K.stats([{v:'<1%',l:'由 AI 聊天機器人導入的間夜（Booking 執行長，2026/9）',s:4,nocount:1},{v:'8%',l:'放心讓 AI 平台替自己訂房的旅客；68% 偏好向信任的品牌訂房',s:5},{v:'53.8%',l:'台灣 965 人調查：2026 年最常見的 AI 用途是規劃旅遊行程',s:6}],{cols:3})),
+ panel:{items:['代訂功能已在美國上線，但合作名單以**平台與國際集團**為主','現在驚慌言之過早：AI 聊天機器人導入的間夜還**不到 1%**','真正已經發生的是**規劃階段的轉移**：53.8% 的台灣受訪者用 AI 規劃旅遊','準備的重點：讓服務資料一致、查得到，而不是急著押大注'],
+  src:[['TechCrunch 2026/8/27','https://techcrunch.com/2026/08/27/googles-ai-mode-can-now-track-flight-prices-help-book-hotels-and-more/'],['Meta 2026/9/8','https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/'],['TravelPulse 2026/9/24','https://www.travelpulse.com/news/hotels-and-resorts/expedia-to-offer-hotel-bookings-through-meta-s-muse-ai-agent'],['Google 台灣 2025/10/8','https://blog.google/intl/zh-tw/products/explore-get-answers/ai-mode-zhtw/'],['Skift 2026/9/23','https://skift.com/2026/09/23/booking-ceo-building-the-ai-travel-agent-isnt-the-hard-part/'],['BusinessWire 2026/4/14','https://www.businesswire.com/news/home/20260414532485/en/Expedia-Group-Reveals-The-AI-Trust-Gap-Travelers-Embrace-AI-for-Planning-but-Rely-on-Trusted-Brands-to-Book'],['Yahoo 新聞 2026/9/20','https://tw.news.yahoo.com/%E7%94%9F%E6%88%90%E5%BC%8F-ai-%E4%BD%BF%E7%94%A8%E9%A0%BB%E7%8E%87%E4%B8%8A%E5%8D%87-43-6-070259094.html']]},
+ beats:[
+  ['desk','這種事離我們還很遠吧？',{emote:'?'}],
+  ['prof','截至 2026 年 9 月，Google 已在美國的 AI Mode 開放代訂飯店，首批 10 家合作夥伴裡沒有獨立飯店。',{s:1,k:0,pose:'point'}],
+  ['prof','Meta 在美國推出個人 AI 代理人 Muse，與 Expedia 合作代訂飯店已宣布，還沒公布上線日期。',{s:2}],
+  ['prof','台灣的 Google AI 模式 2025 年 10 月上線，官方示範的例子正好是帶小孩到台南三天兩夜。',{s:3}],
+  ['desk','聽起來有點緊張……',{pose:'idle'}],
+  ['prof','先別驚慌。Booking 執行長說，由 AI 聊天機器人導入的間夜還不到 1%。',{s:4,k:1,pose:'idle'}],
+  ['prof','Expedia 的調查也發現，只有 8% 的旅客放心讓 AI 平台替自己訂房，68% 偏好向信任的品牌訂房。',{s:5}],
+  ['prof','真正已經發生的，是規劃階段的轉移：台灣一項調查中，規劃旅遊行程是最常見的 AI 用途，占 53.8%。',{s:6,k:[2,3]}]
+ ]},
+
+/* 12 最後值得被信任的人＋實作二 */
+{kind:'practice',title:'實作二：用 AI 助理的眼睛看自己',section:S1,time:'09:25–09:30',seg:'實作 5 分鐘',outline:'大綱二、三',bg:'lobby',bgm:'cafe',
+ cast:[['desk','bow',170,448],['yun','magnify',380,300]],
+ prop:K.prompt({x:540,y:18,w:720,h:440,title:'實作二｜AI 助理會讀到我們的哪些資料？',badge:'5 分鐘',icon:'🔎',text:KIT.EX2,buttons:[{label:'複製提示詞',copy:'EX2',w:190}]}),
+ panel:{chip:'實作',items:['飯店後退的，主要是被看見、被詢問、被直接接觸的機會；交易多半仍由飯店或 OTA 完成','飯店可能失去「第一個被問的人」，仍有機會成為「**最後值得被信任的人**」','**實作**：讓 AI 扮演旅客的助理，比較三家飯店，看它讀到什麼、哪裡互相矛盾','**討論**：官網、訂房平台、Google 商家與評論上的資訊一致嗎？誰負責確認？']},
+ beats:[
+  ['prof','所以飯店後退的，主要是被看見、被詢問、被直接接觸的機會；交易本身多半仍由飯店或 OTA 完成。',{k:0}],
+  ['prof','飯店可能失去「第一個被問的人」這個位置，卻仍然有機會成為「最後值得被信任的人」。',{k:1}],
+  ['desk','那我們可以先看看，AI 助理到底讀到了我們哪些資料嗎？',{pose:'point'}],
+  ['yun','可以！把這段提示詞貼給任何一個 AI 助理，請它替志豪一家比較三家飯店。',{k:2,pose:'happy'}],
+  ['prof','看它列出哪些來源、哪裡互相矛盾，又還有哪些問題必須直接問飯店。'],
+  ['prof','討論一下：官網、訂房平台、Google 商家與評論上的資訊彼此一致嗎？誰負責確認？',{k:3,pose:'think'}]
+ ],hold:3000}
+]};
+})();
+</script><script>setupIsland(1)</script><script>
+(()=>{
+ const paint=(sec,playing)=>{frameIsland(sec,playing)};
+ let target=0,run=false,at=0,last=-1,active=false;
+ const frame=()=>{ if(!active)return; const next=target+(run?Math.min(.35,(performance.now()-at)*.001):0);
+ if(Math.abs(next-last)>.035){paint(next,run);last=next}if(run&&performance.now()-at<350)requestAnimationFrame(frame);else active=false };
+ function seek(t,p){target=t;run=p;at=performance.now();if(!active){active=true;frame()}}
+ addEventListener('message',({data:m,source:w})=>{if(w===parent&&m?.type==='537-time'&&isFinite(m.time))seek(Math.max(0,Number(m.time)),!!m.playing)});
+ function ready(){if(!(true)){setTimeout(ready,30);return}window.__tv=true;seek(0,false);parent.postMessage({type:'537-ready'},'*')}
+ ready();
+})();
+</script></body></html>

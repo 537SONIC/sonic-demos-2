@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>資料從哪裡來？透鏡又從哪裡來？</title>
+<style>
+:root{--paper:#F4EFE5;--ink:#17171B;--yel:#FFD23F;--cor:#FF5D4A;--teal:#14B3A2;--blue:#3D6BFF;--pink:#FF9DBB;--lil:#A58BFF;--grn:#2BB673;--muted:#6b6772;--accent:#FF5D4A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#101014;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;user-select:none;cursor:pointer}
+.serif{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif}
+.mono{font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+#world{position:absolute;inset:0}
+.e{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity}
+.r{position:relative;transform-origin:50% 50%}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.area{position:absolute;left:50px;top:236px;width:980px;height:1010px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+.full{width:1080px;text-align:center}
+svg{display:block;overflow:visible}
+#tex{position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:radial-gradient(rgba(23,23,27,.10) 1.6px,transparent 1.8px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:44px 44px,300px 300px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.35) 100%)}
+.panel{background:#fff;border:6px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink)}
+.cite{position:relative;background:#fff;border:6px solid var(--ink);border-radius:18px;box-shadow:9px 9px 0 var(--ink);padding:24px 34px 20px;text-align:left}
+.cite .tag{position:absolute;top:-30px;left:26px;background:var(--cor);color:#fff;font-weight:900;font-size:28px;padding:4px 16px;border:5px solid var(--ink);border-radius:10px;white-space:nowrap}
+.cite .who{font-weight:900;font-size:54px;line-height:1.15;white-space:nowrap}
+.cite .src{font-size:32px;color:#55525a;margin-top:6px;white-space:nowrap}
+.cite .tape{position:absolute;right:-18px;top:-16px;width:120px;height:38px;background:rgba(255,210,63,.75);transform:rotate(14deg)}
+.chip{color:var(--ink);display:inline-block;padding:8px 28px 10px;border:6px solid var(--ink);border-radius:999px;font-weight:900;font-size:46px;background:var(--yel);box-shadow:6px 6px 0 var(--ink);white-space:nowrap;line-height:1.15}
+.chip.teal{background:var(--teal);color:#fff}.chip.cor{background:var(--cor);color:#fff}.chip.blue{background:var(--blue);color:#fff}
+.chip.lil{background:var(--lil);color:#fff}.chip.white{background:#fff}.chip.ink{background:var(--ink);color:#fff}.chip.grn{background:var(--grn);color:#fff}
+.h1{font-weight:900;font-size:96px;line-height:1.12}.h2{font-weight:900;font-size:66px;line-height:1.2}
+.lbl{font-weight:900;font-size:44px;line-height:1.2;white-space:nowrap}.sm{font-weight:700;font-size:32px;line-height:1.3}
+.mk{background:linear-gradient(transparent 56%,var(--yel) 56%,var(--yel) 92%,transparent 92%)}
+.stamp{border:11px solid var(--cor);color:var(--cor);font-weight:900;padding:4px 30px 10px;border-radius:20px;background:rgba(255,255,255,.88);white-space:nowrap}
+.stamp.grn{border-color:var(--grn);color:var(--grn)}.stamp.gry{border-color:var(--muted);color:var(--muted)}.stamp.blue{border-color:var(--blue);color:var(--blue)}
+.bubble{position:relative;background:#fff;border:6px solid var(--ink);border-radius:30px;padding:26px 34px;font-weight:900;font-size:50px;line-height:1.35;box-shadow:8px 8px 0 var(--ink);text-align:left}
+.item{display:flex;align-items:center;gap:24px;background:#fff;border:6px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:22px 32px;width:940px;text-align:left;font-weight:900;font-size:46px;line-height:1.25}
+.item .n{flex:none;width:78px;height:78px;border-radius:50%;background:var(--accent);color:#fff;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-size:42px}
+.item .sub{display:block;font-size:36px;font-weight:700;color:#55525a;margin-top:4px}
+.big{font-weight:900;line-height:1.16}
+.note{font-size:42px;font-weight:700;color:#3d3a42;line-height:1.4}
+.x-strike{position:absolute;left:-2%;top:50%;height:12px;width:104%;background:var(--cor);border-radius:6px;transform-origin:0 50%}
+#prog{position:absolute;left:0;top:0;height:12px;width:1080px;background:rgba(23,23,27,.12)}#progFill{height:100%;width:0;background:var(--accent)}
+#mark{left:54px;top:62px;font-weight:900;font-size:32px;white-space:nowrap}
+#mark b{display:inline-block;width:20px;height:34px;background:var(--accent);vertical-align:-5px;margin-right:12px;border-radius:3px}
+#secChip .chip{font-size:32px;padding:6px 22px 8px;box-shadow:5px 5px 0 var(--ink);border-width:5px}
+.rail{left:0;top:1560px;width:1080px;display:flex;justify-content:center;gap:10px;padding:0 24px}
+.rail span{font-weight:900;font-size:var(--rf,27px);padding:6px 14px 8px;border:4px solid rgba(23,23,27,.35);border-radius:999px;color:rgba(23,23,27,.45);background:rgba(255,255,255,.4);white-space:nowrap}
+.rail span.on{border-color:var(--ink);color:var(--ink);background:var(--yel)}.rail span.done{border-color:rgba(23,23,27,.55);color:rgba(23,23,27,.7)}
+#capWrap{top:1288px;height:240px;width:800px;display:flex;align-items:center;justify-content:center}
+#cap{background:#fff;border:6px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:16px 30px 20px;font-weight:900;font-size:56px;line-height:1.28;text-align:center;max-width:800px}
+#cap .hl{background:linear-gradient(var(--yel),var(--yel)) no-repeat 0 82%/var(--hp,100%) 44%;padding:0 2px}
+#cap .en{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:700}
+#pip{left:36px;top:1318px;width:196px;height:196px;border-radius:50%;border:6px solid var(--ink);background:var(--teal);overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+#pip .sn-wrap{position:absolute;left:0;top:0;width:184px}
+#pip svg{position:absolute;left:0;top:0;width:184px;height:184px}
+#wipe{left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#wipe .pan{position:absolute;left:-200px;top:-100px;width:1480px;height:2120px;transform:skewX(-12deg);background:var(--yel);border-left:14px solid var(--ink);border-right:14px solid var(--ink)}
+#wipe .txt{position:absolute;left:0;width:1080px;top:820px;text-align:center}
+#wipe .num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:70px}#wipe .nm{font-weight:900;font-size:120px;line-height:1.1}
+#ui{position:absolute;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s;z-index:5}
+#wrap:hover #ui,#ui.show{opacity:1}
+#ui button{all:unset;cursor:pointer;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:9px 12px;border-radius:8px;background:rgba(255,255,255,.14)}
+#ui input{flex:1;accent-color:#FF5D4A}#ui .tm{color:#fff;font:600 13px/1 ui-monospace,monospace;min-width:86px;text-align:right}
+#start{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(16,16,20,.55);cursor:pointer}
+#start .btn{width:132px;height:132px;border-radius:50%;background:#FFD23F;border:6px solid #17171B;box-shadow:8px 8px 0 #17171B;display:flex;align-items:center;justify-content:center}
+#start .btn:after{content:"";margin-left:12px;border-left:44px solid #17171B;border-top:28px solid transparent;border-bottom:28px solid transparent}
+#start p{margin:0;color:#fff;font:700 18px/1.5 "Noto Sans TC",system-ui,sans-serif;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#start.hide{display:none}
+
+html,body,#wrap{margin:0;overflow:hidden;pointer-events:none}
+</style></head><body>
+<div id="wrap"><div id="stage"><div id="world"></div></div></div>
+<script>
+const TL = {"title":"資料從哪裡來？透鏡又從哪裡來？","sections":[{"id":"hook","name":"開場","start":0.6,"lines":[0,1],"end":5.824},{"id":"field","name":"兩種個案","start":5.824,"lines":[2,3,4,5,6],"end":25.781},{"id":"gold","name":"垃圾堆裡找黃金","start":25.781,"lines":[7,8,9,10,11,12],"end":49.354},{"id":"why","name":"先找到學門","start":49.354,"lines":[13,14,15,16,17],"end":67.627},{"id":"axes","name":"兩條軸線","start":67.627,"lines":[18,19,20,21],"end":81.92},{"id":"ai","name":"AI 算不算學門","start":81.92,"lines":[22,23,24,25,26],"end":102.552}],"lines":[{"i":0,"sec":"hook","text":"寫個案需要大量資料。","start":0.6,"end":1.832},{"i":1,"sec":"hook","text":"資料來源不同，個案能寫的深度也不同。","start":2.091,"end":4.424},{"i":2,"sec":"field","text":"第一種是實地個案。","start":5.824,"end":6.919},{"i":3,"sec":"field","text":"作者訪談公司的經營者和相關人員，也請教產業分析師怎麼看這家公司的策略。","start":7.179,"end":11.696},{"i":4,"sec":"field","text":"這種個案要具名，所以一定要取得當事公司的同意和授權。","start":11.956,"end":15.131},{"i":5,"sec":"field","text":"第二種是圖書館個案，作者只用年報、新聞和產業報告這些公開資料。","start":15.391,"end":20.158},{"i":6,"sec":"field","text":"這種個案不需要公司授權，但查證很辛苦，也很難寫到公司內部的議題。","start":20.418,"end":25.081},{"i":7,"sec":"gold","text":"個案裡的事實，要怎麼安排？","start":25.781,"end":27.417},{"i":8,"sec":"gold","text":"長庚大學校長湯明哲教授，曾經把讀個案比喻成在垃圾堆裡找黃金。","start":27.677,"end":32.631},{"i":9,"sec":"gold","text":"這是誇張的說法，意思是重要的事實會刻意分散在個案的不同地方。","start":32.891,"end":36.862},{"i":10,"sec":"gold","text":"因為真實的決策就是這樣，資訊散落各處，經理人要自己拼出全貌。","start":37.122,"end":41.052},{"i":11,"sec":"gold","text":"什麼放在公司的背景介紹，什麼放在表格，什麼放在對話裡，作者都有安排。","start":41.312,"end":46.025},{"i":12,"sec":"gold","text":"安排的依據，就是作者的理論透鏡。","start":46.285,"end":48.654},{"i":13,"sec":"why","text":"理論透鏡，來自你所屬的學門。","start":49.354,"end":51.346},{"i":14,"sec":"why","text":"學門的英文是 discipline，它決定你用什麼理論看事情。","start":51.606,"end":54.598},{"i":15,"sec":"why","text":"學術研究已經高度分工，每個領域都有一群人，用自己的語言和理論在對話。","start":54.858,"end":59.184},{"i":16,"sec":"why","text":"選定學門，就是決定你要加入哪一群人的對話。","start":59.444,"end":62.442},{"i":17,"sec":"why","text":"不同學門的理論視角差異很大，不能把別人的理論硬套進自己的領域。","start":62.702,"end":66.927},{"i":18,"sec":"axes","text":"用兩條軸線來定位。","start":67.627,"end":68.868},{"i":19,"sec":"axes","text":"第一條是分析層次：你關心個人和團隊、組織策略，還是國家和社會？","start":69.128,"end":73.108},{"i":20,"sec":"axes","text":"第二條是思考方式：你偏好抽象的理論推導，還是重視實際行動？","start":73.368,"end":77.594},{"i":21,"sec":"axes","text":"以我自己來說，策略研究落在組織層次，而且偏向行動。","start":77.854,"end":81.22},{"i":22,"sec":"ai","text":"AI 算不算學門？","start":81.92,"end":83.376},{"i":23,"sec":"ai","text":"AI 比較像一個現象，或是一種技術。","start":83.636,"end":85.682},{"i":24,"sec":"ai","text":"研究 AI 該不該管制，會回到公共政策和管制理論。","start":85.942,"end":88.971},{"i":25,"sec":"ai","text":"研究 AI 陪伴服務怎麼影響使用者的情感，就比較接近消費者行為的研究。","start":89.231,"end":93.261},{"i":26,"sec":"ai","text":"先找到核心學門，再把其他觀點納進來。下一集，我們用例子看這兩條軸線。","start":93.521,"end":98.052}],"duration":102.552,"env30":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.16,0.41,0.43,1.0,0.81,0.23,0.53,1.0,1.0,0.89,0.89,0.58,0.66,0.73,0.84,0.3,0.09,0.63,0.83,0.9,0.43,0.67,0.7,0.44,0.43,0.18,0.31,0.66,0.3,1.0,0.72,0.53,0.19,0.04,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.71,0.84,0.8,1.0,1.0,0.83,0.93,0.85,0.76,0.72,0.73,0.88,0.86,0.79,0.38,0.99,0.16,0.09,0.27,0.58,0.36,0.18,0.03,0.0,0.0,0.0,0.0,0.45,1.0,1.0,0.99,0.68,0.69,0.93,0.76,0.51,0.59,0.7,0.56,0.29,0.27,0.2,0.52,0.12,0.29,0.68,0.21,0.3,0.36,0.55,0.9,0.84,0.62,0.27,0.93,0.63,0.57,0.55,0.46,0.05,0.25,0.19,0.05,0.12,0.22,0.16,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.08,1.0,1.0,0.49,0.89,0.82,0.78,0.47,0.39,0.62,0.63,0.8,0.4,0.5,0.49,0.13,0.64,0.8,0.61,0.2,0.12,0.42,1.0,0.9,0.9,0.79,0.74,0.71,0.26,0.11,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,1.0,0.95,0.59,1.0,0.63,0.13,0.66,0.47,0.34,0.37,0.41,0.46,0.39,0.56,0.6,0.6,0.35,0.35,0.53,0.79,0.97,0.13,0.07,0.54,0.75,0.91,0.89,0.83,0.8,0.62,0.65,0.7,0.26,0.35,0.69,0.91,0.46,0.1,0.09,0.36,0.55,0.3,0.19,0.39,0.36,0.42,0.54,0.4,0.38,0.43,0.34,0.37,0.46,0.54,0.5,0.26,0.05,0.02,0.0,0.0,0.0,0.11,0.58,0.6,0.06,0.25,0.52,0.35,0.19,0.16,0.31,0.25,0.2,0.35,0.86,0.56,0.16,0.13,0.52,0.2,0.07,0.31,0.32,0.39,0.52,0.68,0.43,0.06,0.27,0.52,0.3,0.24,0.4,0.25,0.2,0.2,0.33,0.22,0.01,0.0,0.06,0.2,0.39,0.38,0.19,0.24,0.19,0.08,0.33,0.58,0.38,0.38,0.51,0.28,0.55,0.57,0.31,0.37,0.34,0.35,0.27,0.69,0.62,0.17,0.12,0.05,0.48,0.26,0.52,0.69,0.58,0.12,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.52,1.0,0.38,0.64,0.65,0.55,0.22,0.07,0.79,0.66,0.76,0.93,0.88,0.74,0.73,0.52,0.13,0.36,0.19,0.48,0.62,0.52,0.46,0.35,0.22,0.27,0.25,0.19,0.03,0.0,0.0,0.0,0.13,0.14,0.21,1.0,0.91,0.66,0.41,0.61,1.0,0.8,0.5,0.17,0.14,0.15,0.24,0.06,0.59,0.14,0.02,0.0,0.38,0.66,0.67,0.84,0.53,0.33,0.29,0.67,0.34,0.06,0.5,0.5,0.58,0.18,0.12,0.44,0.84,0.31,0.03,0.07,0.06,0.11,0.29,0.26,0.33,0.29,0.18,0.09,0.38,0.34,0.23,0.17,0.25,0.42,0.52,0.12,0.1,0.1,0.06,0.05,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,1.0,1.0,1.0,0.92,0.47,0.57,0.82,0.64,0.63,0.49,0.28,0.34,0.61,0.91,0.32,0.1,0.08,0.2,0.52,0.31,0.19,0.63,0.78,1.0,0.56,0.38,0.11,0.44,1.0,0.97,0.73,0.69,0.18,0.05,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.13,1.0,1.0,1.0,0.6,0.15,0.17,0.44,0.74,0.5,0.14,0.04,0.1,0.42,0.64,0.71,0.5,0.52,0.51,0.48,0.5,0.42,0.31,0.47,0.41,0.15,0.76,0.58,0.62,0.4,0.09,0.02,0.01,0.0,0.04,0.13,0.16,0.55,0.82,0.69,0.71,0.56,0.44,0.32,0.4,0.25,0.03,0.0,0.05,0.47,0.57,0.43,0.19,0.11,0.22,0.37,0.44,0.48,0.41,0.15,0.45,0.69,0.46,0.14,0.43,0.63,0.56,0.33,0.06,0.09,0.41,0.68,0.18,0.38,0.62,0.14,0.02,0.03,0.67,0.4,0.4,0.46,0.19,0.07,0.17,0.49,0.56,0.27,0.08,0.1,0.11,0.22,0.15,0.46,0.31,0.17,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.12,1.0,1.0,0.44,0.42,0.97,0.39,0.32,0.06,0.94,1.0,1.0,0.84,0.74,0.56,0.51,0.15,0.37,0.75,0.17,0.14,0.13,0.79,1.0,1.0,0.88,0.12,0.38,0.88,0.42,0.43,0.08,0.14,0.42,0.44,0.24,0.26,0.93,0.72,0.45,0.1,0.07,0.21,0.13,0.04,0.12,0.01,0.0,0.0,0.01,0.01,0.01,0.0,0.0,0.0,0.19,0.72,0.69,0.47,0.21,0.26,0.16,0.42,0.84,0.84,0.29,0.11,0.69,0.52,0.31,0.29,0.34,0.18,0.09,0.11,0.45,0.49,0.4,0.05,0.06,0.25,0.18,0.14,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.42,0.93,0.53,0.19,0.08,0.07,0.53,0.49,0.34,0.38,0.36,0.49,0.47,0.16,0.18,0.52,0.37,0.9,0.85,0.27,0.04,0.33,0.47,0.35,0.11,0.32,0.5,0.54,0.7,0.75,0.57,0.12,0.05,0.3,0.27,0.22,0.21,0.26,0.19,0.12,0.02,0.05,0.03,0.03,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.36,1.0,1.0,1.0,0.79,0.71,0.71,0.55,0.51,0.42,0.28,0.16,0.63,0.42,0.68,0.59,0.44,0.58,0.44,0.34,0.47,0.46,0.26,0.2,0.33,0.28,0.32,0.36,0.11,0.02,0.35,0.85,0.2,0.33,0.36,0.36,0.34,0.55,0.46,0.54,0.46,0.11,0.14,0.33,0.25,0.12,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.26,0.29,0.59,0.83,1.0,0.81,0.97,0.84,0.69,0.57,0.73,0.54,0.41,0.23,0.56,0.28,0.31,0.69,0.65,0.59,0.46,0.27,0.6,0.29,0.26,0.24,0.03,0.06,0.15,0.11,0.63,0.62,0.74,0.73,0.68,0.7,0.49,0.18,0.69,0.56,0.37,0.19,0.62,0.6,0.59,0.34,0.14,0.17,0.48,0.26,0.14,0.03,0.2,0.18,0.34,0.83,1.0,0.62,0.25,0.55,0.1,0.11,0.01,0.02,0.26,0.39,0.24,0.02,0.06,0.45,0.87,0.62,0.5,0.69,0.81,0.48,0.68,0.18,0.02,0.01,0.0,0.35,0.58,0.32,0.36,0.5,0.52,0.58,0.33,0.2,0.15,0.06,0.4,0.29,0.13,0.01,0.11,0.23,0.76,0.6,0.43,0.45,0.4,0.61,0.97,1.0,0.89,0.56,0.14,0.14,0.22,0.81,0.78,0.51,0.12,0.02,0.54,0.68,0.68,0.49,0.47,0.3,0.04,0.01,0.0,0.2,0.17,0.41,0.24,0.23,0.33,0.07,0.03,0.02,0.24,0.3,0.18,0.24,0.18,0.09,0.1,0.25,0.32,0.28,0.2,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,1.0,0.69,1.0,0.52,0.24,0.26,0.84,0.86,0.67,0.34,0.67,0.58,0.72,0.83,0.52,0.33,0.25,1.0,0.82,0.45,0.25,0.51,0.39,0.21,0.08,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.19,1.0,1.0,0.54,0.89,1.0,0.47,0.52,0.89,0.31,0.08,0.01,0.0,0.0,0.05,0.31,1.0,0.83,0.74,0.71,0.87,0.85,0.53,0.98,0.58,0.4,0.27,0.7,0.51,0.3,0.18,0.37,0.12,0.62,0.73,0.08,0.03,0.14,0.28,0.22,0.42,1.0,1.0,0.75,0.38,0.43,0.46,0.23,0.11,0.28,0.57,0.55,0.29,0.23,0.5,0.53,0.37,0.59,0.57,0.29,0.03,0.0,0.21,0.92,0.77,0.62,0.4,0.35,0.18,0.02,0.02,0.49,0.05,0.06,0.14,0.12,0.16,0.2,0.1,0.01,0.16,0.21,0.08,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.23,1.0,1.0,0.83,0.69,0.22,0.19,0.71,0.68,0.53,0.4,0.2,0.24,0.84,0.8,0.6,0.09,0.09,0.72,0.92,0.57,0.13,0.18,0.9,0.61,0.08,0.19,0.3,0.18,0.26,0.14,0.06,0.35,0.63,0.48,0.3,0.11,0.02,0.0,0.01,0.0,0.0,0.0,0.08,0.24,0.62,0.33,0.09,0.45,0.74,0.46,0.16,0.15,0.2,0.15,0.51,0.39,0.3,0.43,0.55,0.48,0.17,0.03,0.45,0.66,0.2,0.04,0.16,0.36,0.25,0.04,0.01,0.05,0.11,0.75,0.78,0.66,0.9,0.69,0.48,0.46,0.45,0.43,0.36,0.32,0.19,0.05,0.26,0.17,0.16,0.23,0.11,0.01,0.0,0.01,0.13,0.34,0.77,0.7,0.49,0.07,0.03,0.43,0.52,0.36,0.07,0.07,0.22,0.37,0.17,0.17,0.28,0.26,0.22,0.13,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28,0.62,0.58,0.59,0.84,0.7,0.2,0.49,0.88,0.82,0.81,0.54,0.82,0.37,0.05,0.09,0.7,0.46,0.4,0.47,0.26,0.25,0.39,0.6,0.32,0.79,0.13,0.3,0.73,0.51,0.15,0.21,0.45,0.36,0.22,0.39,0.65,0.45,0.2,0.17,0.53,0.16,0.02,0.01,0.01,0.13,0.3,0.24,0.32,0.41,0.29,0.09,0.04,0.5,0.62,0.3,0.51,0.65,0.11,0.04,0.55,0.74,0.54,0.33,0.22,0.15,0.02,0.07,0.42,0.59,0.52,0.42,0.1,0.01,0.0,0.08,0.14,0.11,0.27,0.49,0.47,0.23,0.03,0.28,0.5,0.35,0.28,0.45,0.59,0.34,0.05,0.24,0.7,0.69,0.46,0.07,0.12,0.57,0.65,0.41,0.12,0.11,0.03,0.01,0.0,0.0,0.0,0.0,0.03,0.06,0.46,0.47,0.49,0.28,0.06,0.14,0.17,0.06,0.01,0.0,0.43,0.53,0.69,0.67,0.33,0.62,0.52,0.15,0.14,0.3,0.35,0.32,0.42,0.08,0.13,0.34,0.11,0.05,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.59,0.91,1.0,1.0,0.22,0.26,0.66,0.97,0.45,1.0,0.53,0.57,0.83,0.65,0.1,0.33,0.36,0.62,0.28,0.07,0.01,0.0,0.0,0.11,0.88,0.74,0.24,0.35,0.66,0.16,0.05,0.01,0.12,0.51,1.0,1.0,1.0,0.89,0.13,0.14,0.52,0.54,0.18,0.5,0.84,0.51,0.26,0.07,0.22,0.35,0.24,0.15,0.15,0.21,0.77,1.0,1.0,0.36,0.38,0.15,0.08,0.53,0.7,0.5,0.1,0.37,0.45,0.11,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28,0.8,0.63,0.62,0.66,1.0,1.0,0.75,0.63,0.66,0.69,0.63,0.38,0.62,0.76,0.4,0.12,0.02,0.01,0.0,0.0,0.09,0.21,0.29,0.28,0.3,0.32,0.37,0.13,0.14,0.26,0.5,0.62,0.67,0.57,0.51,0.42,0.09,0.1,0.16,0.59,0.72,0.15,0.08,0.2,0.2,0.37,0.13,0.12,0.16,0.67,0.73,0.46,0.55,0.39,0.29,0.13,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.18,0.45,0.54,0.34,0.54,0.85,0.87,0.73,1.0,0.84,0.76,0.91,0.78,0.69,0.95,0.84,0.89,0.83,0.86,0.46,0.39,0.36,0.67,0.06,0.01,0.75,0.73,0.35,0.46,0.81,0.18,0.05,0.11,0.45,0.58,0.34,0.24,0.07,0.01,0.0,0.0,0.0,0.0,0.0,0.06,0.36,0.75,0.26,0.16,0.75,0.41,0.66,0.68,0.69,0.67,0.74,0.7,0.39,0.21,0.22,0.25,0.5,0.64,0.49,0.39,0.57,0.42,0.17,0.76,0.66,0.54,0.05,0.15,0.44,0.64,0.37,0.26,0.25,0.63,0.3,0.22,0.31,0.18,0.23,0.11,0.13,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.27,0.44,0.77,0.73,0.39,0.56,1.0,0.79,0.64,0.68,0.59,0.56,0.48,0.8,0.68,0.57,0.26,0.32,0.49,0.35,0.06,0.16,0.58,0.61,0.6,0.61,0.12,0.53,0.52,0.38,0.14,0.44,0.4,0.54,0.47,0.34,0.56,0.45,0.42,0.21,0.06,0.01,0.0,0.0,0.0,0.0,0.0,0.18,0.38,0.4,0.21,0.62,0.68,0.31,0.65,0.35,0.42,0.51,0.8,0.39,0.25,0.72,0.69,0.66,0.59,0.44,0.36,0.14,0.1,0.08,0.31,0.39,0.33,0.26,0.2,0.15,0.14,0.06,0.01,0.0,0.0,0.0,0.51,0.5,0.44,0.34,0.02,0.01,0.01,0.09,0.12,0.24,0.34,0.18,0.1,0.18,0.33,0.48,0.54,0.43,0.34,0.28,0.32,0.24,0.17,0.14,0.12,0.29,0.39,0.45,0.39,0.33,0.35,0.3,0.3,0.3,0.33,0.08,0.17,0.3,0.21,0.16,0.03,0.16,0.19,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.16,0.51,0.48,0.91,0.62,0.54,0.42,0.95,0.84,0.95,0.27,0.27,0.52,1.0,0.64,0.47,0.64,0.57,0.43,0.41,0.29,0.15,0.05,0.01,0.0,0.0,0.0,0.08,0.22,0.37,0.25,0.34,0.05,0.05,0.35,0.62,1.0,0.85,0.16,0.24,0.94,0.41,0.12,0.02,0.0,0.17,0.52,0.53,0.72,0.7,0.46,0.35,0.04,0.28,0.58,0.59,0.63,0.47,0.71,0.65,0.47,0.42,0.39,0.38,0.33,0.45,0.68,0.36,0.17,0.1,0.42,0.52,0.52,0.31,0.3,0.3,0.29,0.09,0.03,0.63,0.45,0.28,0.03,0.38,0.46,0.11,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,1.0,1.0,0.31,0.83,1.0,0.92,0.44,0.4,1.0,1.0,0.92,1.0,0.98,0.94,1.0,1.0,0.61,0.92,0.58,0.43,0.64,1.0,0.94,0.66,0.51,0.92,0.39,0.6,0.23,0.11,0.56,0.57,0.27,0.05,0.24,0.86,0.6,0.24,0.21,0.62,0.91,1.0,0.57,0.38,0.53,0.48,0.12,0.18,0.13,0.11,0.02,0.26,0.76,0.53,0.07,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.31,1.0,1.0,1.0,0.44,0.6,0.74,0.19,0.04,0.01,0.39,0.99,1.0,0.69,0.61,0.66,0.76,0.81,0.46,0.61,0.5,0.35,0.32,0.82,0.6,0.17,0.02,0.0,0.0,0.93,1.0,0.93,0.72,0.24,0.31,0.53,0.51,0.14,0.41,0.72,0.46,0.15,0.22,0.22,0.2,0.08,0.08,0.12,0.02,0.14,0.37,0.11,0.26,0.14,0.12,0.11,0.24,0.38,0.36,0.22,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,1.0,1.0,1.0,1.0,0.83,0.79,1.0,0.67,0.49,0.54,0.28,0.27,0.63,0.85,0.89,0.19,0.79,1.0,0.89,0.33,0.7,0.92,0.9,0.94,0.85,0.15,0.61,0.85,0.8,1.0,1.0,0.74,0.12,0.05,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.23,1.0,1.0,0.94,0.42,0.8,0.77,0.68,0.41,0.37,0.59,0.32,0.12,0.67,0.65,0.52,0.27,0.86,0.59,0.16,0.19,0.46,0.36,0.41,0.38,0.23,0.46,0.63,0.49,0.16,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.23,0.4,0.07,0.98,0.82,0.78,0.65,0.45,0.87,0.76,0.41,0.06,0.06,0.54,0.88,1.0,0.91,0.55,0.43,0.34,0.26,0.64,0.48,0.44,0.08,0.04,0.15,0.36,0.38,0.22,0.14,0.89,0.84,0.52,0.11,0.03,0.07,0.16,0.22,0.16,0.07,0.19,0.5,0.43,0.51,0.59,0.89,0.46,0.61,0.76,0.63,0.13,0.04,0.09,0.54,0.59,0.16,0.53,0.41,0.06,0.15,0.49,0.72,0.17,0.41,0.8,0.42,0.6,0.57,0.3,0.21,0.45,0.58,0.45,0.1,0.2,0.69,0.47,0.07,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,1.0,1.0,1.0,1.0,0.32,0.16,0.67,0.92,0.66,0.61,0.55,0.32,0.28,0.5,0.45,0.48,0.35,0.22,0.46,1.0,0.18,0.64,0.48,0.11,0.52,0.66,0.54,0.36,0.63,0.48,0.47,0.37,0.06,0.01,0.01,0.01,0.01,0.0,0.0,0.0,0.35,0.34,0.07,0.03,0.2,0.69,0.42,0.3,0.6,0.62,0.26,0.02,0.19,0.33,0.06,0.04,0.24,0.65,0.58,0.47,0.15,0.19,0.34,0.3,0.31,0.52,0.35,0.25,0.15,0.14,0.14,0.08,0.13,0.21,0.65,1.0,0.68,0.46,0.12,0.04,0.04,0.05,0.6,0.64,0.45,0.22,0.2,0.31,0.16,0.09,0.02,0.03,0.07,0.28,0.28,0.35,0.3,0.07,0.09,0.57,0.51,0.4,0.24,0.14,0.13,0.3,0.18,0.23,0.23,0.12,0.27,0.26,0.27,0.29,0.23,0.19,0.12,0.21,0.12,0.06,0.38,0.46,0.22,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.56,1.0,1.0,1.0,0.89,0.16,0.3,0.77,0.9,0.83,0.58,0.62,0.63,0.56,0.15,0.12,0.81,1.0,0.87,0.71,0.44,0.23,0.09,0.39,0.23,1.0,1.0,0.61,1.0,1.0,0.86,0.79,0.84,0.78,0.66,0.37,0.58,0.97,0.8,0.53,0.9,0.99,0.82,0.48,0.91,0.78,0.12,0.02,0.21,0.11,0.13,0.08,0.04,0.07,0.23,0.24,0.55,0.29,0.16,0.08,0.23,0.14,0.14,0.14,0.12,0.11,0.27,0.15,0.04,0.02,0.01,0.6,0.5,0.27,0.73,0.41,0.02,0.04,0.13,0.62,0.6,0.52,0.45,0.45,0.29,0.29,0.14,0.18,0.19,0.21,0.12,0.1,0.11,0.22,0.11,0.4,0.4,0.08,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.0,0.0,0.0,0.0,0.0,0.25,0.88,0.72,0.6,0.6,0.57,0.49,0.44,0.44,0.27,0.17,0.19,0.2,0.13,0.71,0.54,0.42,0.28,0.32,0.2,0.15,0.31,0.46,0.34,0.22,0.18,0.1,0.38,0.44,0.26,0.34,0.35,0.23,0.12,0.06,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,1.0,1.0,1.0,1.0,1.0,1.0,0.43,0.54,0.26,0.52,0.93,0.9,0.26,0.46,0.54,0.49,0.45,0.35,0.37,0.57,0.21,0.18,0.16,1.0,0.76,0.38,0.29,0.16,0.25,0.53,0.24,0.05,0.03,0.02,0.01,0.01,0.01,0.96,0.75,0.2,0.35,0.59,0.27,0.39,0.2,0.11,0.06,0.01,0.05,0.19,0.39,0.3,0.2,0.1,0.14,0.08,0.34,0.17,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45,0.69,0.63,0.47,0.69,0.95,0.78,0.52,0.46,0.7,0.66,0.46,0.55,0.52,0.19,0.17,0.6,0.49,0.22,0.3,0.07,0.71,0.71,0.16,0.06,0.65,0.47,0.31,0.25,0.11,0.18,0.14,0.34,0.35,0.26,0.06,0.0,0.0,0.0,0.0,0.29,0.61,0.11,0.18,0.4,0.21,0.4,0.5,0.35,0.08,0.02,0.55,0.28,0.32,0.28,0.53,0.37,0.24,0.11,0.21,0.6,0.38,0.33,0.11,0.38,0.52,0.26,0.13,0.05,0.32,0.25,0.18,0.02,0.03,0.35,0.17,0.23,0.08,0.14,0.37,0.08,0.17,0.24,0.17,0.25,0.4,0.23,0.07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.77,1.0,0.97,0.61,1.0,1.0,0.73,0.26,0.15,0.64,0.71,0.68,0.55,0.53,0.48,0.04,0.12,0.54,0.8,0.29,0.7,0.49,0.23,0.06,0.44,0.55,0.62,0.68,0.18,0.08,0.32,0.21,0.37,0.08,0.02,0.37,0.38,0.72,0.64,0.25,0.57,0.37,0.48,0.18,0.19,0.14,0.23,0.42,0.38,0.38,0.2,0.24,0.38,0.1,0.28,0.04,0.21,0.21,0.13,0.2,0.5,0.39,0.11,0.47,0.31,0.03,0.01,0.0,0.0,0.0,0.01,0.5,0.48,0.05,0.14,0.12,0.59,0.59,0.09,0.23,0.4,0.74,0.44,0.13,0.22,0.39,0.38,0.18,0.26,0.36,0.53,0.45,0.38,0.06,0.51,0.68,0.28,0.1,0.33,0.16,0.16,0.15,0.18,0.22,0.4,0.52,0.39,0.35,0.21,0.15,0.2,0.16,0.14,0.08,0.15,0.31,0.09,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.09,0.44,0.38,1.0,1.0,1.0,0.45,0.65,0.67,0.43,0.57,0.63,0.19,0.09,0.7,0.96,0.64,0.25,0.48,0.99,0.96,0.47,0.22,0.27,1.0,0.7,0.72,0.76,0.44,0.31,0.18,0.01,0.0,0.0,0.08,0.4,0.82,0.64,0.48,0.35,0.18,0.24,0.39,0.16,0.45,0.32,0.3,0.46,0.05,0.08,1.0,0.83,1.0,1.0,0.46,0.44,0.5,0.69,0.6,0.24,0.21,0.44,0.5,0.41,0.33,0.4,0.31,0.04,0.01,0.0,0.0,0.0,0.0,0.01,0.01,0.01,0.0,0.0,0.08,0.34,0.79,1.0,0.94,0.32,0.33,0.59,0.63,0.11,0.02,0.0,0.0,0.04,0.34,0.43,0.47,0.75,0.6,1.0,0.83,0.85,0.92,0.73,0.62,0.94,0.69,0.75,0.2,0.08,0.2,0.21,0.01,0.0,0.05,0.27,0.54,0.41,0.81,0.82,0.33,0.39,0.19,0.11,0.06,0.06,0.29,0.29,0.15,0.4,0.37,0.22,0.13,0.55,0.29,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"captions":[{"line":0,"t":0.6,"e":1.83,"text":"寫個案需要大量資料"},{"line":1,"t":2.09,"e":2.95,"text":"資料來源不同"},{"line":1,"t":2.95,"e":4.42,"text":"個案能寫的深度也不同"},{"line":2,"t":5.82,"e":6.92,"text":"第一種是實地個案"},{"line":3,"t":7.18,"e":9.21,"text":"作者訪談公司的經營者和相關人員"},{"line":3,"t":9.21,"e":11.7,"text":"也請教產業分析師怎麼看這家公司的策略"},{"line":4,"t":11.96,"e":13.0,"text":"這種個案要具名"},{"line":4,"t":13.0,"e":15.13,"text":"所以一定要取得當事公司的同意和授權"},{"line":5,"t":15.39,"e":16.71,"text":"第二種是圖書館個案"},{"line":5,"t":16.71,"e":17.96,"text":"作者只用年報、"},{"line":5,"t":17.96,"e":20.16,"text":"新聞和產業報告這些公開資料"},{"line":6,"t":20.42,"e":22.13,"text":"這種個案不需要公司授權"},{"line":6,"t":22.13,"e":23.36,"text":"但查證很辛苦"},{"line":6,"t":23.36,"e":25.08,"text":"也很難寫到公司內部的議題"},{"line":7,"t":25.78,"e":26.67,"text":"個案裡的事實"},{"line":7,"t":26.67,"e":27.42,"text":"要怎麼安排？"},{"line":8,"t":27.68,"e":30.36,"text":"長庚大學校長湯明哲教授"},{"line":8,"t":30.36,"e":32.63,"text":"曾經把讀個案比喻成在垃圾堆裡找黃金"},{"line":9,"t":32.89,"e":33.9,"text":"這是誇張的說法"},{"line":9,"t":33.9,"e":36.86,"text":"意思是重要的事實會刻意分散在個案的不同地方"},{"line":10,"t":37.12,"e":38.48,"text":"因為真實的決策就是這樣"},{"line":10,"t":38.48,"e":40.25,"text":"資訊散落各處"},{"line":10,"t":40.25,"e":41.05,"text":"經理人要自己拼出全貌"},{"line":11,"t":41.31,"e":43.04,"text":"什麼放在公司的背景介紹"},{"line":11,"t":43.04,"e":43.98,"text":"什麼放在表格"},{"line":11,"t":43.98,"e":45.08,"text":"什麼放在對話裡"},{"line":11,"t":45.08,"e":46.02,"text":"作者都有安排"},{"line":12,"t":46.28,"e":47.02,"text":"安排的依據"},{"line":12,"t":47.02,"e":48.65,"text":"就是作者的理論透鏡"},{"line":13,"t":49.35,"e":50.02,"text":"理論透鏡"},{"line":13,"t":50.02,"e":51.35,"text":"來自你所屬的學門"},{"line":14,"t":51.61,"e":53.01,"text":"學門的英文是 discipline"},{"line":14,"t":53.01,"e":54.6,"text":"它決定你用什麼理論看事情"},{"line":15,"t":54.86,"e":56.37,"text":"學術研究已經高度分工"},{"line":15,"t":56.37,"e":57.56,"text":"每個領域都有一群人"},{"line":15,"t":57.56,"e":59.18,"text":"用自己的語言和理論在對話"},{"line":16,"t":59.44,"e":60.3,"text":"選定學門"},{"line":16,"t":60.3,"e":62.44,"text":"就是決定你要加入哪一群人的對話"},{"line":17,"t":62.7,"e":64.71,"text":"不同學門的理論視角差異很大"},{"line":17,"t":64.71,"e":66.93,"text":"不能把別人的理論硬套進自己的領域"},{"line":18,"t":67.63,"e":68.87,"text":"用兩條軸線來定位"},{"line":19,"t":69.13,"e":70.27,"text":"第一條是分析層次"},{"line":19,"t":70.27,"e":72.11,"text":"你關心個人和團隊、組織策略"},{"line":19,"t":72.11,"e":73.11,"text":"還是國家和社會？"},{"line":20,"t":73.37,"e":74.61,"text":"第二條是思考方式"},{"line":20,"t":74.61,"e":76.43,"text":"你偏好抽象的理論推導"},{"line":20,"t":76.43,"e":77.59,"text":"還是重視實際行動？"},{"line":21,"t":77.85,"e":78.77,"text":"以我自己來說"},{"line":21,"t":78.77,"e":80.3,"text":"策略研究落在組織層次"},{"line":21,"t":80.3,"e":81.22,"text":"而且偏向行動"},{"line":22,"t":81.92,"e":83.38,"text":"AI 算不算學門？"},{"line":23,"t":83.64,"e":84.83,"text":"AI 比較像一個現象"},{"line":23,"t":84.83,"e":85.68,"text":"或是一種技術"},{"line":24,"t":85.94,"e":87.23,"text":"研究 AI 該不該管制"},{"line":24,"t":87.23,"e":88.97,"text":"會回到公共政策和管制理論"},{"line":25,"t":89.23,"e":91.54,"text":"研究 AI 陪伴服務怎麼影響使用者的情感"},{"line":25,"t":91.54,"e":93.26,"text":"就比較接近消費者行為的研究"},{"line":26,"t":93.52,"e":94.58,"text":"先找到核心學門"},{"line":26,"t":94.58,"e":96.39,"text":"再把其他觀點納進來 下一集"},{"line":26,"t":96.39,"e":98.05,"text":"我們用例子看這兩條軸線"}]};
+const SONIC_IMG = {"full": {"closed": "https://537sonic.cc/share/sonic-avatar/full_closed.webp", "mid": "https://537sonic.cc/share/sonic-avatar/full_mid.webp", "open": "https://537sonic.cc/share/sonic-avatar/full_open.webp"}, "head": {"closed": "https://537sonic.cc/share/sonic-avatar/head_closed.webp", "mid": "https://537sonic.cc/share/sonic-avatar/head_mid.webp", "open": "https://537sonic.cc/share/sonic-avatar/head_open.webp"}};
+</script><script src="engine-cd34a2bff358.js"></script><script>
+const META = {"mark": "教學個案與理論透鏡｜02", "series": "教學個案與理論透鏡", "ep": 2, "total": 5, "title": "資料從哪裡來？透鏡又從哪裡來？", "next": "兩條軸線與一副眼鏡：從經濟學到世界體系", "byline": "文｜元智大學終身教育部 吳相勲主任", "refs": ["吳相勲（2026/10/12）。DBA 課程講述：從教學個案到我們看世界的方式。元智大學。"], "keywords": ["實地個案", "圖書館個案", "垃圾堆裡找黃金", "學門", "discipline"], "lows": [], "short": {"field": "兩種個案", "gold": "找黃金", "why": "學門", "axes": "兩條軸線", "ai": "AI"}, "pipHide": [], "tbr": "", "partStarts": [], "avatar": "sonic"};
+
+const SPEC = {beats: [
+ [0, "big", {"icon": "search", "t": "大量資料", "s": 140}],
+ [1, "big", {"t": "來源不同<br>深度也不同", "s": 120}],
+ [2, "big", {"pre": "第一種", "t": "實地個案", "s": 150}],
+ [3, "list", {"title": "訪談對象", "items": ["公司的經營者", "相關人員", "產業分析師"], "rv": [3, [3, 0], {"c": [3, 0], "d": 0.6}, [3, 1]]}],
+ [4, "big", {"t": "要具名", "s": 150, "sub": "一定要取得同意與授權", "subc": "cor"}],
+ [5, "chips", {"items": ["年報", "新聞", "產業報告"], "pre": "", "t": "圖書館個案<br>只用公開資料", "s": 92, "size": 62}],
+ [6, "vs", {"a": ["不需要", "公司授權"], "b": ["但是", "查證辛苦，難寫內部議題"], "ca": "var(--teal)", "cb": "var(--cor)"}],
+ [7, "q", {"t": "事實<br>要怎麼安排"}],
+ [8, "quote", {"who": "湯明哲教授", "init": "湯", "c": "var(--grn)", "role": "長庚大學校長", "t": "讀個案，就像在垃圾堆裡找黃金。", "note": "比喻"}],
+ [9, "big", {"t": "重要的事實<br>刻意分散", "s": 120, "sub": "散在個案的不同地方"}],
+ [10, "big", {"t": "經理人要<br>自己拼出全貌", "s": 116, "sub": "真實的決策就是這樣"}],
+ [11, "chips", {"items": ["公司背景", "表格", "對話"], "t": "放在哪裡<br>都有安排", "s": 92, "size": 64}],
+ [12, "big", {"icon": "lens", "t": "依據：理論透鏡", "s": 110}],
+ [13, "big", {"t": "透鏡<br>來自學門", "s": 140}],
+ [14, "big", {"t": "discipline", "sans": true, "s": 140, "sub": "決定你用什麼理論看事情"}],
+ [15, "chips", {"items": ["策略", "組織行為", "行銷", "財務", "創業", "國際企業"], "t": "各自的語言和理論", "s": 84, "size": 54}],
+ [16, "big", {"t": "加入哪一群人<br>的對話", "s": 116}],
+ [17, "big", {"t": "不能硬套<br>別人的理論", "s": 120, "c": "var(--cor)"}],
+ [18, "axes", {"x": ["抽象推導", "實際行動"], "y": ["個人、團隊", "國家、社會"], "dl": "策略", "dx": 620, "dy": 360, "dot": 21, "rv": [18]}],
+ [22, "q", {"t": "AI<br>算不算學門"}],
+ [23, "big", {"t": "現象<br>或技術", "s": 140}],
+ [24, "vs", {"a": ["AI 該不該管制", "公共政策與管制理論"], "b": ["AI 陪伴服務與情感", "消費者行為研究"], "ca": "var(--blue)", "cb": "var(--lil)", "rv": [24, 25]}],
+ [26, "big", {"t": "先找核心學門<br>再納入其他觀點", "s": 96, "sub": "下一集｜用例子看兩條軸線"}]
+]};
+
+// ═════════ 每集共用框架：段落底色、片頭標題畫面、畫面元件、片尾資料頁 ═════════
+const LASTL = TL.lines.length - 1;
+const ORDER = TL.sections.map(s => s.id);
+const BODY = ORDER.slice(1);
+const SW = id => SEC[id].start - 0.45;
+const PAL = ['#FFF3CF', '#E1ECFF', '#ECE6FF', '#E3F5EE', '#FFE4DE', '#F0EADC'];
+const WPAL = ['#FFD23F', '#3D6BFF', '#A58BFF', '#14B3A2', '#FF5D4A', '#2BB673'];
+const CFG = {
+  mark: META.mark,
+  order: BODY,
+  names: Object.fromEntries(TL.sections.map(s => [s.id, (META.short && META.short[s.id]) || s.name])),
+  keywords: META.keywords || [],
+  wipeColors: {}, lightText: [],
+  tBody: SEC[BODY[0]].start,
+  tEnd: E(LASTL) + 0.15,
+  pipHide: META.pipHide || [],
+};
+BODY.forEach((id, i) => {
+  const low = (META.lows || []).includes(id);
+  CFG.wipeColors[id] = low ? '#3A3A44' : WPAL[(i + META.ep) % WPAL.length];
+  if (low || ['#3D6BFF', '#A58BFF', '#14B3A2', '#FF5D4A', '#2BB673'].includes(CFG.wipeColors[id])) CFG.lightText.push(id);
+});
+// 段落底色
+BODY.forEach((id, i) => {
+  const low = (META.lows || []).includes(id);
+  const b = el('', { x: 0, y: 0, w: 1080, h: 1920, style: `background:${low ? '#D9D3C8' : PAL[(i + META.ep) % PAL.length]}` });
+  win(b, SW(id), i + 1 < BODY.length ? SW(BODY[i + 1]) : null);
+  if (low) win(el('<div id="vig"></div>', { x: 0, y: 0, w: 1080, h: 1920, z: 1 }), SW(id), i + 1 < BODY.length ? SW(BODY[i + 1]) : null);
+});
+el('<div id="tex"></div>', { x: 0, y: 0, w: 1080, h: 1920 });
+// 畫面元件
+runSpec(SPEC);
+// 標題斷行：先找冒號，再找句中問號，再找逗號；斷在標點後，不切開詞語
+const TCUT = (() => { const T = META.title; for (const c of ['：', '？', '，']) { const i = T.indexOf(c); if (i > 0 && i < T.length - 1) return i; } return -1; })();
+const TSPLIT = TCUT < 0 ? [META.title, ''] : [META.title.slice(0, TCUT + (META.title[TCUT] === '？' ? 1 : 0)), META.title.slice(TCUT + 1)];
+// 片頭標題畫面（蓋住片頭到第一段的換場）
+{
+  const hookLast = SEC[ORDER[0]].lines.slice(-1)[0];
+  const [t1, t2r] = META.tbr ? [META.tbr.replace('｜', '<br>'), ''] : TSPLIT;
+  const t2 = t2r.replace(/([？，])(?=.)/g, '$1<br>');   // 白框裡的長句在句中標點換行
+  const tc = el(`<div style="width:1080px;height:1920px;background:var(--yel);position:relative"><div style="position:absolute;left:0;top:520px;width:1080px;text-align:center;padding:0 60px">
+    <div><span class="chip ink" style="font-size:40px">${META.series}｜第 ${META.ep} 集</span></div>
+    <div class="serif" style="margin-top:60px;font-weight:900;font-size:${t2 ? 104 : 118}px;line-height:1.2;text-wrap:balance">${t1}</div>
+    ${t2 ? `<div style="margin-top:40px"><span class="serif" style="display:inline-block;font-weight:900;font-size:88px;line-height:1.2;background:#fff;padding:10px 30px 18px;border:8px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 var(--ink);max-width:960px;text-wrap:balance">${t2}</span></div>` : ''}
+    <div style="margin-top:70px"><span class="chip white" style="font-size:38px">從教學個案到我們看世界的方式</span></div></div></div>`, { x: 0, y: 0, z: 40 });
+  const a = E(hookLast), b = SEC[BODY[0]].start;
+  K(tc, [[a - ε, { o: 0, y: 1920 }], [a, { o: 1, y: 1920 }], [a + .32, { y: 0 }, 'out'], [b - .02, { y: 0 }], [b + .38, { y: -1920 }, 'in'], [b + .39, { o: 0 }]]);
+}
+// 片尾資料頁
+{
+  const endp = el(`<div style="width:1080px;height:1920px;background:var(--ink);color:#fff;position:relative"><div style="position:absolute;left:0;top:250px;width:1080px;text-align:center;padding:0 70px">
+    <div><span class="chip" style="font-size:36px">${META.series}｜第 ${META.ep} 集</span></div>
+    <div class="serif" style="margin-top:44px;font-weight:900;font-size:84px;line-height:1.25;text-wrap:balance">${META.title.replace(/([：？，])(?=.)/g, '$1<br>')}</div>
+    ${META.next ? `<div style="margin-top:44px;font-size:36px;color:#FFD23F;font-weight:900">下一集｜${META.next}</div>` : ''}
+    <div style="margin-top:56px"><span class="chip white" style="font-size:36px">${META.byline}</span></div></div>
+    <div style="position:absolute;left:80px;right:80px;top:1000px;font-size:27px;line-height:1.6;color:#c9c4d3;font-weight:500;text-align:left">
+    <div style="font-weight:900;color:#fff;font-size:30px;margin-bottom:8px">參考資料</div>${META.refs.map(r => `<div style="padding-left:1.2em;text-indent:-1.2em">・${r}</div>`).join('')}
+    <div style="margin-top:22px;color:#9b96a6">旁白：Gemini TTS（講者本人複製聲線）　配樂：Gemini Lyria</div>
+    <div style="color:#9b96a6">專題：從教學個案到我們看世界的方式｜2026/10/12 DBA 課程</div></div></div>`, { x: 0, y: 0, z: 41 });
+  K(endp, [[CFG.tEnd - ε, { o: 0, y: 1920 }], [CFG.tEnd, { o: 1, y: 1920 }], [CFG.tEnd + .45, { y: 0 }, 'out']]);
+}
+
+{
+  const S_ = id => SEC[id].start, T0 = CFG.tBody, T1 = CFG.tEnd;
+  el('<div id="prog"><div id="progFill"></div></div>', { x: 0, y: 0, z: 30 });
+  const mark = el(`<div><b></b>${CFG.mark}</div>`, { z: 30 }); mark.id = 'mark';
+  K(mark, [[T0 + .05, { o: 0, x: -40 }], [T0 + .45, { o: 1, x: 0 }], [T1 - .1, { o: 1 }], [T1 + .2, { o: 0 }]]);
+  const sc = el('<span class="chip">　</span>', { z: 30, x: 560, y: 52, w: 470, style: 'text-align:right' }); sc.id = 'secChip';
+  CFG.order.forEach((id, i) => pop(sc, S_(id) - .05, i + 1 < CFG.order.length ? S_(CFG.order[i + 1]) - .6 : T1 - .1, { from: .5 }));
+  // 章節軌：合併的集數依「部」分組，只顯示目前這一部的章節，字級各自計算
+  const groups = (() => { const ps = META.partStarts || [], gs = [[]]; CFG.order.forEach(id => { if (ps.includes(id) && gs[gs.length - 1].length) gs.push([]); gs[gs.length - 1].push(id); }); return gs; })();
+  const rails = groups.map((g, gi) => {
+    const r = el(g.map(id => `<span data-i="${CFG.order.indexOf(id)}">${CFG.names[id]}</span>`).join(''), { z: 30, cls: 'rail' });
+    const chars = g.reduce((a, id) => a + [...CFG.names[id]].length, 0), n = g.length;
+    r.style.setProperty('--rf', Math.min(27, Math.floor((1010 - n * 10 - n * 36) / Math.max(1, chars))) + 'px');
+    const a = gi === 0 ? T0 + .05 : S_(g[0]) - .45, b = gi === groups.length - 1 ? T1 : S_(groups[gi + 1][0]) - .45;
+    K(r, [[a, { o: 0, y: 30 }], [a + .4, { o: 1, y: 0 }], [b - .1, { o: 1 }], [b + .2, { o: 0 }]]);
+    return r;
+  });
+  const railSpans = rails.flatMap(r => [...r.querySelectorAll('span')]);
+  const pip = el(avatarHTML({ head: true }), { z: 31 }); pip.id = 'pip';
+  const pk = [[T0 + .15, { o: 0, s: .4 }], [T0 + .5, { o: 1, s: 1 }, 'back']];
+  (CFG.pipHide || []).forEach(([a, b]) => pk.push([a, { o: 1, s: 1 }], [a + .25, { o: 0, s: .5 }, 'in'], [b, { o: 0, s: .5 }], [b + .35, { o: 1, s: 1 }, 'back']));
+  pk.push([T1 - .1, { o: 1, s: 1 }], [T1 + .15, { o: 0, s: .5 }]);
+  K(pip, pk);
+  const PP = avatarRefs(pip);
+  const capW = el('<div id="cap"><span id="capTxt"></span></div>', { z: 32 }); capW.id = 'capWrap';
+  K(capW, [[0, { x: 140 }], [T0, { x: 140 }], [T0 + .4, { x: 250 }, 'io'], [T1 - .1, { x: 250 }], [T1 + .3, { x: 140 }]]);
+  const wipe = el('<div class="pan"></div><div class="txt"><div class="num"></div><div class="nm"></div></div>', { z: 39 }); wipe.id = 'wipe';
+  const pan = $('.pan', wipe), wt = $('.txt', wipe);
+  const WIPES = CFG.order.slice(1).map(id => ({ id, b: S_(id) }));
+  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const kwRe = CFG.keywords.length ? new RegExp('(' + CFG.keywords.map(esc).sort((a, b) => b.length - a.length).join('|') + ')', 'g') : /(?!)/g;
+  const MAXW = 12.4;
+  function balance(s) {
+    const ch = [...s], w = c => /[\x00-\x7F]/.test(c) ? 0.56 : 1, tot = ch.reduce((a, c) => a + w(c), 0);
+    if (tot <= MAXW) return s;
+    const forb = new Set();
+    s.replace(kwRe, (m, _g, off) => { for (let i = off + 1; i < off + m.length; i++) forb.add(i); return m; });
+    let acc = 0, best = -1, bestS = 1e9;
+    for (let i = 1; i < ch.length; i++) {
+      acc += w(ch[i - 1]);
+      if (forb.has(i)) continue;
+      if (/[A-Za-z0-9]/.test(ch[i - 1]) && /[A-Za-z0-9]/.test(ch[i])) continue;
+      if (/[，。！？」、）：》]/.test(ch[i]) || /[「《]/.test(ch[i - 1])) continue;
+      let sc = Math.abs(acc - tot / 2);
+      if (ch[i - 1] === ' ' || /[」、，：》]/.test(ch[i - 1])) sc -= 1.6; else if (/[的跟在是把就也還和]/.test(ch[i - 1])) sc -= .7;
+      if (acc > MAXW || tot - acc > MAXW) sc += 6;
+      if (sc < bestS) { bestS = sc; best = i; }
+    }
+    return ch.slice(0, best).join('').trimEnd() + '\n' + ch.slice(best).join('').trimStart();
+  }
+  const fmtCap = s => balance(s).replace(/([A-Za-z][A-Za-z &.]*[A-Za-z]|\d{4})/g, m => `<span class="en">${m}</span>`).replace(kwRe, '<span class="hl">$1</span>').replace('\n', '<br>');
+  let curCap = -2;
+  const capBox = $('#cap'), capTxt = $('#capTxt');
+  tick(t => {
+    $('#progFill').style.width = (100 * clamp(t / DUR)).toFixed(2) + '%';
+    let cur = null; CFG.order.forEach(id => { if (t >= S_(id) - .05) cur = id; });
+    const n = cur ? CFG.order.indexOf(cur) + 1 : 0, chip = $('.chip', sc);
+    const want = cur ? `${String(n).padStart(2, '0')}｜${CFG.names[cur]}` : '';
+    if (chip.textContent !== want) chip.textContent = want;
+    railSpans.forEach(sp => { const i = +sp.dataset.i; sp.className = i + 1 === n ? 'on' : (i + 1 < n ? 'done' : ''); });
+    let idx = -1;
+    for (let i = 0; i < CAPS.length; i++) { const c = CAPS[i], nx = CAPS[i + 1]; const end = nx ? Math.min(nx.t - .02, c.e + .3) : c.e + .3; if (t >= c.t - .04 && t < end) { idx = i; break; } }
+    if (t > T1) idx = -1;
+    if (idx !== curCap) { curCap = idx; capTxt.innerHTML = idx >= 0 ? fmtCap(CAPS[idx].text) : ''; }
+    if (idx >= 0) {
+      const p = t - CAPS[idx].t;
+      capBox.style.visibility = 'visible';
+      capBox.style.transform = `scale(${(0.9 + 0.1 * EASE.back(clamp(p / .16))).toFixed(3)})`;
+      capBox.style.setProperty('--hp', (100 * EASE.out(clamp((p - .08) / .35))).toFixed(1) + '%');
+    } else capBox.style.visibility = 'hidden';
+    avatarPose(PP, t, { look: [3, 0] });
+    let wv = null; for (const w of WIPES) if (t > w.b - .9 && t < w.b + .1) wv = w;
+    if (wv) {
+      const b = wv.b, x = -1500 + 1500 * EASE.out(prog(t, b - .86, b - .6)) + 1600 * EASE.in(prog(t, b - .26, b + .04));
+      pan.style.background = CFG.wipeColors[wv.id] || 'var(--yel)'; pan.style.transform = `translateX(${x}px) skewX(-12deg)`;
+      wt.style.transform = `translateX(${x * 1.1}px)`; wt.style.color = (CFG.lightText || []).includes(wv.id) ? '#fff' : 'var(--ink)';
+      $('.num', wt).textContent = String(CFG.order.indexOf(wv.id) + 1).padStart(2, '0'); $('.nm', wt).textContent = CFG.names[wv.id];
+      wipe.style.visibility = 'visible';
+    } else wipe.style.visibility = 'hidden';
+  });
+}
+
+buildTracks();fit();render(0);
+</script><script src="./sync.js"></script></body></html>

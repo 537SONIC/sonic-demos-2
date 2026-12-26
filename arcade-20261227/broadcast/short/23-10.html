@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>退出以後，失敗變成了成功？</title>
+<style>
+:root{--paper:#F4EFE5;--ink:#17171B;--yel:#FFD23F;--cor:#FF5D4A;--teal:#14B3A2;--blue:#3D6BFF;--pink:#FF9DBB;--lil:#A58BFF;--grn:#2BB673;--muted:#6b6772;--accent:#3D6BFF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#101014;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700;user-select:none;cursor:pointer}
+.serif{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif}
+.mono{font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+#world{position:absolute;inset:0}
+.e{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity}
+.r{position:relative;transform-origin:50% 50%}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.area{position:absolute;left:50px;top:236px;width:980px;height:1010px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+.full{width:1080px;text-align:center}
+svg{display:block;overflow:visible}
+#tex{position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:radial-gradient(rgba(23,23,27,.10) 1.6px,transparent 1.8px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:44px 44px,300px 300px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.35) 100%)}
+.panel{background:#fff;border:6px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink)}
+.cite{position:relative;background:#fff;border:6px solid var(--ink);border-radius:18px;box-shadow:9px 9px 0 var(--ink);padding:24px 34px 20px;text-align:left}
+.cite .tag{position:absolute;top:-30px;left:26px;background:var(--cor);color:#fff;font-weight:900;font-size:28px;padding:4px 16px;border:5px solid var(--ink);border-radius:10px;white-space:nowrap}
+.cite .who{font-weight:900;font-size:54px;line-height:1.15;white-space:nowrap}
+.cite .src{font-size:32px;color:#55525a;margin-top:6px;white-space:nowrap}
+.cite .tape{position:absolute;right:-18px;top:-16px;width:120px;height:38px;background:rgba(255,210,63,.75);transform:rotate(14deg)}
+.chip{color:var(--ink);display:inline-block;padding:8px 28px 10px;border:6px solid var(--ink);border-radius:999px;font-weight:900;font-size:46px;background:var(--yel);box-shadow:6px 6px 0 var(--ink);white-space:nowrap;line-height:1.15}
+.chip.teal{background:var(--teal);color:#fff}.chip.cor{background:var(--cor);color:#fff}.chip.blue{background:var(--blue);color:#fff}
+.chip.lil{background:var(--lil);color:#fff}.chip.white{background:#fff}.chip.ink{background:var(--ink);color:#fff}.chip.grn{background:var(--grn);color:#fff}
+.h1{font-weight:900;font-size:96px;line-height:1.12}.h2{font-weight:900;font-size:66px;line-height:1.2}
+.lbl{font-weight:900;font-size:44px;line-height:1.2;white-space:nowrap}.sm{font-weight:700;font-size:32px;line-height:1.3}
+.mk{background:linear-gradient(transparent 56%,var(--yel) 56%,var(--yel) 92%,transparent 92%)}
+.stamp{border:11px solid var(--cor);color:var(--cor);font-weight:900;padding:4px 30px 10px;border-radius:20px;background:rgba(255,255,255,.88);white-space:nowrap}
+.stamp.grn{border-color:var(--grn);color:var(--grn)}.stamp.gry{border-color:var(--muted);color:var(--muted)}.stamp.blue{border-color:var(--blue);color:var(--blue)}
+.bubble{position:relative;background:#fff;border:6px solid var(--ink);border-radius:30px;padding:26px 34px;font-weight:900;font-size:50px;line-height:1.35;box-shadow:8px 8px 0 var(--ink);text-align:left}
+.item{display:flex;align-items:center;gap:24px;background:#fff;border:6px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:22px 32px;width:940px;text-align:left;font-weight:900;font-size:46px;line-height:1.25}
+.item .n{flex:none;width:78px;height:78px;border-radius:50%;background:var(--accent);color:#fff;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-size:42px}
+.item .sub{display:block;font-size:36px;font-weight:700;color:#55525a;margin-top:4px}
+.big{font-weight:900;line-height:1.16}
+.note{font-size:42px;font-weight:700;color:#3d3a42;line-height:1.4}
+.x-strike{position:absolute;left:-2%;top:50%;height:12px;width:104%;background:var(--cor);border-radius:6px;transform-origin:0 50%}
+#prog{position:absolute;left:0;top:0;height:12px;width:1080px;background:rgba(23,23,27,.12)}#progFill{height:100%;width:0;background:var(--accent)}
+#mark{left:54px;top:62px;font-weight:900;font-size:32px;white-space:nowrap}
+#mark b{display:inline-block;width:20px;height:34px;background:var(--accent);vertical-align:-5px;margin-right:12px;border-radius:3px}
+#secChip .chip{font-size:32px;padding:6px 22px 8px;box-shadow:5px 5px 0 var(--ink);border-width:5px}
+.rail{left:0;top:1560px;width:1080px;display:flex;justify-content:center;gap:10px;padding:0 24px}
+.rail span{font-weight:900;font-size:var(--rf,27px);padding:6px 14px 8px;border:4px solid rgba(23,23,27,.35);border-radius:999px;color:rgba(23,23,27,.45);background:rgba(255,255,255,.4);white-space:nowrap}
+.rail span.on{border-color:var(--ink);color:var(--ink);background:var(--yel)}.rail span.done{border-color:rgba(23,23,27,.55);color:rgba(23,23,27,.7)}
+#capWrap{top:1288px;height:240px;width:800px;display:flex;align-items:center;justify-content:center}
+#cap{background:#fff;border:6px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:16px 30px 20px;font-weight:900;font-size:56px;line-height:1.28;text-align:center;max-width:800px}
+#cap .hl{background:linear-gradient(var(--yel),var(--yel)) no-repeat 0 82%/var(--hp,100%) 44%;padding:0 2px}
+#cap .en{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-weight:700}
+#pip{left:36px;top:1318px;width:196px;height:196px;border-radius:50%;border:6px solid var(--ink);background:var(--teal);overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+#pip .sn-wrap{position:absolute;left:0;top:0;width:184px}
+#pip svg{position:absolute;left:0;top:0;width:184px;height:184px}
+#wipe{left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#wipe .pan{position:absolute;left:-200px;top:-100px;width:1480px;height:2120px;transform:skewX(-12deg);background:var(--yel);border-left:14px solid var(--ink);border-right:14px solid var(--ink)}
+#wipe .txt{position:absolute;left:0;width:1080px;top:820px;text-align:center}
+#wipe .num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:70px}#wipe .nm{font-weight:900;font-size:120px;line-height:1.1}
+#ui{position:absolute;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s;z-index:5}
+#wrap:hover #ui,#ui.show{opacity:1}
+#ui button{all:unset;cursor:pointer;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:9px 12px;border-radius:8px;background:rgba(255,255,255,.14)}
+#ui input{flex:1;accent-color:#FF5D4A}#ui .tm{color:#fff;font:600 13px/1 ui-monospace,monospace;min-width:86px;text-align:right}
+#start{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(16,16,20,.55);cursor:pointer}
+#start .btn{width:132px;height:132px;border-radius:50%;background:#FFD23F;border:6px solid #17171B;box-shadow:8px 8px 0 #17171B;display:flex;align-items:center;justify-content:center}
+#start .btn:after{content:"";margin-left:12px;border-left:44px solid #17171B;border-top:28px solid transparent;border-bottom:28px solid transparent}
+#start p{margin:0;color:#fff;font:700 18px/1.5 "Noto Sans TC",system-ui,sans-serif;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#start.hide{display:none}
+
+html,body,#wrap{margin:0;overflow:hidden;pointer-events:none}
+</style></head><body>
+<div id="wrap"><div id="stage"><div id="world"></div></div></div>
+<script>
+const TL = {"title":"退出以後，失敗變成了成功？","sections":[{"id":"hook","name":"開場","start":0.6,"lines":[0,1,2,3],"end":14.587},{"id":"why","name":"葛洛夫的理由","start":14.587,"lines":[4,5,6,7],"end":26.408},{"id":"rational","name":"事後合理化","start":26.408,"lines":[8,9,10,11],"end":39.467},{"id":"learn","name":"退出帶來學習","start":39.467,"lines":[12,13,14,15,16,17],"end":64.374}],"lines":[{"i":0,"sec":"hook","text":"1988 年底，葛洛夫向員工做了一場簡報。","start":0.6,"end":3.083},{"i":1,"sec":"hook","text":"簡報上有一張圖，列出 Intel 成功和失敗的事業。","start":3.343,"end":6.176},{"i":2,"sec":"hook","text":"一位資深主管以為，又要聽一次 DRAM 失敗的檢討。","start":6.436,"end":9.497},{"i":3,"sec":"hook","text":"結果葛洛夫說，DRAM 是一次完全的成功。","start":9.757,"end":13.187},{"i":4,"sec":"why","text":"他給了幾個理由。","start":14.587,"end":15.536},{"i":5,"sec":"why","text":"DRAM 支撐了公司十年以上，而且經營得很好。","start":15.796,"end":18.866},{"i":6,"sec":"why","text":"DRAM 培養出關鍵能力，公司在最需要的時候，把這些能力用在別的事業。","start":19.126,"end":23.525},{"i":7,"sec":"why","text":"Intel 也在剛好的時間點退出 DRAM。","start":23.785,"end":25.708},{"i":8,"sec":"rational","text":"柏格曼怎麼解讀？","start":26.408,"end":27.407},{"i":9,"sec":"rational","text":"柏格曼把這稱為事後合理化。","start":27.667,"end":29.586},{"i":10,"sec":"rational","text":"高層回頭確認，那些不是由官方策略主導的行動，最後對公司有利。","start":29.846,"end":33.676},{"i":11,"sec":"rational","text":"看到企業轉型的成功故事時，要分清楚哪些是當時的決定，哪些是事後的整理。","start":33.936,"end":38.767},{"i":12,"sec":"learn","text":"退出也帶來學習。","start":39.467,"end":40.83},{"i":13,"sec":"learn","text":"1985 年底，Intel 改掉製程交接的老習慣。","start":41.09,"end":43.737},{"i":14,"sec":"learn","text":"TD 團隊必須先協助工廠把上一代製程跑順，才能開始開發下一代製程。","start":43.997,"end":48.214},{"i":15,"sec":"learn","text":"Intel 也學到，可以和大型記憶體製造商合作，自己不必一直投入龐大的建廠資金。","start":48.474,"end":52.964},{"i":16,"sec":"learn","text":"這個經驗影響了 1991 年的決定：Intel 停止擴充 EPROM 的產能。","start":53.224,"end":56.776},{"i":17,"sec":"learn","text":"下一集，我們把整個故事整理成柏格曼的理論。","start":57.036,"end":59.874}],"duration":64.374,"env30":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,1.0,0.94,0.71,0.38,0.97,0.86,0.14,0.61,0.78,0.44,0.63,0.73,0.79,1.0,0.89,0.84,0.96,0.84,0.39,0.4,0.2,0.11,0.01,0.0,0.0,0.0,0.0,0.14,0.69,1.0,1.0,0.99,0.52,0.11,0.39,0.88,0.43,0.58,0.62,0.67,0.52,0.38,0.79,0.65,0.71,1.0,0.52,1.0,1.0,0.69,0.18,0.29,0.92,0.86,0.75,0.93,0.83,0.5,0.23,0.16,0.45,0.68,0.47,0.22,0.69,0.22,0.18,0.17,0.46,0.23,0.07,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.17,0.97,1.0,0.77,0.9,0.67,0.86,0.64,0.66,0.38,0.68,0.74,0.76,0.6,0.82,0.81,0.62,0.3,0.62,0.69,0.44,0.49,0.12,0.1,0.31,0.31,0.08,0.01,0.0,0.0,0.28,1.0,1.0,0.38,0.17,0.76,0.64,0.07,0.26,1.0,1.0,1.0,0.57,0.49,1.0,1.0,0.86,0.37,0.08,0.22,0.3,0.13,0.07,0.3,0.39,0.63,0.51,0.4,0.95,0.56,0.4,0.69,0.66,0.41,0.39,0.35,0.27,0.36,0.5,0.81,0.77,0.71,0.34,0.28,0.21,0.2,0.2,0.35,0.23,0.27,0.4,0.22,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.67,1.0,1.0,1.0,1.0,0.28,0.6,0.38,0.84,0.67,0.27,0.55,1.0,0.69,0.82,0.28,0.73,0.85,0.5,0.05,0.93,0.83,0.55,0.51,0.43,0.52,0.51,0.69,0.78,0.59,0.35,0.08,0.01,0.01,0.13,0.98,1.0,1.0,1.0,1.0,0.93,0.72,0.81,0.21,0.18,0.28,0.46,0.41,0.43,0.45,0.21,0.31,0.25,0.15,0.54,0.26,0.19,0.01,0.1,0.28,0.47,0.82,0.67,0.43,0.48,0.28,0.46,0.3,0.21,0.35,0.48,0.26,0.55,0.69,0.58,0.47,0.55,0.27,0.08,0.07,0.29,0.12,0.1,0.1,0.03,0.07,0.19,0.23,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.12,0.23,0.73,1.0,0.99,0.63,1.0,1.0,1.0,0.69,0.2,0.35,0.62,0.65,0.88,1.0,0.76,0.14,0.36,0.3,0.13,0.25,0.9,0.81,0.32,0.12,0.03,0.01,0.0,0.0,0.0,0.0,0.21,0.62,0.54,0.73,0.82,0.73,1.0,0.81,0.44,0.12,0.03,0.0,0.0,0.05,0.11,0.15,0.22,0.34,0.18,0.1,0.2,0.21,0.12,0.21,0.15,0.04,0.0,0.01,0.04,0.24,0.23,0.32,0.27,0.29,0.86,1.0,0.98,0.24,0.16,0.13,0.29,0.44,0.49,0.3,0.08,0.09,0.08,0.15,0.15,0.03,0.13,0.18,0.14,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.02,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.41,0.6,0.18,0.17,0.82,0.51,0.58,0.54,0.21,0.14,0.32,0.29,0.32,0.26,0.82,0.49,0.51,0.32,0.25,0.2,0.24,0.25,0.49,0.2,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.54,0.88,0.76,0.83,1.0,1.0,0.82,0.64,0.18,0.4,0.82,0.69,0.43,0.54,1.0,0.76,0.92,0.95,0.18,0.74,1.0,0.92,0.51,0.2,0.28,0.66,0.35,0.56,0.58,0.67,0.53,0.42,0.3,0.54,0.57,0.85,0.88,0.66,0.7,0.79,0.53,0.36,0.45,0.28,0.23,0.42,0.89,0.55,0.27,0.15,0.04,0.02,0.19,0.6,0.6,0.26,0.21,0.62,0.41,0.07,0.02,0.1,0.36,0.48,0.94,0.96,0.9,0.61,0.45,0.58,0.53,0.64,0.83,0.17,0.18,0.27,0.22,0.25,0.38,0.33,0.43,0.39,0.21,0.15,0.13,0.28,0.32,0.05,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.93,1.0,1.0,1.0,1.0,0.95,0.99,1.0,0.35,0.08,0.18,0.73,0.92,0.98,0.65,0.59,0.23,0.12,0.23,0.54,0.2,0.2,1.0,0.59,0.64,0.17,0.6,0.49,0.58,0.36,0.31,0.34,0.43,0.64,0.65,0.19,0.06,0.01,0.0,0.0,0.0,0.0,0.0,0.02,0.45,0.45,0.41,0.1,0.13,0.37,0.25,0.13,0.63,0.67,0.61,0.31,0.02,0.01,0.01,0.13,0.81,0.98,0.85,0.73,0.17,0.17,0.24,0.53,0.73,0.69,0.67,0.44,0.61,0.23,0.12,0.15,0.33,0.33,0.67,0.44,0.1,0.03,0.01,0.0,0.0,0.14,0.31,0.27,0.04,0.16,0.38,0.25,0.47,0.54,0.59,0.43,0.35,0.39,0.59,0.38,0.25,0.35,0.41,0.46,0.28,0.28,0.65,0.45,0.07,0.02,0.01,0.0,0.0,0.2,0.66,0.56,0.47,0.19,0.48,0.21,0.23,0.19,0.16,0.33,0.17,0.2,0.17,0.15,0.08,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.61,1.0,1.0,1.0,0.92,0.63,1.0,0.98,0.96,0.79,0.82,0.93,0.45,0.19,0.94,0.46,0.14,1.0,0.72,0.32,0.35,0.83,0.71,0.15,0.44,0.41,0.44,0.35,0.38,0.34,0.84,0.7,0.56,0.79,0.55,0.09,0.03,0.0,0.06,0.41,0.92,0.99,0.5,0.33,0.09,0.32,0.32,0.05,0.29,0.63,0.51,0.86,0.72,0.35,0.05,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.76,1.0,0.63,0.76,0.98,0.68,0.76,0.71,0.7,0.61,0.17,0.18,0.25,0.62,0.32,0.48,0.36,0.14,0.14,0.69,0.61,0.13,0.15,0.34,0.27,0.3,0.11,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,1.0,1.0,1.0,0.86,1.0,0.92,0.85,0.74,0.51,0.65,0.57,0.12,0.12,0.86,0.44,0.2,0.3,0.66,0.49,0.43,0.84,0.87,0.57,0.4,0.24,0.41,0.48,0.58,0.57,0.38,0.5,0.61,0.58,0.08,0.09,0.31,0.92,1.0,0.96,0.37,0.07,0.07,0.37,0.8,0.72,0.59,0.36,0.17,0.11,0.21,0.62,0.48,0.19,0.05,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.43,0.83,0.85,0.47,0.91,0.68,0.56,0.52,0.94,0.62,0.53,0.91,0.61,0.19,0.1,0.71,0.77,0.55,0.63,0.55,0.23,0.06,0.01,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.01,0.0,0.0,0.17,0.75,0.91,0.45,0.93,1.0,0.13,0.03,0.0,0.16,0.42,0.4,0.27,0.31,0.3,0.43,0.53,0.79,0.54,0.2,0.02,0.06,0.61,0.47,0.22,0.17,0.53,0.52,0.32,0.24,0.03,0.66,0.5,0.69,0.57,0.2,0.12,0.07,0.2,0.1,0.27,0.25,0.17,0.16,0.18,0.13,0.07,0.14,0.09,0.18,0.36,0.17,0.03,0.0,0.0,0.01,0.28,0.73,0.84,0.7,0.43,0.77,0.59,0.18,0.88,0.45,0.2,0.63,0.57,0.39,0.29,0.28,0.16,0.22,0.1,0.03,0.14,0.19,0.08,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.07,0.57,0.75,0.81,0.91,0.8,0.49,0.34,0.47,0.35,0.75,0.86,0.92,0.64,0.15,0.21,0.7,0.59,0.36,0.29,0.18,0.16,0.47,0.64,0.75,0.77,0.22,0.46,0.19,0.49,0.56,0.41,0.79,0.58,0.56,0.16,0.6,0.85,0.36,0.38,0.28,0.62,0.4,0.33,0.26,0.13,0.16,0.13,0.07,0.0,0.0,0.0,0.0,0.32,0.79,0.42,0.1,0.09,0.61,1.0,0.77,0.65,0.3,0.59,0.61,0.64,0.23,0.36,0.3,0.12,0.06,0.08,0.23,0.46,0.49,0.43,0.33,0.2,0.23,0.2,0.69,0.58,0.22,0.25,0.34,0.09,0.02,0.0,0.54,0.91,0.43,0.57,0.32,0.4,0.24,0.45,0.54,0.6,0.12,0.08,0.48,0.42,0.1,0.38,0.36,0.15,0.02,0.0,0.0,0.0,0.01,0.17,0.39,0.37,0.26,0.24,0.38,0.72,0.34,0.23,0.33,0.47,0.3,0.25,0.35,0.33,0.33,0.43,0.75,0.41,0.51,0.59,0.2,0.21,0.18,0.08,0.17,0.16,0.13,0.08,0.08,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.04,0.64,0.87,0.52,0.23,0.24,0.75,0.53,0.17,0.02,0.0,0.26,0.63,0.48,0.04,0.01,0.01,0.0,0.0,0.22,0.52,0.21,0.49,0.72,0.69,0.61,0.16,0.09,0.36,0.59,0.44,0.19,0.29,0.19,0.47,0.41,0.28,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.37,1.0,0.82,0.81,0.39,0.7,0.63,0.22,0.63,0.63,0.59,0.5,0.55,0.55,0.47,0.68,0.62,0.18,0.33,0.18,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.5,0.62,0.52,0.28,0.17,0.72,0.75,0.55,0.09,0.03,0.0,0.03,0.35,0.49,0.23,0.04,0.6,0.68,0.47,0.06,0.14,0.22,0.32,0.24,0.11,0.17,0.28,0.39,0.12,0.48,0.6,0.39,0.2,0.66,0.45,0.55,0.39,0.45,0.25,0.17,0.07,0.1,0.12,0.13,0.21,0.03,0.54,0.69,0.26,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.14,0.61,1.0,0.37,0.81,1.0,0.73,0.2,0.4,0.38,0.37,0.35,0.88,1.0,0.57,0.09,0.69,0.63,0.13,0.22,0.48,0.2,0.47,1.0,0.73,0.34,0.2,0.19,0.57,0.84,0.53,0.09,0.47,0.46,0.07,0.62,0.51,0.36,0.26,0.15,0.29,0.14,0.05,0.31,0.28,0.07,0.1,0.12,0.14,0.25,0.52,0.8,0.46,0.39,0.38,0.28,0.06,0.66,0.75,0.71,0.09,0.1,0.3,0.24,0.13,0.19,0.21,0.19,0.04,0.01,0.06,0.12,0.1,0.34,0.38,0.24,0.09,0.06,0.08,0.15,0.14,0.96,0.46,0.16,0.05,0.0,0.0,0.0,0.04,0.09,0.34,0.27,0.35,0.19,0.38,0.47,0.54,0.13,0.06,0.02,0.13,0.29,0.3,0.11,0.43,0.35,0.19,0.1,0.17,0.21,0.3,0.26,0.04,0.3,0.23,0.17,0.02,0.05,0.09,0.1,0.06,0.03,0.04,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.85,0.9,0.54,0.61,1.0,0.84,0.81,0.79,0.7,0.52,0.37,0.2,0.61,0.69,0.39,0.62,0.78,0.5,0.45,0.11,0.05,0.01,0.02,0.02,0.01,0.0,0.0,0.05,0.5,0.9,0.46,0.59,0.84,0.37,0.12,0.01,0.31,0.55,0.29,0.33,0.27,0.24,0.64,0.6,0.32,0.3,0.54,0.9,0.72,0.47,0.32,0.33,0.06,0.09,0.17,0.52,0.83,0.77,0.42,0.14,0.55,0.39,0.23,0.2,0.45,0.2,0.07,0.74,0.53,0.17,0.03,0.0,0.0,0.0,0.0,0.01,0.19,0.71,0.39,0.25,0.3,0.05,0.01,0.27,0.41,0.05,0.61,0.4,0.06,0.01,0.0,0.63,0.51,0.09,0.31,0.44,0.6,0.07,0.07,0.29,0.59,0.62,0.83,0.56,0.12,0.02,0.06,0.26,0.33,0.38,0.22,0.39,0.44,0.31,0.63,0.36,0.06,0.64,0.57,0.21,0.17,0.26,0.18,0.08,0.19,0.28,0.06,0.08,0.25,0.22,0.13,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,1.0,0.61,0.73,0.95,0.56,0.97,1.0,1.0,1.0,1.0,0.59,0.14,0.35,0.87,1.0,0.8,0.54,0.67,0.52,0.54,0.28,0.26,0.35,0.57,1.0,0.87,0.09,0.29,1.0,0.76,0.51,0.39,0.59,0.58,0.45,0.45,0.61,0.1,0.13,0.39,0.33,0.11,0.33,0.32,0.07,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.95,1.0,1.0,0.28,0.16,0.61,1.0,0.84,0.45,0.03,0.1,0.26,0.25,0.62,0.36,0.12,0.15,0.32,0.05,0.04,0.06,0.63,0.9,0.15,0.13,0.35,0.31,0.06,0.0,0.01,0.49,0.6,0.44,0.05,0.01,0.04,0.49,0.69,0.36,0.31,0.16,0.21,0.13,0.07,0.19,0.11,0.07,0.09,0.1,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.16,0.5,0.77,0.61,0.57,0.42,0.14,0.34,0.37,0.26,0.16,0.02,0.0,0.0,0.0,0.0,0.06,0.38,0.25,0.33,0.12,0.65,0.57,0.3,0.09,0.14,0.22,0.44,0.26,0.17,0.33,0.2,0.03,0.37,0.6,0.44,0.27,0.32,0.22,0.32,0.25,0.04,0.01,0.0,0.17,0.15,0.45,0.17,0.27,0.25,0.19,0.14,0.1,0.24,0.1,0.1,0.02,0.01,0.0,0.11,0.55,0.65,0.53,0.41,0.05,0.12,0.62,0.48,0.27,0.38,0.53,0.33,0.24,0.14,0.08,0.03,0.04,0.01,0.01,0.13,0.28,0.12,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"captions":[{"line":0,"t":0.6,"e":1.44,"text":"1988 年底"},{"line":0,"t":1.44,"e":3.08,"text":"葛洛夫向員工做了一場簡報"},{"line":1,"t":3.34,"e":4.32,"text":"簡報上有一張圖"},{"line":1,"t":4.32,"e":6.18,"text":"列出 Intel 成功和失敗的事業"},{"line":2,"t":6.44,"e":7.56,"text":"一位資深主管以為"},{"line":2,"t":7.56,"e":9.5,"text":"又要聽一次 DRAM 失敗的檢討"},{"line":3,"t":9.76,"e":10.74,"text":"結果葛洛夫說"},{"line":3,"t":10.74,"e":13.19,"text":"DRAM 是一次完全的成功"},{"line":4,"t":14.59,"e":15.54,"text":"他給了幾個理由"},{"line":5,"t":15.8,"e":17.79,"text":"DRAM 支撐了公司十年以上"},{"line":5,"t":17.79,"e":18.87,"text":"而且經營得很好"},{"line":6,"t":19.13,"e":20.51,"text":"DRAM 培養出關鍵能力"},{"line":6,"t":20.51,"e":21.96,"text":"公司在最需要的時候"},{"line":6,"t":21.96,"e":23.52,"text":"把這些能力用在別的事業"},{"line":7,"t":23.79,"e":25.71,"text":"Intel 也在剛好的時間點退出 DRAM"},{"line":8,"t":26.41,"e":27.41,"text":"柏格曼怎麼解讀？"},{"line":9,"t":27.67,"e":29.59,"text":"柏格曼把這稱為事後合理化"},{"line":10,"t":29.85,"e":30.79,"text":"高層回頭確認"},{"line":10,"t":30.79,"e":32.77,"text":"那些不是由官方策略主導的行動"},{"line":10,"t":32.77,"e":33.68,"text":"最後對公司有利"},{"line":11,"t":33.94,"e":35.67,"text":"看到企業轉型的成功故事時"},{"line":11,"t":35.67,"e":37.59,"text":"要分清楚哪些是當時的決定"},{"line":11,"t":37.59,"e":38.77,"text":"哪些是事後的整理"},{"line":12,"t":39.47,"e":40.83,"text":"退出也帶來學習"},{"line":13,"t":41.09,"e":41.89,"text":"1985 年底"},{"line":13,"t":41.89,"e":43.74,"text":"Intel 改掉製程交接的老習慣"},{"line":14,"t":44.0,"e":46.92,"text":"TD 團隊必須先協助工廠把上一代製程跑順"},{"line":14,"t":46.92,"e":48.21,"text":"才能開始開發下一代製程"},{"line":15,"t":48.47,"e":49.34,"text":"Intel 也學到"},{"line":15,"t":49.34,"e":50.93,"text":"可以和大型記憶體製造商合作"},{"line":15,"t":50.93,"e":52.96,"text":"自己不必一直投入龐大的建廠資金"},{"line":16,"t":53.22,"e":54.88,"text":"這個經驗影響了 1991 年的決定"},{"line":16,"t":54.88,"e":56.78,"text":"Intel 停止擴充 EPROM 的產能"},{"line":17,"t":57.04,"e":57.53,"text":"下一集"},{"line":17,"t":57.53,"e":59.87,"text":"我們把整個故事整理成柏格曼的理論"}]};
+const SONIC_IMG = {"full": {"closed": "https://537sonic.cc/share/sonic-avatar/full_closed.webp", "mid": "https://537sonic.cc/share/sonic-avatar/full_mid.webp", "open": "https://537sonic.cc/share/sonic-avatar/full_open.webp"}, "head": {"closed": "https://537sonic.cc/share/sonic-avatar/head_closed.webp", "mid": "https://537sonic.cc/share/sonic-avatar/head_mid.webp", "open": "https://537sonic.cc/share/sonic-avatar/head_open.webp"}};
+</script><script src="engine-cd34a2bff358.js"></script><script>
+const META = {"mark": "深讀 Burgelman 1994｜05", "series": "深讀 Burgelman 1994", "ep": 5, "total": 6, "title": "退出以後，失敗變成了成功？", "next": "柏格曼的理論，與這篇論文沒說的事", "byline": "整理｜元智大學終身教育部 吳相勲主任", "refs": ["Burgelman, R. A. (1994). Fading Memories: A Process Theory of Strategic Business Exit in Dynamic Environments. Administrative Science Quarterly, 39(1), 24–56."], "keywords": ["完全的成功", "事後合理化", "老習慣", "EPROM"], "lows": [], "short": {"why": "理由", "rational": "事後合理化", "learn": "學習"}, "pipHide": [], "tbr": "", "partStarts": [], "avatar": "sonic"};
+
+const SPEC = {beats: [
+ [0, "big", {"pre": "1988 年底", "t": "葛洛夫的<br>員工簡報", "s": 120}],
+ [1, "chips", {"items": ["成功的事業", "失敗的事業"], "cs": ["grn", "cor"], "size": 64, "t": "一張對照圖", "s": 90}],
+ [2, "big", {"t": "又要檢討<br>DRAM 的失敗？", "s": 110, "note": "一位資深主管這樣以為"}],
+ [3, "big", {"pre": "葛洛夫", "t": "DRAM 是<br>一次完全的成功", "s": 110, "c": "var(--grn)"}],
+ [4, "big", {"t": "他的理由", "s": 160}],
+ [5, "list", {"items": ["支撐公司十年以上，經營得很好", "培養出關鍵能力，在最需要時轉用", "在剛好的時間點退出"], "size": 48}],
+ [8, "q", {"t": "柏格曼<br>怎麼解讀"}],
+ [9, "big", {"t": "事後合理化", "s": 140, "sub": "retroactive rationalization", "subs": 36}],
+ [10, "big", {"pre": "高層回頭確認", "t": "不是官方策略主導的行動<br>最後對公司有利", "s": 74}],
+ [11, "vs", {"title": "看成功故事時要分清楚", "a": ["哪些是", "當時的決定"], "b": ["哪些是", "事後的整理"], "ca": "var(--blue)", "cb": "var(--muted)"}],
+ [12, "big", {"t": "退出<br>也帶來學習", "s": 130}],
+ [13, "big", {"pre": "1985 年底", "t": "改掉製程交接<br>的老習慣", "s": 108}],
+ [14, "vs", {"a": ["先", "TD 團隊協助工廠把上一代製程跑順"], "b": ["才能", "開始開發下一代製程"], "size": 50}],
+ [15, "big", {"icon": "factory", "t": "和大型記憶體<br>製造商合作", "s": 100, "sub": "不必一直投入龐大的建廠資金", "subs": 38}],
+ [16, "big", {"pre": "1991 年", "t": "停止擴充<br>EPROM 產能", "s": 116}],
+ [17, "big", {"pre": "下一集", "t": "柏格曼的理論", "s": 120}]
+]};
+
+// ═════════ 每集共用框架：段落底色、片頭標題畫面、畫面元件、片尾資料頁 ═════════
+const LASTL = TL.lines.length - 1;
+const ORDER = TL.sections.map(s => s.id);
+const BODY = ORDER.slice(1);
+const SW = id => SEC[id].start - 0.45;
+const PAL = ['#FFF3CF', '#E1ECFF', '#ECE6FF', '#E3F5EE', '#FFE4DE', '#F0EADC'];
+const WPAL = ['#FFD23F', '#3D6BFF', '#A58BFF', '#14B3A2', '#FF5D4A', '#2BB673'];
+const CFG = {
+  mark: META.mark,
+  order: BODY,
+  names: Object.fromEntries(TL.sections.map(s => [s.id, (META.short && META.short[s.id]) || s.name])),
+  keywords: META.keywords || [],
+  wipeColors: {}, lightText: [],
+  tBody: SEC[BODY[0]].start,
+  tEnd: E(LASTL) + 0.15,
+  pipHide: META.pipHide || [],
+};
+BODY.forEach((id, i) => {
+  const low = (META.lows || []).includes(id);
+  CFG.wipeColors[id] = low ? '#3A3A44' : WPAL[(i + META.ep) % WPAL.length];
+  if (low || ['#3D6BFF', '#A58BFF', '#14B3A2', '#FF5D4A', '#2BB673'].includes(CFG.wipeColors[id])) CFG.lightText.push(id);
+});
+// 段落底色
+BODY.forEach((id, i) => {
+  const low = (META.lows || []).includes(id);
+  const b = el('', { x: 0, y: 0, w: 1080, h: 1920, style: `background:${low ? '#D9D3C8' : PAL[(i + META.ep) % PAL.length]}` });
+  win(b, SW(id), i + 1 < BODY.length ? SW(BODY[i + 1]) : null);
+  if (low) win(el('<div id="vig"></div>', { x: 0, y: 0, w: 1080, h: 1920, z: 1 }), SW(id), i + 1 < BODY.length ? SW(BODY[i + 1]) : null);
+});
+el('<div id="tex"></div>', { x: 0, y: 0, w: 1080, h: 1920 });
+// 畫面元件
+runSpec(SPEC);
+// 標題斷行：先找冒號，再找句中問號，再找逗號；斷在標點後，不切開詞語
+const TCUT = (() => { const T = META.title; for (const c of ['：', '？', '，']) { const i = T.indexOf(c); if (i > 0 && i < T.length - 1) return i; } return -1; })();
+const TSPLIT = TCUT < 0 ? [META.title, ''] : [META.title.slice(0, TCUT + (META.title[TCUT] === '？' ? 1 : 0)), META.title.slice(TCUT + 1)];
+// 片頭標題畫面（蓋住片頭到第一段的換場）
+{
+  const hookLast = SEC[ORDER[0]].lines.slice(-1)[0];
+  const [t1, t2r] = META.tbr ? [META.tbr.replace('｜', '<br>'), ''] : TSPLIT;
+  const t2 = t2r.replace(/([？，])(?=.)/g, '$1<br>');   // 白框裡的長句在句中標點換行
+  const tc = el(`<div style="width:1080px;height:1920px;background:var(--yel);position:relative"><div style="position:absolute;left:0;top:520px;width:1080px;text-align:center;padding:0 60px">
+    <div><span class="chip ink" style="font-size:40px">${META.series}｜第 ${META.ep} 集</span></div>
+    <div class="serif" style="margin-top:60px;font-weight:900;font-size:${t2 ? 104 : 118}px;line-height:1.2;text-wrap:balance">${t1}</div>
+    ${t2 ? `<div style="margin-top:40px"><span class="serif" style="display:inline-block;font-weight:900;font-size:88px;line-height:1.2;background:#fff;padding:10px 30px 18px;border:8px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 var(--ink);max-width:960px;text-wrap:balance">${t2}</span></div>` : ''}
+    <div style="margin-top:70px"><span class="chip white" style="font-size:38px">從教學個案到我們看世界的方式</span></div></div></div>`, { x: 0, y: 0, z: 40 });
+  const a = E(hookLast), b = SEC[BODY[0]].start;
+  K(tc, [[a - ε, { o: 0, y: 1920 }], [a, { o: 1, y: 1920 }], [a + .32, { y: 0 }, 'out'], [b - .02, { y: 0 }], [b + .38, { y: -1920 }, 'in'], [b + .39, { o: 0 }]]);
+}
+// 片尾資料頁
+{
+  const endp = el(`<div style="width:1080px;height:1920px;background:var(--ink);color:#fff;position:relative"><div style="position:absolute;left:0;top:250px;width:1080px;text-align:center;padding:0 70px">
+    <div><span class="chip" style="font-size:36px">${META.series}｜第 ${META.ep} 集</span></div>
+    <div class="serif" style="margin-top:44px;font-weight:900;font-size:84px;line-height:1.25;text-wrap:balance">${META.title.replace(/([：？，])(?=.)/g, '$1<br>')}</div>
+    ${META.next ? `<div style="margin-top:44px;font-size:36px;color:#FFD23F;font-weight:900">下一集｜${META.next}</div>` : ''}
+    <div style="margin-top:56px"><span class="chip white" style="font-size:36px">${META.byline}</span></div></div>
+    <div style="position:absolute;left:80px;right:80px;top:1000px;font-size:27px;line-height:1.6;color:#c9c4d3;font-weight:500;text-align:left">
+    <div style="font-weight:900;color:#fff;font-size:30px;margin-bottom:8px">參考資料</div>${META.refs.map(r => `<div style="padding-left:1.2em;text-indent:-1.2em">・${r}</div>`).join('')}
+    <div style="margin-top:22px;color:#9b96a6">旁白：Gemini TTS（講者本人複製聲線）　配樂：Gemini Lyria</div>
+    <div style="color:#9b96a6">專題：從教學個案到我們看世界的方式｜2026/10/12 DBA 課程</div></div></div>`, { x: 0, y: 0, z: 41 });
+  K(endp, [[CFG.tEnd - ε, { o: 0, y: 1920 }], [CFG.tEnd, { o: 1, y: 1920 }], [CFG.tEnd + .45, { y: 0 }, 'out']]);
+}
+
+{
+  const S_ = id => SEC[id].start, T0 = CFG.tBody, T1 = CFG.tEnd;
+  el('<div id="prog"><div id="progFill"></div></div>', { x: 0, y: 0, z: 30 });
+  const mark = el(`<div><b></b>${CFG.mark}</div>`, { z: 30 }); mark.id = 'mark';
+  K(mark, [[T0 + .05, { o: 0, x: -40 }], [T0 + .45, { o: 1, x: 0 }], [T1 - .1, { o: 1 }], [T1 + .2, { o: 0 }]]);
+  const sc = el('<span class="chip">　</span>', { z: 30, x: 560, y: 52, w: 470, style: 'text-align:right' }); sc.id = 'secChip';
+  CFG.order.forEach((id, i) => pop(sc, S_(id) - .05, i + 1 < CFG.order.length ? S_(CFG.order[i + 1]) - .6 : T1 - .1, { from: .5 }));
+  // 章節軌：合併的集數依「部」分組，只顯示目前這一部的章節，字級各自計算
+  const groups = (() => { const ps = META.partStarts || [], gs = [[]]; CFG.order.forEach(id => { if (ps.includes(id) && gs[gs.length - 1].length) gs.push([]); gs[gs.length - 1].push(id); }); return gs; })();
+  const rails = groups.map((g, gi) => {
+    const r = el(g.map(id => `<span data-i="${CFG.order.indexOf(id)}">${CFG.names[id]}</span>`).join(''), { z: 30, cls: 'rail' });
+    const chars = g.reduce((a, id) => a + [...CFG.names[id]].length, 0), n = g.length;
+    r.style.setProperty('--rf', Math.min(27, Math.floor((1010 - n * 10 - n * 36) / Math.max(1, chars))) + 'px');
+    const a = gi === 0 ? T0 + .05 : S_(g[0]) - .45, b = gi === groups.length - 1 ? T1 : S_(groups[gi + 1][0]) - .45;
+    K(r, [[a, { o: 0, y: 30 }], [a + .4, { o: 1, y: 0 }], [b - .1, { o: 1 }], [b + .2, { o: 0 }]]);
+    return r;
+  });
+  const railSpans = rails.flatMap(r => [...r.querySelectorAll('span')]);
+  const pip = el(avatarHTML({ head: true }), { z: 31 }); pip.id = 'pip';
+  const pk = [[T0 + .15, { o: 0, s: .4 }], [T0 + .5, { o: 1, s: 1 }, 'back']];
+  (CFG.pipHide || []).forEach(([a, b]) => pk.push([a, { o: 1, s: 1 }], [a + .25, { o: 0, s: .5 }, 'in'], [b, { o: 0, s: .5 }], [b + .35, { o: 1, s: 1 }, 'back']));
+  pk.push([T1 - .1, { o: 1, s: 1 }], [T1 + .15, { o: 0, s: .5 }]);
+  K(pip, pk);
+  const PP = avatarRefs(pip);
+  const capW = el('<div id="cap"><span id="capTxt"></span></div>', { z: 32 }); capW.id = 'capWrap';
+  K(capW, [[0, { x: 140 }], [T0, { x: 140 }], [T0 + .4, { x: 250 }, 'io'], [T1 - .1, { x: 250 }], [T1 + .3, { x: 140 }]]);
+  const wipe = el('<div class="pan"></div><div class="txt"><div class="num"></div><div class="nm"></div></div>', { z: 39 }); wipe.id = 'wipe';
+  const pan = $('.pan', wipe), wt = $('.txt', wipe);
+  const WIPES = CFG.order.slice(1).map(id => ({ id, b: S_(id) }));
+  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const kwRe = CFG.keywords.length ? new RegExp('(' + CFG.keywords.map(esc).sort((a, b) => b.length - a.length).join('|') + ')', 'g') : /(?!)/g;
+  const MAXW = 12.4;
+  function balance(s) {
+    const ch = [...s], w = c => /[\x00-\x7F]/.test(c) ? 0.56 : 1, tot = ch.reduce((a, c) => a + w(c), 0);
+    if (tot <= MAXW) return s;
+    const forb = new Set();
+    s.replace(kwRe, (m, _g, off) => { for (let i = off + 1; i < off + m.length; i++) forb.add(i); return m; });
+    let acc = 0, best = -1, bestS = 1e9;
+    for (let i = 1; i < ch.length; i++) {
+      acc += w(ch[i - 1]);
+      if (forb.has(i)) continue;
+      if (/[A-Za-z0-9]/.test(ch[i - 1]) && /[A-Za-z0-9]/.test(ch[i])) continue;
+      if (/[，。！？」、）：》]/.test(ch[i]) || /[「《]/.test(ch[i - 1])) continue;
+      let sc = Math.abs(acc - tot / 2);
+      if (ch[i - 1] === ' ' || /[」、，：》]/.test(ch[i - 1])) sc -= 1.6; else if (/[的跟在是把就也還和]/.test(ch[i - 1])) sc -= .7;
+      if (acc > MAXW || tot - acc > MAXW) sc += 6;
+      if (sc < bestS) { bestS = sc; best = i; }
+    }
+    return ch.slice(0, best).join('').trimEnd() + '\n' + ch.slice(best).join('').trimStart();
+  }
+  const fmtCap = s => balance(s).replace(/([A-Za-z][A-Za-z &.]*[A-Za-z]|\d{4})/g, m => `<span class="en">${m}</span>`).replace(kwRe, '<span class="hl">$1</span>').replace('\n', '<br>');
+  let curCap = -2;
+  const capBox = $('#cap'), capTxt = $('#capTxt');
+  tick(t => {
+    $('#progFill').style.width = (100 * clamp(t / DUR)).toFixed(2) + '%';
+    let cur = null; CFG.order.forEach(id => { if (t >= S_(id) - .05) cur = id; });
+    const n = cur ? CFG.order.indexOf(cur) + 1 : 0, chip = $('.chip', sc);
+    const want = cur ? `${String(n).padStart(2, '0')}｜${CFG.names[cur]}` : '';
+    if (chip.textContent !== want) chip.textContent = want;
+    railSpans.forEach(sp => { const i = +sp.dataset.i; sp.className = i + 1 === n ? 'on' : (i + 1 < n ? 'done' : ''); });
+    let idx = -1;
+    for (let i = 0; i < CAPS.length; i++) { const c = CAPS[i], nx = CAPS[i + 1]; const end = nx ? Math.min(nx.t - .02, c.e + .3) : c.e + .3; if (t >= c.t - .04 && t < end) { idx = i; break; } }
+    if (t > T1) idx = -1;
+    if (idx !== curCap) { curCap = idx; capTxt.innerHTML = idx >= 0 ? fmtCap(CAPS[idx].text) : ''; }
+    if (idx >= 0) {
+      const p = t - CAPS[idx].t;
+      capBox.style.visibility = 'visible';
+      capBox.style.transform = `scale(${(0.9 + 0.1 * EASE.back(clamp(p / .16))).toFixed(3)})`;
+      capBox.style.setProperty('--hp', (100 * EASE.out(clamp((p - .08) / .35))).toFixed(1) + '%');
+    } else capBox.style.visibility = 'hidden';
+    avatarPose(PP, t, { look: [3, 0] });
+    let wv = null; for (const w of WIPES) if (t > w.b - .9 && t < w.b + .1) wv = w;
+    if (wv) {
+      const b = wv.b, x = -1500 + 1500 * EASE.out(prog(t, b - .86, b - .6)) + 1600 * EASE.in(prog(t, b - .26, b + .04));
+      pan.style.background = CFG.wipeColors[wv.id] || 'var(--yel)'; pan.style.transform = `translateX(${x}px) skewX(-12deg)`;
+      wt.style.transform = `translateX(${x * 1.1}px)`; wt.style.color = (CFG.lightText || []).includes(wv.id) ? '#fff' : 'var(--ink)';
+      $('.num', wt).textContent = String(CFG.order.indexOf(wv.id) + 1).padStart(2, '0'); $('.nm', wt).textContent = CFG.names[wv.id];
+      wipe.style.visibility = 'visible';
+    } else wipe.style.visibility = 'hidden';
+  });
+}
+
+buildTracks();fit();render(0);
+</script><script src="./sync.js"></script></body></html>
