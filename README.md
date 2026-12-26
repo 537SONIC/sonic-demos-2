@@ -12,6 +12,7 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 
 | 資料夾 | 內容 | 主站介紹頁 |
 |---|---|---|
+| `fiona-annie-live2d-20261226/` | 《Fiona × Annie》手繪 Live2D 雙人可動人偶錄影工坊：單檔約 390 KB，內嵌 Fiona（比例修正版 19 圖層）與 Annie（原比例 15 圖層），支援 WebGL 網格變形、彈簧物理、單人／雙人同台、麥克風與音檔即時對嘴、10 種動作快捷鍵、純舞台 MP4／WebM 錄影及分層 PSD 匯出 | https://537sonic.cc/share/fiona-annie-live2d-20261226/ |
 | `cm108g-become-judy-series-20261226/` | 《Become Judy: From One Person to a Company》，CM108G 大學部英文授課管理學全學期八集 3D 互動連續劇（第 1–18 週與 12 月 7 日分支劇情）。含 Three.js 劇場引擎、138 件 CC0 3D 物件、190 條英文配音（約 36 分鐘）、17 個互動決策檢核點與學習筆記匯出，合計約 24 MB | https://537sonic.cc/class/cm108g-1151/series/ |
 | `air-shot-20261226/` | 《空氣投籃》Air Shot，十二個生活場景的 3D 投籃遊戲，把紙團、襪子和手邊的東西投進垃圾桶。單一檔案約 4.6 MB，目前是 v3（12-26 換版），前一版在 `v2/`，中英文介面，字型授權在 `licenses/` | https://537sonic.cc/share/air-shot-20261226/ |
 | `excuse-me-20261224/` | 《借過》十二關第一人稱趕路限時遊戲，單一檔案約 10 MB。故事原型與原創想法 Fiona Tien，關卡設計與遊戲企畫 Sonic Wu | https://537sonic.cc/share/excuse-me-20261224/ |
