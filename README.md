@@ -12,7 +12,7 @@ SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demo
 
 | 資料夾 | 內容 | 主站介紹頁 |
 |---|---|---|
-| `air-shot-20261226/` | 《空氣投籃》Air Shot，十二個生活場景的 3D 投籃遊戲，把紙團、襪子和手邊的東西投進垃圾桶。單一檔案約 4.6 MB，中英文介面，字型授權在 `licenses/` | https://537sonic.cc/share/air-shot-20261226/ |
+| `air-shot-20261226/` | 《空氣投籃》Air Shot，十二個生活場景的 3D 投籃遊戲，把紙團、襪子和手邊的東西投進垃圾桶。單一檔案約 4.6 MB，目前是 v3（12-26 換版），前一版在 `v2/`，中英文介面，字型授權在 `licenses/` | https://537sonic.cc/share/air-shot-20261226/ |
 | `excuse-me-20261224/` | 《借過》十二關第一人稱趕路限時遊戲，單一檔案約 10 MB。故事原型與原創想法 Fiona Tien，關卡設計與遊戲企畫 Sonic Wu | https://537sonic.cc/share/excuse-me-20261224/ |
 | `taiwan-rider-22-20261225/` | 《騎在台灣》第 22 版。更新夕照、田野雲影、隧道曝光及雨夜倒影，含兩版流暢度比較與連續 1 公里量測。 | https://537sonic.cc/share/taiwan-rider-20261121/ |
 | `taiwan-rider-21-20261224/` | 《騎在台灣》第 21 版，環島與六個關卡，約 27 MB。`fps.html` 是流暢度量測頁，結果只留在使用者的裝置。第 19、20 版仍在原處 | https://537sonic.cc/share/taiwan-rider-20261121/ |
