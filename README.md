@@ -2,6 +2,8 @@
 
 SONIC 網站（537sonic.cc）的大型互動展示，接續 [537SONIC/sonic-demos](https://github.com/537SONIC/sonic-demos)。前一個 Repo 在 2026-12-23 已經接近 GitHub Pages 單一網站 1 GB 的上限，因此之後新增的大型作品放在這裡。
 
+> **2026-12-27 起不再新增大型作品。** 全站合計約 890 MiB，接近 1 GB 上限。新作品請放 [537SONIC/sonic-demos-3](https://github.com/537SONIC/sonic-demos-3)（https://demo3.537sonic.cc/ ）。既有作品留在這裡，網址不變。
+
 - 網址：https://demo2.537sonic.cc/
 - 部署：`main` 分支根目錄，GitHub Pages（Deploy from a branch）。`CNAME` 與 `.nojekyll` 不可刪除。
 - 每個作品一個資料夾，命名 `<主題>-<YYYYMMDD>/`，作品原檔照原樣放，不修改。
