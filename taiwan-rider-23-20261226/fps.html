@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>騎在台灣｜第 23 版流暢度量測</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b202b;color:#eef7f3;font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 40px}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:6px 0;color:#c6dcd8}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid #6fae9f;background:#143a3f;color:#eafaf4;cursor:pointer}
+button.main{background:#ffd051;border-color:#ffd051;color:#132630}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#stage{position:fixed;inset:0;background:#000;z-index:5}
+#stage iframe{width:100%;height:100%;border:0;display:block}
+#tag{position:fixed;z-index:6;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);background:#06161ed9;padding:6px 14px;border-radius:20px;font-size:14px;white-space:nowrap;pointer-events:none}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #2c4d55;padding:8px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:#9ee2cf;font-weight:600}
+.wrap{overflow-x:auto}
+pre{white-space:pre-wrap;word-break:break-word;background:#06161e;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,monospace;user-select:all;-webkit-user-select:all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>騎在台灣｜第 23 版流暢度量測</h1>
+<p>一般量測會自動騎六個路段，每段約 16 秒。連續騎乘會從起點騎到 1 公里，分兩段記錄幀時間。請保持畫面在前景，手機請保持亮屏。</p>
+<p>量測結果只留在這台裝置。重新量測會取代上次紀錄，可以先下載保存。</p>
+<div class="go">
+<button class="main" id="one">量第 23 版（約 2 分鐘）</button>
+<button id="two">第 22 與 23 版都量（約 4 分鐘）</button>
+<button id="long">連續騎乘 1 公里（第 23 版）</button>
+</div>
+<section id="out" hidden>
+<h2 id="state">結果</h2>
+<p id="device"></p>
+<div class="wrap"><table><thead><tr><th>路段</th><th>版本</th><th>FPS</th><th>P95</th><th>P99</th><th>最長</th><th>逾 60 ms</th><th>減載</th><th>解析倍率</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>P95、P99 是 95% 和 99% 的畫格完成所需的時間。逾 60 ms 欄記錄明顯停頓次數。</p>
+<p>「減載」0 是完整畫質，1 到 3 代表遊戲為了維持流暢，已經降低後照鏡、陰影與倒影的更新頻率。</p>
+<button class="main" id="copy">複製結果</button> <button id="save">下載 JSON</button>
+<pre id="raw"></pre>
+</section>
+</main>
+<div id="stage" hidden></div><div id="tag" hidden></div>
+<script>
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), wait = ms => new Promise(r => setTimeout(r, ms));
+const WARM = +(q.get('warm') || 5) * 1000, TIME = +(q.get('time') || 11) * 1000, KEY = 'rider23.fps';
+const sky = (minutes, o = {}) => {
+  const day = Math.sin((minutes - 372) / 720 * Math.PI), sm = (a, b, x) => { const s = Math.max(0, Math.min(1, (x - a) / (b - a))); return s * s * (3 - 2 * s); };
+  return { minutes, day, dark: sm(.085, -.22, day), dusk: sm(.43, .035, Math.abs(day)), cloud: o.rain ? 1 : .14, rain: 0, inside: 0, wet: o.rain ? 1 : 0, ...o };
+};
+// 里程、時刻與天候沿用第 21 版的效能場景。
+const places = [
+  ['墾丁夜市（雨夜）', 83060, sky(1230, { rain: 1 })],
+  ['龜山上學時段', 169330, sky(460)],
+  ['石碇隧道口', 2700, sky(560)],
+  ['池上稻田', 51900, sky(960)],
+  ['西螺大橋', 135990, sky(1040)],
+  ['淡江大橋', 176780, sky(1040)],
+];
+let data = null, lock = null;
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} };
+function gpu(w) {
+  try { const gl = w.__renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch { return ''; }
+}
+async function refresh() {
+  const t = []; await new Promise(done => { const f = n => { t.push(n); t.length < 40 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
+  const d = t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b); return Math.round(1000 / d[d.length >> 1]);
+}
+function sample(w, ms, until=null) {
+  const read=()=>w.__RIDER_DEBUG__.getState(), before=read();
+  const position=()=>+w.__ride.d.toFixed(2), start=position();
+  const begin=before.passes;
+  const heap=()=>w.performance.memory?.usedJSHeapSize??null, memory=heap(), series=[];
+  let previousTime=before.elapsed,advancedAt=null;
+  return new Promise((done,fail) => {
+    const gaps = []; let first = 0, last = 0, hidden = false;
+    const f = now => {
+      if (document.hidden) hidden = true;
+      if (last) gaps.push(now - last); else first = now;
+      last = now;
+      if(!series.length||now-first-series.at(-1).ms>=1000){
+        const s=read();
+        if(s.mode!=='playing'||s.paused||w.riderBoot?.failed||w.riderBoot?.lost||w.__renderer.getContext().isContextLost()){
+          fail(Error('遊戲已暫停或繪圖中斷，這次不計分。'));return;
+        }
+        if(advancedAt===null||s.elapsed>previousTime){previousTime=s.elapsed;advancedAt=now;}
+        if(now-advancedAt>2200){fail(Error('遊戲已停止推進，這次不計分。'));return;}
+        series.push({ms:Math.round(now-first),metres:position(),tier:s.loadTier,ratio:s.pixelRatio,heap:heap(),textures:s.textures,geometries:s.geometries});
+      }
+      if (!gaps.length || (now-first<ms && (until===null || w.__ride.d<until))) w.requestAnimationFrame(f); else {
+        const after=read(),finish=after.passes;
+        if(after.elapsed<=before.elapsed||after.paused||w.riderBoot?.failed||w.riderBoot?.lost||(begin&&finish.ride<=begin.ride)){
+          fail(Error('這段時間沒有正常繪製行程。'));return;
+        }
+        const updates=begin&&finish?Object.fromEntries(Object.keys(begin).map(k=>[k,finish[k]-begin[k]])):null;
+        gaps.sort((a, b) => a - b); const at = p => gaps[Math.min(gaps.length - 1, Math.ceil(p * gaps.length) - 1)], total = gaps.reduce((a, b) => a + b, 0);
+        done({ start,end:position(),reached:until===null||w.__ride.d>=until,updates,heapStart:memory,heapEnd:heap(),series,fps: +(1000 * gaps.length / total).toFixed(1), p50: +at(.5).toFixed(1), p95: +at(.95).toFixed(1), p99: +at(.99).toFixed(1), over60:gaps.filter(t=>t>60).length, worst: +gaps.at(-1).toFixed(1), frames: gaps.length, hidden });
+      }
+    };
+    w.requestAnimationFrame(f);
+  });
+}
+async function ride(edition,long) {
+  const f = document.createElement('iframe'), t0 = performance.now(); f.allow = 'autoplay; fullscreen; screen-wake-lock';
+  f.src = 'fps-ride' + edition + '.html?deck=ride&metrics=1&seed=20261216'; $('stage').replaceChildren(f);
+  const w = f.contentWindow;
+  for (;;) {
+    await wait(200);
+    let s = null; try { s = f.contentWindow.__RIDER_DEBUG__?.getState(); } catch { throw Error('第 ' + edition + ' 版無法在這台裝置啟動'); }
+    if (s?.mode === 'playing' && !s.warming && f.contentWindow.__ride && !f.contentWindow.riderBoot?.busy) break;
+    if (performance.now() - t0 > 180000) throw Error('第 ' + edition + ' 版載入超過 3 分鐘');
+  }
+  const load = +((performance.now() - t0) / 1000).toFixed(1); data.load[edition] = load;
+  if(Number(w.document.documentElement.dataset.edition)!==edition) throw Error('量測版本不符');
+  data.startup[edition]=w.__RIDER_DEBUG__.getState().standIn;
+  if (!data.gpu) data.gpu = gpu(w);
+  async function section(name,d,limit=null) {
+    const r=await sample(w,limit===null?TIME:180000,limit), s=w.__RIDER_DEBUG__.getState();
+    if(r.hidden||interrupted)throw Error('量測期間曾切換視窗，請回到前景重測。');
+    data.rows.push({name,edition,...r,tier:s.loadTier,ratio:+s.pixelRatio.toFixed(2),calls:s.drawCalls,triangles:s.triangles,programs:w.__renderer.info.programs.length,textures:s.textures,geometries:s.geometries,prepared:s.preparedMaterials??null,metres:Math.round(w.__ride.d-d)});keep();
+    if(!r.reached)throw Error('這一段在 3 分鐘內未騎完，紀錄包含已完成的里程。');
+  }
+  if(long){
+    const d=w.__ride.origin;
+    for(const [part,end] of [['起步到 500 公尺',500],['500 公尺到 1 公里',1000]]){
+      $('tag').textContent='第 '+edition+' 版・'+part;
+      await section(part,d+end-500,d+end);
+    }
+    return;
+  }
+  const actualSun=w.__ride.path.sunlight.bind(w.__ride.path);
+  for (const [name,d,light] of places) {
+    $('tag').textContent='第 '+edition+' 版・'+name;
+    w.__ride.path.sunlight=(at,t,x)=>({...light,inside:actualSun(at,t,x).inside});w.__ride.checkpoint(d,60,11);
+    await wait(WARM);await section(name,d);
+  }
+}
+function show() {
+  $('out').hidden = false; $('rows').replaceChildren();
+  $('device').textContent = [data.gpu, data.screen, '螢幕更新率約 ' + data.hz + ' Hz', ...Object.entries(data.load).map(([k, v]) => '第 ' + k + ' 版載入 ' + v + ' 秒')].filter(Boolean).join('｜');
+  for (const r of data.rows) { const tr = document.createElement('tr'); for (const v of [r.name, r.edition, r.fps, r.p95 + ' ms', r.p99+' ms', r.worst+' ms', r.over60, r.tier, r.ratio]) { const td = document.createElement('td'); td.textContent = v; tr.append(td); } $('rows').append(tr); }
+  $('state').textContent = data.error ? '量測中斷：' + data.error : data.done ? '結果' : '上次量測中途停止，以下是已完成的路段';
+  $('raw').textContent = JSON.stringify(data);
+}
+let running=false,interrupted=false;
+document.addEventListener('visibilitychange',()=>{ if(running && document.hidden)interrupted=true; });
+async function run(list,long=false) {
+  if(running)return;
+  running=true;interrupted=document.hidden;
+  $('stage').hidden=$('tag').hidden=false;$('tag').textContent='準備量測';
+  data = { kind:long?'continuous':'six',at: new Date().toISOString(), ua: navigator.userAgent, cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory ?? null,
+    screen: innerWidth + '×' + innerHeight + '，像素倍率 ' + devicePixelRatio, hz: await refresh(), gpu: '', load: {}, startup:{}, rows: [], done: false }; keep();
+  $('stage').hidden = $('tag').hidden = false; $('tag').textContent = '載入中';
+  try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  try { for (const e of list) await ride(e,long); data.done = true; } catch (e) { data.error = String(e.message || e); }
+  $('stage').replaceChildren(); $('stage').hidden = $('tag').hidden = true; lock?.release?.();running=false;keep();show();
+}
+$('long').onclick=()=>run([23],true);
+$('save').onclick=()=>{
+  if(!data)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download='rider23-'+data.kind+'-'+Date.now()+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('one').onclick = () => run([23]);
+$('two').onclick = () => run([22, 23]);
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('raw').textContent); $('copy').textContent = '已複製'; }
+  catch { const s = getSelection(); s.selectAllChildren($('raw')); $('copy').textContent = '已選取，請手動複製'; }
+};
+try { data = JSON.parse(localStorage.getItem(KEY)); if (data) show(); } catch {}
+if (['22','23','22,23'].includes(q.get('auto'))) run(q.get('auto').split(',').map(Number),q.get('run')==='long');
+</script>
+</body>
+</html>
