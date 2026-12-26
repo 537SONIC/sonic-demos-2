@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Become Judy · CM108G 3D Interactive Drama</title>
+  <meta name="description" content="Watch and interact with the CM108G Management 3D Drama Series — Become Judy: From One Person to a Company.">
+  <link rel="stylesheet" href="./engine/theatre.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage" aria-label="3D interactive drama stage"></canvas>
+
+    <div id="gate" role="dialog" aria-modal="true" aria-label="Episode start screen">
+      <div class="gate-card">
+        <div class="gate-kicker-row">
+          <span class="gate-kicker">CM108G · Become Judy</span>
+          <span class="gate-weeks" id="gateLoadingBadge">Preparing Stage…</span>
+        </div>
+        <h1 id="gateLoadingTitle">Setting the 3D Stage…</h1>
+        <p class="gate-summary" id="gateLoadingMsg">Loading episode script, classroom stage, and characters.</p>
+        <div class="gate-actions">
+          <button type="button" class="gate-start-btn" disabled>Loading…</button>
+          <a class="gate-back-link" href="./index.html">All Episodes</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="endCard" hidden role="dialog" aria-modal="true" aria-label="Episode complete"></div>
+  </div>
+
+  <script type="module">
+    import { bootEpisode } from './engine/director.js';
+
+    const params = new URLSearchParams(location.search);
+
+    function parseEpisodeNumber(raw) {
+      if (!raw) return 1;
+      const m = String(raw).match(/(\d+)/);
+      const n = m ? parseInt(m[1], 10) : 1;
+      return Math.max(1, Math.min(8, Number.isFinite(n) ? n : 1));
+    }
+
+    const epNum = parseEpisodeNumber(params.get('ep'));
+    const epId = `ep${String(epNum).padStart(2, '0')}`;
+    const startBeat = Math.max(0, parseInt(params.get('beat') || '0', 10) || 0);
+    const mode = params.get('mode') === 'continuous' ? 'continuous' : 'interactive';
+    const qaMode = params.get('qa') === '1' || params.get('qa') === 'true';
+
+    const app = document.getElementById('app');
+    const canvas = document.getElementById('stage');
+    const gateEl = document.getElementById('gate');
+    const endCardEl = document.getElementById('endCard');
+
+    if (qaMode && gateEl) {
+      gateEl.classList.add('gone');
+      gateEl.hidden = true;
+    }
+
+    async function loadEpisodeBundle() {
+      let episodesMeta = [];
+      let episode = null;
+
+      try {
+        const idxMod = await import('./episodes/index.js');
+        const list = idxMod.EPISODES || idxMod.default;
+        if (Array.isArray(list)) episodesMeta = list;
+        if (typeof idxMod.loadEpisode === 'function') {
+          episode = await idxMod.loadEpisode(epId);
+        }
+      } catch (_) {
+        // Fallback to direct episode import below
+      }
+
+      if (!episode) {
+        const epMod = await import(`./episodes/${epId}.js`);
+        episode = epMod.default || epMod[epId] || epMod.episode;
+      }
+
+      if (!episode || !Array.isArray(episode.beats) || !episode.beats.length) {
+        throw new Error(`Episode ${epNum} could not be found.`);
+      }
+
+      return { episode, episodesMeta };
+    }
+
+    (async () => {
+      try {
+        const { episode, episodesMeta } = await loadEpisodeBundle();
+        document.title = `Episode ${episode.number}: ${episode.title} — Become Judy | CM108G`;
+
+        await bootEpisode({
+          episode,
+          episodesMeta,
+          canvas,
+          app,
+          gateEl,
+          endCardEl,
+          startBeat,
+          mode,
+          qaMode,
+          base: './',
+        });
+      } catch (err) {
+        console.error('Failed to open episode:', err);
+        if (gateEl) {
+          gateEl.hidden = false;
+          gateEl.classList.remove('gone');
+          gateEl.innerHTML = `
+            <div class="gate-card">
+              <div class="gate-kicker-row">
+                <span class="gate-kicker">CM108G · Become Judy</span>
+                <span class="gate-weeks">Episode ${epNum}</span>
+              </div>
+              <h1>We Couldn’t Open Episode ${epNum}</h1>
+              <p class="gate-summary">Please refresh this page or return to the Series Hub to pick another episode.</p>
+              <div class="gate-error">${String(err?.message || 'Unable to load episode resources.')}</div>
+              <div class="gate-actions" style="margin-top:16px;">
+                <button type="button" class="gate-start-btn" onclick="location.reload()">Try Again</button>
+                <a class="gate-back-link" href="./index.html">Back to Series Hub</a>
+              </div>
+            </div>
+          `;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
