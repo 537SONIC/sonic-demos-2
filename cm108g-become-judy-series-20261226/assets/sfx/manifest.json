@@ -1,0 +1,73 @@
+{
+  "license": "CC0 1.0 Universal",
+  "bgm": {
+    "warm-classroom": {
+      "file": "bgm-warm-classroom.mp3",
+      "bytes": 480488,
+      "duration": 60.029,
+      "license": "CC0-1.0"
+    },
+    "reflection": {
+      "file": "bgm-reflection.mp3",
+      "bytes": 480488,
+      "duration": 60.029,
+      "license": "CC0-1.0"
+    },
+    "tech-focus": {
+      "file": "bgm-tech-focus.mp3",
+      "bytes": 480488,
+      "duration": 60.029,
+      "license": "CC0-1.0"
+    }
+  },
+  "sfx": {
+    "soft-click": {
+      "file": "soft-click.mp3",
+      "bytes": 2342,
+      "duration": 0.261,
+      "license": "CC0-1.0"
+    },
+    "soft-pop": {
+      "file": "soft-pop.mp3",
+      "bytes": 3387,
+      "duration": 0.392,
+      "license": "CC0-1.0"
+    },
+    "question-rise": {
+      "file": "question-rise.mp3",
+      "bytes": 7776,
+      "duration": 0.94,
+      "license": "CC0-1.0"
+    },
+    "positive-chime": {
+      "file": "positive-chime.mp3",
+      "bytes": 11746,
+      "duration": 1.437,
+      "license": "CC0-1.0"
+    },
+    "soft-impact": {
+      "file": "soft-impact.mp3",
+      "bytes": 6940,
+      "duration": 0.836,
+      "license": "CC0-1.0"
+    },
+    "clean-whoosh": {
+      "file": "clean-whoosh.mp3",
+      "bytes": 8612,
+      "duration": 1.045,
+      "license": "CC0-1.0"
+    },
+    "marker-scratch": {
+      "file": "marker-scratch.mp3",
+      "bytes": 4641,
+      "duration": 0.549,
+      "license": "CC0-1.0"
+    },
+    "digital-glitch": {
+      "file": "digital-glitch.mp3",
+      "bytes": 5268,
+      "duration": 0.627,
+      "license": "CC0-1.0"
+    }
+  }
+}

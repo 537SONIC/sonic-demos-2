@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Become Judy: From One Person to a Company — CM108G 3D Interactive Drama Series</title>
+  <meta name="description" content="An 8-episode interactive 3D management drama covering Weeks 1–18 of CM108G at Yuan Ze University: POLC, PDCA, Operations, Marketing, Cash Management, Leadership, Risk, and the Inheritance Test.">
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --paper-2: #ebe3d2;
+      --paper-light: #fffbf3;
+      --paper-card: #fffdf8;
+      --ink: #1b211f;
+      --ink-2: #333a37;
+      --muted: #5d605b;
+      --line: rgba(27, 33, 31, 0.14);
+      --line-strong: rgba(27, 33, 31, 0.28);
+      --teal: #075f70;
+      --teal-deep: #083f4b;
+      --teal-wash: #e5efee;
+      --coral: #aa4636;
+      --coral-wash: #f8ebe4;
+      --gold: #a97d35;
+      --gold-wash: #f6edd9;
+      --olive: #5f6f40;
+      --olive-wash: #eef0e1;
+      --green: #247858;
+      --green-wash: #e2f3ec;
+      --max: 1180px;
+      --serif: "Noto Serif TC", Georgia, serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a { color: var(--teal); text-underline-offset: 0.18em; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid rgba(170, 70, 54, 0.5); outline-offset: 2px; }
+
+    .shell { width: min(100% - 2rem, var(--max)); margin: 0 auto; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 251, 243, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .topbar-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--teal-deep);
+      font-weight: 800;
+      font-size: 15.5px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--teal-deep);
+      color: var(--paper-light);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(8, 63, 75, 0.25);
+      background: #fff;
+      color: var(--teal-deep);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .nav-btn:hover {
+      background: var(--teal-wash);
+      border-color: var(--teal-deep);
+    }
+
+    .nav-btn.primary {
+      background: var(--teal-deep);
+      border-color: var(--teal-deep);
+      color: #fffbf3;
+    }
+
+    .nav-btn.primary:hover {
+      background: var(--teal);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(28px, 5vw, 52px) 0 28px;
+      background: linear-gradient(155deg, #0b333e 0%, #144a57 52%, #234752 100%);
+      color: #f7f4ec;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 251, 243, 0.14);
+      border: 1px solid rgba(255, 251, 243, 0.26);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f5dfb2;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.6vw, 46px);
+      line-height: 1.18;
+      color: #fffdf8;
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      line-height: 1.65;
+      color: #dde8e5;
+      max-width: 58ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .hero-btn.primary {
+      background: #e09a36;
+      color: #161d1c;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-btn.primary:hover {
+      background: #efb04f;
+      transform: translateY(-1px);
+    }
+
+    .hero-btn.ghost {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 251, 243, 0.4);
+      color: #fff;
+    }
+
+    .hero-btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: #c8dcd7;
+    }
+
+    /* Hero Side Card: Fact vs Teaching Scenario */
+    .boundary-card {
+      padding: 20px 20px 18px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.96);
+      color: var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+    }
+
+    .boundary-card h2 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--teal-deep);
+    }
+
+    .boundary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.52;
+    }
+
+    .boundary-list li {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--paper);
+      border-left: 4px solid var(--teal);
+    }
+
+    .boundary-list li.scenario {
+      border-left-color: var(--coral);
+    }
+
+    .boundary-list li.term {
+      border-left-color: var(--gold);
+    }
+
+    .boundary-list strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-deep);
+      margin-bottom: 2px;
+    }
+
+    .boundary-list li.scenario strong { color: var(--coral); }
+    .boundary-list li.term strong { color: #7c5416; }
+
+    /* Passport Bar */
+    .passport-bar {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .passport-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-pill span {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .stat-pill strong {
+      font-size: 20px;
+      color: var(--teal-deep);
+      line-height: 1.2;
+    }
+
+    .passport-progress-track {
+      width: 180px;
+      max-width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      overflow: hidden;
+    }
+
+    .passport-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--green));
+      transition: width 0.35s ease;
+    }
+
+    .passport-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Sections */
+    main { padding: 12px 0 56px; }
+    section.block { margin-top: 36px; }
+
+    .sec-head {
+      margin-bottom: 18px;
+    }
+
+    .sec-kicker {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .sec-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(22px, 3.2vw, 30px);
+      color: var(--teal-deep);
+    }
+
+    .sec-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 68ch;
+    }
+
+    /* 18-Week Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .phase-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--line);
+      border-top: 4px solid var(--teal);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .phase-card.p2 { border-top-color: var(--olive); }
+    .phase-card.p3 { border-top-color: var(--gold); }
+    .phase-card.p4 { border-top-color: var(--coral); }
+
+    .phase-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .phase-card.p2 .phase-tag { color: var(--olive); }
+    .phase-card.p3 .phase-tag { color: #8b621c; }
+    .phase-card.p4 .phase-tag { color: var(--coral); }
+
+    .phase-card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .phase-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .phase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .mini-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink-2);
+    }
+
+    /* Episode Cards */
+    .ep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ep-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper-card);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 6px 20px rgba(27, 33, 31, 0.06);
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+    }
+
+    .ep-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(7, 95, 112, 0.42);
+      box-shadow: 0 14px 30px rgba(8, 63, 75, 0.12);
+    }
+
+    .ep-banner {
+      padding: 16px 18px 14px;
+      color: #fffdf8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--b1, #0c4755), var(--b2, #1d6473));
+    }
+
+    .ep-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ep-num {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f6e1b8;
+    }
+
+    .ep-status-chip {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .ep-status-chip.is-done {
+      background: #278d66;
+      color: #fff;
+    }
+
+    .ep-banner h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.28;
+    }
+
+    .ep-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ep-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(16, 22, 25, 0.34);
+      color: #eef5f3;
+    }
+
+    .ep-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .ep-summary {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .ep-goals {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .ep-goals li + li { margin-top: 3px; }
+
+    .ep-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .ep-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ep-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1.5px solid rgba(8, 63, 75, 0.25);
+      background: #fff;
+      color: var(--teal-deep);
+      transition: background 0.14s;
+    }
+
+    .ep-btn:hover { background: var(--teal-wash); }
+
+    .ep-btn.primary {
+      flex: 1 1 155px;
+      background: var(--teal-deep);
+      border-color: var(--teal-deep);
+      color: #fffbf3;
+    }
+
+    .ep-btn.primary:hover { background: var(--teal); }
+
+    /* Cast Section */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cast-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--c, var(--teal));
+    }
+
+    .cast-card strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .cast-role {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--c, var(--teal));
+      margin-bottom: 4px;
+    }
+
+    .cast-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper-light);
+      padding: 26px 0 34px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer-in {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reset-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Study Notes Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(16, 22, 25, 0.72);
+    }
+
+    .modal-card {
+      width: min(620px, 94vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 2px solid rgba(8, 63, 75, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      color: var(--teal-deep);
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 10px 0 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .ep-grid { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .cast-grid { grid-template-columns: 1fr; }
+      .shell { width: min(100% - 1.5rem, var(--max)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-in">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">108G</span>
+        <span>Become Judy · 3D Drama Series</span>
+      </a>
+      <nav class="top-links" aria-label="Series navigation">
+        <a class="nav-btn" href="https://537sonic.cc/class/cm108g-1151/series/">← Series Overview</a>
+        <a class="nav-btn" href="https://537sonic.cc/class/cm108g-1151/">CM108G Course Portal</a>
+        <a class="nav-btn" href="#episodes">Episodes</a>
+        <button type="button" class="nav-btn primary" id="topNotesBtn">Download Study Notes (.md)</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <span class="hero-kicker">CM108G Management · Yuan Ze University · Weeks 1–18</span>
+        <h1>Become Judy: From One Person to a Company</h1>
+        <p class="hero-lead">
+          Watch all 18 weeks of CM108G unfold as an 8-episode interactive 3D drama. Step inside Judy’s offices, the volleyball arena, and the company war room—then pause at real management crossroads to test your own decisions against cash limits, workload bottlenecks, and team trust.
+        </p>
+        <div class="hero-cta-row">
+          <a class="hero-btn primary" id="heroStartBtn" href="./watch.html?ep=1&mode=interactive">Start From Episode 1 ▶</a>
+          <a class="hero-btn ghost" href="#episodes">Browse All 8 Episodes</a>
+          <a class="hero-btn ghost" href="#roadmap">18-Week Course Map</a>
+        </div>
+        <div class="hero-meta-strip">
+          <span id="heroRuntime">🎬 8 Episodes (~36 min studio voiceover)</span>
+          <span id="heroCpCount">🧭 17 Interactive Decision Checkpoints</span>
+          <span>🎥 Drag anytime for Free-Look 3D Camera</span>
+        </div>
+      </div>
+
+      <aside class="boundary-card" aria-label="Real public background versus practice scenario">
+        <h2>Before You Press Play: Two Clear Layers</h2>
+        <ul class="boundary-list">
+          <li>
+            <strong>1. Real Public Background</strong>
+            Built around publicly visible facts about creator Kyuri Kim (Judy) and public Taiwan company filings—never judging any real person’s character.
+          </li>
+          <li class="scenario">
+            <strong>2. Invented 12-Week Teaching Scenario</strong>
+            Mina, Bookkeeper, Performer Liaison, Interpreter, the home volleyball team, cash balances, and the December 7 side story are created strictly for classroom management practice.
+          </li>
+          <li class="term">
+            <strong>What “The Test” Means Here</strong>
+            Throughout the series, <b>“the test”</b> always means Judy’s <b>12-week trial of Option A (Expansion)</b>—bringing one Korean performer to two home games—never an exam or rehearsal.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main class="shell">
+    <div class="passport-bar" id="passportBar" aria-label="Your study progress">
+      <div class="passport-stats">
+        <div class="stat-pill">
+          <span>Episodes Watched</span>
+          <strong id="statEpisodes">0 / 8</strong>
+        </div>
+        <div class="stat-pill">
+          <span>Checkpoints Logged</span>
+          <strong id="statCheckpoints">0</strong>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;">Course Journey Progress</div>
+          <div class="passport-progress-track">
+            <div class="passport-progress-fill" id="passportFill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="passport-actions">
+        <button type="button" class="nav-btn primary" id="passportDownloadBtn">Download My Study Notes (.md)</button>
+        <button type="button" class="nav-btn" id="passportPreviewBtn">Preview Log</button>
+      </div>
+    </div>
+
+    <section class="block" id="roadmap">
+      <div class="sec-head">
+        <div class="sec-kicker">Course Architecture · POLC × PDCA × Five Functions</div>
+        <h2>18-Week Management Roadmap</h2>
+        <p>Instead of disconnected textbook chapters, every episode follows one company’s chronological decisions while connecting back to Planning, Organizing, Leading, Controlling (POLC), the PDCA cycle, and all five business functions.</p>
+      </div>
+      <div class="roadmap-grid">
+        <article class="phase-card p1">
+          <span class="phase-tag">Phase 1 · Weeks 1–4 · Ep 1–2</span>
+          <h3>Foundation &amp; Decisions</h3>
+          <p>Separate facts from inferences, escape the founder switchboard, decide under incomplete information, and map cross-border uncertainty.</p>
+          <div class="phase-pills">
+            <span class="mini-pill">POLC: P · O · L</span>
+            <span class="mini-pill">PDCA: Plan</span>
+            <span class="mini-pill">Whole Business · HR</span>
+          </div>
+        </article>
+        <article class="phase-card p2">
+          <span class="phase-tag">Phase 2 · Weeks 5–7 · Ep 3</span>
+          <h3>Direction &amp; Core Capability</h3>
+          <p>Launch the 12-week Option A trial with a Goal Tree and Red Lines, test peak-week diversification load, and run the 7:30 a.m. fever drill.</p>
+          <div class="phase-pills">
+            <span class="mini-pill">POLC: P · O · C</span>
+            <span class="mini-pill">PDCA: Plan → Do</span>
+            <span class="mini-pill">HR · R&amp;D</span>
+          </div>
+        </article>
+        <article class="phase-card p3">
+          <span class="phase-tag">Phase 3 · Weeks 8–10 · Ep 4</span>
+          <h3>Organization &amp; Protocol</h3>
+          <p>Build a 6-role org chart with structural independence, audit midterm scope creep, and lock in RACI, say-back checks, and an append-only Decision Log.</p>
+          <div class="phase-pills">
+            <span class="mini-pill">POLC: O · L · C</span>
+            <span class="mini-pill">PDCA: Do → Check</span>
+            <span class="mini-pill">HR · Comms</span>
+          </div>
+        </article>
+        <article class="phase-card p4">
+          <span class="phase-tag">Phase 4 · Weeks 11–18 · Ep 5–8</span>
+          <h3>Operations, Cash, People &amp; Inheritance</h3>
+          <p>Fix backstage fail points, read real Willingness to Pay, protect the NT$100K cash floor, face the Dec 7 relapse, and pass the Inheritance Test.</p>
+          <div class="phase-pills">
+            <span class="mini-pill">POLC: Full Loop</span>
+            <span class="mini-pill">PDCA: Check → Act</span>
+            <span class="mini-pill">Ops · Mkt · Fin · HR</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="episodes">
+      <div class="sec-head">
+        <div class="sec-kicker">8-Episode Interactive 3D Series</div>
+        <h2>Choose an Episode to Watch</h2>
+        <p>Use <b>Watch Interactive</b> to pause at decision checkpoints (including Judy vs. You, the Cash Calendar Simulator, and the Face-Off Table), or <b>Continuous Play</b> to watch straight through like a short film.</p>
+      </div>
+      <div class="ep-grid" id="episodeGrid"></div>
+    </section>
+
+    <section class="block" id="cast">
+      <div class="sec-head">
+        <div class="sec-kicker">Meet the Cast</div>
+        <h2>Key People in the Practice Scenario</h2>
+        <p>Every character carries a distinct operational responsibility—watch how clear boundaries protect people, and how informal shortcuts ripple across the whole team.</p>
+      </div>
+      <div class="cast-grid">
+        <div class="cast-card" style="--c:#2f3f5c">
+          <strong>Judy</strong>
+          <div class="cast-role">Founder &amp; Director</div>
+          <p>Built a 500K-subscriber channel and now juggles content, food, and cross-border Korean cheerleading contracts.</p>
+        </div>
+        <div class="cast-card" style="--c:#2c826e">
+          <strong>Mina</strong>
+          <div class="cast-role">Operations Manager</div>
+          <p>Holds 40 hours/week across all business lines with a strict 6:00 p.m. family boundary and NT$5,000 spending limit.</p>
+        </div>
+        <div class="cast-card" style="--c:#b8324a">
+          <strong>Korean Performer</strong>
+          <div class="cast-role">Contracted Cheerleader</div>
+          <p>Travels from Korea for pro volleyball home games; protected by the 12-hour rest rule and written photo consent.</p>
+        </div>
+        <div class="cast-card" style="--c:#2c7694">
+          <strong>Performer Liaison</strong>
+          <div class="cast-role">Korean-Speaking Liaison</div>
+          <p>Reports directly to Judy—not Mina—to keep performer care and schedule pressure structurally independent.</p>
+        </div>
+        <div class="cast-card" style="--c:#5a7a4b">
+          <strong>Interpreter</strong>
+          <div class="cast-role">Freelance Interpreter</div>
+          <p>Bridges live Korean–Chinese communication on game day and checks written bilingual schedules for typos.</p>
+        </div>
+        <div class="cast-card" style="--c:#8a6b42">
+          <strong>Bookkeeper</strong>
+          <div class="cast-role">Finance &amp; Admin</div>
+          <p>Reconciles bank cash against invoices, guards the NT$100,000 cash floor, and refuses undocumented payouts.</p>
+        </div>
+        <div class="cast-card" style="--c:#6b427a">
+          <strong>Home Team &amp; Sponsor</strong>
+          <div class="cast-role">Ms. Kao · GM · Sponsor Rep</div>
+          <p>Pro volleyball partners bringing real schedule shifts, sponsor photo demands, and 30-to-45-day payment terms.</p>
+        </div>
+        <div class="cast-card" style="--c:#075f70">
+          <strong>Prof. Sonic Wu</strong>
+          <div class="cast-role">Course Mentor (YZU)</div>
+          <p>Frames every episode’s management lens, highlights real-world parallels, and leaves the final call to you.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-in">
+      <div>
+        <strong>CM108G Management: From One Person to a Company</strong> · College of Management, Yuan Ze University · Prof. Hsiang-Hsun (Sonic) Wu
+      </div>
+      <div>
+        3D Theatre built with Three.js; curated CC0 1.0 furniture &amp; environment props by Kenney and Quaternius; CC0 background music &amp; sound effects. Progress and study notes stay locally inside your browser.
+      </div>
+      <div>
+        <a href="https://537sonic.cc/class/cm108g-1151/series/">Series Overview on 537sonic.cc</a> ·
+        <a href="https://537sonic.cc/class/cm108g-1151/">CM108G Syllabus Portal</a> ·
+        <button type="button" class="reset-link" id="resetProgressBtn">Reset Local Watch Progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="notesModal" hidden>
+    <div class="modal-card">
+      <h2>My CM108G Study Notes &amp; Decision Log</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px;">Review your recorded checkpoint decisions below, download as Markdown, or copy straight into your class notebook.</p>
+      <textarea class="modal-textarea" id="modalTextarea" readonly></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="nav-btn primary" id="modalDownloadBtn">Download .md File</button>
+        <button type="button" class="nav-btn" id="modalCopyBtn">Copy to Clipboard</button>
+        <button type="button" class="nav-btn" id="modalCloseBtn">Close</button>
+      </div>
+      <p id="modalMsg" style="margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--teal);"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      loadPassport,
+      resetPassport,
+      downloadStudyNotes,
+      exportStudyNotesMarkdown,
+    } from './engine/checkpoint.js';
+
+    // Canonical fallback metadata (immediately enhanced from ./episodes/index.js when available)
+    const FALLBACK_EPISODES = [
+      {
+        id: 'ep01',
+        number: 1,
+        title: 'The Viral Mirage',
+        weeks: 'Weeks 1–2',
+        polc: ['P', 'O', 'L'],
+        pdca: 'Plan',
+        businessFunc: 'Whole Business · HR',
+        durationEstSec: 190,
+        checkpointCount: 2,
+        summary: 'Judy’s channel grows into three businesses and four flattering offers—until a midnight group-chat change exposes the founder switchboard.',
+        learningGoals: [
+          'Separate Facts, Inferences, and Open Questions before committing',
+          'Distinguish registered capital, revenue, and cash in the bank',
+          'Apply Mintzberg’s roles and the 5-Step Delegation Ladder',
+        ],
+      },
+      {
+        id: 'ep02',
+        number: 2,
+        title: 'The 24-Hour Clock & Across the Strait',
+        weeks: 'Weeks 3–4',
+        polc: ['P'],
+        pdca: 'Plan',
+        businessFunc: 'Finance · Marketing',
+        durationEstSec: 190,
+        checkpointCount: 2,
+        summary: 'A 24-hour home-team deadline forces structured decision making under uncertainty—before a vague cross-language message reveals hidden borders.',
+        learningGoals: [
+          'Enforce non-negotiable Red Lines before scoring a Weighted Matrix',
+          'Avoid Sunk Cost traps and Escalation of Commitment',
+          'Map Milliken’s 3 Uncertainties and cross-border legal checks',
+        ],
+      },
+      {
+        id: 'ep03',
+        number: 3,
+        title: 'Twelve Weeks, Forty-Four Hours',
+        weeks: 'Weeks 5–7',
+        polc: ['P', 'O', 'C'],
+        pdca: 'Plan → Do',
+        businessFunc: 'HR · R&D',
+        durationEstSec: 195,
+        checkpointCount: 2,
+        summary: 'The 12-week Option A trial launches, Mina hits a 44-hour peak-week wall, and a 7:30 a.m. fever drill asks whether capability lives in the company or one person.',
+        learningGoals: [
+          'Build a 12-Week Goal Tree with explicit Non-Goals and Red Lines',
+          'Test diversification synergy against peak-week bottlenecks',
+          'Run a VRIO audit and extreme-case walk-through',
+        ],
+      },
+      {
+        id: 'ep04',
+        number: 4,
+        title: 'The 9:00 a.m. Clash & The Leaked Teaser',
+        weeks: 'Weeks 8–10',
+        polc: ['O', 'L', 'C'],
+        pdca: 'Do → Check',
+        businessFunc: 'HR · Comms',
+        durationEstSec: 195,
+        checkpointCount: 2,
+        summary: 'A 9:00 a.m. rehearsal threatens the 12-hour rest rule, a midterm audit catches scope creep, and an unapproved 6-second teaser leaks while Judy is in Seoul.',
+        learningGoals: [
+          'Design a 6-role org chart with structural independence for care roles',
+          'Spot scope creep and real-vs-charted message paths at midterm',
+          'Lock in single-A RACI, say-back checks, and an append-only Decision Log',
+        ],
+      },
+      {
+        id: 'ep05',
+        number: 5,
+        title: 'Behind the Curtain & Three Crowd Tribes',
+        weeks: 'Weeks 11–12',
+        polc: ['C', 'P', 'O'],
+        pdca: 'Do → Check',
+        businessFunc: 'Operations · Marketing',
+        durationEstSec: 185,
+        checkpointCount: 2,
+        summary: 'Late game photos and an early arena shift expose backstage fail points—right as three clashing crowd tribes and a 45-day contract test real value.',
+        learningGoals: [
+          'Pinpoint fail points with a 6-stage Service Blueprint',
+          'Apply the 3 Bottleneck Levers (overtime is never capacity)',
+          'Separate 8 Exchange Roles and rank 4 Levels of Willingness to Pay',
+        ],
+      },
+      {
+        id: 'ep06',
+        number: 6,
+        title: 'Profitable on Paper, Squeezed in the Bank',
+        weeks: 'Week 13',
+        polc: ['C', 'P'],
+        pdca: 'Check',
+        businessFunc: 'Finance',
+        durationEstSec: 190,
+        checkpointCount: 2,
+        summary: 'An 8-day late payment collides with a lucrative second-team offer—raising paper profit from NT$2K to NT$27K while threatening to breach the NT$100K cash floor.',
+        learningGoals: [
+          'Distinguish contract, receivable, cash received, and customer deposit',
+          'Test offers in an interactive 4-Week Cash Calendar Simulator',
+          'Use deposits and a Payment Priority Rule to survive late inflows',
+        ],
+      },
+      {
+        id: 'ep07',
+        number: 7,
+        title: 'The Relapse — Judy Made a Promise',
+        weeks: 'Week 14 + Dec 7 Climax',
+        polc: ['L', 'O'],
+        pdca: 'Do → Act',
+        businessFunc: 'HR · Finance',
+        durationEstSec: 224,
+        checkpointCount: 3,
+        summary: 'Over dinner with the Home Team GM, Judy bypasses her own rules and sends a midnight DM—setting off a 5-person chain reaction ending at the Face-Off Table.',
+        learningGoals: [
+          'Apply Herzberg Two-Factor, Four Justices, and Situational Leadership',
+          'Compare your instinct against Judy’s pressure choice side-by-side',
+          'Confront hidden odds and Outcome Bias at the Face-Off Table',
+        ],
+      },
+      {
+        id: 'ep08',
+        number: 8,
+        title: 'The Inheritance Test',
+        weeks: 'Weeks 15–18',
+        polc: ['C', 'P', 'O', 'L'],
+        pdca: 'Check → Act → Next Plan',
+        businessFunc: 'All 5 Functions',
+        durationEstSec: 213,
+        checkpointCount: 2,
+        summary: 'Build the Risk Register and 9-Line Dashboard, settle the final crossroads, and hand the keys to an incoming manager to see if the company survives without Judy.',
+        learningGoals: [
+          'Enforce Severity-5 mandatory stop rules in a live Risk Register',
+          'Back-test a 9-Line Management Dashboard to catch crises early',
+          'Pass the Inheritance Test with a repeatable 6-Part Company Blueprint',
+        ],
+      },
+    ];
+
+    const BANNER_THEMES = [
+      ['#0c4755', '#216774'],
+      ['#1b4560', '#386280'],
+      ['#2d5646', '#467459'],
+      ['#5b4628', '#846537'],
+      ['#5c334a', '#7c4760'],
+      ['#733229', '#9c4b3b'],
+      ['#4b2b3d', '#7b3844'],
+      ['#0e3c47', '#2b5e63'],
+    ];
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let episodes = FALLBACK_EPISODES;
+
+    try {
+      const mod = await import('./episodes/index.js');
+      const list = mod.EPISODES || mod.default;
+      if (Array.isArray(list) && list.length) {
+        episodes = list.map((ep, idx) => ({
+          ...FALLBACK_EPISODES[idx],
+          ...ep,
+        }));
+      }
+    } catch (_) {
+      // Fallback metadata already covers all 8 episodes cleanly
+    }
+
+    function renderHub() {
+      const passport = loadPassport();
+      const doneCount = episodes.filter((ep) => passport.episodes[ep.id]?.completed).length;
+      const cpLogged = Object.keys(passport.checkpoints).length;
+      const totalCps = episodes.reduce((sum, ep) => sum + (ep.checkpointCount || 2), 0);
+      const totalMins = Math.max(1, Math.round(episodes.reduce((sum, ep) => sum + (ep.durationEstSec || 180), 0) / 60));
+
+      const heroRuntime = document.getElementById('heroRuntime');
+      if (heroRuntime) heroRuntime.textContent = `🎬 ${episodes.length} Episodes (~${totalMins} min total)`;
+      const heroCpCount = document.getElementById('heroCpCount');
+      if (heroCpCount) heroCpCount.textContent = `🧭 ${totalCps} Interactive Decision Checkpoints`;
+
+      document.getElementById('statEpisodes').textContent = `${doneCount} / ${episodes.length}`;
+      document.getElementById('statCheckpoints').textContent = `${cpLogged} / ${totalCps}`;
+      const pct = Math.round(((doneCount + Math.min(cpLogged, totalCps) / Math.max(1, totalCps)) / (episodes.length + 1)) * 100);
+      document.getElementById('passportFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      // Smart Start / Continue Hero CTA
+      const heroBtn = document.getElementById('heroStartBtn');
+      const nextUnfinished = episodes.find((ep) => !passport.episodes[ep.id]?.completed);
+      if (doneCount > 0 && nextUnfinished) {
+        heroBtn.href = `./watch.html?ep=${nextUnfinished.number}&mode=interactive`;
+        heroBtn.textContent = `Continue: Episode ${nextUnfinished.number} — ${nextUnfinished.title} ▶`;
+      } else if (doneCount === episodes.length) {
+        heroBtn.href = './watch.html?ep=1&mode=interactive';
+        heroBtn.textContent = 'Rewatch From Episode 1 ▶';
+      } else {
+        heroBtn.href = './watch.html?ep=1&mode=interactive';
+        heroBtn.textContent = 'Start From Episode 1 ▶';
+      }
+
+      // Render 8 Episode Cards
+      const grid = document.getElementById('episodeGrid');
+      grid.innerHTML = episodes
+        .map((ep, idx) => {
+          const [b1, b2] = BANNER_THEMES[idx % BANNER_THEMES.length];
+          const epDone = Boolean(passport.episodes[ep.id]?.completed);
+          const epCpDone = Object.values(passport.checkpoints).filter((c) => c.epId === ep.id).length;
+          const cpTotal = ep.checkpointCount || (ep.number === 7 ? 3 : 2);
+          const mins = Math.max(2, Math.round((ep.durationEstSec || 180) / 60));
+          const polcTxt = Array.isArray(ep.polc) ? `POLC: ${ep.polc.join('·')}` : '';
+          const goals = (ep.learningGoals || []).slice(0, 3).map((g) => `<li>${esc(g)}</li>`).join('');
+
+          const statusHtml = epDone
+            ? '<span class="ep-status-chip is-done">✓ Watched</span>'
+            : epCpDone > 0
+              ? `<span class="ep-status-chip">${epCpDone}/${cpTotal} Checkpoints</span>`
+              : `<span class="ep-status-chip">${esc(ep.weeks || '')}</span>`;
+
+          return `
+            <article class="ep-card">
+              <div class="ep-banner" style="--b1:${b1};--b2:${b2}">
+                <div class="ep-banner-top">
+                  <span class="ep-num">Episode ${ep.number} · ${esc(ep.weeks || '')}</span>
+                  ${statusHtml}
+                </div>
+                <h3>${esc(ep.title)}</h3>
+                <div class="ep-tags">
+                  ${polcTxt ? `<span class="ep-tag">${esc(polcTxt)}</span>` : ''}
+                  ${ep.pdca ? `<span class="ep-tag">PDCA: ${esc(ep.pdca)}</span>` : ''}
+                  ${ep.businessFunc ? `<span class="ep-tag">${esc(ep.businessFunc)}</span>` : ''}
+                </div>
+              </div>
+              <div class="ep-body">
+                <p class="ep-summary">${esc(ep.summary || '')}</p>
+                ${goals ? `<ul class="ep-goals">${goals}</ul>` : ''}
+                <div class="ep-meta-row">
+                  <span>⏱ ~${mins} min</span>
+                  <span>◆ ${cpTotal} Checkpoints (${epCpDone} completed)</span>
+                </div>
+                <div class="ep-actions">
+                  <a class="ep-btn primary" href="./watch.html?ep=${ep.number}&mode=interactive">Watch Interactive ▶</a>
+                  <a class="ep-btn" href="./watch.html?ep=${ep.number}&mode=continuous">Continuous Play</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    const modal = document.getElementById('notesModal');
+    const modalTa = document.getElementById('modalTextarea');
+    const modalMsg = document.getElementById('modalMsg');
+
+    function openNotesPreview() {
+      modalTa.value = exportStudyNotesMarkdown(episodes);
+      modalMsg.textContent = '';
+      modal.hidden = false;
+    }
+
+    document.getElementById('topNotesBtn').addEventListener('click', () => {
+      downloadStudyNotes(episodes);
+    });
+    document.getElementById('passportDownloadBtn').addEventListener('click', () => {
+      downloadStudyNotes(episodes);
+    });
+    document.getElementById('passportPreviewBtn').addEventListener('click', openNotesPreview);
+    document.getElementById('modalDownloadBtn').addEventListener('click', () => {
+      const r = downloadStudyNotes(episodes);
+      modalMsg.textContent = r.ok ? 'Downloaded CM108G-Study-Notes.md!' : 'Use Copy to Clipboard below.';
+    });
+    document.getElementById('modalCopyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(modalTa.value);
+        modalMsg.textContent = 'Copied study notes to clipboard!';
+      } catch (_) {
+        modalTa.select();
+        modalMsg.textContent = 'Selected text—press Ctrl+C / Cmd+C to copy.';
+      }
+    });
+    document.getElementById('modalCloseBtn').addEventListener('click', () => {
+      modal.hidden = true;
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.hidden = true;
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      if (window.confirm('Clear your locally saved watch progress and checkpoint log in this browser?')) {
+        resetPassport();
+        renderHub();
+      }
+    });
+
+    renderHub();
+  </script>
+</body>
+</html>

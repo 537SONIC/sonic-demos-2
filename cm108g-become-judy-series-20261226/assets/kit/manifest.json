@@ -1,0 +1,1391 @@
+{
+  "license": "CC0 1.0 Universal",
+  "sources": [
+    "Kenney (kenney.nl)",
+    "Quaternius (quaternius.com)"
+  ],
+  "items": [
+    {
+      "key": "furniture-kit/desk",
+      "path": "k/furniture-kit__desk.glb",
+      "pack": "furniture-kit",
+      "name": "desk",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6104
+    },
+    {
+      "key": "furniture-kit/deskCorner",
+      "path": "k/furniture-kit__deskCorner.glb",
+      "pack": "furniture-kit",
+      "name": "deskCorner",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6616
+    },
+    {
+      "key": "furniture-kit/chairDesk",
+      "path": "k/furniture-kit__chairDesk.glb",
+      "pack": "furniture-kit",
+      "name": "chairDesk",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 8764
+    },
+    {
+      "key": "furniture-kit/chairModernCushion",
+      "path": "k/furniture-kit__chairModernCushion.glb",
+      "pack": "furniture-kit",
+      "name": "chairModernCushion",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3968
+    },
+    {
+      "key": "furniture-kit/chairModernFrameCushion",
+      "path": "k/furniture-kit__chairModernFrameCushion.glb",
+      "pack": "furniture-kit",
+      "name": "chairModernFrameCushion",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5132
+    },
+    {
+      "key": "furniture-kit/chairCushion",
+      "path": "k/furniture-kit__chairCushion.glb",
+      "pack": "furniture-kit",
+      "name": "chairCushion",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4776
+    },
+    {
+      "key": "furniture-kit/chairRounded",
+      "path": "k/furniture-kit__chairRounded.glb",
+      "pack": "furniture-kit",
+      "name": "chairRounded",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4124
+    },
+    {
+      "key": "furniture-kit/chair",
+      "path": "k/furniture-kit__chair.glb",
+      "pack": "furniture-kit",
+      "name": "chair",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3432
+    },
+    {
+      "key": "furniture-kit/bench",
+      "path": "k/furniture-kit__bench.glb",
+      "pack": "furniture-kit",
+      "name": "bench",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3424
+    },
+    {
+      "key": "furniture-kit/benchCushion",
+      "path": "k/furniture-kit__benchCushion.glb",
+      "pack": "furniture-kit",
+      "name": "benchCushion",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4760
+    },
+    {
+      "key": "furniture-kit/benchCushionLow",
+      "path": "k/furniture-kit__benchCushionLow.glb",
+      "pack": "furniture-kit",
+      "name": "benchCushionLow",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5280
+    },
+    {
+      "key": "furniture-kit/stoolBar",
+      "path": "k/furniture-kit__stoolBar.glb",
+      "pack": "furniture-kit",
+      "name": "stoolBar",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4604
+    },
+    {
+      "key": "furniture-kit/table",
+      "path": "k/furniture-kit__table.glb",
+      "pack": "furniture-kit",
+      "name": "table",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2996
+    },
+    {
+      "key": "furniture-kit/tableCloth",
+      "path": "k/furniture-kit__tableCloth.glb",
+      "pack": "furniture-kit",
+      "name": "tableCloth",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4304
+    },
+    {
+      "key": "furniture-kit/tableCrossCloth",
+      "path": "k/furniture-kit__tableCrossCloth.glb",
+      "pack": "furniture-kit",
+      "name": "tableCrossCloth",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4976
+    },
+    {
+      "key": "furniture-kit/tableGlass",
+      "path": "k/furniture-kit__tableGlass.glb",
+      "pack": "furniture-kit",
+      "name": "tableGlass",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4260
+    },
+    {
+      "key": "furniture-kit/tableRound",
+      "path": "k/furniture-kit__tableRound.glb",
+      "pack": "furniture-kit",
+      "name": "tableRound",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2764
+    },
+    {
+      "key": "furniture-kit/tableCoffee",
+      "path": "k/furniture-kit__tableCoffee.glb",
+      "pack": "furniture-kit",
+      "name": "tableCoffee",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2984
+    },
+    {
+      "key": "furniture-kit/tableCoffeeGlass",
+      "path": "k/furniture-kit__tableCoffeeGlass.glb",
+      "pack": "furniture-kit",
+      "name": "tableCoffeeGlass",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4184
+    },
+    {
+      "key": "furniture-kit/sideTable",
+      "path": "k/furniture-kit__sideTable.glb",
+      "pack": "furniture-kit",
+      "name": "sideTable",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4076
+    },
+    {
+      "key": "furniture-kit/sideTableDrawers",
+      "path": "k/furniture-kit__sideTableDrawers.glb",
+      "pack": "furniture-kit",
+      "name": "sideTableDrawers",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 7288
+    },
+    {
+      "key": "furniture-kit/cabinetBedDrawer",
+      "path": "k/furniture-kit__cabinetBedDrawer.glb",
+      "pack": "furniture-kit",
+      "name": "cabinetBedDrawer",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 9056
+    },
+    {
+      "key": "furniture-kit/bookcaseOpen",
+      "path": "k/furniture-kit__bookcaseOpen.glb",
+      "pack": "furniture-kit",
+      "name": "bookcaseOpen",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4276
+    },
+    {
+      "key": "furniture-kit/bookcaseOpenLow",
+      "path": "k/furniture-kit__bookcaseOpenLow.glb",
+      "pack": "furniture-kit",
+      "name": "bookcaseOpenLow",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3448
+    },
+    {
+      "key": "furniture-kit/bookcaseClosed",
+      "path": "k/furniture-kit__bookcaseClosed.glb",
+      "pack": "furniture-kit",
+      "name": "bookcaseClosed",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5056
+    },
+    {
+      "key": "furniture-kit/bookcaseClosedDoors",
+      "path": "k/furniture-kit__bookcaseClosedDoors.glb",
+      "pack": "furniture-kit",
+      "name": "bookcaseClosedDoors",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 9024
+    },
+    {
+      "key": "furniture-kit/bookcaseClosedWide",
+      "path": "k/furniture-kit__bookcaseClosedWide.glb",
+      "pack": "furniture-kit",
+      "name": "bookcaseClosedWide",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5256
+    },
+    {
+      "key": "furniture-kit/books",
+      "path": "k/furniture-kit__books.glb",
+      "pack": "furniture-kit",
+      "name": "books",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5828
+    },
+    {
+      "key": "furniture-kit/laptop",
+      "path": "k/furniture-kit__laptop.glb",
+      "pack": "furniture-kit",
+      "name": "laptop",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4728
+    },
+    {
+      "key": "furniture-kit/computerScreen",
+      "path": "k/furniture-kit__computerScreen.glb",
+      "pack": "furniture-kit",
+      "name": "computerScreen",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3840
+    },
+    {
+      "key": "furniture-kit/computerKeyboard",
+      "path": "k/furniture-kit__computerKeyboard.glb",
+      "pack": "furniture-kit",
+      "name": "computerKeyboard",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3344
+    },
+    {
+      "key": "furniture-kit/computerMouse",
+      "path": "k/furniture-kit__computerMouse.glb",
+      "pack": "furniture-kit",
+      "name": "computerMouse",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2544
+    },
+    {
+      "key": "furniture-kit/televisionModern",
+      "path": "k/furniture-kit__televisionModern.glb",
+      "pack": "furniture-kit",
+      "name": "televisionModern",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3660
+    },
+    {
+      "key": "furniture-kit/cabinetTelevision",
+      "path": "k/furniture-kit__cabinetTelevision.glb",
+      "pack": "furniture-kit",
+      "name": "cabinetTelevision",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3332
+    },
+    {
+      "key": "furniture-kit/lampRoundTable",
+      "path": "k/furniture-kit__lampRoundTable.glb",
+      "pack": "furniture-kit",
+      "name": "lampRoundTable",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3860
+    },
+    {
+      "key": "furniture-kit/lampSquareTable",
+      "path": "k/furniture-kit__lampSquareTable.glb",
+      "pack": "furniture-kit",
+      "name": "lampSquareTable",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3640
+    },
+    {
+      "key": "furniture-kit/lampRoundFloor",
+      "path": "k/furniture-kit__lampRoundFloor.glb",
+      "pack": "furniture-kit",
+      "name": "lampRoundFloor",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3836
+    },
+    {
+      "key": "furniture-kit/lampSquareFloor",
+      "path": "k/furniture-kit__lampSquareFloor.glb",
+      "pack": "furniture-kit",
+      "name": "lampSquareFloor",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3612
+    },
+    {
+      "key": "furniture-kit/lampSquareCeiling",
+      "path": "k/furniture-kit__lampSquareCeiling.glb",
+      "pack": "furniture-kit",
+      "name": "lampSquareCeiling",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3628
+    },
+    {
+      "key": "furniture-kit/lampWall",
+      "path": "k/furniture-kit__lampWall.glb",
+      "pack": "furniture-kit",
+      "name": "lampWall",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3496
+    },
+    {
+      "key": "furniture-kit/loungeSofaLong",
+      "path": "k/furniture-kit__loungeSofaLong.glb",
+      "pack": "furniture-kit",
+      "name": "loungeSofaLong",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4940
+    },
+    {
+      "key": "furniture-kit/loungeSofa",
+      "path": "k/furniture-kit__loungeSofa.glb",
+      "pack": "furniture-kit",
+      "name": "loungeSofa",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4388
+    },
+    {
+      "key": "furniture-kit/loungeChairRelax",
+      "path": "k/furniture-kit__loungeChairRelax.glb",
+      "pack": "furniture-kit",
+      "name": "loungeChairRelax",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6104
+    },
+    {
+      "key": "furniture-kit/loungeChair",
+      "path": "k/furniture-kit__loungeChair.glb",
+      "pack": "furniture-kit",
+      "name": "loungeChair",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4400
+    },
+    {
+      "key": "furniture-kit/loungeDesignChair",
+      "path": "k/furniture-kit__loungeDesignChair.glb",
+      "pack": "furniture-kit",
+      "name": "loungeDesignChair",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4272
+    },
+    {
+      "key": "furniture-kit/pillow",
+      "path": "k/furniture-kit__pillow.glb",
+      "pack": "furniture-kit",
+      "name": "pillow",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2664
+    },
+    {
+      "key": "furniture-kit/pillowBlue",
+      "path": "k/furniture-kit__pillowBlue.glb",
+      "pack": "furniture-kit",
+      "name": "pillowBlue",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2672
+    },
+    {
+      "key": "furniture-kit/pillowBlueLong",
+      "path": "k/furniture-kit__pillowBlueLong.glb",
+      "pack": "furniture-kit",
+      "name": "pillowBlueLong",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 2684
+    },
+    {
+      "key": "furniture-kit/kitchenCoffeeMachine",
+      "path": "k/furniture-kit__kitchenCoffeeMachine.glb",
+      "pack": "furniture-kit",
+      "name": "kitchenCoffeeMachine",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6204
+    },
+    {
+      "key": "furniture-kit/bathroomMirror",
+      "path": "k/furniture-kit__bathroomMirror.glb",
+      "pack": "furniture-kit",
+      "name": "bathroomMirror",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4836
+    },
+    {
+      "key": "furniture-kit/coatRackStanding",
+      "path": "k/furniture-kit__coatRackStanding.glb",
+      "pack": "furniture-kit",
+      "name": "coatRackStanding",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3900
+    },
+    {
+      "key": "furniture-kit/coatRack",
+      "path": "k/furniture-kit__coatRack.glb",
+      "pack": "furniture-kit",
+      "name": "coatRack",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4348
+    },
+    {
+      "key": "furniture-kit/cardboardBoxClosed",
+      "path": "k/furniture-kit__cardboardBoxClosed.glb",
+      "pack": "furniture-kit",
+      "name": "cardboardBoxClosed",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3572
+    },
+    {
+      "key": "furniture-kit/cardboardBoxOpen",
+      "path": "k/furniture-kit__cardboardBoxOpen.glb",
+      "pack": "furniture-kit",
+      "name": "cardboardBoxOpen",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3592
+    },
+    {
+      "key": "furniture-kit/trashcan",
+      "path": "k/furniture-kit__trashcan.glb",
+      "pack": "furniture-kit",
+      "name": "trashcan",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3988
+    },
+    {
+      "key": "furniture-kit/pottedPlant",
+      "path": "k/furniture-kit__pottedPlant.glb",
+      "pack": "furniture-kit",
+      "name": "pottedPlant",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5204
+    },
+    {
+      "key": "furniture-kit/plantSmall1",
+      "path": "k/furniture-kit__plantSmall1.glb",
+      "pack": "furniture-kit",
+      "name": "plantSmall1",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4224
+    },
+    {
+      "key": "furniture-kit/plantSmall2",
+      "path": "k/furniture-kit__plantSmall2.glb",
+      "pack": "furniture-kit",
+      "name": "plantSmall2",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5196
+    },
+    {
+      "key": "furniture-kit/plantSmall3",
+      "path": "k/furniture-kit__plantSmall3.glb",
+      "pack": "furniture-kit",
+      "name": "plantSmall3",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4296
+    },
+    {
+      "key": "furniture-kit/rugRectangle",
+      "path": "k/furniture-kit__rugRectangle.glb",
+      "pack": "furniture-kit",
+      "name": "rugRectangle",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3240
+    },
+    {
+      "key": "furniture-kit/rugRound",
+      "path": "k/furniture-kit__rugRound.glb",
+      "pack": "furniture-kit",
+      "name": "rugRound",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4180
+    },
+    {
+      "key": "furniture-kit/rugRounded",
+      "path": "k/furniture-kit__rugRounded.glb",
+      "pack": "furniture-kit",
+      "name": "rugRounded",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4252
+    },
+    {
+      "key": "furniture-kit/rugSquare",
+      "path": "k/furniture-kit__rugSquare.glb",
+      "pack": "furniture-kit",
+      "name": "rugSquare",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3240
+    },
+    {
+      "key": "furniture-kit/speaker",
+      "path": "k/furniture-kit__speaker.glb",
+      "pack": "furniture-kit",
+      "name": "speaker",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4688
+    },
+    {
+      "key": "furniture-kit/speakerSmall",
+      "path": "k/furniture-kit__speakerSmall.glb",
+      "pack": "furniture-kit",
+      "name": "speakerSmall",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4716
+    },
+    {
+      "key": "furniture-kit/wallWindow",
+      "path": "k/furniture-kit__wallWindow.glb",
+      "pack": "furniture-kit",
+      "name": "wallWindow",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 7308
+    },
+    {
+      "key": "furniture-kit/wallWindowSlide",
+      "path": "k/furniture-kit__wallWindowSlide.glb",
+      "pack": "furniture-kit",
+      "name": "wallWindowSlide",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 7520
+    },
+    {
+      "key": "furniture-kit/wallDoorway",
+      "path": "k/furniture-kit__wallDoorway.glb",
+      "pack": "furniture-kit",
+      "name": "wallDoorway",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4572
+    },
+    {
+      "key": "furniture-kit/wallDoorwayWide",
+      "path": "k/furniture-kit__wallDoorwayWide.glb",
+      "pack": "furniture-kit",
+      "name": "wallDoorwayWide",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4584
+    },
+    {
+      "key": "furniture-kit/doorway",
+      "path": "k/furniture-kit__doorway.glb",
+      "pack": "furniture-kit",
+      "name": "doorway",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6108
+    },
+    {
+      "key": "furniture-kit/bedDouble",
+      "path": "k/furniture-kit__bedDouble.glb",
+      "pack": "furniture-kit",
+      "name": "bedDouble",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 10160
+    },
+    {
+      "key": "furniture-kit/radio",
+      "path": "k/furniture-kit__radio.glb",
+      "pack": "furniture-kit",
+      "name": "radio",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 7160
+    },
+    {
+      "key": "mini-shop/clothing-rack",
+      "path": "k/mini-shop__clothing-rack.glb",
+      "pack": "mini-shop",
+      "name": "clothing-rack",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 12564
+    },
+    {
+      "key": "mini-shop/mannequin",
+      "path": "k/mini-shop__mannequin.glb",
+      "pack": "mini-shop",
+      "name": "mannequin",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 9832
+    },
+    {
+      "key": "mini-shop/shelf-boxes",
+      "path": "k/mini-shop__shelf-boxes.glb",
+      "pack": "mini-shop",
+      "name": "shelf-boxes",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 16356
+    },
+    {
+      "key": "mini-shop/shelf-bags",
+      "path": "k/mini-shop__shelf-bags.glb",
+      "pack": "mini-shop",
+      "name": "shelf-bags",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 19336
+    },
+    {
+      "key": "mini-shop/hand-truck",
+      "path": "k/mini-shop__hand-truck.glb",
+      "pack": "mini-shop",
+      "name": "hand-truck",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 10368
+    },
+    {
+      "key": "mini-shop/column",
+      "path": "k/mini-shop__column.glb",
+      "pack": "mini-shop",
+      "name": "column",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 7328
+    },
+    {
+      "key": "mini-shop/fence",
+      "path": "k/mini-shop__fence.glb",
+      "pack": "mini-shop",
+      "name": "fence",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6744
+    },
+    {
+      "key": "mini-shop/cash-register",
+      "path": "k/mini-shop__cash-register.glb",
+      "pack": "mini-shop",
+      "name": "cash-register",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 9312
+    },
+    {
+      "key": "mini-shop/display-flowers",
+      "path": "k/mini-shop__display-flowers.glb",
+      "pack": "mini-shop",
+      "name": "display-flowers",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 31152
+    },
+    {
+      "key": "mini-arcade/ticket-machine",
+      "path": "k/mini-arcade__ticket-machine.glb",
+      "pack": "mini-arcade",
+      "name": "ticket-machine",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 10564
+    },
+    {
+      "key": "mini-arcade/vending-machine",
+      "path": "k/mini-arcade__vending-machine.glb",
+      "pack": "mini-arcade",
+      "name": "vending-machine",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6652
+    },
+    {
+      "key": "mini-arcade/column",
+      "path": "k/mini-arcade__column.glb",
+      "pack": "mini-arcade",
+      "name": "column",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6080
+    },
+    {
+      "key": "city-kit-commercial/detail-awning",
+      "path": "k/city-kit-commercial__detail-awning.glb",
+      "pack": "city-kit-commercial",
+      "name": "detail-awning",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5512
+    },
+    {
+      "key": "city-kit-commercial/detail-awning-wide",
+      "path": "k/city-kit-commercial__detail-awning-wide.glb",
+      "pack": "city-kit-commercial",
+      "name": "detail-awning-wide",
+      "source": "Kenney",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5528
+    },
+    {
+      "key": "q/BookCaseBooks",
+      "path": "q/furniture__BookCaseBooks.glb",
+      "pack": "furniture",
+      "name": "BookCaseBooks",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 23340
+    },
+    {
+      "key": "q/BookCaseLargeBooks",
+      "path": "q/furniture__BookCaseLargeBooks.glb",
+      "pack": "furniture",
+      "name": "BookCaseLargeBooks",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 44604
+    },
+    {
+      "key": "q/ChairCushioned",
+      "path": "q/furniture__ChairCushioned.glb",
+      "pack": "furniture",
+      "name": "ChairCushioned",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6136
+    },
+    {
+      "key": "q/ChairHandle",
+      "path": "q/furniture__ChairHandle.glb",
+      "pack": "furniture",
+      "name": "ChairHandle",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5076
+    },
+    {
+      "key": "q/CoffeeTable",
+      "path": "q/furniture__CoffeeTable.glb",
+      "pack": "furniture",
+      "name": "CoffeeTable",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4164
+    },
+    {
+      "key": "q/Coffee-Table-2",
+      "path": "q/furniture__Coffee-Table-2.glb",
+      "pack": "furniture",
+      "name": "Coffee-Table-2",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4548
+    },
+    {
+      "key": "q/Lamp",
+      "path": "q/furniture__Lamp.glb",
+      "pack": "furniture",
+      "name": "Lamp",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4064
+    },
+    {
+      "key": "q/Lamp2",
+      "path": "q/furniture__Lamp2.glb",
+      "pack": "furniture",
+      "name": "Lamp2",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 3984
+    },
+    {
+      "key": "q/Plant",
+      "path": "q/furniture__Plant.glb",
+      "pack": "furniture",
+      "name": "Plant",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6532
+    },
+    {
+      "key": "q/Sofa",
+      "path": "q/furniture__Sofa.glb",
+      "pack": "furniture",
+      "name": "Sofa",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4836
+    },
+    {
+      "key": "q/SofaDouble",
+      "path": "q/furniture__SofaDouble.glb",
+      "pack": "furniture",
+      "name": "SofaDouble",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6256
+    },
+    {
+      "key": "q/SofaLong",
+      "path": "q/furniture__SofaLong.glb",
+      "pack": "furniture",
+      "name": "SofaLong",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 6716
+    },
+    {
+      "key": "q/Table",
+      "path": "q/furniture__Table.glb",
+      "pack": "furniture",
+      "name": "Table",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4144
+    },
+    {
+      "key": "q/Vase",
+      "path": "q/furniture__Vase.glb",
+      "pack": "furniture",
+      "name": "Vase",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4672
+    },
+    {
+      "key": "q/Vase2",
+      "path": "q/furniture__Vase2.glb",
+      "pack": "furniture",
+      "name": "Vase2",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 4660
+    },
+    {
+      "key": "q/Closet",
+      "path": "q/furniture__Closet.glb",
+      "pack": "furniture",
+      "name": "Closet",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 5368
+    },
+    {
+      "key": "q/Bed",
+      "path": "q/furniture__Bed.glb",
+      "pack": "furniture",
+      "name": "Bed",
+      "source": "Quaternius",
+      "tier": 1,
+      "license": "CC0-1.0",
+      "bytes": 11356
+    },
+    {
+      "key": "food-kit/cup-coffee",
+      "path": "k/food-kit__cup-coffee.glb",
+      "pack": "food-kit",
+      "name": "cup-coffee",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5932
+    },
+    {
+      "key": "food-kit/mug",
+      "path": "k/food-kit__mug.glb",
+      "pack": "food-kit",
+      "name": "mug",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 7428
+    },
+    {
+      "key": "food-kit/cup-tea",
+      "path": "k/food-kit__cup-tea.glb",
+      "pack": "food-kit",
+      "name": "cup-tea",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6248
+    },
+    {
+      "key": "food-kit/cup-saucer",
+      "path": "k/food-kit__cup-saucer.glb",
+      "pack": "food-kit",
+      "name": "cup-saucer",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5840
+    },
+    {
+      "key": "food-kit/cup",
+      "path": "k/food-kit__cup.glb",
+      "pack": "food-kit",
+      "name": "cup",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5848
+    },
+    {
+      "key": "food-kit/glass",
+      "path": "k/food-kit__glass.glb",
+      "pack": "food-kit",
+      "name": "glass",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5152
+    },
+    {
+      "key": "food-kit/glass-wine",
+      "path": "k/food-kit__glass-wine.glb",
+      "pack": "food-kit",
+      "name": "glass-wine",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6924
+    },
+    {
+      "key": "food-kit/wine-red",
+      "path": "k/food-kit__wine-red.glb",
+      "pack": "food-kit",
+      "name": "wine-red",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5956
+    },
+    {
+      "key": "food-kit/plate",
+      "path": "k/food-kit__plate.glb",
+      "pack": "food-kit",
+      "name": "plate",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6068
+    },
+    {
+      "key": "food-kit/plate-dinner",
+      "path": "k/food-kit__plate-dinner.glb",
+      "pack": "food-kit",
+      "name": "plate-dinner",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 7940
+    },
+    {
+      "key": "food-kit/bowl-soup",
+      "path": "k/food-kit__bowl-soup.glb",
+      "pack": "food-kit",
+      "name": "bowl-soup",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6280
+    },
+    {
+      "key": "food-kit/utensil-fork",
+      "path": "k/food-kit__utensil-fork.glb",
+      "pack": "food-kit",
+      "name": "utensil-fork",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5100
+    },
+    {
+      "key": "food-kit/utensil-knife",
+      "path": "k/food-kit__utensil-knife.glb",
+      "pack": "food-kit",
+      "name": "utensil-knife",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 4988
+    },
+    {
+      "key": "food-kit/utensil-spoon",
+      "path": "k/food-kit__utensil-spoon.glb",
+      "pack": "food-kit",
+      "name": "utensil-spoon",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5256
+    },
+    {
+      "key": "food-kit/hot-dog",
+      "path": "k/food-kit__hot-dog.glb",
+      "pack": "food-kit",
+      "name": "hot-dog",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 10324
+    },
+    {
+      "key": "food-kit/soda",
+      "path": "k/food-kit__soda.glb",
+      "pack": "food-kit",
+      "name": "soda",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6436
+    },
+    {
+      "key": "food-kit/soda-can",
+      "path": "k/food-kit__soda-can.glb",
+      "pack": "food-kit",
+      "name": "soda-can",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6364
+    },
+    {
+      "key": "mini-arena/banner",
+      "path": "k/mini-arena__banner.glb",
+      "pack": "mini-arena",
+      "name": "banner",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 7176
+    },
+    {
+      "key": "mini-arena/trophy",
+      "path": "k/mini-arena__trophy.glb",
+      "pack": "mini-arena",
+      "name": "trophy",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6840
+    },
+    {
+      "key": "mini-arena/stairs",
+      "path": "k/mini-arena__stairs.glb",
+      "pack": "mini-arena",
+      "name": "stairs",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5060
+    },
+    {
+      "key": "mini-arena/column",
+      "path": "k/mini-arena__column.glb",
+      "pack": "mini-arena",
+      "name": "column",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6296
+    },
+    {
+      "key": "city-kit-roads/construction-barrier",
+      "path": "k/city-kit-roads__construction-barrier.glb",
+      "pack": "city-kit-roads",
+      "name": "construction-barrier",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5504
+    },
+    {
+      "key": "retro-urban-kit/detail-bench",
+      "path": "k/retro-urban-kit__detail-bench.glb",
+      "pack": "retro-urban-kit",
+      "name": "detail-bench",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 7400
+    },
+    {
+      "key": "fantasy-town-kit/banner-red",
+      "path": "k/fantasy-town-kit__banner-red.glb",
+      "pack": "fantasy-town-kit",
+      "name": "banner-red",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6184
+    },
+    {
+      "key": "fantasy-town-kit/banner-green",
+      "path": "k/fantasy-town-kit__banner-green.glb",
+      "pack": "fantasy-town-kit",
+      "name": "banner-green",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6236
+    },
+    {
+      "key": "nature-kit/plant_bushDetailed",
+      "path": "k/nature-kit__plant_bushDetailed.glb",
+      "pack": "nature-kit",
+      "name": "plant_bushDetailed",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 3644
+    },
+    {
+      "key": "nature-kit/tree_oak",
+      "path": "k/nature-kit__tree_oak.glb",
+      "pack": "nature-kit",
+      "name": "tree_oak",
+      "source": "Kenney",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5328
+    },
+    {
+      "key": "q/survival__WaterBottle_1",
+      "path": "q/survival__WaterBottle_1.glb",
+      "pack": "survival",
+      "name": "WaterBottle_1",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5148
+    },
+    {
+      "key": "q/survival__Phone",
+      "path": "q/survival__Phone.glb",
+      "pack": "survival",
+      "name": "Phone",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 6484
+    },
+    {
+      "key": "q/medievaldungeon__Candle",
+      "path": "q/medievaldungeon__Candle.glb",
+      "pack": "medievaldungeon",
+      "name": "Candle",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 7836
+    },
+    {
+      "key": "q/medievaldungeon__Book_Open",
+      "path": "q/medievaldungeon__Book_Open.glb",
+      "pack": "medievaldungeon",
+      "name": "Book_Open",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 9384
+    },
+    {
+      "key": "q/junkfood__Hotdog",
+      "path": "q/junkfood__Hotdog.glb",
+      "pack": "junkfood",
+      "name": "Hotdog",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 14380
+    },
+    {
+      "key": "q/junkfood__Soda",
+      "path": "q/junkfood__Soda.glb",
+      "pack": "junkfood",
+      "name": "Soda",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 5104
+    },
+    {
+      "key": "q/publictransport__Bus",
+      "path": "q/publictransport__Bus.glb",
+      "pack": "publictransport",
+      "name": "Bus",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 23408
+    },
+    {
+      "key": "q/publictransport__Taxi",
+      "path": "q/publictransport__Taxi.glb",
+      "pack": "publictransport",
+      "name": "Taxi",
+      "source": "Quaternius",
+      "tier": 2,
+      "license": "CC0-1.0",
+      "bytes": 14452
+    }
+  ],
+  "count": 138,
+  "totalBytes": 899224
+}
