@@ -1,0 +1,243 @@
+THIRD-PARTY NOTICES AND LICENSES
+=================================
+
+This project incorporates third-party software libraries and derives 3D asset
+proportions/animations from the following works:
+
+----------------------------------------------------------------------
+1. Three.js
+----------------------------------------------------------------------
+Source: vendor/three/ (three.module.js, three.core.js)
+License: MIT License
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+----------------------------------------------------------------------
+2. Codixel
+----------------------------------------------------------------------
+Source: vendor/codixel/core/pixel.js
+License: MIT License
+
+MIT License
+
+Copyright (c) 2026 mankidev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+----------------------------------------------------------------------
+3. Quaternius — Universal Base Characters [Standard]
+----------------------------------------------------------------------
+Website: https://quaternius.com
+Author: @Quaternius
+Files referenced for skeletal calibration:
+  - Superhero_Male_FullBody.gltf
+  - Superhero_Female_FullBody.gltf
+Derived outputs:
+  - src/data/human-poses-3d.json
+  - src/data/residents-128.bin, src/data/residents-128.json
+
+Original Kit Notice (License_Standard.txt):
+This is the standard FREE version of the Universal Base Characters Kit, which only contains
+a portion of the models . You can buy the SOURCE version which has all the models with rigged .blends,
+and Unity(URP), Unreal Engine and Godot projects
+with custom shaders already set up.
+
+You can get the other version from the website https://quaternius.com
+
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+https://www.patreon.com/quaternius
+Join the Discord Server: https://discord.gg/vJqnRUYRfT
+
+----------------------------------------------------------------------
+4. Quaternius — Universal Animation Library [Standard]
+----------------------------------------------------------------------
+Website: https://quaternius.com
+Author: @Quaternius
+Files referenced for Idle/Walk locomotion extraction:
+  - UAL1_Standard.glb (Idle_Loop, Walk_Loop, Walk_Formal_Loop)
+  - UAL1_Standard_RM.glb (root-motion stride calibration)
+  - AnimationLibrary_Godot_Standard.gltf
+Derived outputs:
+  - src/data/human-poses-3d.json
+
+Original Kit Notice (License.txt):
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+https://www.patreon.com/quaternius
+
+----------------------------------------------------------------------
+5. Asset Pipeline & Animal GLB Reference Sources
+----------------------------------------------------------------------
+- Offline glTF extraction tools: @gltf-transform/core, @gltf-transform/extensions,
+  and meshoptimizer (MIT License).
+- Kitten & animal pose/envelope source GLBs: internal local handoff library
+  (GLB_網頁版_20261203: SiameseCat.glb, Labrador.glb, Puppy.glb, Rabbit.glb,
+  Crow.glb, Duck.glb, Chicken.glb, Fox.glb, Deer.glb), processed into
+  original voxelized pixel meshes and standardized pose data:
+  src/data/cat-poses-3d.json, src/data/kittens-128.bin/.json,
+  src/data/animal-poses-3d.json, src/data/animals-pixel.bin/.json.
+
+----------------------------------------------------------------------
+6. @casmo/tree.js (MIT) & Quaternius Nature Pack / Eco (CC0 1.0)
+----------------------------------------------------------------------
+Botanical models adapted from 《水墨行舟》 offline GLB assets into
+128-slice organic pixel sculptures in:
+  - src/data/botanical-sculpts.bin, src/data/botanical-sculpts.json
+
+(A) @casmo/tree.js v0.9.0
+Source GLBs:
+  - tj_willow_mid.glb (willow)
+  - tj_cherryB_mid.glb (cherry)
+  - tj_peachB_mid.glb (peach)
+  - tj_plumB_gnarl_mid.glb (plum)
+License: MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+(B) Quaternius — Ultimate Nature & Ultimate Crops / Eco Pack
+Website: https://quaternius.com
+Author: @Quaternius
+Source nodes (eco_static.orig.glb):
+  - pine2 (pine)
+  - broad3 (broadleaf)
+  - bamboo (bamboo)
+  - moss2 (moss_rock)
+  - stump (stump)
+  - rice (tall_grass)
+License:
+CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original procedural tufts (tuft_grass, tuft_fern, tuft_flower) are original
+assets created for this project.
+
+----------------------------------------------------------------------
+7. Curated 3D Environment, Interior, Ceramic & Aquatic GLB Assets
+----------------------------------------------------------------------
+Models under assets/glb/ (indexed in src/data/glb-manifest.json) are
+sourced cleanly from the curated open-source asset archive:
+
+(A) Polyfork Free Low-Poly 3D Packs (Architectural Props, Town, Campus,
+    Stadium, Garden, Interior Furniture, Koi & Goldfish props)
+    License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+
+(B) Quaternius — Modular / Platformer / Ultimate Pack Props & Animals
+    (bookcase_full, koi_fish, goldfish, etc.)
+    Website: https://quaternius.com
+    License: CC0 1.0 Universal (CC0 1.0)
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+(C) Kenney — City Kit / Building / Nature Props
+    Website: https://kenney.nl
+    License: CC0 1.0 Universal (CC0 1.0)
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+(D) Crockery Kogus CC0 Ceramics (ceramic_bowl, ceramic_pitcher,
+    ceramic_vase, etc.)
+    License: CC0 1.0 Universal (CC0 1.0)
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+----------------------------------------------------------------------
+8. Rigged Characters, Animals & Street Props in 《胖貓坍塌漫遊》 v3
+----------------------------------------------------------------------
+(A) Polyfork Stylized Characters (res_barista, res_child, res_farmer,
+    res_shopkeeper, res_student)
+    License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+
+(B) Street Dumpster Prop (dumpster.glb)
+    Sourced from taiwan-rider-20261216 street assets (Poly Pizza / CC0 & CC-BY 4.0).
+
+(C) Hero Cat & Rigged Animated Animals (v3)
+    Sourced from user's MediaAssetLibrary (遊戲動畫素材資產_handoff_20261120/GLB_網頁版_20261203/):
+    - hero_cat.glb       <- WildMesh3D_寫實/Cat.glb (after A/B visual comparison vs WildMesh3D_風格化/Cat.glb)
+    - animal_dog.glb     <- WildMesh3D_風格化/Puppy.glb
+    - animal_rabbit.glb  <- WildMesh3D_寫實/Rabbit.glb
+    - animal_crow.glb    <- WildMesh3D_寫實/Crow.glb
+    - animal_duck.glb    <- WildMesh3D_寫實/Duck.glb
+    (All processed in-engine with clean cel-shaded anime palettes & zero static/unrigged creatures.)
+
+
+
+----------------------------------------------------------------------
+9. v6.0 additions (2026-12-18)
+----------------------------------------------------------------------
+(A) 58 additional Polyfork shared-skeleton characters (assets/glb/pf_*.glb)
+    Source: Polyfork (polyfork.dev) by Lucas Martinic
+    License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+    Changes: animations stripped except on the donor rig (pf_suburban_resident: Idle/Walk/Run),
+    meshes welded and simplified (meshoptimizer, ratio 0.4), quantized and compressed with
+    EXT_meshopt_compression via glTF-Transform. Clothing tints are varied at runtime.
+
+(B) 3D storefront modules, convenience-store brands and street props (src/world/shop-builder.js)
+    are procedural geometry written for this project. All shop and brand names are fictional.
