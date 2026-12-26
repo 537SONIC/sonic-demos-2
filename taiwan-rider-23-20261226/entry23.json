@@ -2,8 +2,8 @@
   "edition": 23,
   "phase": 5,
   "observed": false,
-  "sha256": "8b2a57234a8bc8e7e8792e121140c79dc4a3ef9e69b1c2ed54392c28cb0b7a27",
-  "name": "ride23-8b2a57234a8b.js",
-  "integrity": "sha384-/iCSQCmiFDKZvgkPZnBfEr9jvmJAAyoKt/shx8UUkdc4l0+zNBEIzW8+dFiQKOa9",
-  "bytes": 7176117
+  "sha256": "205e4b73f195ef278e43bfaaa539b9b682fe372190d3f3461765dd68fbe6759e",
+  "name": "ride23-205e4b73f195.js",
+  "integrity": "sha384-RgPDlzEJqc+MPlN8t7qg3Vi//fUKIkckE5+UCRdtMr8A7AS+L5NZdc9KN/DmWjDl",
+  "bytes": 7178791
 }

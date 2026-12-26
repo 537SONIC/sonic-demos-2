@@ -91,7 +91,7 @@
 (() => {
   const standalone = true;
   const base = "https://537sonic.cc/share/taiwan-rider-20261121/v2/";
-  const versionTag = "8b2a57234a8b";
+  const versionTag = "205e4b73f195";
   const keys={mode:"rider23.quality",ok:"rider23.smooth."+versionTag,pending:"rider23.boot",cool:"rider23.defer."+versionTag};
   const current=new URL(location.href);
   function read(k,tab=false) {
@@ -139,7 +139,7 @@
   document.documentElement.dataset.edition=edition;
   if(demo)write(keys.pending,Date.now(),true);
   const root=standalone?new URL("./",location.href).href:"https://demo.537sonic.cc/taiwan-rider-20261216/";
-  const entry=demo?root+"src/ride23-8b2a57234a8b.js":"./bus-20261214/src/main.js?v=ride19d";
+  const entry=demo?root+"src/ride23-205e4b73f195.js":"./bus-20261214/src/main.js?v=ride19d";
   if(!demo){
     // Preload standard assets only after choosing this route.
     for(const [rel,href] of [["modulepreload","./bus-20261214/vendor/three.module.min.js"],
@@ -251,7 +251,7 @@
     // A slow first frame is not evidence of incompatible WebGL.
     timeout=setTimeout(()=>{if(!ready)rescue.hidden=false},15000);
     const s=document.createElement("script");
-    s.type="module";s.crossOrigin="anonymous";s.integrity="sha384-/iCSQCmiFDKZvgkPZnBfEr9jvmJAAyoKt/shx8UUkdc4l0+zNBEIzW8+dFiQKOa9";
+    s.type="module";s.crossOrigin="anonymous";s.integrity="sha384-RgPDlzEJqc+MPlN8t7qg3Vi//fUKIkckE5+UCRdtMr8A7AS+L5NZdc9KN/DmWjDl";
     s.src=entry;s.onerror=fallback;
     document.head.append(s);
   }
@@ -259,7 +259,7 @@
 })();
 
 </script>
-  <link rel="stylesheet" href="./ride.css?v=8b2a57234a8b" />
+  <link rel="stylesheet" href="./ride.css?v=205e4b73f195" />
 
   <style id="rider-interface">/* Painted destination panels are inline symbols; only the road behind them is 3D. */
 :root{--gold:#ffd051;--milk:#fff8df;--brine:#9ce2cf;--night:#0b202b;--line:#bbded542}
