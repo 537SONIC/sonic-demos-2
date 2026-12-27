@@ -1,0 +1,240 @@
+{
+  "site": "demo2",
+  "policy": "0.1.48",
+  "policy_sha256": "3184d3b3ffcce70fb9d4d3e9acaa88152a7ea3ff94b3c0e1b7d4f4f25a6e5292",
+  "projects": [
+    {
+      "path": "air-shot-20261226",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "game",
+      "note": "十二景進化版"
+    },
+    {
+      "path": "air-shot-20261226/v2",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "archive",
+      "note": "保留第 2 版"
+    },
+    {
+      "path": "arcade-20261227",
+      "slug": "arcade",
+      "title": "537 PLAY 與 537 TV",
+      "kind": "collection",
+      "note": "卡帶共用銜接程式及專用遊戲入口"
+    },
+    {
+      "path": "arcade-20261227/cards",
+      "slug": "arcade",
+      "title": "537 PLAY 與 537 TV",
+      "kind": "adapter",
+      "note": "按需遊戲程式包與共用模組"
+    },
+    {
+      "path": "arcade-20261227/games/AIR2",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "adapter",
+      "note": "v2，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/AIR3",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "adapter",
+      "note": "v3，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/EXCUSE",
+      "slug": "excuse-me",
+      "title": "借過",
+      "kind": "adapter",
+      "note": "借過，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G01",
+      "slug": "third-camera",
+      "title": "第三號鏡頭",
+      "kind": "adapter",
+      "note": "第三號鏡頭，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G02",
+      "slug": "ink-river",
+      "title": "水墨行舟",
+      "kind": "adapter",
+      "note": "水墨行舟，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G05",
+      "slug": "horizon",
+      "title": "水墨山徑",
+      "kind": "adapter",
+      "note": "水墨山徑，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G07",
+      "slug": "seasons",
+      "title": "四季漫遊",
+      "kind": "adapter",
+      "note": "四季漫遊，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G08",
+      "slug": "campus-rush",
+      "title": "同學，上課啦！",
+      "kind": "adapter",
+      "note": "同學，上課啦！，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G09",
+      "slug": "noodle-rush",
+      "title": "山城五三七中學",
+      "kind": "adapter",
+      "note": "山城五三七中學，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G10",
+      "slug": "street-run",
+      "title": "街頭疾走",
+      "kind": "adapter",
+      "note": "街頭疾走，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G12",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "adapter",
+      "note": "原版，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G14",
+      "slug": "lake-planet",
+      "title": "湖畔小行星",
+      "kind": "adapter",
+      "note": "湖畔小行星，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/G19",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "adapter",
+      "note": "無限延伸版，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/L01",
+      "slug": "taipei",
+      "title": "台北手繪漫遊",
+      "kind": "adapter",
+      "note": "小龜，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/L01/blue",
+      "slug": "taipei",
+      "title": "台北手繪漫遊",
+      "kind": "adapter",
+      "note": "小被被，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/W-112",
+      "slug": "campus-run",
+      "title": "AI 末世校園奔襲",
+      "kind": "adapter",
+      "note": "AI 末世校園奔襲，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/W-115",
+      "slug": "professor",
+      "title": "屏科大高速教授",
+      "kind": "adapter",
+      "note": "屏科大高速教授，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/W-415",
+      "slug": "pmf",
+      "title": "PMF 8 IN 1",
+      "kind": "adapter",
+      "note": "PMF 8 IN 1，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/W-437",
+      "slug": "little-town",
+      "title": "小城兜風",
+      "kind": "adapter",
+      "note": "小城兜風，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/W-459",
+      "slug": "pinch",
+      "title": "趣味捏臉小教室",
+      "kind": "adapter",
+      "note": "趣味捏臉小教室，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "excuse-me-20261224",
+      "slug": "excuse-me",
+      "title": "借過",
+      "kind": "game",
+      "note": "遊戲主程式"
+    },
+    {
+      "path": "orange-situation-20261218/v9.2.1",
+      "slug": "orange",
+      "title": "橘勢不妙",
+      "kind": "archive",
+      "note": "保留 v9.2.1 舊版入口"
+    },
+    {
+      "path": "rooftop-ramble-endless-20261227",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "game",
+      "note": "無限延伸版與共用載入程式"
+    },
+    {
+      "path": "shared",
+      "slug": "shared-models",
+      "title": "跨站遊戲共用素材",
+      "kind": "asset",
+      "note": "騎在台灣、橘勢不妙及屋脊漫遊共用資源路徑"
+    },
+    {
+      "path": "taiwan-rider-21-20261224",
+      "slug": "rider",
+      "title": "騎在台灣",
+      "kind": "game",
+      "note": "第 21 版遊戲及效能測試入口"
+    },
+    {
+      "path": "taiwan-rider-22-20261225",
+      "slug": "rider",
+      "title": "騎在台灣",
+      "kind": "game",
+      "note": "第 22 版遊戲及效能測試入口"
+    },
+    {
+      "path": "taiwan-rider-23-20261226",
+      "slug": "rider",
+      "title": "騎在台灣",
+      "kind": "game",
+      "note": "第 23 版遊戲及效能測試入口"
+    },
+    {
+      "path": "yzu-plein-air-20261225/components/sonic-voxel-campus-hero",
+      "slug": "campus-lab",
+      "title": "元智 3D 校園",
+      "kind": "asset",
+      "note": "元智寫生版本的校園場景及共用模型",
+      "restricted": true
+    },
+    {
+      "path": "yzu-plein-air-20261225/works/campus-3d",
+      "slug": "campus-lab",
+      "title": "元智 3D 校園",
+      "kind": "entry",
+      "note": "元智寫生版校園檢視入口",
+      "restricted": true
+    }
+  ]
+}
