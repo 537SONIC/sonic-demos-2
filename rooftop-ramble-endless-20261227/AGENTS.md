@@ -5,3 +5,8 @@
 改版前先讀根目錄 AGENTS.md、本專案最新交接與[公開規範](https://537sonic.cc/arcade/publishing/)（[隨庫版](../.github/arcade/POLICY.md)）。有權讀取長期記憶時，依開工索引核對 WORKFLOW-010、WORKFLOW-006。
 
 依既有授權範圍維護。保留歷代版本、網址、共用素材與播放相容性。 新遊戲由原作提供 DEMO、就緒與同局接手。舊遊戲在下次改版時逐步轉換。先查四站共用檔，再依[上傳前檢查](../.github/arcade/README.md)紀錄遊戲區、537 TV、獨立放映室與 Works 的處理結果。
+
+本資料夾同時放兩個版本：
+
+- `index.html` 與 `tape-d17549bd12.js` 是第 2 版。街區與音樂在 sonic-demos-3 的同名資料夾，3D 模型沿用 `shared/town-models-v1.js` 指向的共用檔。
+- `v1/index.html` 是第 1 版的固定網址。它和 `arcade-20261227/games/G19/` 仍會讀取 `tape-b6933182a7.js`、`files-b9e8cdb8/` 與 `shared/`，這些檔案不可刪除。第 2 版也讀取 `files-b9e8cdb8/assets/pixel-palette.json`。

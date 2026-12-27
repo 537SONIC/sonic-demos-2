@@ -250,3 +250,18 @@ License: SIL Open Font License, Version 1.1 (full text: OFL-FusionPixel.txt, in 
          development folder assets/fonts/OFL-FusionPixel.txt)
 Changes: only the characters that the tape needs (tools/letters/subset.py), stored in
          assets/fonts/fusion-pixel-12-tc.woff2 and assets/curtain/letters.woff2.
+
+----------------------------------------------------------------------
+11. Recordings of musical instruments (《屋脊漫遊・無限延伸版》)
+----------------------------------------------------------------------
+The 25 pieces in assets/music/ were written for this project and played by its own program
+(tools/endless/music/) from recordings of single notes and strokes. No recording is included as such.
+(A) Versilian Community Sample Library (VCSL)
+    Source: https://github.com/sgossner/VCSL
+(B) VSCO 2: Community Edition, Versilian Studios
+    Source: https://github.com/sgossner/VSCO-2-CE
+(C) FreePats: Spanish Classical Guitar, version 2019-06-18
+    Source: https://freepats.zenvoid.org/Guitar/acoustic-guitar.html
+License of all three: Creative Commons CC0 1.0 Universal (public domain dedication)
+    https://creativecommons.org/publicdomain/zero/1.0/
+Changes: notes cut, tuned, levelled, played at other pitches and lengths, mixed with a room of its own.
