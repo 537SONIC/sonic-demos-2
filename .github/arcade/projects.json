@@ -8,7 +8,21 @@
       "slug": "air-shot",
       "title": "空氣投籃",
       "kind": "game",
-      "note": "十二景進化版"
+      "note": "v4 最新版入口、歷代共用字型和球評"
+    },
+    {
+      "path": "air-shot-20261226/v4",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "game",
+      "note": "v4 兩輪新物件與逐件握持"
+    },
+    {
+      "path": "air-shot-20261226/v3",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "archive",
+      "note": "保留第 3 版"
     },
     {
       "path": "air-shot-20261226/v2",
@@ -44,6 +58,13 @@
       "title": "空氣投籃",
       "kind": "adapter",
       "note": "v3，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/AIR4",
+      "slug": "air-shot",
+      "title": "空氣投籃",
+      "kind": "adapter",
+      "note": "v4，遊戲區與頻道接手入口"
     },
     {
       "path": "arcade-20261227/games/EXCUSE",
