@@ -137,10 +137,10 @@
           "../../components/sonic-voxel-campus-hero/engine/walker-body.js": "../../components/sonic-voxel-campus-hero/engine/walker-body.js?v=20261225-94",
           "../../components/sonic-voxel-campus-hero/engine/walker-nav.js": "../../components/sonic-voxel-campus-hero/engine/walker-nav.js?v=20261225-94",
           "../../components/sonic-voxel-campus-hero/models/sonic-avatar.js": "../../components/sonic-voxel-campus-hero/models/sonic-avatar.js?v=20261225-94",
-          "../../components/sonic-voxel-campus-hero/v9/campus.js": "../../components/sonic-voxel-campus-hero/v9/campus.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/campus.js": "../../components/sonic-voxel-campus-hero/v9/campus.js?v=20261227-share",
           "../../components/sonic-voxel-campus-hero/v9/explore.js": "../../components/sonic-voxel-campus-hero/v9/explore.js?v=20261225-94",
           "../../components/sonic-voxel-campus-hero/v9/landscape-collision.js": "../../components/sonic-voxel-campus-hero/v9/landscape-collision.js?v=20261225-94",
-          "../../components/sonic-voxel-campus-hero/v9/horizon.js": "../../components/sonic-voxel-campus-hero/v9/horizon.js?v=20261225-94",
+          "../../components/sonic-voxel-campus-hero/v9/horizon.js": "../../components/sonic-voxel-campus-hero/v9/horizon.js?v=20261227-share",
           "../../components/sonic-voxel-campus-hero/v9/rim.js": "../../components/sonic-voxel-campus-hero/v9/rim.js?v=20261225-94",
           "../../components/sonic-voxel-campus-hero/v9/edges.js": "../../components/sonic-voxel-campus-hero/v9/edges.js?v=20261225-94",
           "../../components/sonic-voxel-campus-hero/v9/lighting.js": "../../components/sonic-voxel-campus-hero/v9/lighting.js?v=20261225-94",
@@ -160,14 +160,16 @@
         for (const file of [model+'.json','shared-textures.bin',model+'-textures.bin',model+'-terrain.bin',model+'-center.bin']){
           const hint=document.createElement('link');
           hint.rel='preload';hint.as='fetch';hint.crossOrigin='anonymous';
-          hint.href='../../components/sonic-voxel-campus-hero/v9/data/'+file+'?v=20261225-94';
+          hint.href=file.endsWith('.bin')
+            ? 'https://537sonic.cc/components/sonic-voxel-campus-hero/v9/data/'+file
+            : '../../components/sonic-voxel-campus-hero/v9/data/'+file+'?v=20261227-share';
           document.head.append(hint);
         }
       })();
     </script>
     <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/vendor/three.module.min.js">
     <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/geo.js">
-    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/campus.js?v=20261225-94">
+    <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/campus.js?v=20261227-share">
     <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/decoder.js">
     <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/v9/explore.js?v=20261225-94">
     <link rel="modulepreload" href="../../components/sonic-voxel-campus-hero/engine/campus-map.js?v=20261225-94">

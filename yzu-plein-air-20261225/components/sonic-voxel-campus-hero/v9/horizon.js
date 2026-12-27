@@ -4,7 +4,9 @@ import {createRimGeometry,rimHeight} from './rim.js';
 
 // 校外只供觀看。校地、導覽、角色碰撞、點選與路徑搜尋只使用原有的校內資料。
 // Map data © OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright
-const asset=file=>new URL(file+new URL(import.meta.url).search,import.meta.url);
+const asset = file => file === 'district.webp'
+  ? new URL(file, 'https://537sonic.cc/components/sonic-voxel-campus-hero/v9/')
+  : new URL(file + new URL(import.meta.url).search, import.meta.url);
 function town(blocks) {
  const xyz=[],rgb=[];
  const point=(v,h,c)=>{xyz.push(v.x,h,v.y);rgb.push(c.r,c.g,c.b)};

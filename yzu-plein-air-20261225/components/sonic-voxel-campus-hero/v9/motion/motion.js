@@ -1,7 +1,7 @@
 // Low-detail map for continuous movement, in the same local metres as campus.js.
 import * as THREE from 'three';
 
-const file = name => new URL(name, import.meta.url).href;
+const file = name => new URL(name, 'https://537sonic.cc/components/sonic-voxel-campus-hero/v9/motion/').href;
 const atlasFiles = ['facade', 'map0', 'map9', 'map10', 'map11', 'map12', 'map43', 'map44'];
 async function readModel(){
   const response=await fetch(file('motion.bin'));

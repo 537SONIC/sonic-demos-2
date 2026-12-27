@@ -12,7 +12,11 @@ import { MeshoptDecoder } from './decoder.js';
 
 // 讓模型清單與分區沿用載入器的版本，避免重訪時混用舊快取。
 const version = new URL(import.meta.url).search;
-const asset = name => new URL('./data/' + name + version, import.meta.url);
+// 本版 21 個二進位檔與主站 v9 相同。清單和新增檔案仍由此專案管理。
+const sharedBin = /^(?:shared-textures|(?:master|lite)-(?:avenue|center|gardens|north|proposal|south|terrain|textures|tower|west))\.bin$/;
+const asset = name => sharedBin.test(name)
+  ? new URL(name, 'https://537sonic.cc/components/sonic-voxel-campus-hero/v9/data/')
+  : new URL('./data/' + name + version, import.meta.url);
 const decoder = new TextDecoder();
 const arrayTypes = { Float32Array, Uint8Array, Uint16Array, Uint32Array, Int8Array, Int16Array };
 const materialTypes = {

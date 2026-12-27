@@ -43,7 +43,68 @@ function normalizeKitBase(base) {
 // - 'k/furniture-kit__desk'       -> ../assets/kit/k/furniture-kit__desk.glb
 // - 'q/BookCaseLargeBooks'        -> ../assets/kit/q/furniture__BookCaseLargeBooks.glb (fallback: q/BookCaseLargeBooks.glb)
 // - 'q/furniture__BookCaseLargeBooks' -> ../assets/kit/q/furniture__BookCaseLargeBooks.glb
+// Keep this allowlist in sync with assets/kit/manifest.json. All other GLBs stay local.
+const sharedAtari = new Set([
+  'k/city-kit-commercial__detail-awning-wide.glb',
+  'k/fantasy-town-kit__banner-green.glb',
+  'k/fantasy-town-kit__banner-red.glb',
+  'k/furniture-kit__benchCushion.glb',
+  'k/furniture-kit__bookcaseClosedWide.glb',
+  'k/furniture-kit__bookcaseOpen.glb',
+  'k/furniture-kit__bookcaseOpenLow.glb',
+  'k/furniture-kit__books.glb',
+  'k/furniture-kit__cabinetTelevision.glb',
+  'k/furniture-kit__cardboardBoxClosed.glb',
+  'k/furniture-kit__cardboardBoxOpen.glb',
+  'k/furniture-kit__chairCushion.glb',
+  'k/furniture-kit__chairDesk.glb',
+  'k/furniture-kit__chairModernCushion.glb',
+  'k/furniture-kit__coatRackStanding.glb',
+  'k/furniture-kit__computerKeyboard.glb',
+  'k/furniture-kit__computerMouse.glb',
+  'k/furniture-kit__desk.glb',
+  'k/furniture-kit__kitchenCoffeeMachine.glb',
+  'k/furniture-kit__lampRoundFloor.glb',
+  'k/furniture-kit__lampSquareTable.glb',
+  'k/furniture-kit__lampWall.glb',
+  'k/furniture-kit__laptop.glb',
+  'k/furniture-kit__loungeChair.glb',
+  'k/furniture-kit__loungeSofaLong.glb',
+  'k/furniture-kit__pillowBlue.glb',
+  'k/furniture-kit__plantSmall1.glb',
+  'k/furniture-kit__plantSmall2.glb',
+  'k/furniture-kit__plantSmall3.glb',
+  'k/furniture-kit__pottedPlant.glb',
+  'k/furniture-kit__rugRectangle.glb',
+  'k/furniture-kit__rugRound.glb',
+  'k/furniture-kit__sideTable.glb',
+  'k/furniture-kit__sideTableDrawers.glb',
+  'k/furniture-kit__speakerSmall.glb',
+  'k/furniture-kit__stoolBar.glb',
+  'k/furniture-kit__tableCloth.glb',
+  'k/furniture-kit__tableCoffee.glb',
+  'k/furniture-kit__trashcan.glb',
+  'k/mini-arcade__vending-machine.glb',
+  'k/mini-shop__cash-register.glb',
+  'k/mini-shop__clothing-rack.glb',
+  'k/mini-shop__hand-truck.glb',
+  'k/mini-shop__mannequin.glb',
+  'k/nature-kit__plant_bushDetailed.glb',
+  'k/nature-kit__tree_oak.glb',
+  'k/retro-urban-kit__detail-bench.glb'
+]);
+
 export function resolveKitUrl(name, base = null) {
+  const url = localKitUrl(name, base);
+  if (!url.startsWith(DEFAULT_KIT_BASE)) return url;
+  const key = url.slice(DEFAULT_KIT_BASE.length);
+  if (key === 'q/furniture__BookCaseLargeBooks.glb') {
+    return 'https://demo.537sonic.cc/rooftop-ramble-glb-20261216/antigravity-25d/assets/glb/bookcase_full.glb';
+  }
+  return sharedAtari.has(key) ? 'https://demo.537sonic.cc/atari-moment-theatre-20261219/assets/kit/' + key : url;
+}
+
+function localKitUrl(name, base) {
   if (/^(https?:|\/|\.\.?\/)/.test(name)) {
     return name.endsWith('.glb') ? name : `${name}.glb`;
   }
