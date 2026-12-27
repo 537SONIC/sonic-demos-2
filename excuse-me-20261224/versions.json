@@ -1,0 +1,54 @@
+{
+  "game": "excuse-me",
+  "current": "R2.4",
+  "versions": [
+    {
+      "version": "R2.4",
+      "entry": "./?v=R2.4",
+      "path": "index.html",
+      "bytes": 10252395,
+      "sha256": "b7be092756d75ef60e3de16b8bf4fce63ceebe160232569e79e284e3d9aa7c24",
+      "uses": []
+    },
+    {
+      "version": "20261225",
+      "entry": "./v1/",
+      "restoredBytes": 10019412,
+      "restoredSha256": "c8335c34d2d29aa1f24a2398a36ba68bd428795e827ae79acc36abe20b8c031a",
+      "path": "v1/index.html",
+      "bytes": 814113,
+      "sha256": "6705d9cb8709e4b8183ff02d3aa0d5c6fe20ad7bde86d6b6346abd866cfca602",
+      "uses": [
+        "./?v=R2.4"
+      ]
+    }
+  ],
+  "embeddedShared": [
+    {
+      "sha256": "28a159a06ad4d12252242b0e4889be4b2e22a2b07f0e2d3fac01601304c6e0cd",
+      "bytes": 248416
+    },
+    {
+      "sha256": "7f684f99c0f5a6e41a274c24fe776a799d534a014bd949c4eeb3093e2d4eaf4c",
+      "bytes": 235768
+    },
+    {
+      "sha256": "f5b0a6ff927c0cdb6edaf9b7dd4dc5f5c4446689da9c6912f21d344f6caa8310",
+      "bytes": 65724
+    },
+    {
+      "sha256": "ccd32fef4fad795ca513e739bdb41720bd4066546fe56991523e4183c221a62b",
+      "bytes": 5723904
+    }
+  ],
+  "arcade": {
+    "path": "../arcade-20261227/games/EXCUSE/index.html",
+    "bytes": 2575,
+    "sha256": "fb750a32b60eef63bccbcded4a02c21c68373077037fbad49dee697879108605",
+    "uses": [
+      "./?v=R2.4",
+      "../arcade-20261227/src/attach.js",
+      "../arcade-20261227/src/bridge14.js"
+    ]
+  }
+}

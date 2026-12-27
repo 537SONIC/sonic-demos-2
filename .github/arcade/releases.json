@@ -214,5 +214,41 @@
     "cover": true,
     "policy": "0.1.48",
     "digest": "0239a01c72ec22567d62dd224e603308302512fe618a3c90ae5a985c365a99e3"
+  },
+  "arcade-20261227/games/EXCUSE": {
+    "category": "game",
+    "version": "R2.4",
+    "source": "arcade-20261227/games/EXCUSE/index.html",
+    "reason": "第 25 卷依新版遊戲內容更新完整性檢查及控制程式插入位置，供 537 PLAY 和 537 TV 原有入口使用。",
+    "arcade": "listed",
+    "tv": "unchanged",
+    "deck": "excluded",
+    "works": "沿用主站 share/excuse-me-20261224/ 與原作品索引，網址不變。",
+    "tests": "雲端 Chromium 以正式網址對應本機檔案，桌面與模擬觸控檢查新舊版開局、暫停及續玩。537 PLAY 和 537 TV 均可從示範接手同一局並返回，沿用第 25 卷封面。獨立卡帶沒有原登錄，未增列。未測實體手機。",
+    "ready": true,
+    "demo": true,
+    "takeover": true,
+    "versions": true,
+    "cover": true,
+    "policy": "0.1.48",
+    "digest": "73c25e2a312c762d1750531b31bf9458cdf2824c34589344b09081de7c327393"
+  },
+  "excuse-me-20261224": {
+    "category": "game",
+    "version": "R2.4",
+    "source": "excuse-me-20261224/index.html",
+    "reason": "《借過》更新兩輪場景物件、站內商店街、手機手勢與機場行李箱判定。保留原時限、原網址與前版。",
+    "arcade": "listed",
+    "tv": "unchanged",
+    "deck": "excluded",
+    "works": "沿用主站 share/excuse-me-20261224/ 與原作品索引，網址不變。",
+    "tests": "雲端 Chromium 以正式網址對應本機檔案，桌面與模擬觸控檢查新舊版開局、暫停及續玩。537 PLAY 和 537 TV 均可從示範接手同一局並返回，沿用第 25 卷封面。獨立卡帶沒有原登錄，未增列。未測實體手機。",
+    "ready": true,
+    "demo": true,
+    "takeover": true,
+    "versions": true,
+    "cover": true,
+    "policy": "0.1.48",
+    "digest": "89d034ab66ceed0222e74e3069c5ac0ec096eb16e08dc69646ce4bce4f6b6348"
   }
 }
