@@ -1,6 +1,6 @@
 # 屋脊漫遊｜537 PLAY 改版
 
-識別 `rooftop` · 無限延伸版，遊戲區與頻道接手入口
+識別 `rooftop` · 無限延伸版 v1，遊戲區與頻道接手入口
 
 改版前先讀根目錄 AGENTS.md、本專案最新交接與[公開規範](https://537sonic.cc/arcade/publishing/)（[隨庫版](../../../.github/arcade/POLICY.md)）。有權讀取長期記憶時，依開工索引核對 WORKFLOW-010、WORKFLOW-006。
 

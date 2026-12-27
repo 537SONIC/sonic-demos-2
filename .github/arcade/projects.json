@@ -141,7 +141,7 @@
       "slug": "rooftop",
       "title": "屋脊漫遊",
       "kind": "adapter",
-      "note": "無限延伸版，遊戲區與頻道接手入口"
+      "note": "無限延伸版 v1，遊戲區與頻道接手入口"
     },
     {
       "path": "arcade-20261227/games/L01",
@@ -211,7 +211,7 @@
       "slug": "rooftop",
       "title": "屋脊漫遊",
       "kind": "game",
-      "note": "無限延伸版與共用載入程式"
+      "note": "無限延伸版第 2 版，以及第 1 版的程式與素材"
     },
     {
       "path": "shared",
@@ -256,6 +256,20 @@
       "kind": "entry",
       "note": "元智寫生版校園檢視入口",
       "restricted": true
+    },
+    {
+      "path": "rooftop-ramble-endless-20261227/v1",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "archive",
+      "note": "無限延伸版第 1 版的固定網址"
+    },
+    {
+      "path": "arcade-20261227/games/RAMBLE2",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "adapter",
+      "note": "無限延伸版 v2，遊戲區與頻道接手入口"
     }
   ]
 }
