@@ -1,1 +1,20 @@
-{}
+{
+  "taiwan-rider-21-20261224": {
+    "category": "game",
+    "version": "第 21 版",
+    "policy": "0.1.48",
+    "digest": "0f2cf537ae3db2857423d10e2eee865103dd0f2c867acfc7a53844f531e1c850",
+    "source": "taiwan-rider-21-20261224/index.html",
+    "reason": "刪除 1 個未被引用的舊 ride21-9a8fcc6c8d09.js，遊戲入口與使用中的 ride21-45df926df3c3.js 不變",
+    "arcade": "unchanged",
+    "tv": "unchanged",
+    "deck": "unchanged",
+    "works": "不變，沒有改動遊戲內容、網址或索引",
+    "ready": true,
+    "demo": true,
+    "takeover": true,
+    "versions": true,
+    "cover": true,
+    "tests": "12-27 以無顯示卡的雲端瀏覽器擋住待刪檔案後，從 537 PLAY 逐一開啟第 23、22、21、19 版與經典版，並直接開啟第 20 版與像素版，均未要求待刪檔案，也沒有 404 或程式錯誤。只刪除未引用的舊封裝，DEMO、同局接手與封面的程式未改動，本次沒有重測，也沒有實機測試"
+  }
+}
