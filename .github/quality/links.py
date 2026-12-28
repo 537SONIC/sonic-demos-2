@@ -1,5 +1,6 @@
 """Public site graph. Publish only digests, never source paths, queries or QR contents."""
 
+from resolve import embedded, is_expression, metadata, routes
 import hashlib, html, posixpath, re
 from urllib.parse import unquote, urljoin, urlsplit, quote
 
@@ -44,6 +45,13 @@ def refs(host, path, text, local=True):
             base = urljoin(base, tag[1])
             text = text[: tag.start()] + text[tag.end() :]
     candidates = set()
+    required = routes().get(path, {}) if local else {}
+    strong = set()
+    keys = (
+        embedded(text)
+        if local and ("__EMBEDDED_GLB__" in text or "ROOFTOP_" in text)
+        else set()
+    )
     for match in ABS.finditer(text):
         value = match[0]
         if value.endswith("$") and text[match.end() : match.end() + 1] == "{":
@@ -55,10 +63,23 @@ def refs(host, path, text, local=True):
     if local:
         # Preserve apostrophes inside double-quoted HTML URLs.
         for m in re.finditer(r'(?<![\w-])(?:href|src)="([^"<>\n]+)"', text, re.I):
-            if re.search(r"\w'\w", m[1]) and not any(x in m[1] for x in (" ", "+", "{", "}")):
+            if re.search(r"\w'\w", m[1]) and not any(
+                x in m[1] for x in (" ", "+", "{", "}")
+            ):
                 candidates.add(m[1])
         for match in LOCAL.finditer(text):
             value = match[1] or match[2]
+            if is_expression(path, match):
+                continue
+            if value in required and (
+                not path.endswith((".js", ".mjs")) or value.startswith(("/", "http"))
+            ):
+                if not (
+                    path.endswith(".html")
+                    and match[0].startswith("new URL(")
+                    and "taiwan-rider-" in path
+                ):
+                    strong.add(value)
             if (
                 match[0].endswith("'")
                 and '="' in match[0]
@@ -80,6 +101,8 @@ def refs(host, path, text, local=True):
             and 'var base = "https://raw.githubusercontent.com/' in text[:500]
         )
         for match in ASSET.finditer(text):
+            if metadata(path, match, keys):
+                continue
             if pack and match[1].lower().endswith((".wav", ".js")):
                 continue
             if path == "share/downloads/downloads.json" and re.search(
@@ -108,6 +131,13 @@ def refs(host, path, text, local=True):
                 continue  # expanded for both models in runtime.py
             candidates.add(match[1])
     for item in candidates:
+        if item in required:
+            for target in required[item]:
+                if target.partition("/")[0] not in HOSTS:
+                    raise ValueError("Invalid runtime target in " + path)
+                yield target
+            if item not in strong:
+                continue
         if (
             not item
             or item.startswith(

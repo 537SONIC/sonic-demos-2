@@ -8,6 +8,52 @@ from scan import graph
 
 
 class Quality(unittest.TestCase):
+    def test_metadata_and_real_requests(self):
+        text = 'const data={"upstreamName":"remote.wav"}; fetch("gone.json");<a href="remote.wav">x</a>'
+        self.assertEqual(
+            set(refs(HOSTS[0], "a.html", text)),
+            {HOSTS[0] + "/gone.json", HOSTS[0] + "/remote.wav"},
+        )
+        self.assertEqual(
+            set(
+                refs(
+                    HOSTS[0],
+                    "works/works-index.json",
+                    '{"repoPath":"old.pdf","url":"gone.zip"}',
+                )
+            ),
+            {HOSTS[0] + "/works/gone.zip"},
+        )
+        with self.assertRaises(ValueError):
+            list(
+                refs(
+                    HOSTS[0],
+                    "a.html",
+                    'globalThis.__EMBEDDED_GLB__ = {"a.glb":"Z2xURg=="}',
+                )
+            )
+
+    def test_runtime_destination_must_exist(self):
+        dest = HOSTS[2] + "/real.png"
+        with patch("links.routes", return_value={"a.html": {"alias.png": [dest]}}):
+            found = set(refs(HOSTS[0], "a.html", 'const icon="alias.png"'))
+            self.assertEqual(found, {dest})
+            self.assertTrue(
+                list(
+                    faults(
+                        HOSTS[0],
+                        set(),
+                        {dest: ["a.html"]},
+                        {HOSTS[0]: {"files": []}},
+                        set(),
+                    )
+                )
+            )
+            self.assertEqual(
+                set(refs(HOSTS[0], "a.html", '<img src="alias.png">')),
+                {HOSTS[0] + "/alias.png", dest},
+            )
+
     def test_references(self):
         for x in [
             '<img src="../old.pdf?dl=1">',
