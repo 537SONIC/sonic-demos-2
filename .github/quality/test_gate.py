@@ -54,6 +54,76 @@ class Quality(unittest.TestCase):
                 {HOSTS[0] + "/alias.png", dest},
             )
 
+    def test_runtime_guards(self):
+        from runtime import expand
+
+        host = HOSTS[0]
+        folder = "share/fengchia-judgment-class-world-20261205/"
+        self.assertEqual(
+            set(expand(host, folder + "index.html", "")),
+            {
+                host + "/" + folder + "data/" + k + ".json"
+                for k in ("wizard_blueprint", "public_inspiration_pool")
+            },
+        )
+        for html in ('<a href="admin.html">file</a>', 'fetch("admin.html")'):
+            found = set(
+                refs(
+                    host,
+                    "share/faculty-filesystem-explorer-v2-20260913/examples/board-agents.html",
+                    '<div class="source-line">`admin.html`</div>' + html,
+                )
+            )
+            self.assertTrue(any(x.endswith("/admin.html") for x in found))
+        broken = 'new URL("rapier_wasm3d_bg.wasm","<deleted>")'
+        self.assertIn(
+            host + "/rapier_wasm3d_bg.wasm", set(refs(host, "game.js", broken))
+        )
+        self.assertIn(
+            host + "/missing.zip", set(refs(host, "a.html", '<a href="missing.zip">'))
+        )
+        self.assertIn(
+            host + "/share/blog/articles/1).-x",
+            set(
+                refs(
+                    host,
+                    "sitemap.xml",
+                    "<loc>https://537sonic.cc/share/blog/articles/1).-x/</loc>",
+                )
+            ),
+        )
+
+    def test_catalog_fallback_data(self):
+        import json
+
+        base = (
+            Path(__file__).resolve().parents[2]
+            / "share/fengchia-judgment-class-world-20261205"
+        )
+        if HOSTS[0] != Path(__file__).with_name("host").read_text().strip():
+            return
+
+        def read_object(name, key):
+            text = (
+                (base / name)
+                .read_text(encoding="utf8")
+                .split("window." + key + " = ", 1)[1]
+            )
+            return json.JSONDecoder().raw_decode(text)[0]
+
+        world = read_object("index.html", "__JUDGMENT_WORLD_DATA__")
+        self.assertEqual(
+            world["works_catalog"],
+            read_object("works-catalog.html", "__WORKS_CATALOG__"),
+        )
+        for name in ("wizard_blueprint", "public_inspiration_pool"):
+            self.assertEqual(
+                world[name],
+                json.loads(
+                    (base / "data" / (name + ".json")).read_text(encoding="utf8")
+                ),
+            )
+
     def test_references(self):
         for x in [
             '<img src="../old.pdf?dl=1">',
