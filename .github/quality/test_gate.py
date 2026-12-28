@@ -1,0 +1,88 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from links import HOSTS, key, refs
+from check import faults, check
+from scan import graph
+
+
+class Quality(unittest.TestCase):
+    def test_references(self):
+        for x in [
+            '<img src="../old.pdf?dl=1">',
+            "url(/old.pdf)",
+            "https://537sonic.cc/old.pdf#1",
+            'fetch("/old.pdf")',
+        ]:
+            self.assertIn(HOSTS[0] + "/old.pdf", set(refs(HOSTS[0], "dir/a.html", x)))
+
+    def test_reverse(self):
+        digest = key("537sonic.cc/old.pdf")
+        peers = {
+            HOSTS[0]: {"files": [digest]},
+            HOSTS[1]: {"files": [], "links": [digest]},
+        }
+        self.assertTrue(list(faults(HOSTS[0], set(), {}, peers, set())))
+        peers[HOSTS[1]]["links"] = []
+        self.assertFalse(list(faults(HOSTS[0], set(), {}, peers, set())))
+
+    def test_document_and_qr(self):
+        import fitz, zxingcpp
+        from PIL import Image
+
+        with TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "index.html").write_text('<a href="handout.pdf">PDF</a>')
+            doc = fitz.open()
+            pg = doc.new_page()
+            pg.insert_text((50, 70), "https://537sonic.cc/x.pdf")
+            pg.insert_link(
+                dict(
+                    kind=fitz.LINK_URI,
+                    from_=fitz.Rect(30, 30, 60, 60),
+                    uri="https://demo2.537sonic.cc/z.pdf",
+                    **{"from": fitz.Rect(30, 30, 60, 60)},
+                )
+            )
+            doc.save(root / "handout.pdf")
+            bar = zxingcpp.create_barcode(
+                "https://demo3.537sonic.cc/y.pdf", zxingcpp.BarcodeFormat.QRCode
+            )
+            img = zxingcpp.write_barcode_to_image(bar, scale=5)
+            Image.frombytes("L", tuple(reversed(img.shape)), bytes(img)).save(
+                root / "qr.png"
+            )
+            c, paths, links, errors = graph(HOSTS[0], root)
+            self.assertEqual(errors, [])
+            self.assertTrue(
+                {
+                    "537sonic.cc/x.pdf",
+                    "demo3.537sonic.cc/y.pdf",
+                    "demo2.537sonic.cc/z.pdf",
+                }
+                <= links.keys(),
+                links,
+            )
+
+    def test_never_publish_on_either_failure(self):
+        with TemporaryDirectory() as td:
+            p = Path(td)
+            (p / "host").write_text(HOSTS[1])
+            (p / "previous-unresolved").write_text("")
+            good = ({}, set(), {}, [])
+            bad = ({}, set(), {"537sonic.cc/deleted.pdf": {"a.html"}}, [])
+            with (
+                patch("check.HERE", p),
+                patch("check.inventories", return_value={HOSTS[1]: {"files": []}}),
+            ):
+                for rounds in [[bad, good], [good, bad]]:
+                    with patch("check.graph", side_effect=rounds) as fn:
+                        with self.assertRaises(SystemExit):
+                            check(p, p)
+                        self.assertEqual(fn.call_count, 2)
+                        self.assertFalse((p / "site-quality-v1.sha256").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
