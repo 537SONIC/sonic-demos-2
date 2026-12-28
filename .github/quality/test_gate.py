@@ -54,6 +54,19 @@ class Quality(unittest.TestCase):
                 {HOSTS[0] + "/alias.png", dest},
             )
 
+    def test_blog_slug_boundaries(self):
+        root = "https://537sonic.cc/share/blog/articles/"
+        js = "{url:'" + root + "post/',n:'8/9'}"
+        self.assertEqual(
+            set(refs(HOSTS[0], "lesson.html", js)),
+            {HOSTS[0] + "/share/blog/articles/post"},
+        )
+        for slug in ("Inside-the-Competitor's-Mindset", "1).-x", "x-()-y"):
+            self.assertEqual(
+                set(refs(HOSTS[0], "sitemap.xml", "<loc>" + root + slug + "/</loc>")),
+                {HOSTS[0] + "/share/blog/articles/" + slug},
+            )
+
     def test_runtime_guards(self):
         from runtime import expand
 
