@@ -34,6 +34,22 @@ ASSET = re.compile(
 
 
 def refs(host, path, text, local=True):
+    if path.startswith("share/faculty-filesystem-explorer-") and "/examples/" in path:
+        # Ignore escaped listings while retaining real tags in the page.
+        text = re.sub(
+            r"<pre><code>(.*?)</code></pre>",
+            lambda m: m[0] if "<" in m[1] else "",
+            text,
+            flags=re.S,
+        )
+    if path.endswith("/examples/html-builder.html") and "faculty-filesystem" in path:
+        text = text.replace(
+            "&lt;script defer src=&quot;../js/textbook-reader-v2.js&quot;&gt;", ""
+        )
+        text = text.replace(
+            "&lt;link rel=&quot;stylesheet&quot; href=&quot;../css/textbook.css&quot;&gt;",
+            "",
+        )
     text = html.unescape(
         text.replace(r"\/", "/").replace(r"\u002F", "/").replace(r"\u002f", "/")
     )
@@ -54,6 +70,18 @@ def refs(host, path, text, local=True):
     )
     for match in ABS.finditer(text):
         value = match[0]
+        if "/share/blog/articles/" in value and text[match.end() : match.end() + 1] in (
+            "(",
+            ")",
+            "'",
+        ):
+            full = re.match(
+                r"""[^"<>\s]+/""", text[match.start() : match.start() + 1024]
+            )
+            if full and full.end() > len(value):
+                value = full[0]
+        if "/examples/source-registry.html" in path:
+            value = value.split(",")[0]
         if value.endswith("$") and text[match.end() : match.end() + 1] == "{":
             continue  # a template prefix
         # Closing punctuation and Markdown labels in handouts.
@@ -71,8 +99,36 @@ def refs(host, path, text, local=True):
             value = match[1] or match[2]
             if is_expression(path, match):
                 continue
-            if value in required and (
-                not path.endswith((".js", ".mjs")) or value.startswith(("/", "http"))
+            if (
+                value in required
+                and path.endswith("/stories/8/film.js")
+                and "replaceAll(" in text[match.start() - 32 : match.start()]
+            ):
+                candidates.add(value)
+                continue
+            if (
+                value in required
+                and path.endswith("engine/ui.js")
+                and value.startswith("./watch.html?ep=")
+            ):
+                candidates.add(value)
+                continue
+            if (
+                value in required
+                and not (
+                    match[0].startswith("new URL(")
+                    and (
+                        path.endswith(("/atlas.js", "/session.js"))
+                        or "taiwan-rider-" in path
+                        or path.endswith("/engine/kit.js")
+                        or "globalThis.__FILES__ ="
+                        in text[max(0, match.start() - 50) : match.start()]
+                    )
+                )
+                and (
+                    not path.endswith((".js", ".mjs"))
+                    or value.startswith(("/", "http"))
+                )
             ):
                 if not (
                     path.endswith(".html")
@@ -129,7 +185,8 @@ def refs(host, path, text, local=True):
                 "shared-textures.bin",
             }:
                 continue  # expanded for both models in runtime.py
-            candidates.add(match[1])
+            literal = match[0][1:-1]
+            candidates.add(literal if literal in required else match[1])
     for item in candidates:
         if item in required:
             for target in required[item]:

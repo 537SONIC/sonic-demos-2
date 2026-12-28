@@ -45,3 +45,14 @@ def expand(host, path, text):
             for suffix in ("textures", "terrain", "center"):
                 yield canonical(HOSTS[0], folder + model + "-" + suffix + ".bin")
             yield canonical(host, "/yzu-plein-air-20261225" + folder + model + ".json")
+
+    if (
+        host == HOSTS[0]
+        and path == "share/fengchia-judgment-class-world-20261205/index.html"
+    ):
+        for name in ("wizard_blueprint", "public_inspiration_pool"):
+            yield canonical(host, path.rsplit("/", 1)[0] + "/data/" + name + ".json")
+    if host == HOSTS[0] and path == "share/taiwan-rider-20261121/v2/index.html":
+        # Standard mode must work even if the high quality bundle fails.
+        for file in ("src/main.js", "vendor/three.module.min.js"):
+            yield canonical(host, path.rsplit("/", 1)[0] + "/bus-20261214/" + file)
