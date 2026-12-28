@@ -268,5 +268,18 @@
     "takeover": true,
     "versions": true,
     "cover": true
+  },
+  "taiwan-rider-transfer-20261228": {
+    "category": "platform",
+    "version": "第 23 版存檔移轉 2026.12.28",
+    "policy": "0.1.48",
+    "digest": "8721689326af7282bcccee53c7bfe52e48fb6b937c6e6513d3e5fb4d8afffb45",
+    "source": "taiwan-rider-transfer-20261228/index.html",
+    "reason": "第 23 版的舊站存檔傳送頁。只供玩家主動複製進度，不另列卡帶或節目。",
+    "arcade": "unchanged",
+    "tv": "unchanged",
+    "deck": "unchanged",
+    "works": "沿用騎在台灣原作。由新版獨立遊戲的存檔管理連結。",
+    "tests": "Chromium 156 以預定來源測試 12 項資料、相簿、明確傳送與預覽、備份匯入、錯誤來源拒絕、衝突保護、失敗回復及原始資料保留。既有版本目錄無變更。"
   }
 }
