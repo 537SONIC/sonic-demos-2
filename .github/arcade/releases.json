@@ -250,5 +250,23 @@
     "cover": true,
     "policy": "0.1.48",
     "digest": "89d034ab66ceed0222e74e3069c5ac0ec096eb16e08dc69646ce4bce4f6b6348"
+  },
+  "arcade-20261227/games/G02": {
+    "category": "game",
+    "version": "2026-12-28",
+    "source": "arcade-20261227/games/G02",
+    "policy": "0.1.48",
+    "digest": "65f4cad7aa1b79e2836b42eb3058eca14101f021ded38cc6aaecce11ea9695c2",
+    "reason": "既有作品分站存放，沿用原入口。",
+    "works": "沿用原索引",
+    "arcade": "unchanged",
+    "tv": "unchanged",
+    "deck": "unchanged",
+    "tests": "從正式 Demo 3 讀取 voyage.js 並驗證 SHA-256。重組結果與舊版逐位元組比對，僅替換奇觀程式網址。Chromium 測過 537 PLAY 第 2 卷就緒與接手。",
+    "ready": true,
+    "demo": true,
+    "takeover": true,
+    "versions": true,
+    "cover": true
   }
 }
