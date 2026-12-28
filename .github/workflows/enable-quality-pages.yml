@@ -1,0 +1,21 @@
+name: Configure gated Pages publishing
+on:
+  push:
+    branches: [quality-gate-20261228]
+    paths: ['.github/workflows/enable-quality-pages.yml']
+permissions:
+  pages: write
+  contents: read
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Select GitHub Actions for Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          endpoint="repos/$GITHUB_REPOSITORY/pages"
+          gh api "$endpoint" --jq '[.build_type,.cname]'
+          gh api --method PUT "$endpoint" -f build_type=workflow
+          test "$(gh api "$endpoint" --jq .build_type)" = workflow
