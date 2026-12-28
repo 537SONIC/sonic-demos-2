@@ -1,0 +1,146 @@
+name: Pages failure isolation
+on:
+  push:
+    branches: [verify-gate-20261228]
+    paths: ['.github/workflows/proof-deploy.yml']
+permissions:
+  contents: read
+jobs:
+  scan1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/quality
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r .github/quality/requirements.txt
+      - name: Run production scanner on isolated site
+        id: gate
+        env:
+          BAD: 1
+        run: |
+          python - <<'PY'
+          import sys,os,json,subprocess
+          from pathlib import Path
+          sys.path.insert(0,'.github/quality')
+          import check
+          root=Path('fixture').resolve()
+          root.mkdir()
+          page=root/'index.html'
+          host=(check.HERE/'host').read_text().strip()
+          # Synthetic site owns only index.html. Keep all external dependencies isolated.
+          check.inventories=lambda _: {host:check.pack(host,{check.key(host+'/')},{})}
+          check.download_index=lambda *_: 0
+          scan=check.graph
+          def fixture(*args):
+              fixture.n+=1
+              dest='missing-test-537.pdf' if fixture.n==int(os.environ['BAD']) else 'index.html'
+              page.write_text(f'<a href="{dest}">handout</a>')
+              return scan(*args)
+          fixture.n=0
+          check.graph=fixture
+          check.check(root,Path('reports'))
+          PY
+      - name: Package the verified directory
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/verify-gate-20261228'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Verify actual outcome and both reports
+        if: always()
+        env:
+          BAD: 1
+          OUTCOME: ${{ steps.gate.outcome }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib
+          P=pathlib.Path
+          bad=int(os.environ['BAD'])
+          for n in [1,2]:
+              r=json.loads(P(f'reports/round-{n}.json').read_text())
+              assert r['counts']['text']==1
+              assert r['failures']==(['index.html -> '+P('.github/quality/host').read_text().strip()+'/missing-test-537.pdf'] if bad==n else []),r
+          assert os.environ['OUTCOME']==('failure' if bad else 'success')
+          assert not P('published').exists()
+          assert P('fixture/site-quality-v1.sha256').exists()==(bad==0)
+          print('Verified',bad,'publication allowed',not bad)
+          PY
+  publish1:
+    needs: scan1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish checked files
+        id: publish
+        uses: actions/deploy-pages@v4
+  scan2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/quality
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r .github/quality/requirements.txt
+      - name: Run production scanner on isolated site
+        id: gate
+        env:
+          BAD: 2
+        run: |
+          python - <<'PY'
+          import sys,os,json,subprocess
+          from pathlib import Path
+          sys.path.insert(0,'.github/quality')
+          import check
+          root=Path('fixture').resolve()
+          root.mkdir()
+          page=root/'index.html'
+          host=(check.HERE/'host').read_text().strip()
+          # Synthetic site owns only index.html. Keep all external dependencies isolated.
+          check.inventories=lambda _: {host:check.pack(host,{check.key(host+'/')},{})}
+          check.download_index=lambda *_: 0
+          scan=check.graph
+          def fixture(*args):
+              fixture.n+=1
+              dest='missing-test-537.pdf' if fixture.n==int(os.environ['BAD']) else 'index.html'
+              page.write_text(f'<a href="{dest}">handout</a>')
+              return scan(*args)
+          fixture.n=0
+          check.graph=fixture
+          check.check(root,Path('reports'))
+          PY
+      - name: Package the verified directory
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/verify-gate-20261228'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Verify actual outcome and both reports
+        if: always()
+        env:
+          BAD: 2
+          OUTCOME: ${{ steps.gate.outcome }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib
+          P=pathlib.Path
+          bad=int(os.environ['BAD'])
+          for n in [1,2]:
+              r=json.loads(P(f'reports/round-{n}.json').read_text())
+              assert r['counts']['text']==1
+              assert r['failures']==(['index.html -> '+P('.github/quality/host').read_text().strip()+'/missing-test-537.pdf'] if bad==n else []),r
+          assert os.environ['OUTCOME']==('failure' if bad else 'success')
+          assert not P('published').exists()
+          assert P('fixture/site-quality-v1.sha256').exists()==(bad==0)
+          print('Verified',bad,'publication allowed',not bad)
+          PY
+  publish2:
+    needs: scan2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish checked files
+        id: publish
+        uses: actions/deploy-pages@v4
