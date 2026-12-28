@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {horizon as baselineHorizon} from './horizon-baseline.js';
-import {scoutHorizon} from './scout-horizon.js';
+import {scoutHorizon} from './scout-tiles.js';
 import {paintMaterials} from '../oil/pigment.js';
 export function horizon() {
   const mode = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('surround') : 'off';

@@ -217,7 +217,6 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
       prepareSpatial(stage,THREE);
       prepareLighting(stage);
       paintMaterials([...stage.materials,stage.lake.material]);
-      await exterior.ready;
       // The former schematic landscape is part of the original model. Only the
       // aligned test layer hides those outside-only placeholders, without editing
       // the geometry or manifests of any self-made campus group.
@@ -273,6 +272,7 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
   }
   return {root,district:exterior.district,water,night,exteriorNight:exterior.night,load,setFuture,dispose,
     setNight(hours,kind){profile=nightProfile(hours,kind);current.night?.update(profile);exterior.setNight(profile);},
+    updateExterior(camera,target){if(current.quality)exterior.update?.(camera,target);},
     updateWater(delta){waterClock.value+=Math.max(0,delta);},
     get detailed(){return !!current.quality},
     get quality(){return current.quality},
