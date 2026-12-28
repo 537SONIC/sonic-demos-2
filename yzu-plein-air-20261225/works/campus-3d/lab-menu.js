@@ -14,6 +14,8 @@ const ICONS = {
   music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
   play: '<path d="M7 4.5l12 7.5-12 7.5z"/>',
+  layers: '<path d="M12 3 2 9l10 6 10-6L12 3zM2 13l10 6 10-6M2 17l10 6 10-6"/>',
+  hide: '<path d="M5 8l7 7 7-7M4 20h16"/>',
   reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -29,6 +31,7 @@ const DOTS = [
   { id: 'festival', label: '節日', type: 'select', target: '#festival-select', icon: 'festival', title: '節日裝飾', note: '「依日期」會在節日前後自動換上裝飾、建物妝點、小人的帽子與節日配樂。' },
   { id: 'events', label: '事件', type: 'select', target: '#event-select', icon: 'events', title: '爆笑事件', note: '開啟時每隔一兩分鐘會冒出一件怪事；也可以直接點一件，讓它馬上發生。' },
   { id: 'music', label: '音樂', type: 'select', target: '#music-select', icon: 'music', title: '背景音樂', note: '預設關閉。「依時段自動」會依時刻換曲，遇到節日改播節日曲。' },
+  { id: 'layers', label: '圖層', type: 'layers', target: '#signs-toggle', icon: 'layers', title: '場景顯示', note: '可關閉校外街廓以釋放模型資源，並個別切換招牌、植被及增補建物。' },
   { id: 'motion', label: '暫停', type: 'toggle', target: '#motion-toggle', icon: 'pause' },
   { id: 'reset', label: '重設', type: 'button', target: '#reset-view', icon: 'reset' },
 ];
@@ -43,6 +46,7 @@ export function createLabMenu() {
   const dots = new Map();
   let openDot = null;
   let returnFocus = null;
+  let layerEntries=[];
 
   DOTS.forEach((dot) => {
     const control = document.querySelector(dot.target);
@@ -53,7 +57,7 @@ export function createLabMenu() {
     button.dataset.id = dot.id;
     button.innerHTML = `<span class="hud-dot-face">${svg(dot.icon)}</span><span class="hud-dot-label">${dot.label}</span>`;
     button.addEventListener('click', () => {
-      if (dot.type === 'select') open(dot, button);
+      if (dot.type === 'select'||dot.type === 'layers') open(dot, button);
       else {
         control.click();
         refresh();
@@ -62,6 +66,47 @@ export function createLabMenu() {
     bar.append(button);
     dots.set(dot.id, { dot, button, control });
   });
+
+  const hideButton=document.createElement('button');
+  hideButton.type='button';hideButton.className='hud-dot';hideButton.dataset.id='hide';
+  hideButton.setAttribute('aria-label','隱藏工具列');
+  hideButton.innerHTML=`<span class="hud-dot-face">${svg('hide')}</span><span class="hud-dot-label">隱藏</span>`;
+  bar.append(hideButton);
+  const restore=document.createElement('button');
+  restore.type='button';restore.id='hud-restore';restore.className='hud-restore';restore.textContent='顯示工具列';
+  restore.setAttribute('aria-controls',bar.id);restore.setAttribute('aria-expanded','false');restore.hidden=true;
+  bar.after(restore);
+  function collapse(hidden){
+    bar.hidden=hidden;restore.hidden=!hidden;
+    bar.closest('.scene-hud').toggleAttribute('data-hud-hidden',hidden);
+    restore.setAttribute('aria-expanded',String(!hidden));
+    (hidden?restore:hideButton).focus({preventScroll:true});
+  }
+  hideButton.addEventListener('click',()=>collapse(true));
+  restore.addEventListener('click',()=>collapse(false));
+
+  const layerControls=[['#signs-toggle','大招牌'],['#scout-exterior-toggle','完整校外街廓與地形'],
+    ['#scout-vegetation-toggle','校外植被'],['#scout-building-toggle','校外建物增補']];
+  function updateLayerOptions(){
+    for(const {control,item,status} of layerEntries){
+      const pressed=control.getAttribute('aria-pressed')==='true';
+      item.setAttribute('aria-checked',String(pressed));item.disabled=control.disabled;
+      status.textContent=control.dataset.state==='loading'?'載入中':control.dataset.state==='error'?'重試':pressed?'開啟':'關閉';
+    }
+  }
+  function layerOptions(){
+    layerEntries=[];
+    for(const [selector,label] of layerControls){
+      const control=document.querySelector(selector);if(!control)continue;
+      const item=document.createElement('button');item.type='button';item.className='menu-option layer-option';
+      item.setAttribute('role','switch');item.setAttribute('aria-label',label);
+      const name=document.createElement('span');name.textContent=label;
+      const status=document.createElement('span');status.className='layer-state';item.append(name,status);
+      item.addEventListener('click',()=>{control.click();updateLayerOptions();});
+      options.append(item);layerEntries.push({control,item,status});
+    }
+    updateLayerOptions();
+  }
 
   function currentText(control) {
     const option = control.options?.[control.selectedIndex];
@@ -75,6 +120,8 @@ export function createLabMenu() {
         button.setAttribute('aria-label', `${dot.title}${value ? `：${value}` : ''}`);
         button.title = value ? `${dot.title}：${value}` : dot.title;
         button.dataset.active = String(Boolean(control.value) && !['auto', 'on', 'off', 'full', ''].includes(control.value));
+      } else if(dot.type==='layers'){
+        button.setAttribute('aria-label','場景顯示');button.title='招牌與校外場景';
       } else if (dot.type === 'toggle') {
         const pressed = control.getAttribute('aria-pressed') === 'true';
         const text = control.textContent.trim();
@@ -93,6 +140,7 @@ export function createLabMenu() {
         button.title = control.textContent.trim();
       }
     });
+    updateLayerOptions();
   }
 
   function open(dot, button) {
@@ -102,7 +150,10 @@ export function createLabMenu() {
     title.textContent = dot.title;
     note.textContent = dot.note ?? '';
     icon.innerHTML = svg(dot.icon);
-    options.replaceChildren();
+    options.replaceChildren();layerEntries=[];
+    options.setAttribute('role',dot.type==='layers'?'group':'radiogroup');
+    if(dot.type==='layers')layerOptions();
+    else {
     // 依原本 <select> 的選項與群組組出按鈕
     const addOption = (option, groupLabel) => {
       if (!option.value) return;
@@ -131,6 +182,7 @@ export function createLabMenu() {
         [...child.children].forEach((option) => addOption(option, child.label));
       } else addOption(child);
     });
+    }
     sheet.querySelector('.v9-search')?.remove();
     if(dot.id==='view'){
       const input=document.createElement('input');
@@ -157,8 +209,9 @@ export function createLabMenu() {
     delete sheet.dataset.open;
     sheet.hidden = true;
     dots.get(openDot.id)?.button.setAttribute('aria-expanded', 'false');
-    openDot = null;
+    openDot = null;layerEntries=[];
     refresh();
+    returnFocus?.setAttribute('aria-expanded','false');
     returnFocus?.focus({ preventScroll: true });
   }
 
@@ -170,6 +223,10 @@ export function createLabMenu() {
     control.addEventListener('change', refresh);
     new MutationObserver(refresh).observe(control, { attributes: true, childList: true, characterData: true, subtree: true });
   });
+  for(const [selector] of layerControls){
+    const control=document.querySelector(selector);
+    if(control)new MutationObserver(updateLayerOptions).observe(control,{attributes:true,childList:true,characterData:true,subtree:true});
+  }
   refresh();
-  return { refresh, close };
+  return { refresh, close, openLayers(trigger){const entry=dots.get('layers');if(entry)open(entry.dot,trigger); } };
 }

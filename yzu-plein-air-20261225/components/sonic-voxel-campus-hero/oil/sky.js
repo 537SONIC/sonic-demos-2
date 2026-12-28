@@ -24,8 +24,6 @@ const mist=rgb(0xd6cfc4);
 
 // 壓在遠裁面上，保留 1.0 深度。不覆蓋建築及校外景物，也不參與光影、選取。
 export function installSky(scene,camera) {
-  const blocks=scene.children.filter(o=>o.isGroup && Number.isFinite(o.userData.speed)
-    && o.children.length>=4 && o.children.every(m=>m.geometry?.type==='BoxGeometry' && m.material?.transparent));
   const colors=paint[4].map(c=>c.clone());
   const map=new T.TextureLoader().load(new URL('sky-brush.webp',import.meta.url).href,
     ()=>{uniforms.ready.value=1},undefined,()=>{console.warn('天空筆觸未載入，保留天光漸層。')});
@@ -43,7 +41,7 @@ export function installSky(scene,camera) {
       uniform mat4 projectionInv;
       varying vec3 ray;
       void main(){
-        vec3 v=(projectionInv*vec4(position.xy,1.,1.)).xyz;
+        vec3 v=vec3((position.x+projectionMatrix[2][0])/projectionMatrix[0][0],(position.y+projectionMatrix[2][1])/projectionMatrix[1][1],-1.);
         ray=v*mat3(viewMatrix);
         gl_Position=vec4(position.xy,1.,1.);
       }`,
@@ -66,7 +64,7 @@ export function installSky(scene,camera) {
         float h=a+lift;
         vec3 sky=mix(inks[0],inks[1],smoothstep(-.006,.215,h));
         sky=mix(sky,inks[2],smoothstep(.17,.51,h));
-        float body=field.b*(.64+.65*coverage);
+        float body=field.b*(.33+.35*coverage);
         sky=mix(sky,inks[3],clamp(body*amount,0.,.94));
         sky+=amount*strength*(field.x*vec3(.142,.013,-.075)+field.y*.412);
         sky+=flash*vec3(.41,.43,.48);
@@ -76,13 +74,11 @@ export function installSky(scene,camera) {
       }`
   }));
   mesh.geometry.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0, 3,-1,0, -1,3,0],3));
-  mesh.name='油彩天光';
+  mesh.name='油彩天光';mesh.userData.pondReflectable=true;
   mesh.frustumCulled=false;mesh.renderOrder=10000;mesh.raycast=()=>{};
   scene.add(mesh);
   return {
     update(weather={},hours=12,flash=0) {
-      // 原本的下雨與雷電程式仍會運作，方雲改由筆觸取代。
-      for(const c of blocks)c.visible=false;
       const h=((hours??12)%24+24)%24;
       let i=0;
       while(i+2<keys.length && h>keys[i+1][0])i++;

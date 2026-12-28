@@ -1,11 +1,16 @@
 import {paintPass} from '../oil/finish.js';
 import {primed as readyForPaint} from '../oil/pigment.js';
 import {cullSpatial} from './spatial.js';
+import {pondReflectionPass} from './pond-reflection.js';
+import {streetLightField} from './street-light-field.js';
 // 當遊戲鏡頭停住時，重用已著色的校園和深度，角色、車流與突發事件每幀照常繪製。
 // 只在不開即時陰影時啟用。旋轉、變焦、光照或精度改變時重畫場景。
 import * as T from 'three';
 export function staticPass(renderer,scene,camera,campus){
  const {root,district}=campus.v9;
+ const streetLights=streetLightField(scene,campus);
+ campus.v9.streetLighting=streetLights;
+ const reflectPond=pondReflectionPass(renderer,scene,camera,campus);
  const compose=paintPass(renderer,campus);
  const lights=scene.children.filter(o=>o.isLight);
  const fixed=new Set([root,district,...lights,...lights.map(o=>o.target)]);
@@ -45,6 +50,8 @@ export function staticPass(renderer,scene,camera,campus){
  renderer.domElement.addEventListener('webglcontextrestored',release);
  window.addEventListener('pagehide',release);
  function renderFrame(){
+   streetLights.update();
+   reflectPond();
    const {width:w,height:h}=renderer.getRenderTarget()||renderer.domElement;
    campus.v9.phase='detail';
    if(!campus.v9.detailed){previous='';ready=false;return direct()}
@@ -54,7 +61,7 @@ export function staticPass(renderer,scene,camera,campus){
    }
    if(buffer&&(buffer.width!==w||buffer.height!==h))release();
    const key=[w,h,readyForPaint(),camera.position.toArray(),camera.quaternion.toArray(),camera.projectionMatrix.elements,
-     district.visible,root.children[0]?.uuid,campus.v9.quality,campus.v9.future.visible,scene.fog.near,scene.fog.far,scene.fog.color.getHex(),
+     streetLights.key,district.visible,district.userData.vegetation,district.userData.buildings,root.children[0]?.uuid,campus.v9.quality,campus.v9.future.visible,scene.fog.near,scene.fog.far,scene.fog.color.getHex(),
      ...lights.map(l=>[l.position.toArray(),l.target?.position.toArray(),l.intensity,l.color.getHex(),l.groundColor?.getHex()])
    ].flat(4).map(n=>typeof n==='number'?Math.round(n*1e5):n).join(',');
    if(key!==previous){ready=false;previous=key;return direct()}

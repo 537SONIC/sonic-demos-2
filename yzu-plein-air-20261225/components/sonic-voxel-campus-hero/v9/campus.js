@@ -1,3 +1,9 @@
+import { naturalTreeRoots } from './tree-roots.js';
+import { removeEntrancePlatform, prepareLake } from './lake.js';
+import {clearTreeIntersections} from './clearance.js';
+import { roundLandscape } from './rounded-landscape.js';
+import { createCampusNight } from './campus-night.js';
+import { nightProfile } from './night-lights.js';
 import {paintMaterials} from '../oil/pigment.js';
 import {horizon} from './horizon.js';
 import {prepareSpatial} from './spatial.js';
@@ -12,10 +18,8 @@ import { MeshoptDecoder } from './decoder.js';
 
 // 讓模型清單與分區沿用載入器的版本，避免重訪時混用舊快取。
 const version = new URL(import.meta.url).search;
-// 本版 21 個二進位檔與主站 v9 相同。清單和新增檔案仍由此專案管理。
-const sharedBin = /^(?:shared-textures|(?:master|lite)-(?:avenue|center|gardens|north|proposal|south|terrain|textures|tower|west))\.bin$/;
-const asset = name => sharedBin.test(name)
-  ? new URL(name, 'https://537sonic.cc/components/sonic-voxel-campus-hero/v9/data/')
+const asset = name => name.endsWith('.bin')
+  ? new URL(name,'https://537sonic.cc/components/sonic-voxel-campus-hero/v9/data/')
   : new URL('./data/' + name + version, import.meta.url);
 const decoder = new TextDecoder();
 const arrayTypes = { Float32Array, Uint8Array, Uint16Array, Uint32Array, Int8Array, Int16Array };
@@ -53,6 +57,8 @@ function release(state) {
     o.geometry.dispose();
     if (o.isInstancedMesh) o.dispose();
   });
+  if(state.lake){state.lake.geometry.dispose();state.lake.material.dispose();}
+  state.night?.dispose();
   for (const m of state.materials) m?.dispose();
   for (const t of state.textures) t?.dispose();
 }
@@ -155,6 +161,10 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
   const exterior=horizon();
   const root = new THREE.Group();
   root.name = '元智大學 · 9.4';
+  const water=new THREE.Group(), waterClock={value:0};
+  water.name='戲綠塘 · 動態水面';
+  const night=new THREE.Group();night.name='校內 · 夜景';night.userData.pondReflectable=true;
+  let profile=nightProfile(12);
   let current=empty(), active=null, disposed=false;
   // 每個版本僅組裝一次，鏡頭距離不參與版本、繪製範圍或實例數量的選擇。
   async function prepare(quality, signal) {
@@ -197,16 +207,32 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
       const candidate=new THREE.Group();
       candidate.add(...stage.groups);
       repair(candidate);
+      const rootRepair=naturalTreeRoots(stage.groups,quality);
+      const treeClearance=clearTreeIntersections(stage.groups,quality);
+      const removedPlatformTriangles=removeEntrancePlatform(stage.groups);
+      stage.lake=prepareLake(stage.groups,waterClock);
+      const roundness=roundLandscape(stage.groups,quality);
+      stage.night=createCampusNight(stage.groups);stage.night.update(profile);
       partitionGround(stage);
       prepareSpatial(stage,THREE);
       prepareLighting(stage);
-      paintMaterials(stage.materials);
+      paintMaterials([...stage.materials,stage.lake.material]);
       await exterior.ready;
+      // The former schematic landscape is part of the original model. Only the
+      // aligned test layer hides those outside-only placeholders, without editing
+      // the geometry or manifests of any self-made campus group.
+      if (exterior.district.userData.scoutMode||exterior.district.userData.scoutReady) {
+        for (const group of stage.groups) {
+          if (group.name.startsWith('校界外')) group.visible = false;
+        }
+      }
       signal.throwIfAborted();
       if(disposed)return;
       root.clear();
       root.add(...stage.groups);
-      root.userData={...manifest.meta,location:manifest.location,quality};
+      water.clear();water.add(stage.lake);
+      night.clear();night.add(stage.night.group);
+      root.userData={...manifest.meta,location:manifest.location,quality,rootRepair,treeClearance,removedPlatformTriangles,roundness,waterSurface:stage.lake.userData};
       root.updateMatrixWorld(true);
       const old=current;
       current=stage;
@@ -241,9 +267,13 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
     active?.controller.abort();
     exterior.dispose();
     root.clear();root.removeFromParent();
+    water.clear();water.removeFromParent();
+    night.clear();night.removeFromParent();
     release(current);current=empty();
   }
-  return {root,district:exterior.district,load,setFuture,dispose,
+  return {root,district:exterior.district,water,night,exteriorNight:exterior.night,load,setFuture,dispose,
+    setNight(hours,kind){profile=nightProfile(hours,kind);current.night?.update(profile);exterior.setNight(profile);},
+    updateWater(delta){waterClock.value+=Math.max(0,delta);},
     get detailed(){return !!current.quality},
     get quality(){return current.quality},
     get future(){return current.future},get loading(){return active?.quality||null}};

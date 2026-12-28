@@ -1,3 +1,4 @@
+import { createVehicleTraffic } from './traffic-routes.js';
 import {dressActor} from '../oil/actors.js';
 import { createTrackRunners } from './campus-life.js';
 import {rooflines} from '../v9/roofs.js';
@@ -86,7 +87,13 @@ export function buildCampusMap({THREE,scene,palette,buildingTag}) {
   v9.district.position.copy(v9.root.position);
   v9.district.scale.copy(v9.root.scale);
   v9.district.quaternion.copy(v9.root.quaternion);
-  scene.add(v9.root,v9.district);
+  v9.water.position.copy(v9.root.position);
+  v9.water.scale.copy(v9.root.scale);
+  v9.water.quaternion.copy(v9.root.quaternion);
+  for(const lightGroup of [v9.night,v9.exteriorNight]){
+    lightGroup.position.copy(v9.root.position);lightGroup.scale.copy(v9.root.scale);lightGroup.quaternion.copy(v9.root.quaternion);
+  }
+  scene.add(v9.root,v9.district,v9.water,v9.night,v9.exteriorNight);
   let ticket=0;
   async function switchQuality(next) {
     const job=++ticket;
@@ -122,6 +129,7 @@ export function buildCampusMap({THREE,scene,palette,buildingTag}) {
   const mat={glass:palette.window,asphalt:new THREE.MeshStandardMaterial({color:0x59616d})};
   function sampleCurve(points, { closed = false, step = .3 } = {}) {
     const curve = new THREE.CatmullRomCurve3(points.map(([x, z]) => new THREE.Vector3(x, 0, z)), closed, 'centripetal');
+    curve.arcLengthDivisions=Math.max(200,points.length*8);
     const length = curve.getLength();
     const count = Math.max(2, Math.ceil(length / step));
     const samples = [];
@@ -134,104 +142,28 @@ export function buildCampusMap({THREE,scene,palette,buildingTag}) {
     return { samples, length };
   }
 
-  // 原校園行車方向，路線取自第八版 OSM 道路。操場長軸沿 Z。
-  const loop=sampleCurve([6175949,1095159359,307857184,578586078,307857186].flatMap((id,i)=>road(id).slice(i?1:0)).slice(0,-1),{closed:true,step:.15});
-  const arc=[];
-  for(let a=19;a<=341;a+=7){const r=a*Math.PI/180;arc.push(fromMetres(-33*Math.cos(r),33*Math.sin(r)))}
-  const boulevard=sampleCurve([fromMetres(-424,12),...road(6175947),...road(307857185).slice(1,-1),...arc,...road(542021074).slice(1),...road(307857187).slice(1,-1),fromMetres(-403,-8),fromMetres(-424,-8)],{step:.15});
-  for(const p of boulevard.samples)p.visible=p.s>.5 && p.s<boulevard.length-.5;
-  const routes={loop,boulevard};
-  const vehicles = [];
-  // 依時段啟用前 N 輛：同一路線的車依序間隔排列，尖峰時段車多、上課時間與夜晚車少。
-  const vehicleSpecs = [
-    { route: 'loop', offset: 0, color: '#f4f1e8', kind: 'car', speed: 2.3 },
-    { route: 'loop', offset: .5, color: '#ff701f', kind: 'bus', speed: 1.8 },
-    { route: 'loop', offset: .25, color: '#0875d1', kind: 'car', speed: 2.3 },
-    { route: 'loop', offset: .75, color: '#3d4148', kind: 'car', speed: 2.3 },
-    { route: 'loop', offset: .12, color: '#c9ced6', kind: 'car', speed: 2.3 },
-    { route: 'loop', offset: .62, color: '#7a2a2a', kind: 'car', speed: 2.3 },
-    { route: 'boulevard', offset: 0, color: '#3a3f47', kind: 'car', speed: 2.4 },
-    { route: 'boulevard', offset: .5, color: '#d8463a', kind: 'car', speed: 2.4 },
-    { route: 'boulevard', offset: .25, color: '#f2f0ea', kind: 'car', speed: 2.4 },
-    { route: 'boulevard', offset: .75, color: '#2c5aa0', kind: 'car', speed: 2.4 },
-  ];
-  vehicleSpecs.forEach((spec) => {
-    const group = makeVehicle(THREE, palette, mat, spec);
-    group.scale.setScalar(.60);
-    dressActor(group);
-    dynamic.add(group);
-    vehicles.push({ ...spec, group, distance: spec.offset * routes[spec.route].length, wait: 0, active: true });
-  });
-  function setTraffic(loopCount, boulevardCount) {
-    let loop = 0;
-    let boulevard = 0;
-    vehicles.forEach((vehicle) => {
-      if (vehicle.route === 'loop') { vehicle.active = loop < loopCount; loop += 1; } else { vehicle.active = boulevard < boulevardCount; boulevard += 1; }
-      if (!vehicle.active) vehicle.group.visible = false;
-    });
-  }
-
-  // ---------- 操場慢跑者 ----------
+  // 動態車流沿校門及環校道路，行人圓環不包含在任何車輛路線內。
   const [cx,cz]=fromMetres(121,326);
   const lane=sampleCurve(roundedRectPoints(cx,cz,169/scale,85/scale,42.5/scale,0,14),{closed:true,step:.2});
   const track=createTrackRunners(THREE,dynamic,lane,sampleAt);
-  const {runners,setTrackJoggers}=track;
-
-  // 臨時路障（3D 校園實驗室的爆笑事件：巨獸坐在校門口、草泥馬過馬路）：車子開到這些圓圈前會停下來
-  let obstacles = [];
-  function setObstacles(list) { obstacles = list ?? []; }
-  function update(delta, elapsed, walkerPosition) {
-
-    vehicles.forEach((vehicle) => {
-      if (!vehicle.active) return;
-      const route = routes[vehicle.route];
-      const ahead = sampleAt(route, vehicle.distance + 1.25);
-      const blocked = (walkerPosition && Math.hypot(ahead.x - walkerPosition.x, ahead.z - walkerPosition.z) < 1.55)
-        || obstacles.some((o) => Math.hypot(ahead.x - o.x, ahead.z - o.z) < o.r)
-        || (obstacles.length && vehicles.some((other) => other !== vehicle && other.active && other.stopped && other.route === vehicle.route && Math.hypot(ahead.x - other.group.position.x, ahead.z - other.group.position.z) < 1.4));
-      vehicle.stopped = Boolean(blocked);
-      if (!blocked) vehicle.distance = (vehicle.distance + delta * vehicle.speed) % route.length;
-      const here = sampleAt(route, vehicle.distance);
-      const gy = groundHeightAt(here.x, here.z);
-      const gyAhead = groundHeightAt(here.x + here.tx * .4, here.z + here.tz * .4);
-      vehicle.group.position.set(here.x, gy, here.z);
-      vehicle.group.rotation.order = 'YXZ';
-      vehicle.group.rotation.set(0, Math.atan2(-here.tz, here.tx), Math.atan2(gyAhead - gy, .4));
-      vehicle.group.visible = here.visible !== false;
-      const brake = vehicle.group.userData.brakeLights;
-      if (brake) brake.material.emissiveIntensity = blocked ? 1.6 : .25;
-    });
-    track.update(delta);
-  }
-  update(0, 0, null);
-  function getVehicleObstacles() {
-    const out = [];
-    for (let i = 0; i < vehicles.length; i += 1) {
-      const v = vehicles[i];
-      if (!v.active || !v.group.visible) continue;
-      const isBus = v.kind === 'bus';
-      const ry = v.group.rotation.y;
-      out.push({
-        x: v.group.position.x,
-        z: v.group.position.z,
-        hw: (isBus ? 1.82 : 1.08) * .3,
-        hd: (isBus ? .7 : .58) * .3,
-        cos: Math.cos(ry),
-        sin: Math.sin(ry),
-      });
-    }
-    for (let i = 0; i < runners.length; i += 1) {
-      const runner = runners[i];
-      if (!runner.active || !runner.group.visible) continue;
-      out.push({ x: runner.group.position.x, z: runner.group.position.z, r: .07 });
-    }
-    return out;
+  let pedestrianProvider=()=>[];
+  function setPedestrianProvider(provider){pedestrianProvider=provider??(()=>[]);}
+  const traffic=createVehicleTraffic({THREE,dynamic,scale,groundHeightAt,fromMetres,toMetres,road,
+    sampleCurve,sampleAt,pedestrianBodies:()=>pedestrianProvider(),runnerBodies:track.getBodies,decorate:dressActor});
+  const getTrafficBodies=traffic.getBodies,getRunnerBodies=track.getBodies;
+  function getVehicleObstacles(){return [...getTrafficBodies(),...getRunnerBodies()];}
+  function update(delta){
+    v9.updateWater(delta);
+    traffic.update(delta);
+    track.update(delta,[...pedestrianProvider(),...getTrafficBodies()]);
   }
 
   return {
     v9,insideCampus,limitPan,origin,ready,switchQuality,dynamic,tags,get readyState(){return v9.detailed&&!v9.loading},
     campusPolygon,blockedPolygons,buildingPolygons,lakePolygon,staticObstacles,getVehicleObstacles,
-    cafe,chunYuTang,groundHeightAt,update,setTraffic,setTrackJoggers,setObstacles,materials:mat,
+    cafe,chunYuTang,groundHeightAt,update,setTraffic:traffic.setTraffic,setTrackJoggers:track.setTrackJoggers,
+    setObstacles:traffic.setObstacles,getTrafficBodies,getRunnerBodies,setPedestrianProvider,
+    trafficState:traffic.state,trafficReady:traffic.ready,materials:mat,
     roofs:buildings.filter(b=>/^(0[1-9]|1[0-3]|S1|S2)$/.test(b.id)).map(b=>{
       const [lo,hi]=b.bounds,[x,z]=at(b.id);
       return {line:rooflines[b.id]?.map(toWorld),x,z,y:hi[1]/scale,gy:groundHeightAt(x,z),w:(hi[2]-lo[2])*.85/scale,d:(hi[0]-lo[0])*.85/scale};
@@ -257,38 +189,4 @@ function sampleAt(path, distance) {
     tz: a.tz + (b.tz - a.tz) * t,
     visible: a.visible,
   };
-}
-
-function makeVehicle(THREE, palette, mat, { color, kind }) {
-  const group = new THREE.Group();
-  const body = new THREE.MeshStandardMaterial({ color, roughness: .55, metalness: .15 });
-  const isBus = kind === 'bus';
-  const length = isBus ? 1.75 : 1.0;
-  const width = isBus ? .62 : .5;
-  const add = (size, position, material) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-    mesh.position.set(...position);
-    mesh.castShadow = true;
-    group.add(mesh);
-    return mesh;
-  };
-  add([length, isBus ? .52 : .26, width], [0, isBus ? .4 : .26, 0], body);
-  if (isBus) {
-    add([length - .1, .2, width + .01], [0, .5, 0], mat.glass);
-    add([length + .01, .06, width + .02], [0, .22, 0], palette.blue);
-    add([.02, .3, width * .7], [length / 2 + .005, .46, 0], mat.glass);
-  } else {
-    add([.52, .22, width - .06], [-.06, .5, 0], body);
-    add([.54, .15, width - .04], [-.06, .5, 0], mat.glass);
-  }
-  const tire = new THREE.MeshStandardMaterial({ color: '#15171b', roughness: .9 });
-  [-1, 1].forEach((fx) => [-1, 1].forEach((fz) => {
-    add([.24, .24, .1], [fx * length * .32, .13, fz * (width / 2)], tire);
-  }));
-  add([.03, .07, .1], [length / 2 + .01, isBus ? .3 : .3, width * .3], palette.lamp);
-  add([.03, .07, .1], [length / 2 + .01, isBus ? .3 : .3, -width * .3], palette.lamp);
-  const brakeMaterial = new THREE.MeshStandardMaterial({ color: '#ff2a1d', emissive: '#ff2a1d', emissiveIntensity: .25 });
-  const brake = add([.03, .07, width * .8], [-length / 2 - .01, .32, 0], brakeMaterial);
-  group.userData.brakeLights = brake;
-  return group;
 }

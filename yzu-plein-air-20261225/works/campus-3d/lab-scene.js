@@ -1,3 +1,5 @@
+import { installSceneSigns } from '../../components/sonic-voxel-campus-hero/engine/scene-signs.js';
+import { connectLiveActors } from '../../components/sonic-voxel-campus-hero/engine/live-actors.js';
 import {SIZES,makeBody,sizeHitBox,nearAvatar,headroom} from '../../components/sonic-voxel-campus-hero/engine/walker-body.js';
 import {easel} from './easel.js';
 import {installSky} from '../../components/sonic-voxel-campus-hero/oil/sky.js';
@@ -19,7 +21,7 @@ import { EVENTS, createEvents } from './events.js';
 import { MUSIC_TRACKS, createCampusMusic } from '../../components/sonic-voxel-campus-hero/models/campus-music.js';
 import { createWalkerNav } from '../../components/sonic-voxel-campus-hero/engine/walker-nav.js';
 import {
-  SCENARIOS, WEATHER_PRESETS, buildWalkGraph, campusSchedule, createCrowd, createFamilies, createSky,
+  SCENARIOS, WEATHER_PRESETS, buildWalkGraph, campusSchedule, createSky,
   dayKind, describeDay, fetchCampusWeather, lightingAt, taipeiClock,
 } from '../../components/sonic-voxel-campus-hero/engine/campus-life.js';
 
@@ -207,17 +209,8 @@ makeSign('Strategy', campusLayout.building6.x + 2.9, campusLayout.building6.z - 
 makeSign('Impact', mapPoint(548.5, 0)[0], campusLayout.building1.z, 3.9, '#0d71ce', 'https://537sonic.cc/works/?l1=%E5%B7%A5%E4%BD%9C%E5%9D%8A%E8%88%87%E4%BC%81%E6%A5%AD%E8%A8%93%E7%B7%B4&l2=%E5%B7%A5%E4%BD%9C%E5%9D%8A%E9%A6%96%E9%A0%81%EF%BC%8F%E8%AC%9B%E7%BE%A9', Math.PI / 2);
 makeSign('Case Study', campusLayout.building3.x - 3.55, 9.9, 4.2, '#0d71ce', 'https://537sonic.cc/works/?intent=case', Math.PI / 2);
 makeSign('AI', campusLayout.building7.x, campusLayout.building7.z - 5.9, 2.7, '#ff701f', 'https://537sonic.cc/works/?topic=AI');
-signs.forEach((s) => {
-  dressActor(s.object);
-  const rotated = Math.abs(Math.sin(s.rotation)) > .5;
-  collisionSystem.addStaticBox({
-    x: s.x,
-    z: s.z,
-    width: rotated ? .42 : s.width + .16,
-    depth: rotated ? s.width + .16 : .42,
-    tag: 'sign',
-  });
-});
+signs.forEach(s=>dressActor(s.object));
+const signDisplay=installSceneSigns(signs,collisionSystem);
 
 const walker = makeCharacter();
 let avatar = null;
@@ -314,10 +307,10 @@ const graph = buildWalkGraph(collisionSystem.isClearStatic);
 // 主角專用路網：依身寬與全場靜態障礙校正路點、排除穿過建物的路段（見 models/walker-nav.js 與 models/campus-collision.js）
 const body = makeBody(collisionSystem,graph);
 nav = createWalkerNav({ THREE, graph, canWalkTo, isClearStatic:body.clear, radius:body.size.radius });
-const crowd = createCrowd(THREE, campus.dynamic, graph, 72, { isClear: collisionSystem.isClearLive });
-const families = createFamilies(THREE, campus.dynamic, collisionSystem.isClearStatic);
+const liveActors=connectLiveActors({THREE,campus,collisionSystem,graph,walker,body,decorate:dressActor});
+const {crowd,families}=liveActors;
 dressActor(campus.dynamic);
-const sky = createSky(THREE, scene);
+const sky = createSky(THREE, scene,{painted:true});
 const oilSky = installSky(scene,camera);
 const params = new URLSearchParams(window.location.search);
 if (document.documentElement.classList.contains('on-easel')) params.set('atelier','1');
@@ -366,15 +359,15 @@ function intersectGround(ray, out) {
 let lastSignCollisionAt = -99;
 function currentTarget() {
   if (walkTarget?.label) return walkTarget.label;
-  const nearest = signs.reduce((best, sign) => {
+  const nearest = signs.filter(s=>s.object.visible).reduce((best, sign) => {
     const distance = Math.hypot(sign.x - walker.position.x, sign.z - walker.position.z);
     return distance < best.distance ? { sign, distance } : best;
-  }, { sign: signs[0], distance: Infinity });
-  return nearest.sign.text;
+  }, { sign: null, distance: Infinity });
+  return nearest.sign?.text??'校園步道';
 }
 
 function collision(next) {
-  return signs.find((sign) => Math.abs(next.x - sign.x) < sign.halfX && Math.abs(next.z - sign.z) < sign.halfZ);
+  return signs.find((sign) => sign.object.visible && Math.abs(next.x - sign.x) < sign.halfX && Math.abs(next.z - sign.z) < sign.halfZ);
 }
 
 function linkedSignAtPointer() {
@@ -417,6 +410,7 @@ function playAvatarAction(name, message) {
 function nearbySignToPoint() {
   if(document.documentElement.classList.contains('on-easel'))return null;
   return signs.find((sign) => {
+    if(!sign.object.visible)return false;
     const distance = Math.hypot(sign.x - walker.position.x, sign.z - walker.position.z);
     return distance < 3.4 && distance > 1.1 && elapsed - (signVisits.get(sign.text) ?? -99) > 30;
   });
@@ -759,7 +753,7 @@ function clipChaseCamera() {
   chaseCaster.far=distance+.035;
   chaseBounds.setFromPoints([chaseHead,camera.position]).expandByScalar(.035);
   chaseHits.length=0;
-  chaseCaster.intersectObjects(chaseSigns,true,chaseHits);
+  chaseCaster.intersectObjects(chaseSigns.filter(sign=>sign.visible),true,chaseHits);
   for (const record of chaseGroups) {
     if (!record.group.visible || !record.box.intersectsBox(chaseBounds)) continue;
     record.entries ??= indexChaseGroup(record.group);
@@ -951,7 +945,7 @@ function clearEventView(focus, span) {
   const caster = new THREE.Raycaster();
   caster.camera = camera;
   const from = new THREE.Vector3(focus.x, focus.y + .4, focus.z);
-  const targets = [campus.v9.root,...signs.map(s=>s.object)];
+  const targets = [campus.v9.root,...signs.filter(s=>s.object.visible).map(s=>s.object)];
   const base = focus.face ?? Math.atan2(camera.position.x - focus.x, camera.position.z - focus.z);
   const lift = focus.lift ?? .7;
   let best = null;
@@ -991,6 +985,7 @@ const campusEvents = createEvents({
   },
 });
 collisionSystem.addDynamicProvider(() => campusEvents.getDynamicObstacles());
+liveActors.setAdditionalBodies(()=>campusEvents.getDynamicObstacles());
 eventToast?.querySelector('.event-toast-go')?.addEventListener('click', goToEvent);
 eventToast?.querySelector('.event-toast-close')?.addEventListener('click', () => { eventToast.hidden = true; });
 if (eventSelect) {
@@ -1157,6 +1152,8 @@ function updateEnvironment(delta) {
   const top = light.top.clone().lerp(greyFog, gloom * .45 * (light.isNight ? .2 : 1));
   const mid = light.mid.clone().lerp(greyFog, gloom * .55 * (light.isNight ? .2 : 1));
   const bottom = light.bottom.clone().lerp(greyFog, gloom * .6 * (light.isNight ? .2 : 1));
+  sky.setLighting(top,mid,bottom,light);
+  campus.v9.setNight(displayedHours,scenarioKey==='auto'?dayKind(taipeiClock()):(SCENARIOS[scenarioKey]?.kind||'workday'));
   heroElement?.style.setProperty('--sky-top', `#${top.getHexString()}`);
   heroElement?.style.setProperty('--sky-mid', `#${mid.getHexString()}`);
   heroElement?.style.setProperty('--sky-bottom', `#${bottom.getHexString()}`);
@@ -1236,7 +1233,7 @@ function animate() {
   // 卡住偵測：自動散步一段時間沒有前進，就改走較遠的路線；再卡住就回到最近的可走路點
   const stuck = nav.watch(walker.position, delta, moving && runDelay <= 0 && !avatar.action && !characterDragActive && !pressedMoveKeys.size);
   if (stuck) {
-    if (stuck.type === 'rescue') {
+    if (stuck.type === 'rescue'&&!collisionSystem.blockedDynamicAt(stuck.to.x,stuck.to.z,body.size.radius)) {
       walker.position.set(stuck.to.x, campus.groundHeightAt(stuck.to.x, stuck.to.z), stuck.to.z);
       avatar.play(avatar.actions?.hop ? 'hop' : 'look');
       status.textContent = '剛剛走進死角了：回到步道上重新出發。';
@@ -1263,7 +1260,7 @@ function animate() {
 
   const ambientDelta = ambientMotion ? delta : 0;
   updateSignFlash(delta);
-  campus.update(ambientDelta, elapsed, walker.position);
+  campus.update(ambientDelta);
   crowd.update(ambientDelta, elapsed);
   festivals.update(ambientDelta, elapsed, nightLevel);
   campusEvents.update(ambientDelta);
@@ -1403,7 +1400,7 @@ canvas.addEventListener('webglcontextlost', (event) => {
 await campus.ready;
 explorer = createExplorer({camera,controls,renderer,canvas,scene,campus,status,viewSelect,flyTo,params,
   stop(){tween=null;setFollowing(false);miniView=false;}});
-if (params.has('debug')) window.__SONIC_CAMPUS__ = { explorer, THREE, scene, camera, controls, walker, renderer, crowd, families, sky, flyTo, VIEWS, quality, music, canWalkTo, graph, insideBuilding, nav, campus, collisionSystem, buildingFootprints, festivals, campusEvents, roofs, body, setSize, get passage(){return !!passageEnd}, get avatar() { return avatar; }, setCharacter };
+if (params.has('debug')) window.__SONIC_CAMPUS__ = { trafficSnapshot:liveActors.snapshot, signs, signDisplay, explorer, THREE, scene, camera, controls, walker, renderer, crowd, families, sky, flyTo, VIEWS, quality, music, canWalkTo, graph, insideBuilding, nav, campus, collisionSystem, buildingFootprints, festivals, campusEvents, roofs, body, setSize, get passage(){return !!passageEnd}, get avatar() { return avatar; }, setCharacter };
 // ---------- 說話泡泡、角色特效、面板 ----------
 const bubble = document.querySelector('#speech-bubble');
 let bubbleTime = 0;
@@ -1510,7 +1507,7 @@ else if(['37','73'].includes(params.get('passage'))){
   setSize(params.get('size'));
   if(tween){camera.position.copy(tween.toPosition);controls.target.copy(tween.toTarget);tween=null;controls.update()}
 }
-easel({params,explorer,camera,controls,scenarioSelect,campus,
+easel({params,explorer,camera,controls,scenarioSelect,campus,menu,
   portrait(){
     // Place the subject in front of the actual destination camera, rather than
     // facing the camera that preceded the change of viewpoint.

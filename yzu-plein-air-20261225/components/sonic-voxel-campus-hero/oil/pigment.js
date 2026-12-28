@@ -123,7 +123,9 @@ export function paintMaterials(materials) {
    s.fragmentShader=s.fragmentShader.replace('void main() {',shader+'\nvoid main() {')
      .replace('#include <opaque_fragment>',`
        float dabPressure;
+       vec3 originalLight=outgoingLight;
        outgoingLight=onPanel(outgoingLight,diffuseColor.rgb,dabPressure);
+       ${m.userData.pondWater ? "outgoingLight=mix(outgoingLight,originalLight,.66);" : ""}
        #include <opaque_fragment>
        #ifdef OPAQUE
          gl_FragColor.a=dabPressure;
