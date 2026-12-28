@@ -23,7 +23,7 @@ ABS = re.compile(
     re.I,
 )
 LOCAL = re.compile(
-    r"""(?:\b(?:href|src|poster|action|data-src|data-href|contentUrl)\s*=\s*|\b(?:fetch|import|new\s+(?:Audio|Worker|URL))\s*\(\s*|\bfrom\s+|\b(?:src|href)\s*[:=]\s*)["'`]([^<>"'`\r\n]{1,1024})["'`]|url\(\s*["']?([^\s)"']{1,1024})["']?\s*\)""",
+    r"""(?:(?<![\w-])(?:href|src|poster|action|data-src|data-href|contentUrl)\s*=\s*|\b(?:fetch|import|new\s+(?:Audio|Worker|URL))\s*\(\s*|\bfrom\s+|\b(?:src|href)\s*[:=]\s*)["'`]([^<>"'`\r\n]{1,1024})["'`]|\burl\(\s*["']?([^\s)"']{1,1024})["']?\s*\)""",
     re.I,
 )
 ASSET = re.compile(
@@ -38,10 +38,75 @@ def refs(host, path, text, local=True):
     )
     yield from RELEASE.findall(text)
     base = "https://" + host + "/" + quote(path)
-    candidates = {a[0] for a in ABS.finditer(text)}
+    if local and path.endswith(".html"):
+        tag = re.search(r"""<base\s+href=["']([^"']+)["']""", text[:8192], re.I)
+        if tag and path == "yzu-plein-air-20261225/index.html":
+            base = urljoin(base, tag[1])
+            text = text[: tag.start()] + text[tag.end() :]
+    candidates = set()
+    for match in ABS.finditer(text):
+        value = match[0]
+        if value.endswith("$") and text[match.end() : match.end() + 1] == "{":
+            continue  # a template prefix
+        # Closing punctuation and Markdown labels in handouts.
+        if not text[max(0, match.start() - 1) : match.start()] in ('"', "'", "`"):
+            value = re.split(r"[）；，。】”“]|\]\s*$", value, 1)[0]
+        candidates.add(value)
     if local:
-        candidates.update(a[1] or a[2] for a in LOCAL.finditer(text))
-        candidates.update(ASSET.findall(text))
+        # Preserve apostrophes inside double-quoted HTML URLs.
+        for m in re.finditer(r'(?<![\w-])(?:href|src)="([^"<>\n]+)"', text, re.I):
+            if re.search(r"\w'\w", m[1]) and not any(x in m[1] for x in (" ", "+", "{", "}")):
+                candidates.add(m[1])
+        for match in LOCAL.finditer(text):
+            value = match[1] or match[2]
+            if (
+                match[0].endswith("'")
+                and '="' in match[0]
+                and any(x.startswith(value + "'") for x in candidates)
+            ):
+                continue
+            if match[0].lower().startswith("from ") and not value.startswith(
+                (".", "/", "http")
+            ):
+                continue  # prose or bare module specifier, not a relative file
+            if match[0].lower().startswith("url(") and value.lower().startswith("%23"):
+                continue  # fragment in a percent-encoded SVG
+            candidates.add(value)
+        # Sample pack filenames use the external base declared by Walzer.
+        # Keep checking actual URL attributes, calls and absolute references.
+        pack = (
+            "/vendor/walzer/dist-lib/" in path
+            and text.startswith("// src/score/packs/")
+            and 'var base = "https://raw.githubusercontent.com/' in text[:500]
+        )
+        for match in ASSET.finditer(text):
+            if pack and match[1].lower().endswith((".wav", ".js")):
+                continue
+            if path == "share/downloads/downloads.json" and re.search(
+                r'"assetName"\s*:\s*$', text[max(0, match.start() - 48) : match.start()]
+            ):
+                continue  # checked against the full Release URL, size and SHA-256
+            if path == "works/works-index.json" and re.search(
+                r'"repoPath"\s*:\s*$', text[max(0, match.start() - 48) : match.start()]
+            ):
+                continue  # repository name; public URL is a separate field
+            # Members of a ZIP are verified against the downloaded archive.
+            if (
+                path == "share/branch-ai-agent-course/course-manifest-v09.json"
+                and re.search(
+                    r'"archiveMember"\s*:\s*$',
+                    text[max(0, match.start() - 48) : match.start()],
+                )
+            ):
+                continue
+            if path == "yzu-plein-air-20261225/index.html" and match[1] in {
+                "-textures.bin",
+                "-terrain.bin",
+                "-center.bin",
+                "shared-textures.bin",
+            }:
+                continue  # expanded for both models in runtime.py
+            candidates.add(match[1])
     for item in candidates:
         if (
             not item

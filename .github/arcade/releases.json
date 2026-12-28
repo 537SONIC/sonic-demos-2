@@ -1,11 +1,11 @@
 {
   "arcade-20261227": {
     "category": "platform",
-    "version": "12-27 返回連結修正",
+    "version": "12-28 款待島講義下載修正",
     "policy": "0.1.48",
-    "digest": "6a87a8980c41f237ec7ae83c77bbd4b78932ed65f1d1a8acf01153365f0a872e",
+    "digest": "fd8bb004bc78f26b45c9df6141ab8a58876d936a86dba0fa4597456a022a6599",
     "source": "arcade-20261227/index.html",
-    "reason": "只把失效的站內相對連結改成主站完整網址，遊戲、節目與播放程式不變",
+    "reason": "第 35 集第三部分六項下載改讀主站原始檔案。保留節目、遊戲及播放流程。",
     "arcade": "unchanged",
     "tv": "unchanged",
     "deck": "unchanged",
@@ -15,7 +15,7 @@
     "takeover": true,
     "versions": true,
     "cover": true,
-    "tests": "12-27 以無顯示卡的雲端瀏覽器逐一開啟更動的 21 頁，沒有程式錯誤或 404，頁內本站連結均回應 200。只改連結文字中的網址，DEMO、同局接手、版本與封面的程式未改動，本次沒有重測，也沒有實機測試"
+    "tests": "Chromium 在 Demo 2 來源下執行 kitSvg，六項跨站請求均成功，回傳內容另逐檔與原始檔比對相符。"
   },
   "arcade-20261227/games/G08": {
     "category": "game",
