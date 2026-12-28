@@ -1,0 +1,71 @@
+name: Isolated publication gate proof
+on:
+  push:
+    branches: [verify-gate-20261228]
+permissions:
+  contents: read
+jobs:
+  proof:
+    name: Broken link in round ${{ matrix.bad }}
+    strategy:
+      fail-fast: false
+      matrix:
+        bad: [0, 1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/quality
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r .github/quality/requirements.txt
+      - name: Run production scanner on isolated site
+        id: gate
+        env:
+          BAD: ${{ matrix.bad }}
+        run: |
+          python - <<'PY'
+          import sys,os,json,subprocess
+          from pathlib import Path
+          sys.path.insert(0,'.github/quality')
+          import check
+          root=Path('fixture').resolve()
+          root.mkdir()
+          page=root/'index.html'
+          host=(check.HERE/'host').read_text().strip()
+          # Synthetic site owns only index.html. Keep all external dependencies isolated.
+          check.inventories=lambda _: {host:check.pack(host,{check.key(host+'/')},{})}
+          check.download_index=lambda *_: 0
+          scan=check.graph
+          def fixture(*args):
+              fixture.n+=1
+              dest='missing-test-537.pdf' if fixture.n==int(os.environ['BAD']) else 'index.html'
+              page.write_text(f'<a href="{dest}">handout</a>')
+              return scan(*args)
+          fixture.n=0
+          check.graph=fixture
+          check.check(root,Path('reports'))
+          PY
+      - name: Publication sentinel
+        run: touch published
+      - name: Verify actual outcome and both reports
+        if: always()
+        env:
+          BAD: ${{ matrix.bad }}
+          OUTCOME: ${{ steps.gate.outcome }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib
+          P=pathlib.Path
+          bad=int(os.environ['BAD'])
+          for n in [1,2]:
+              r=json.loads(P(f'reports/round-{n}.json').read_text())
+              assert r['counts']['text']==1
+              assert r['failures']==(['index.html -> '+P('.github/quality/host').read_text().strip()+'/missing-test-537.pdf'] if bad==n else []),r
+          assert os.environ['OUTCOME']==('failure' if bad else 'success')
+          assert P('published').exists()==(bad==0)
+          assert P('fixture/site-quality-v1.sha256').exists()==(bad==0)
+          print('Verified',bad,'publication allowed',not bad)
+          PY
