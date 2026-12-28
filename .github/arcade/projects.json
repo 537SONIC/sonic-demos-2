@@ -270,6 +270,13 @@
       "title": "屋脊漫遊",
       "kind": "adapter",
       "note": "無限延伸版 v2，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "taiwan-rider-transfer-20261228",
+      "slug": "rider",
+      "title": "騎在台灣",
+      "kind": "entry",
+      "note": "獨立第 23 版存檔移轉，保留原站資料，僅在使用者選擇後傳送。"
     }
   ]
 }
