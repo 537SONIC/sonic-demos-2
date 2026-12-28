@@ -70,16 +70,13 @@ def refs(host, path, text, local=True):
     )
     for match in ABS.finditer(text):
         value = match[0]
-        if "/share/blog/articles/" in value and text[match.end() : match.end() + 1] in (
-            "(",
-            ")",
-            "'",
-        ):
-            full = re.match(
-                r"""[^"<>\s]+/""", text[match.start() : match.start() + 1024]
+        # A slash ends the slug. Never join a closing JS quote to the next field.
+        if "/share/blog/articles/" in value and not value.endswith("/"):
+            slug = re.compile(r"""(?:[\w.%~+()@-]|(?<=\w)'(?=\w))+/""").match(
+                text, match.end(), match.end() + 1024
             )
-            if full and full.end() > len(value):
-                value = full[0]
+            if slug and text[match.end()] in "()'":
+                value += slug[0]
         if "/examples/source-registry.html" in path:
             value = value.split(",")[0]
         if value.endswith("$") and text[match.end() : match.end() + 1] == "{":
