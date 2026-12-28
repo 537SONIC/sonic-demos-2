@@ -1,5 +1,6 @@
 """Scan the assembled site twice, using only public, digest-only inventories from peers."""
 
+import zipfile
 import argparse, concurrent.futures, hashlib, json, os, re, subprocess, tempfile
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -147,6 +148,16 @@ def download_index(site, cache):
         unique[x["assetUrl"]] = x
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         list(pool.map(fetch, unique.values()))
+    catalog = site / "share/branch-ai-agent-course/course-manifest-v09.json"
+    if catalog.is_file():
+        for row in json.loads(catalog.read_text())["downloadCatalog"]:
+            if "archiveMember" in row:
+                url = row["path"]
+                if url not in unique:
+                    raise ValueError("Unindexed course archive")
+                with zipfile.ZipFile(cache / (key(url) + ".zip")) as archive:
+                    if not archive.read(row["archiveMember"]):
+                        raise ValueError("Empty course material")
     return len(items)
 
 

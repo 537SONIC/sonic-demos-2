@@ -8,6 +8,7 @@ import fitz, zxingcpp
 from PIL import Image
 
 fitz.TOOLS.mupdf_display_errors(False)
+from runtime import expand
 from links import refs, HOSTS, INDEX, canonical, key
 
 
@@ -29,6 +30,8 @@ def scan(task):
             or loc != rel
             or rel.endswith(".md")
         )
+        if local:
+            hits.update(expand(host, rel, s))
         hits.update(refs(host, rel, s, local))
         if (
             host == HOSTS[0]
@@ -70,7 +73,15 @@ def scan(task):
                     for pg in doc:
                         name = loc + "#" + str(pg.number + 1)
                         c["pages"] += 1
-                        check(pg.get_text(), name)
+                        # PDF layout can split a printed URL inside "share" and after a hyphen.
+                        body = pg.get_text().replace(
+                            "537sonic.cc/sha\nre/", "537sonic.cc/share/"
+                        )
+                        body = body.replace(
+                            "/cathaybk-supervisor-\nai-20261124/",
+                            "/cathaybk-supervisor-ai-20261124/",
+                        )
+                        check(body, name)
                         for link in pg.get_links():
                             check(link.get("uri", ""), name)
                             c["annotations"] += 1

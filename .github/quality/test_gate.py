@@ -17,6 +17,46 @@ class Quality(unittest.TestCase):
         ]:
             self.assertIn(HOSTS[0] + "/old.pdf", set(refs(HOSTS[0], "dir/a.html", x)))
 
+    def test_reviewed_noise_does_not_mask_links(self):
+        text = """<button data-action="open"></button>
+                  <img src="gone.png"><form action="absent">
+                  URL.createObjectURL(blob); import T from 'three';
+                  <a href="file.zip">Download</a>"""
+        self.assertEqual(
+            set(refs(HOSTS[0], "index.html", text)),
+            {HOSTS[0] + "/" + x for x in ("gone.png", "absent", "file.zip")},
+        )
+        self.assertEqual(
+            set(
+                refs(HOSTS[0], "handout.pdf", "（https://537sonic.cc/works/）。", False)
+            ),
+            {HOSTS[0] + "/works"},
+        )
+        self.assertIn(
+            HOSTS[0] + "/old.pdf",
+            set(
+                refs(
+                    HOSTS[0],
+                    "share/downloads/downloads.json",
+                    '{"assetName":"example.pdf","href":"/old.pdf"}',
+                )
+            ),
+        )
+
+    def test_player_uses_main_site(self):
+        from runtime import expand
+
+        self.assertEqual(
+            list(
+                expand(
+                    HOSTS[3],
+                    "thinkers100-20261228/game.js",
+                    'atlas_path:"assets/characters/T001/atlas.png"',
+                )
+            ),
+            [HOSTS[0] + "/share/thinkers100/play/assets/characters/T001/atlas.png"],
+        )
+
     def test_reverse(self):
         digest = key("537sonic.cc/old.pdf")
         peers = {
