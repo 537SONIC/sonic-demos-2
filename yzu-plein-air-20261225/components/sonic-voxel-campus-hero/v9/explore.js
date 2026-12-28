@@ -5,6 +5,16 @@ import {toMetres,toWorld,scale} from '../engine/campus-map.js';
 // 固定與舊地標相同的索引順序。最後七個項目保留一館的連續街景。
 function sportsCameras(list,portrait=false){
   const extra=[
+    {id:"pondReflection",label:"戲綠塘倒影",eye:[-172,13,230],target:[-145,1.5,231],fov:48,description:"近水面的樹影、天空倒影與動態水紋"},
+    {id:"skyClouds",label:"自然雲景",eye:[90,9,306],target:[100,18,435],fov:60,description:"運動場與自然積雲"},
+    {id:"nightStreet",label:"校外民宅街景",eye:[-540,62,22],target:[-635,17,104],fov:52,description:"近距離觀看民宅與街燈"},
+    {id:"nightCampus",label:"校園夜景",eye:[-90,24,30],target:[-30,7,-3],fov:51,description:"林蔭大道路燈與館舍窗燈"},
+    {id:"nightCity",label:"校外城景",eye:[-330,108,-40],target:[-630,17,-104],fov:53,description:"遠東路與校外建物的時段光影"},
+    {id:"platform",label:"五館前入口",eye:[21,14,16],target:[45,.8,0],fov:42,description:"五館前入口及階梯"},
+    {id:"pondRipples",label:"戲綠塘水景",eye:[-119,23,207],target:[-151,1.5,238],fov:49,description:"風紋水面與池岸景觀"},
+    {id:'chunyuRoof',label:'春雨堂俯瞰',eye:portrait?[-274,40,-7]:[-268,34,-1],target:[-242,10,24],fov:portrait?46:35,description:'春雨堂原有屋面與附近校外街廓'},
+    {id:'roots',label:'樹根近景',eye:[-9.921,2.385,47.954],target:[-4.292,.715,42.993],fov:portrait?52:43,description:'校內樹木的連續根頸與地表'},
+    {id:'traffic',label:'環校路口車流',eye:portrait?[-226,67,89]:[-211,43,60],target:[-167,3,3],fov:portrait?62:47,description:'林蔭大道斜坡盡頭、環校道路及車輛轉向'},
     {id:'atelier',label:'六館與中央圓環',eye:portrait?[-12,11,56]:[-87,18,53],target:portrait?[-3,24,-52]:[3,25,-24],fov:portrait?53:47,description:'從樹梢望向圓環與塔樓'},
     {id:'tennis',label:'網球場',eye:portrait?[-29,123,145]:[-15,58,222],target:[2,1,303],fov:portrait?64:48,description:'五面網球場與哲學之道'},
     {id:'greenwall',label:'網球場植生牆',eye:portrait?[4,8,240]:[2,5.8,257],target:[.22,3,284.41],fov:portrait?68:49,description:'哲學之道盡頭的植生牆'}
@@ -29,8 +39,10 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
   hud.innerHTML='<button data-back aria-label="前一站">‹</button><button data-title></button><button data-next aria-label="下一站">›</button><button data-exit>回地圖</button>';
   stage.append(hud);hud.hidden=true;
   const credit=document.createElement('a');
-  credit.className='v9-credit';credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener';
-  credit.textContent='© OpenStreetMap contributors · 內政部 DTM';
+  credit.className='v9-credit';credit.href='https://537sonic.cc/components/sonic-voxel-campus-hero/v9/source-attribution.html';credit.target='_blank';credit.rel='noopener';
+  credit.textContent=['off','old'].includes(params.get('surround'))
+      ? '© OpenStreetMap contributors · 內政部 DTM'
+      : '建物：Overture Maps（ODbL）· © OpenStreetMap contributors / © OpenMapTiles · 內政部國土測繪中心 / Terrain Tiles';
   stage.append(credit);
   const tour=document.createElement('div');tour.className='v9-tour';
   tour.innerHTML='<button data-pause>暫停</button><input type="range" min="0" step="0.1" aria-label="校門至圓環的步行進度"><button data-speed>1×</button><button data-exit>結束步行</button>';

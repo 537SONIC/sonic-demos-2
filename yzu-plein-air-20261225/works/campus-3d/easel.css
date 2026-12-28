@@ -80,3 +80,14 @@ body:has(.exploring) #resume-paint{top:62px}
  #atelier .seal{display:none}
  #atelier .signature{font-size:18px}
 }
+
+/* Test 04 — keep the painting uncluttered while exposing the shared layers and controls. */
+.on-easel:not(.bare) .voxel-hero>.menu-sheet:not([hidden]){display:grid!important;}
+.on-easel:has(.menu-sheet:not([hidden])) #atelier{visibility:hidden;}
+.on-easel.easel-toolbar:not(.bare) .voxel-hero>.scene-hud{display:flex!important;bottom:94px;justify-content:flex-end;}
+.on-easel .scene-hud .hud-links{display:none;}
+.on-easel #atelier .tools{gap:1px;}
+.on-easel #atelier .tools button{padding:0 8px;gap:5px;font-size:12px;}
+.bare #reveal{opacity:.92;padding:0 10px;gap:6px;font-size:13px;}
+@media(max-width:640px){.on-easel.easel-toolbar:not(.bare) .voxel-hero>.scene-hud{bottom:83px;}
+ .on-easel #atelier .tools button{min-width:32px;padding:0 5px;}}

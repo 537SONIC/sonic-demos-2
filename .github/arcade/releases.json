@@ -281,5 +281,31 @@
     "deck": "unchanged",
     "works": "沿用騎在台灣原作。由新版獨立遊戲的存檔管理連結。",
     "tests": "Chromium 156 以預定來源測試 12 項資料、相簿、明確傳送與預覽、備份匯入、錯誤來源拒絕、衝突保護、失敗回復及原始資料保留。既有版本目錄無變更。"
+  },
+  "yzu-plein-air-20261225/components/sonic-voxel-campus-hero": {
+    "category": "classroom",
+    "version": "2026.12.28 自然景觀與夜間照明",
+    "policy": "0.1.48",
+    "digest": "769ee9b0d2731b2206d360ba9ca9bc68126ec2015477548f793a93b3d5f9d367",
+    "source": "https://demo2.537sonic.cc/yzu-plein-air-20261225/",
+    "reason": "校園自由探索與教學展示，沿用既有收錄限制。與標準版共用燈光、校園及外部模型。",
+    "arcade": "excluded",
+    "tv": "excluded",
+    "deck": "excluded",
+    "works": "保留現有元智寫生與校園入口。",
+    "tests": "本機標準與油畫渲染；同位置路燈照明開關對照、實際街道車輛與角色受光、即時時段、兩種模型精度、校外圖層及收合介面；新版油畫按正式共享網址驗證相依模組與模型。 主站正式共享資源已實際載入驗證成功；舊景觀相容入口採用明確的原圖資及街廓連結。"
+  },
+  "yzu-plein-air-20261225/works/campus-3d": {
+    "category": "classroom",
+    "version": "2026.12.28 自然景觀與夜間照明",
+    "policy": "0.1.48",
+    "digest": "c7f0e3f4d74d424b2eb91049c95bbdf0978a9e8487edba87bf49ffc3ec626fc4",
+    "source": "https://demo2.537sonic.cc/yzu-plein-air-20261225/",
+    "reason": "校園自由探索與教學展示，沿用既有收錄限制。與標準版共用燈光、校園及外部模型。",
+    "arcade": "excluded",
+    "tv": "excluded",
+    "deck": "excluded",
+    "works": "保留現有元智寫生與校園入口。",
+    "tests": "本機標準與油畫渲染；同位置路燈照明開關對照、實際街道車輛與角色受光、即時時段、兩種模型精度、校外圖層及收合介面；新版油畫按正式共享網址驗證相依模組與模型。"
   }
 }
