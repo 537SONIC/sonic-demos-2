@@ -8,7 +8,8 @@
 
 本資料夾同時放四個版本：
 
-- `index.html` 與 `tape-276c07ac72.js` 是第 4 版。配樂的樂器單音、環境聲與音效的錄音，以及雲圖都在 `shared/`。街區在 sonic-demos-3 的同名資料夾，和第 2、3 版共用同一份。3D 模型沿用 `shared/town-models-v1.js` 指向的共用檔。
+- `index.html` 與 `tape-56fc88ec9a.js` 是第 4 版。配樂的樂器單音、環境聲與音效的錄音，以及雲圖都在 `shared/`。街區在 sonic-demos-3 的同名資料夾，和第 2、3 版共用同一份。3D 模型沿用 `shared/town-models-v1.js` 指向的共用檔。
+- `tape-276c07ac72.js` 是第 4 版上線當天的前一份程式，差別只有說話框的修正。放映室的入口頁換用新程式之前還會讀取它，之後就沒有網頁使用，要刪除仍須先取得 SONIC 的同意。
 - `v3/index.html` 是第 3 版的固定網址。它和 `arcade-20261227/games/RAMBLE3/` 仍會讀取 `tape-b99fd6f5df.js` 與 `shared/`，不可刪除。
 - `v2/index.html` 是第 2 版的固定網址。它和 `arcade-20261227/games/RAMBLE2/` 仍會讀取 `tape-d17549bd12.js` 與 `shared/`，不可刪除。
 - `v1/index.html` 是第 1 版的固定網址。它和 `arcade-20261227/games/G19/` 仍會讀取 `tape-b6933182a7.js`、`files-b9e8cdb8/` 與 `shared/`，這些檔案不可刪除。第 2、3、4 版也讀取 `files-b9e8cdb8/assets/pixel-palette.json`。
