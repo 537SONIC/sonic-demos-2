@@ -24,3 +24,5 @@
 .exploring .hud-dots{padding:6px 10px;gap:4px}
 .exploring .hud-dot:not([data-id=view],[data-id=pin],[data-id=reset],[data-id=time],[data-id=weather],[data-id=motion]){display:none}
 }
+
+.v9-route [data-b16-stage]{background:#e0b778;color:#172a35;font-weight:700}.v9-route [data-b16-stage][hidden]{display:none}.v9-route [data-b16-stage]:hover{background:#f7c985}

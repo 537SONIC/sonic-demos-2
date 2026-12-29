@@ -2085,6 +2085,12 @@
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/master-tower.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/master-west.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/shared-textures.bin"
+    ],
+    "./b16-model.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/b16-model.js"
+    ],
+    "./b16-site.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/b16-site.js"
     ]
   },
   "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/v9/data/lite.json": {
@@ -2243,6 +2249,11 @@
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/master-tower.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/master-west.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/shared-textures.bin"
+    ]
+  },
+  "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/v9/explore.js": {
+    "./b16-site.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/b16-site.js"
     ]
   }
 }

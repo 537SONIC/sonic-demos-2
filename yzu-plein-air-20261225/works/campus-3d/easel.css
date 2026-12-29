@@ -91,3 +91,7 @@ body:has(.exploring) #resume-paint{top:62px}
 .bare #reveal{opacity:.92;padding:0 10px;gap:6px;font-size:13px;}
 @media(max-width:640px){.on-easel.easel-toolbar:not(.bare) .voxel-hero>.scene-hud{bottom:83px;}
  .on-easel #atelier .tools button{min-width:32px;padding:0 5px;}}
+
+#atelier #b16-phase-paint{font-size:13px;background:#e3bd82;color:#29253a;padding:0 11px;white-space:nowrap;letter-spacing:0}
+#atelier #b16-phase-paint[hidden]{display:none}
+@media(max-width:850px){#atelier #b16-phase-paint{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:36px;padding:0 12px}}

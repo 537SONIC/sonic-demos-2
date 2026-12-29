@@ -62,7 +62,7 @@ export function staticPass(renderer,scene,camera,campus,controls,atmosphere){
    }
    if(buffer&&(buffer.width!==w||buffer.height!==h))release();
    const key=[w,h,readyForPaint(),camera.position.toArray(),camera.quaternion.toArray(),camera.projectionMatrix.elements,
-     streetLights.key,district.visible,district.userData.revision,district.children.length,district.children[0]?.uuid,district.userData.vegetation,district.userData.buildings,root.children[0]?.uuid,root.userData.natureRevision,root.userData.natureGroundRevision,campus.v9.quality,campus.v9.future.visible,scene.fog.near,scene.fog.far,scene.fog.color.getHex(),
+     streetLights.key,district.visible,district.userData.revision,district.children.length,district.children[0]?.uuid,district.userData.vegetation,district.userData.buildings,root.children[0]?.uuid,root.userData.natureRevision,root.userData.natureGroundRevision,root.userData.b16Revision,campus.v9.quality,campus.v9.future.visible,scene.fog.near,scene.fog.far,scene.fog.color.getHex(),
      ...lights.map(l=>[l.position.toArray(),l.target?.position.toArray(),l.intensity,l.color.getHex(),l.groundColor?.getHex()])
    ].flat(4).map(n=>typeof n==='number'?Math.round(n*1e5):n).join(',');
    if(key!==previous){ready=false;previous=key;return direct()}

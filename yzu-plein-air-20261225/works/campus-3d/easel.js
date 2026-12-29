@@ -1,7 +1,7 @@
 const scenes=[
  ['atelier','六館與中央圓環'],['gate','遠東路校門'],['avenue','林蔭大道'],['traffic','環校路口車流'],['sv3','一館的光與影'],
  ['peony','牡丹亭'],['blossom','櫻花巷'],['plaza','樂學廣場'],['six','弧形塔樓'],
- ['hut','元智草堂'],['pondRipples','戲綠塘水景'],['pondReflection','戲綠塘倒影'],['skyClouds','自然雲景'],['nightCity','校外城景'],['nightStreet','校外民宅街景'],['nightCampus','校園夜景'],['platform','五館前入口'],['chunyuRoof','春雨堂俯瞰'],['roots','樹根近景'],['all','全校鳥瞰'],['portrait','人物寫生']
+ ['hut','元智草堂'],['pondRipples','戲綠塘水景'],['pondReflection','戲綠塘倒影'],['skyClouds','自然雲景'],['nightCity','校外城景'],['nightStreet','校外民宅街景'],['nightCampus','校園夜景'],['platform','五館前入口'],['b16','半導體及環科中心'],['b16Entrance','半導體中心入口'],['b16Site','半導體中心基地鳥瞰'],['chunyuRoof','春雨堂俯瞰'],['roots','樹根近景'],['all','全校鳥瞰'],['portrait','人物寫生']
 ];
 const times=[['morning','早晨'],['classChange','上午'],['inClass','午後'],['evening','黃昏'],['night','晚上九點'],['lateNight','凌晨一點'],['auto','即時時間']];
 const icon=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
@@ -26,6 +26,7 @@ export function easel({params,explorer,camera,controls,scenarioSelect,campus,por
    <div class="painting-title"><span id="folio"></span><span id="site-name" aria-live="polite"></span><span class="drop">⌄</span>
     <select aria-label="選擇寫生地點">${scenes.map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join('')}</select></div>
    <button id="after" aria-label="下一景">${next}</button>
+   <button id="b16-phase-paint" type="button" hidden>施工 ▸ 完工</button>
   </div>
   <div class="gestures"></div>
   <div class="tools">
@@ -41,6 +42,14 @@ export function easel({params,explorer,camera,controls,scenarioSelect,campus,por
  document.body.append(nav,resume,show);
  const $=q=>nav.querySelector(q),list=$('select');
  let index=0,live=true;
+ function refreshB16(id=explorer.current){
+    const button=$('#b16-phase-paint'),complete=campus.v9.b16Phase==='completed';
+    button.hidden=!['b16','b16Entrance','b16Site'].includes(id);
+    button.textContent=complete?'完工 ▸ 施工':'施工 ▸ 完工';
+    button.setAttribute('aria-label',complete?'切換為施工現況':'切換為完工預覽');
+ }
+ $('#b16-phase-paint').onclick=()=>campus.v9.setB16Phase(campus.v9.b16Phase==='completed'?'construction':'completed');
+ window.addEventListener('b16-stage-change',()=>refreshB16());
  function note(id,label){
     const shared=id && id!=='atelier' && id!=='portrait';
     for(const a of document.querySelectorAll('a.to-classic'))a.search=shared?'?view='+encodeURIComponent(id):'';
@@ -48,7 +57,7 @@ export function easel({params,explorer,camera,controls,scenarioSelect,campus,por
     if(found>=0)index=found;
     list.value=id;
     $('#site-name').textContent=found<0?label:scenes[found][1];
-    $('#folio').textContent=found<0?'·':String(found+1).padStart(2,'0');
+    $('#folio').textContent=found<0?'·':String(found+1).padStart(2,'0');refreshB16(id);
  }
  function choose(id){
     if(id==='portrait'){portrait();note(id)}
