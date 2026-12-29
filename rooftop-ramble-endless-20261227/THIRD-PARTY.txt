@@ -254,8 +254,10 @@ Changes: only the characters that the tape needs (tools/letters/subset.py), stor
 ----------------------------------------------------------------------
 11. Recordings of musical instruments (《屋脊漫遊・無限延伸版》)
 ----------------------------------------------------------------------
-The 25 pieces in assets/music/ were written for this project and played by its own program
-(tools/endless/music/) from recordings of single notes and strokes. No recording is included as such.
+assets/gentle/*.mp3 hold single notes of guitar, harp, piano, vibraphone, hand chimes and strings out of these
+recordings; the program plays them one by one (src/audio/gentle.js, tools/endless/music/notes.py).
+The 25 pieces in assets/music/, heard in the versions before the fourth, were written for this project and
+played by its own program from the same recordings.
 (A) Versilian Community Sample Library (VCSL)
     Source: https://github.com/sgossner/VCSL
 (B) VSCO 2: Community Edition, Versilian Studios
@@ -298,3 +300,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----------------------------------------------------------------------
+13. BigSoundBank (《屋脊漫遊・無限延伸版》)
+----------------------------------------------------------------------
+Source: https://bigsoundbank.com (each page there says "Free and Royalty Free")
+License: Creative Commons CC0 1.0 Universal (public domain dedication)
+    https://creativecommons.org/publicdomain/zero/1.0/
+Used for: assets/real/*.mp3 and src/audio/real-table.js: wind, rain, water, insects, birds, cats, steps, people far off, the shutter of the camera.
+Recordings, by their numbers on that site:
+    Denis CHARDONNET: 0307
+    Joseph SARDIN: 0098, 0390, 0659, 0840, 0854, 0998, 1010, 1082, 1290, 1347, 1384, 1385, 1448,
+        1450, 1469, 1479, 1480, 1529, 1531, 1533, 1534, 1763, 1880, 1907, 1908, 2397, 2729, 3574
+    Le tiroir du fond: 3474, 3478, 3486, 3503
+    Pierre SIBANARCO: 2679, 2713
+Changes: cut, filtered, levelled, made into loops (tools/endless/sounds/cut.py).

@@ -211,7 +211,14 @@
       "slug": "rooftop",
       "title": "屋脊漫遊",
       "kind": "game",
-      "note": "無限延伸版第 3 版，以及第 1、2 版的程式與素材"
+      "note": "無限延伸版第 4 版，以及第 1、2、3 版的程式與素材"
+    },
+    {
+      "path": "rooftop-ramble-endless-20261227/v3",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "archive",
+      "note": "無限延伸版第 3 版的固定網址"
     },
     {
       "path": "rooftop-ramble-endless-20261227/v2",
@@ -284,6 +291,13 @@
       "title": "屋脊漫遊",
       "kind": "adapter",
       "note": "無限延伸版 v3，遊戲區與頻道接手入口"
+    },
+    {
+      "path": "arcade-20261227/games/RAMBLE4",
+      "slug": "rooftop",
+      "title": "屋脊漫遊",
+      "kind": "adapter",
+      "note": "無限延伸版 v4，遊戲區與頻道接手入口"
     },
     {
       "path": "taiwan-rider-transfer-20261228",
