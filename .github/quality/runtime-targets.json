@@ -2254,6 +2254,9 @@
   "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/v9/explore.js": {
     "./b16-site.js": [
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/b16-site.js"
+    ],
+    "./camera-surface.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/camera-surface.js"
     ]
   }
 }

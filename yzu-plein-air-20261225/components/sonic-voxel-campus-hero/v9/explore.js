@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {views as baseViews,portraitViews as basePortrait,landscapeViews as baseWide,buildings,walk,ground} from './geo.js';
 import {toMetres,toWorld,scale} from '../engine/campus-map.js';
 import {b16Site,b16World} from './b16-site.js';
+import {constrainCameraSurface} from './camera-surface.js';
 
 // 固定與舊地標相同的索引順序。最後七個項目保留一館的連續街景。
 function sportsCameras(list,portrait=false){
@@ -73,6 +74,9 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     controls.maxPolarAngle=on?Math.PI*.89:Math.PI*.495;
     if(!on){camera.fov=43;camera.updateProjectionMatrix()}
   }
+  function guardSurface(closeView=false){
+    constrainCameraSurface(camera,controls.target,campus,(!current&&!walking)||adjusted,closeView);
+  }
   function pose(eye,target,fov){
     setting=true;
     const was=controls.enableDamping;
@@ -80,7 +84,7 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     camera.position.set(...toWorld(eye));controls.target.set(...toWorld(target));
     camera.fov=fov;camera.updateProjectionMatrix();
     controls.update();controls.enableDamping=was;
-    setting=false;
+    guardSurface();setting=false;
   }
   function leave(){
     if(!current&&!walking)return;
@@ -110,7 +114,7 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     adjusted=true;
     controls.target.set(...view.target);
     camera.position.set(...view.position);
-    camera.fov=view.fov||43;camera.updateProjectionMatrix();controls.update();
+    camera.fov=view.fov||43;camera.updateProjectionMatrix();controls.update();guardSurface();
   }
   function step(inc){
     const route=current.startsWith('sv')?views.slice(-7):views;
@@ -222,6 +226,7 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
       if(p.y<y/scale)p.y=y/scale;
       camera.lookAt(controls.target);
     }
+    guardSurface();
     previous.copy(camera.position);
     if (campus.tags.visible) {
       // 避免近距離名牌壓住角色、屋頂和文字介面。
@@ -235,5 +240,5 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
       }
     }
   }
-  return {update,restore,choose,go,addOptions,leave,shot,begin,get current(){return current},get walking(){return walking},get progress(){return progress}};
+  return {update,guardSurface,restore,choose,go,addOptions,leave,shot,begin,get current(){return current},get walking(){return walking},get progress(){return progress}};
 }
