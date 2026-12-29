@@ -2012,6 +2012,20 @@
       "demo.537sonic.cc/taiwan-rider-20261216/assets/vehicle-tw.glb"
     ]
   },
+  "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/hero-scene.js": {
+    "./v9/atmosphere.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/atmosphere.js"
+    ],
+    "./v9/drift.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/drift.js"
+    ],
+    "./v9/nature-grass.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/nature-grass.js"
+    ],
+    "./v9/presentation.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/presentation.js"
+    ]
+  },
   "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/index.html": {
     "https://537sonic.cc/components/sonic-voxel-campus-hero/v9/data/": [
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/lite-avenue.bin",
@@ -2037,7 +2051,18 @@
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/shared-textures.bin"
     ]
   },
+  "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/oil/finish.js": {
+    "../v9/atmosphere.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/atmosphere.js"
+    ],
+    "../v9/presentation.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/presentation.js"
+    ]
+  },
   "yzu-plein-air-20261225/components/sonic-voxel-campus-hero/v9/campus.js": {
+    "./nature-canopy.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/nature-canopy.js"
+    ],
     "https://537sonic.cc/components/sonic-voxel-campus-hero/v9/data/": [
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/lite-avenue.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/lite-center.bin",
@@ -2179,6 +2204,20 @@
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/master-tower.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/master-west.bin",
       "537sonic.cc/components/sonic-voxel-campus-hero/v9/data/shared-textures.bin"
+    ]
+  },
+  "yzu-plein-air-20261225/works/campus-3d/lab-scene.js": {
+    "../../components/sonic-voxel-campus-hero/v9/atmosphere.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/atmosphere.js"
+    ],
+    "../../components/sonic-voxel-campus-hero/v9/drift.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/drift.js"
+    ],
+    "../../components/sonic-voxel-campus-hero/v9/nature-grass.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/nature-grass.js"
+    ],
+    "../../components/sonic-voxel-campus-hero/v9/presentation.js": [
+      "537sonic.cc/components/sonic-voxel-campus-hero/v9/presentation.js"
     ]
   },
   "yzu-plein-air-20261225/works/campus-3d/index.html": {

@@ -85,7 +85,7 @@ export function createLabMenu() {
   hideButton.addEventListener('click',()=>collapse(true));
   restore.addEventListener('click',()=>collapse(false));
 
-  const layerControls=[['#signs-toggle','大招牌'],['#scout-exterior-toggle','完整校外街廓與地形'],
+  const layerControls=[['#atmosphere-toggle','自然光影與空氣透視'],['#nature-toggle','自然景觀與草風'],['#drift-toggle','自然落葉與花瓣'],['#ripple-toggle','自動波紋轉場'],['#signs-toggle','大招牌'],['#scout-exterior-toggle','完整校外街廓與地形'],
     ['#scout-vegetation-toggle','校外植被'],['#scout-building-toggle','校外建物增補']];
   function updateLayerOptions(){
     for(const {control,item,status} of layerEntries){
@@ -105,6 +105,22 @@ export function createLabMenu() {
       item.addEventListener('click',()=>{control.click();updateLayerOptions();});
       options.append(item);layerEntries.push({control,item,status});
     }
+    const season=document.querySelector('#drift-season');
+    if(season){
+      const row=document.createElement('label');row.className='menu-option layer-option';
+      const name=document.createElement('span');name.textContent='飄落景觀季節';
+      const pick=document.createElement('select');pick.setAttribute('aria-label','飄落景觀季節');
+      for(const option of season.options)pick.add(new Option(option.textContent,option.value));
+      pick.value=season.value;pick.disabled=season.disabled;
+      pick.addEventListener('change',()=>{season.value=pick.value;season.dispatchEvent(new Event('change',{bubbles:true}));});
+      row.append(name,pick);options.append(row);
+    }
+    const replay=document.querySelector('#ripple-replay');
+    if(replay){
+      const item=document.createElement('button');item.type='button';item.className='menu-option layer-option';
+      item.dataset.rippleReplay='true';item.textContent='播放波紋轉場';item.disabled=replay.disabled;
+      item.addEventListener('click',()=>{close();replay.click();});options.append(item);
+    }
     updateLayerOptions();
   }
 
@@ -121,7 +137,7 @@ export function createLabMenu() {
         button.title = value ? `${dot.title}：${value}` : dot.title;
         button.dataset.active = String(Boolean(control.value) && !['auto', 'on', 'off', 'full', ''].includes(control.value));
       } else if(dot.type==='layers'){
-        button.setAttribute('aria-label','場景顯示');button.title='招牌與校外場景';
+        button.setAttribute('aria-label','場景顯示');button.title='場景顯示與景觀特效';
       } else if (dot.type === 'toggle') {
         const pressed = control.getAttribute('aria-pressed') === 'true';
         const text = control.textContent.trim();
