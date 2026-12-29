@@ -380,23 +380,41 @@
     "policy": "0.1.48",
     "digest": "ce5251991c9b5c22a0ef88fd768d2495b36f6f3406b1831484473623d9ae7e00"
   },
-  "rooftop-ramble-endless-20261227": {
+  "arcade-20261227/games/RAMBLE5": {
     "category": "game",
-    "version": "無限延伸版 v4",
-    "source": "rooftop-ramble-endless-20261227/index.html",
-    "reason": "原網址改為第 4 版。新增拍照與旅途相簿、下雨躲雨與彩虹、大風，配樂與環境聲改用真實錄音。街區沿用第 2、3 版在 sonic-demos-3 的檔案。第 1、2、3 版的程式保留。上線當天另外修正每段路開頭的時段文字，「早晨、午後、黃昏」原本只顯示到第二個字的一半。同一天再修正路人的說話框，後面有東西時，那些東西的輪廓線原本會畫到文字上。這次只更動程式中的說話框，錄音與街區沒有更動。",
+    "version": "無限延伸版 v5",
+    "source": "arcade-20261227/games/RAMBLE5/index.html",
+    "reason": "第 55 卷使用第 5 版，沿用共用銜接程式與接手程式。",
     "arcade": "listed",
     "tv": "listed",
-    "deck": "listed",
+    "deck": "unchanged",
     "works": "沿用主站 rooftop-ramble-ai-comparison-20261207 同一筆作品，更新摘要與更新日期。",
-    "tests": "在沒有顯示卡的雲端 Chromium，用正式網址對應本機檔案試開。載入、開場、續走、拍照、相簿與下載正常，沒有缺檔。17 項掃描中與這次修改有關的 11 項重跑一次，找到的問題（小貓繞過路人時踩過垃圾桶與桌腳、躲雨說明的地點名稱、雨後路面的倒影）都已修正。其餘 6 項只檢查沒有更動的街區，沿用先前合格的結果。遊樂園熱狗攤前排隊的一位路人，鞋子有時會陷進地板邊緣約 3.5 公分，尚未處理。開場文字的修正另外用程式逐一檢查，12 個主題、3 個白天時段與 8 種月相都完整顯示。說話框的修正另外用程式量過 12 種街區各 60 秒的路程，修正前 46 個說話框有 41 個被線畫到，修正後文字上都沒有線，另一種畫風的畫面逐點比對沒有改變。沒有用實體手機或電腦測試，也沒有量過實際幀率，配樂與音效只用程式檢查過。",
+    "tests": "在沒有顯示卡的雲端 Chromium，用正式網址對應本機檔案試開。537 PLAY 第 55 卷示範中接手，同一段路程接續。切換到第 54 卷可以示範與接手第 4 版。537 TV 沒有另外試。沒有用實體手機或電腦測試，也沒有量過實際幀率，配樂與音效只用程式檢查過。",
     "ready": true,
     "demo": true,
     "takeover": true,
     "versions": true,
     "cover": true,
     "policy": "0.1.48",
-    "digest": "60affcc9a3c6f6753c76ebbb34e5bf33a37022222d12e62527c1afad45909c95"
+    "digest": "e2c43ca15a731eb6342fdf98228e49f38c9166e8a07a409bc8ce7248f81a5f86"
+  },
+  "rooftop-ramble-endless-20261227": {
+    "category": "game",
+    "version": "無限延伸版 v5",
+    "source": "rooftop-ramble-endless-20261227/index.html",
+    "reason": "原網址改為第 5 版，修正模型的接合與穿模：名牌掛帶等七種配件貼著衣服、行李箱與提籃的手把、動物園壁燈、兩顆足球的花紋、摸貓的手、歡呼姿勢、吉他與螃蟹的拿法，拿東西的手停在物品表面。街區有更動的 294 個檔案放在 sonic-demos-3 的新資料夾，其餘沿用舊資料夾。錄音沒有更動。第 4 版移到 v4/，第 1 到 4 版的程式保留。",
+    "arcade": "listed",
+    "tv": "listed",
+    "deck": "listed",
+    "works": "沿用主站 rooftop-ramble-ai-comparison-20261207 同一筆作品，更新摘要與更新日期。",
+    "tests": "在沒有顯示卡的雲端 Chromium，用正式網址對應本機檔案試開。原網址、指定動物園、度假村與歡樂園主題的網址都能載入與行走，沒有缺檔。接觸檢查走完 22 段路，沒有碰到任何畫出來的東西，身體外框碰過 4 次路人、1 次樹幹與 1 次路邊小物。長時間行走檢查走 100 排街區，記憶體維持在 175 到 292 MB，沒有錯誤；同一項檢查在機器同時執行其他工作時出現過一次街區規劃的錯誤，重跑沒有再出現，第 4 版的程式也有同一段寫法，尚未處理。接合、凸出、配件、場景穿模四支掃描程式中，凸出與配件合格，另外兩項剩下的項目逐筆列為已知，其中 81 種是場景裡的手或前臂伸進物品。沒有用實體手機或電腦測試，也沒有量過實際幀率，配樂與音效只用程式檢查過。",
+    "ready": true,
+    "demo": true,
+    "takeover": true,
+    "versions": true,
+    "cover": true,
+    "policy": "0.1.48",
+    "digest": "0b2c12714b6d3c7792450ae5814a5d61023412285cad942cb00a1fe85aee59a7"
   },
   "rooftop-ramble-endless-20261227/v3": {
     "category": "game",
@@ -415,5 +433,23 @@
     "cover": true,
     "policy": "0.1.48",
     "digest": "06343f2c24c9f77a3c1bd090a24374d5d885d72722c7f65982500a53d1a88fc9"
+  },
+  "rooftop-ramble-endless-20261227/v4": {
+    "category": "game",
+    "version": "無限延伸版 v4",
+    "source": "rooftop-ramble-endless-20261227/v4/index.html",
+    "reason": "第 4 版移到固定網址，沿用上一層的程式、錄音與 sonic-demos-3 的街區，內容不變。",
+    "arcade": "unchanged",
+    "tv": "unchanged",
+    "deck": "unchanged",
+    "works": "沿用主站 rooftop-ramble-ai-comparison-20261207 同一筆作品，更新摘要與更新日期。",
+    "tests": "在沒有顯示卡的雲端 Chromium，用正式網址對應本機檔案試開。載入、開場與行走正常，沒有缺檔。沒有用實體手機或電腦測試，也沒有量過實際幀率，配樂與音效只用程式檢查過。",
+    "ready": true,
+    "demo": true,
+    "takeover": true,
+    "versions": true,
+    "cover": true,
+    "policy": "0.1.48",
+    "digest": "bd63f62db91027adcad2ec7f7e57dffffa870e9990ffbd87a137d27bb3000815"
   }
 }
