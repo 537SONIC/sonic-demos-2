@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b0d28" />
   <title>屋脊漫遊・無限延伸版</title>
   <style>
-    @font-face { font-family: 'Fusion Pixel'; src: url('./shared/fusion-pixel-7cb5e05e.woff2') format('woff2'); font-display: block; }
+    @font-face { font-family: 'Fusion Pixel'; src: url('./shared/fusion-pixel-4cf5a428.woff2') format('woff2'); font-display: block; }
     html, body { margin: 0; height: 100%; background: #0b0d28; overflow: hidden; overscroll-behavior: none; }
     body.still { cursor: none; }
     #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
@@ -17,8 +17,8 @@
       font: 400 calc(12 * var(--p)) / 1.5 'Fusion Pixel', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; -webkit-font-smoothing: none; font-smooth: never; color: var(--paper); user-select: none; -webkit-user-select: none; }
     #tape button { font: inherit; color: inherit; }
     #tape .pic { width: calc(var(--w) * var(--p)); height: calc(var(--h) * var(--p)); image-rendering: pixelated; flex: none; }
-    #tape .title, #tape .line, #tape .tune, #tape .hint, #tape .say { position: absolute; visibility: hidden;
-      text-shadow: var(--p) 0 var(--ink), calc(-1 * var(--p)) 0 var(--ink), 0 var(--p) var(--ink), 0 calc(-1 * var(--p)) var(--ink), var(--p) var(--p) var(--ink), calc(-1 * var(--p)) var(--p) var(--ink), var(--p) calc(-1 * var(--p)) var(--ink), calc(-1 * var(--p)) calc(-1 * var(--p)) var(--ink), 0 calc(2 * var(--p)) var(--ink); }
+    #tape .title, #tape .line, #tape .tune, #tape .hint, #tape .say { position: absolute; visibility: hidden; }
+    #tape .title, #tape .line, #tape .tune, #tape .hint, #tape .say, #tape .tip { text-shadow: var(--p) 0 var(--ink), calc(-1 * var(--p)) 0 var(--ink), 0 var(--p) var(--ink), 0 calc(-1 * var(--p)) var(--ink), var(--p) var(--p) var(--ink), calc(-1 * var(--p)) var(--p) var(--ink), var(--p) calc(-1 * var(--p)) var(--ink), calc(-1 * var(--p)) calc(-1 * var(--p)) var(--ink), 0 calc(2 * var(--p)) var(--ink); }
     #tape .on { visibility: visible; }
     #tape .off { visibility: visible; animation: go 0.36s steps(4) forwards; }
     @keyframes go { to { opacity: 0; visibility: hidden; } }
@@ -35,24 +35,77 @@
     #tape .tune { right: calc(16 * var(--p)); top: calc(12 * var(--p)); display: flex; align-items: center; gap: calc(5 * var(--p)); color: var(--lamp); }
     #tape .hint { left: 0; right: 0; top: calc(12 * var(--p)); text-align: center; }
 
-    #tape .bar { position: absolute; right: calc(10 * var(--p)); bottom: calc(10 * var(--p)); display: flex; visibility: hidden; opacity: 0; transition: opacity 0.2s steps(3), visibility 0s 0.2s; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 var(--p) var(--ink), 0 calc(3 * var(--p)) 0 var(--ink); pointer-events: auto; }
-    #tape.up .bar { visibility: visible; opacity: 1; transition: opacity 0.2s steps(3); }
+    /* the camera and the strip of buttons under it */
+    #tape .dock { position: absolute; right: calc(10 * var(--p)); bottom: calc(10 * var(--p) + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: calc(9 * var(--p)); visibility: hidden; opacity: 0; transition: opacity 0.2s steps(3), visibility 0s 0.2s; }
+    #tape.up .dock { visibility: visible; opacity: 1; transition: opacity 0.2s steps(3); }
+    #tape .top { display: flex; align-items: center; gap: calc(9 * var(--p)); }
+    #tape .top .say { position: static; }
+    #tape .row, #tape .strip { display: flex; }
+    #tape .strip, #tape .cam { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 var(--p) var(--ink), 0 calc(3 * var(--p)) 0 var(--ink); pointer-events: auto; }
     #tape.up .title, #tape.up .line { margin-bottom: calc(26 * var(--p)); }
-    #tape .bar button { appearance: none; border: 0; border-radius: 0; margin: 0; padding: calc(2 * var(--p)) calc(6 * var(--p)); background: none; cursor: pointer; white-space: nowrap; box-shadow: inset calc(-1 * var(--p)) 0 0 #e2cfa8; }
-    #tape .bar button:last-child { box-shadow: none; }
-    #tape .bar button:hover { background: #ffe2a6; }
-    #tape .bar button:focus-visible, #tape .shut:focus-visible { outline: var(--p) solid #2f5fb0; outline-offset: calc(-2 * var(--p)); }
-    #tape .bar button[aria-pressed='true'] { background: var(--cat); }
-    #tape .bar .gap { width: calc(2 * var(--p)); background: var(--ink); }
-    #tape .bar .snd { display: flex; align-items: center; justify-content: center; min-width: calc(23 * var(--p)); }
-    #tape .say { right: calc(12 * var(--p)); bottom: calc(38 * var(--p)); }
-    #tape .say.on { visibility: visible; }
+    #tape.up .line { right: calc(92 * var(--p)); }
+    #tape .strip button, #tape .cam { appearance: none; border: 0; border-radius: 0; margin: 0; padding: calc(2 * var(--p)) calc(6 * var(--p)); cursor: pointer; white-space: nowrap; }
+    #tape .strip button { background: none; box-shadow: inset calc(-1 * var(--p)) 0 0 #e2cfa8; }
+    #tape .strip .row:last-child button:last-child, #tape .strip > button:last-child { box-shadow: none; }
+    #tape .strip button:hover { background: #ffe2a6; }
+    #tape button:focus-visible, #tape input:focus-visible { outline: var(--p) solid #2f5fb0; outline-offset: calc(-2 * var(--p)); }
+    #tape .strip button[aria-pressed='true'] { background: var(--cat); }
+    #tape .strip button:disabled { color: #c9b490; cursor: default; background: none; }
+    #tape .strip .gap { width: calc(2 * var(--p)); background: var(--ink); }
+    #tape .strip .snd { display: flex; align-items: center; justify-content: center; min-width: calc(23 * var(--p)); }
+    #tape .cam { display: flex; align-items: center; gap: calc(6 * var(--p)); padding: calc(5 * var(--p)) calc(9 * var(--p)); background: var(--cat); }
+    #tape .cam:hover { background: #ffab4e; }
+    #tape .cam:active { transform: translateY(calc(2 * var(--p))); box-shadow: 0 0 0 var(--p) var(--ink), 0 var(--p) 0 var(--ink); }
 
-    #tape .book { position: absolute; top: calc(14 * var(--p)); right: calc(12 * var(--p)); bottom: calc(44 * var(--p)); width: min(calc(254 * var(--p)), 100% - 24 * var(--p)); display: flex; flex-direction: column; background: #fbeed3; color: #3a2a22; pointer-events: auto; box-shadow: 0 0 0 calc(2 * var(--p)) #7a4a2c, 0 0 0 calc(3 * var(--p)) var(--ink), calc(3 * var(--p)) calc(6 * var(--p)) 0 calc(1 * var(--p)) rgba(24, 14, 12, 0.55); }
+    /* a picture has been taken */
+    #tape .blink { position: absolute; inset: 0; background: #fff8ea; opacity: 0; }
+    #tape .blink.go { animation: blink 0.26s steps(4) both; }
+    @keyframes blink { from { opacity: 0.9; } to { opacity: 0; } }
+    #tape .kept { position: absolute; right: calc(14 * var(--p)); top: calc(36 * var(--p)); visibility: hidden; appearance: none; border: 0; border-radius: 0; padding: calc(4 * var(--p)) calc(4 * var(--p)) calc(2 * var(--p)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(2 * var(--p)); background: #fbeed3; color: #3a2a22; cursor: pointer; box-shadow: 0 0 0 var(--p) var(--ink), calc(2 * var(--p)) calc(3 * var(--p)) 0 var(--p) rgba(24, 14, 12, 0.55); }
+    #tape .kept canvas { display: block; max-width: calc(112 * var(--p)); max-height: calc(92 * var(--p)); }
+    #tape .kept.high { flex-direction: row; align-items: flex-end; gap: calc(5 * var(--p)); text-align: left; } #tape .kept.high span { max-width: 5em; }
+    #tape .kept.on { visibility: visible; pointer-events: auto; animation: slide 0.28s steps(6) both; }
+    @keyframes slide { from { transform: translateX(120%); } to { transform: none; } }
+
+    #tape .book { position: absolute; top: calc(14 * var(--p)); right: calc(12 * var(--p)); bottom: calc(76 * var(--p)); width: min(calc(254 * var(--p)), 100% - 24 * var(--p)); display: flex; flex-direction: column; background: #fbeed3; color: #3a2a22; pointer-events: auto; box-shadow: 0 0 0 calc(2 * var(--p)) #7a4a2c, 0 0 0 calc(3 * var(--p)) var(--ink), calc(3 * var(--p)) calc(6 * var(--p)) 0 calc(1 * var(--p)) rgba(24, 14, 12, 0.55); }
     #tape .book[hidden] { display: none; }
     #tape .book header { display: flex; align-items: baseline; gap: calc(8 * var(--p)); padding: calc(6 * var(--p)) calc(8 * var(--p)) calc(4 * var(--p)) calc(16 * var(--p)); border-bottom: var(--p) solid #7a4a2c; }
     #tape .book h2, #tape .book h3, #tape .book p { margin: 0; font-size: 1em; font-weight: 400; }
     #tape .book small { font-size: 1em; color: #a0693c; }
+    /* the album: small pictures on paper, and the print that was chosen */
+    #tape .grid { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: calc(6 * var(--p)); padding: calc(8 * var(--p)); outline: none; scrollbar-width: thin; scrollbar-color: #c98d55 transparent; }
+    #tape .grid > p { grid-column: 1 / -1; padding: calc(4 * var(--p)) calc(8 * var(--p)); }
+    #tape .shot { appearance: none; border: 0; border-radius: 0; margin: 0; padding: calc(2 * var(--p)) calc(2 * var(--p)) 0; display: grid; grid-template-columns: 1fr auto; line-height: 1.3; text-align: left; background: #fffaf0; cursor: pointer; box-shadow: 0 0 0 var(--p) #c98d55; }
+    #tape .shot:hover { box-shadow: 0 0 0 calc(2 * var(--p)) var(--cat); }
+    #tape .shot img { grid-column: 1 / -1; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    #tape .shot.high img { aspect-ratio: 3 / 4; object-position: 50% 62%; }
+    #tape .shot .no { color: #b4531f; } #tape .shot .auto { color: #a08a72; }
+    #tape .view { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(7 * var(--p)); padding-bottom: calc(14 * var(--p)); background: rgba(18, 12, 30, 0.84); pointer-events: auto; touch-action: pan-y; }
+    #tape .view[hidden] { display: none; }
+    #tape .view img { display: block; -webkit-touch-callout: default; box-shadow: 0 0 0 var(--p) var(--ink), 0 calc(4 * var(--p)) 0 var(--p) rgba(10, 6, 18, 0.6); }
+    #tape .view img.wait { filter: brightness(0.45); }
+    #tape.large .dock, #tape.large .album, #tape.large .kept, #tape.large .title, #tape.large .line, #tape.large .tune { visibility: hidden; } /* nothing but the print */
+    #tape .view .sure { background: #e06a4a; color: #fff8ea; }
+    #tape .tip { position: absolute; left: calc(8 * var(--p)); right: calc(8 * var(--p)); bottom: calc(1 * var(--p) + env(safe-area-inset-bottom, 0px)); text-align: center; }
+
+    /* the settings */
+    #tape .set { bottom: auto; max-height: calc(100% - 24 * var(--p)); }
+    #tape .set .rows { padding: calc(5 * var(--p)) calc(12 * var(--p)) calc(3 * var(--p)); flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+    #tape .keys { display: flex; flex-wrap: wrap; gap: 0 calc(12 * var(--p)); }
+    #tape .dial { display: grid; grid-template-columns: calc(44 * var(--p)) 1fr calc(28 * var(--p)); align-items: center; gap: calc(8 * var(--p)); padding: calc(3 * var(--p)) 0; }
+    #tape .dial output { text-align: right; color: #a0693c; }
+    #tape .dial input { appearance: none; -webkit-appearance: none; width: 100%; height: calc(16 * var(--p)); margin: 0; background: none; cursor: pointer; --track: linear-gradient(90deg, var(--cat) var(--v), #e2cfa8 var(--v)); }
+    #tape .dial input::-webkit-slider-runnable-track { height: calc(4 * var(--p)); background: var(--track); box-shadow: 0 0 0 var(--p) var(--ink); }
+    #tape .dial input::-moz-range-track { height: calc(4 * var(--p)); background: var(--track); box-shadow: 0 0 0 var(--p) var(--ink); }
+    #tape .dial input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: calc(8 * var(--p)); height: calc(12 * var(--p)); margin-top: calc(-4 * var(--p)); background: var(--paper); box-shadow: 0 0 0 var(--p) var(--ink); border-radius: 0; }
+    #tape .dial input::-moz-range-thumb { width: calc(8 * var(--p)); height: calc(12 * var(--p)); background: var(--paper); box-shadow: 0 0 0 var(--p) var(--ink); border: 0; border-radius: 0; }
+    #tape .flip { appearance: none; border: 0; border-top: var(--p) solid #e2cfa8; border-radius: 0; width: 100%; margin: 0; padding: calc(4 * var(--p)) 0; display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--p)); text-align: left; background: none; cursor: pointer; }
+    #tape .flip span span, #tape .flip small { display: block; }
+    #tape .flip small { color: #a08a72; }
+    #tape .flip b { flex: none; font-weight: 400; min-width: calc(24 * var(--p)); padding: 0 calc(3 * var(--p)); text-align: center; background: #e2cfa8; box-shadow: 0 0 0 var(--p) var(--ink); }
+    #tape .flip[aria-checked='true'] b { background: var(--cat); }
+    #tape .flip:hover { background: #f7e2b8; }
+    @media (hover: none) { #tape .keys { display: none; } }
     #tape .shut { appearance: none; margin-left: auto; border: 0; background: none; cursor: pointer; padding: 0 calc(6 * var(--p)); }
     #tape .shut:hover { background: #f0d59c; }
     #tape .pages { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: calc(6 * var(--p)) calc(12 * var(--p)) calc(8 * var(--p)) calc(16 * var(--p)); outline: none; scrollbar-width: thin; scrollbar-color: #c98d55 transparent; user-select: text; -webkit-user-select: text; background: linear-gradient(90deg, transparent calc(9 * var(--p)), #e9b7a0 calc(9 * var(--p)) calc(10 * var(--p)), transparent calc(10 * var(--p))) local; }
@@ -62,12 +115,19 @@
     #tape .book p.soft { color: #a08a72; }
     #tape .book footer { padding: calc(3 * var(--p)) calc(16 * var(--p)) calc(5 * var(--p)); color: #a0693c; border-top: var(--p) solid #e2cfa8; }
 
-    /* upright screens: the strip goes over the whole width, and the captions stand above it */
-    #tape.tall .bar { left: calc(8 * var(--p)); right: calc(8 * var(--p)); }
-    #tape.tall .bar button { flex: 1; padding-inline: 0; }
-    #tape.tall .title, #tape.tall .line { bottom: calc(44 * var(--p)); margin-bottom: 0; }
-    #tape.tall .book { left: calc(8 * var(--p)); right: calc(8 * var(--p)); width: auto; top: 30%; }
-    @media (prefers-reduced-motion: reduce) { #tape .title.on > * { animation: none; } }
+    /* upright screens: the strip goes over the whole width in two rows a finger can hit, and the captions stand above it */
+    #tape.tall .dock { left: calc(8 * var(--p)); right: calc(8 * var(--p)); align-items: stretch; }
+    #tape.tall .top { justify-content: flex-end; }
+    #tape.tall .cam { padding: calc(9 * var(--p)) calc(14 * var(--p)); }
+    #tape.tall .bar { flex-direction: column; }
+    #tape.tall .bar .gap { width: auto; height: var(--p); }
+    #tape.tall .bar button { flex: 1; padding: calc(6 * var(--p)) 0; }
+    #tape.tall .title, #tape.tall .line { bottom: calc(24 * var(--p) + env(safe-area-inset-bottom, 0px)); right: calc(16 * var(--p)); }
+    #tape.tall.up .title, #tape.tall.up .line { margin-bottom: calc(100 * var(--p)); }
+    #tape.tall .book { left: calc(8 * var(--p)); right: calc(8 * var(--p)); width: auto; top: 30%; bottom: calc(118 * var(--p)); }
+    #tape.tall .album { top: 10%; } #tape.tall .set { top: auto; }
+    #tape.tall .view button { padding: calc(6 * var(--p)) calc(8 * var(--p)); }
+    @media (prefers-reduced-motion: reduce) { #tape .title.on > *, #tape .kept.on { animation: none; } }
   </style>
   <link rel="canonical" href="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/" />
   <meta property="og:type" content="website" />
@@ -79,7 +139,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="zh_TW" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="./shared/fusion-pixel-7cb5e05e.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="./shared/fusion-pixel-4cf5a428.woff2" />
   <link rel="preload" as="image" crossorigin="anonymous" href="./shared/kittens.png" />
   <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="./shared/letters.woff2" />
   <link rel="preload" as="fetch" crossorigin="anonymous" href="https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/index.json" />
@@ -186,7 +246,7 @@
 })();
 </script>
   <script src="https://demo2.537sonic.cc/shared/town-models-v1.js" data-game="roof" crossorigin="anonymous" integrity="sha384-KObwneXjrl1IhTzW2Sif01IHC8GUvE7dDlIiH6ug7pi8Jb2zUHmK77zduTmt/eQj" onerror="globalThis.__CURTAIN__?.fail()"></script>
-  <script>globalThis.__FILES__ = new URL("https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/", document.baseURI).href; globalThis.__THERE__ = { "assets/sky/clouds.webp": new URL("./shared/clouds-7eb91c2f.webp", document.baseURI).href, "assets/pixel-palette.json": new URL("https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json", document.baseURI).href };</script>
-  <script defer src="./tape-b99fd6f5df.js" crossorigin="anonymous" integrity="sha384-CfKaBUVOdSTe0Iiz9bGIxJmSPTpRFXjCPvzTBz4XH5GG9SUmU7jnaWGVoDXc4CYh" onerror="globalThis.__CURTAIN__?.fail()"></script>
+  <script>globalThis.__FILES__ = new URL("https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/", document.baseURI).href; globalThis.__THERE__ = { "assets/sky/clouds.webp": new URL("./shared/clouds-7eb91c2f.webp", document.baseURI).href, "assets/gentle/celli.mp3": new URL("./shared/celli-87f6a36d.mp3", document.baseURI).href, "assets/gentle/chimes.mp3": new URL("./shared/chimes-b3fdc2cf.mp3", document.baseURI).href, "assets/gentle/guitar.mp3": new URL("./shared/guitar-4d0565fe.mp3", document.baseURI).href, "assets/gentle/harp.mp3": new URL("./shared/harp-1310927a.mp3", document.baseURI).href, "assets/gentle/piano.mp3": new URL("./shared/piano-cdff7c59.mp3", document.baseURI).href, "assets/gentle/vibes.mp3": new URL("./shared/vibes-78a346c9.mp3", document.baseURI).href, "assets/gentle/vibesbow.mp3": new URL("./shared/vibesbow-1ddff181.mp3", document.baseURI).href, "assets/gentle/violas.mp3": new URL("./shared/violas-52a8530c.mp3", document.baseURI).href, "assets/gentle/violins.mp3": new URL("./shared/violins-6e495568.mp3", document.baseURI).href, "assets/real/breeze.mp3": new URL("./shared/breeze-19aa8bef.mp3", document.baseURI).href, "assets/real/brook.mp3": new URL("./shared/brook-e3dc9dcc.mp3", document.baseURI).href, "assets/real/children.mp3": new URL("./shared/children-ff203c35.mp3", document.baseURI).href, "assets/real/cicada.mp3": new URL("./shared/cicada-871b4c9e.mp3", document.baseURI).href, "assets/real/crickets.mp3": new URL("./shared/crickets-fe2aad77.mp3", document.baseURI).href, "assets/real/crowd.mp3": new URL("./shared/crowd-a9f6c5f9.mp3", document.baseURI).href, "assets/real/dawn.mp3": new URL("./shared/dawn-c8009f3b.mp3", document.baseURI).href, "assets/real/frogs.mp3": new URL("./shared/frogs-dff6c54c.mp3", document.baseURI).href, "assets/real/night.mp3": new URL("./shared/night-faad7847.mp3", document.baseURI).href, "assets/real/patter.mp3": new URL("./shared/patter-7040453f.mp3", document.baseURI).href, "assets/real/purr.mp3": new URL("./shared/purr-bdb21cc8.mp3", document.baseURI).href, "assets/real/rain.mp3": new URL("./shared/rain-f0d6ef72.mp3", document.baseURI).href, "assets/real/small.mp3": new URL("./shared/small-e7aa2832.mp3", document.baseURI).href, "assets/real/surf.mp3": new URL("./shared/surf-ccc4a490.mp3", document.baseURI).href, "assets/real/town.mp3": new URL("./shared/town-a6213996.mp3", document.baseURI).href, "assets/real/wind.mp3": new URL("./shared/wind-b7cb4c2c.mp3", document.baseURI).href, "assets/pixel-palette.json": new URL("https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json", document.baseURI).href };</script>
+  <script defer src="./tape-276c07ac72.js" crossorigin="anonymous" integrity="sha384-+owuaWcNYNT2Y4B6Kc0KcCc1NkQef2Z+3CVJwnj1yglb5GGCJKoFHHvac/5hd22v" onerror="globalThis.__CURTAIN__?.fail()"></script>
 </body>
 </html>
