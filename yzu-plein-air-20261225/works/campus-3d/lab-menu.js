@@ -115,6 +115,15 @@ export function createLabMenu() {
       pick.addEventListener('change',()=>{season.value=pick.value;season.dispatchEvent(new Event('change',{bubbles:true}));});
       row.append(name,pick);options.append(row);
     }
+    const stage=document.querySelector('#b16-stage');
+    if(stage){
+      const row=document.createElement('label');row.className='menu-option layer-option';
+      const name=document.createElement('span');name.textContent='半導體及環科中心';
+      const pick=document.createElement('select');pick.setAttribute('aria-label','半導體及環科中心大樓階段');
+      for(const option of stage.options)pick.add(new Option(option.textContent,option.value));
+      pick.value=stage.value;pick.addEventListener('change',()=>{stage.value=pick.value;stage.dispatchEvent(new Event('change',{bubbles:true}));});
+      row.append(name,pick);options.append(row);
+    }
     const replay=document.querySelector('#ripple-replay');
     if(replay){
       const item=document.createElement('button');item.type='button';item.className='menu-option layer-option';

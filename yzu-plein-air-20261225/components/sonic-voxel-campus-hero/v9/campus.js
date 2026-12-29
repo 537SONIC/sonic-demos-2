@@ -10,6 +10,8 @@ import {prepareSpatial} from './spatial.js';
 import {prepareLighting} from './lighting.js';
 import {repair} from './repair.js';
 import {prepareNaturalCanopies} from './nature-canopy.js';
+import {b16Phases,b16Phase} from './b16-site.js';
+import {createB16} from './b16-model.js';
 /**
  * Shared public scene. The local coordinate system is in metres, relative to
  * the roundabout. Do not apply a building's GLB translation a second time.
@@ -59,6 +61,7 @@ function release(state) {
     if (o.isInstancedMesh) o.dispose();
   });
   if(state.lake){state.lake.geometry.dispose();state.lake.material.dispose();}
+  state.b16?.dispose();
   state.nature?.dispose();
   state.night?.dispose();
   for (const m of state.materials) m?.dispose();
@@ -169,6 +172,18 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
   let profile=nightProfile(12);
   let current=empty(), active=null, disposed=false;
   let natureEnabled=new URLSearchParams(location.search).get('nature')!=='off',natureRevision=0,natureSurface=true;
+  let b16Stage=b16Phase(new URLSearchParams(location.search).get('b16')),b16Revision=0;
+  const b16Select=document.createElement('select');b16Select.id='b16-stage';b16Select.hidden=true;b16Select.tabIndex=-1;
+  b16Select.setAttribute('aria-label','半導體及環科中心大樓階段');
+  for(const [value,label] of b16Phases)b16Select.add(new Option(label,value));
+  (document.querySelector('.hud-native')??document.body).append(b16Select);
+  function syncB16(){
+    b16Select.value=b16Stage;document.documentElement.dataset.b16Stage=b16Stage;
+    if(current.b16)root.userData.b16=current.b16.report;
+    root.userData.b16Revision=++b16Revision;window.dispatchEvent(new Event('b16-stage-change'));
+  }
+  function setB16Phase(next){next=b16Phase(next);if(next===b16Stage)return;b16Stage=next;current.b16?.apply(next);syncB16();}
+  b16Select.addEventListener('change',()=>setB16Phase(b16Select.value));syncB16();
   const natureButton=document.createElement('button');
   natureButton.id='nature-toggle';natureButton.type='button';natureButton.hidden=true;natureButton.tabIndex=-1;
   natureButton.setAttribute('aria-label','切換校內自然景觀');
@@ -235,6 +250,8 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
       const removedPlatformTriangles=removeEntrancePlatform(stage.groups);
       stage.lake=prepareLake(stage.groups,waterClock);
       const roundness=roundLandscape(stage.groups,quality);
+      stage.b16=createB16({quality,phase:b16Stage,painted:true});stage.b16.updateNight(profile);
+      stage.groups.push(stage.b16.group);stage.materials.push(...stage.b16.materials);stage.textures.push(...stage.b16.textures);
       stage.night=createCampusNight(stage.groups);stage.night.update(profile);
       partitionGround(stage);
       prepareSpatial(stage,THREE);
@@ -258,7 +275,7 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
       root.userData={...manifest.meta,location:manifest.location,quality,rootRepair,treeClearance,removedPlatformTriangles,roundness,waterSurface:stage.lake.userData};
       root.updateMatrixWorld(true);
       const old=current;
-      current=stage;
+      current=stage;current.b16.apply(b16Stage);syncB16();
       current.nature.apply(natureEnabled);current.nature.setSurface(natureSurface);syncNature();
       // These transforms are fixed in the source, including the repairs.
       for(const g of stage.groups)g.traverse(o=>{if(o.matrixAutoUpdate)o.updateMatrix();o.matrixAutoUpdate=false});
@@ -289,16 +306,17 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
   function dispose(){
     disposed=true;
     active?.controller.abort();
-    exterior.dispose();natureButton.remove();
+    exterior.dispose();natureButton.remove();b16Select.remove();
     root.clear();root.removeFromParent();
     water.clear();water.removeFromParent();
     night.clear();night.removeFromParent();
     release(current);current=empty();
   }
   return {root,district:exterior.district,water,night,exteriorNight:exterior.night,load,setFuture,dispose,
-    setNight(hours,kind){profile=nightProfile(hours,kind);current.night?.update(profile);exterior.setNight(profile);},
+    setNight(hours,kind){profile=nightProfile(hours,kind);current.night?.update(profile);current.b16?.updateNight(profile);exterior.setNight(profile);},
     updateExterior(camera,target){if(current.quality)exterior.update?.(camera,target);},
     updateWater(delta){waterClock.value+=Math.max(0,delta);},
+    setB16Phase,get b16Phase(){return b16Stage},get b16(){return current.b16},
     setNature,setNatureSurface,get natureEnabled(){return natureEnabled},get natureSurface(){return natureSurface},
     get detailed(){return !!current.quality},
     get quality(){return current.quality},

@@ -1,10 +1,15 @@
 import * as THREE from 'three';
 import {views as baseViews,portraitViews as basePortrait,landscapeViews as baseWide,buildings,walk,ground} from './geo.js';
 import {toMetres,toWorld,scale} from '../engine/campus-map.js';
+import {b16Site,b16World} from './b16-site.js';
+import {constrainCameraSurface} from './camera-surface.js';
 
 // 固定與舊地標相同的索引順序。最後七個項目保留一館的連續街景。
 function sportsCameras(list,portrait=false){
   const extra=[
+    {id:"b16",label:"半導體及環科中心",eye:b16World(...(portrait?[-60,94,-26]:[-52,74,-20])),target:b16World(5,6,12),fov:portrait?56:50,description:"五館東側環校道路對面的新建工程"},
+    {id:"b16Entrance",label:"半導體中心入口",eye:b16World(3.6,2.0,16.4),target:b16World(0,5,1.5),fov:portrait?68:57,description:"清水模入口門廊與施工圍籬"},
+    {id:"b16Site",label:"半導體中心基地鳥瞰",eye:b16World(...(portrait?[-20,99,-58]:[-15,76,-42])),target:b16World(0,4,0),fov:portrait?57:49,description:"施工基地、環校道路與鄰近館舍"},
     {id:"pondReflection",label:"戲綠塘倒影",eye:[-172,13,230],target:[-145,1.5,231],fov:48,description:"近水面的樹影、天空倒影與動態水紋"},
     {id:"skyClouds",label:"自然雲景",eye:[90,9,306],target:[100,18,435],fov:60,description:"運動場與自然積雲"},
     {id:"nightStreet",label:"校外民宅街景",eye:[-540,62,22],target:[-635,17,104],fov:52,description:"近距離觀看民宅與街燈"},
@@ -24,6 +29,7 @@ function sportsCameras(list,portrait=false){
 const views=sportsCameras(baseViews),portraitViews=sportsCameras(basePortrait,true),landscapeViews=sportsCameras(baseWide);
 const destinations=['one','two','three','five','six','courtyard6','seven','activity','gym','fitness','dorm1','dorm2','dorm3','gate','infinity','stone','circle','peony','hut','chunyu','cafe','staff','research','seven','fields','plaza'];
 const toView=new Map(buildings.map((b,i)=>[b.label,destinations[i]]));
+toView.set(b16Site.label,'b16');
 const floorZones=buildings.filter(b=>/^0|^1|^S[12]|^P/.test(b.id));
 const layerNames={master:'高精度',lite:'卡通減面'};
 const aliases={overview:'all',library:'five',track:'fields',dorms:'eastwing'};
@@ -36,8 +42,9 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
   const stage=$('.voxel-hero');
   const hud=document.createElement('div');
   hud.className='v9-route';
-  hud.innerHTML='<button data-back aria-label="前一站">‹</button><button data-title></button><button data-next aria-label="下一站">›</button><button data-exit>回地圖</button>';
+  hud.innerHTML='<button data-back aria-label="前一站">‹</button><button data-title></button><button data-next aria-label="下一站">›</button><button data-b16-stage hidden>施工 ▸ 完工</button><button data-exit>回地圖</button>';
   stage.append(hud);hud.hidden=true;
+  const stageButton=hud.querySelector('[data-b16-stage]');
   const credit=document.createElement('a');
   credit.className='v9-credit';credit.href='https://537sonic.cc/components/sonic-voxel-campus-hero/v9/source-attribution.html';credit.target='_blank';credit.rel='noopener';
   credit.textContent=['off','old'].includes(params.get('surround'))
@@ -49,6 +56,13 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
   stage.append(tour);tour.hidden=true;
   const slider=tour.querySelector('input');slider.max=walk.length-1;
   let current='',progress=0,speed=1,walking=false,hold=false,tap=null,timer=0,setting=false,adjusted=false;
+  function refreshStageButton(){
+    stageButton.hidden=!['b16','b16Site','b16Entrance'].includes(current);
+    const complete=v9.b16Phase==='completed';stageButton.textContent=complete?'完工 ▸ 施工':'施工 ▸ 完工';
+    stageButton.setAttribute('aria-label',complete?'切換為施工現況':'切換為完工預覽');
+  }
+  stageButton.onclick=()=>{v9.setB16Phase(v9.b16Phase==='completed'?'construction':'completed');status.textContent=v9.b16Phase==='completed'?'2027 完工規格預覽':'2026 年 12 月施工階段與規劃外皮';};
+  window.addEventListener('b16-stage-change',refreshStageButton);
   const lookup=id=>(innerWidth<innerHeight?portraitViews:innerHeight<540?landscapeViews:views)[indexFor(id)];
   function setExploring(on){
     stage.classList.toggle('exploring',on);
@@ -60,6 +74,9 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     controls.maxPolarAngle=on?Math.PI*.89:Math.PI*.495;
     if(!on){camera.fov=43;camera.updateProjectionMatrix()}
   }
+  function guardSurface(closeView=false){
+    constrainCameraSurface(camera,controls.target,campus,(!current&&!walking)||adjusted,closeView);
+  }
   function pose(eye,target,fov){
     setting=true;
     const was=controls.enableDamping;
@@ -67,7 +84,7 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     camera.position.set(...toWorld(eye));controls.target.set(...toWorld(target));
     camera.fov=fov;camera.updateProjectionMatrix();
     controls.update();controls.enableDamping=was;
-    setting=false;
+    guardSurface();setting=false;
   }
   function leave(){
     if(!current&&!walking)return;
@@ -88,7 +105,7 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     setExploring(true);
 
     pose(v.eye,v.target,v.fov);
-    hud.hidden=false;hud.querySelector('[data-title]').textContent=v.label;
+    hud.hidden=false;hud.querySelector('[data-title]').textContent=v.label;refreshStageButton();
     status.textContent=v.description;
     return true;
   }
@@ -97,7 +114,7 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
     adjusted=true;
     controls.target.set(...view.target);
     camera.position.set(...view.position);
-    camera.fov=view.fov||43;camera.updateProjectionMatrix();controls.update();
+    camera.fov=view.fov||43;camera.updateProjectionMatrix();controls.update();guardSurface();
   }
   function step(inc){
     const route=current.startsWith('sv')?views.slice(-7):views;
@@ -197,18 +214,19 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
       const p=camera.position,[x,z]=toMetres(p.x,p.z);
       let y=ground(x,z)+1.25;
       for(const b of floorZones){
-        const [lo,hi]=b.bounds;
-        if(x<lo[0]||x>hi[0]||z<lo[2]||z>hi[2]||p.y*scale>=hi[1]+.35)continue;
+        const [lo,hi]=b.bounds,top=b.id===b16Site.id&&v9.b16Phase!=='completed'?b16Site.y+b16Site.constructionHeight:hi[1];
+        if(x<lo[0]||x>hi[0]||z<lo[2]||z>hi[2]||p.y*scale>=top+.35)continue;
         if(b.polygons.some(r=>{
           let inside=false;
           for(let i=0,j=r.length-1;i<r.length;j=i++){
             const [a,c]=r[i],[d,f]=r[j];if((c>z)!==(f>z)&&x<(d-a)*(z-c)/(f-c)+a)inside=!inside;
           }return inside;
-        })){if(adjusted&&previous.lengthSq()>0)p.copy(previous);else y=Math.max(y,hi[1]+.35);break}
+        })){if(adjusted&&previous.lengthSq()>0)p.copy(previous);else y=Math.max(y,top+.35);break}
       }
       if(p.y<y/scale)p.y=y/scale;
       camera.lookAt(controls.target);
     }
+    guardSurface();
     previous.copy(camera.position);
     if (campus.tags.visible) {
       // 避免近距離名牌壓住角色、屋頂和文字介面。
@@ -222,5 +240,5 @@ export function createExplorer({camera,controls,renderer,canvas,scene,campus,sta
       }
     }
   }
-  return {update,restore,choose,go,addOptions,leave,shot,begin,get current(){return current},get walking(){return walking},get progress(){return progress}};
+  return {update,guardSurface,restore,choose,go,addOptions,leave,shot,begin,get current(){return current},get walking(){return walking},get progress(){return progress}};
 }

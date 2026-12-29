@@ -1291,6 +1291,7 @@ function animate() {
     const p=camera.position, gy=campus.groundHeightAt(p.x,p.z);
     const ceiling=headroom(p.x,p.z,.035)+gy;
     if(p.y>ceiling-.035){p.y=ceiling-.035;camera.lookAt(controls.target)}
+    explorer.guardSurface(true);
   }
   const paintingOnly = document.documentElement.classList.contains('on-easel');
   for(const s of signs)s.object.visible=!paintingOnly;
