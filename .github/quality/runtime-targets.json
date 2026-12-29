@@ -2576,5 +2576,151 @@
     "wooden_crate.glb": [
       "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wooden_crate.glb"
     ]
+  },
+  "rooftop-ramble-endless-20261227/tape-56fc88ec9a.js": {
+    "ac_unit.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ac_unit.glb"
+    ],
+    "assets/pixel-palette.json": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json"
+    ],
+    "assets/sky/clouds.webp": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/clouds-7eb91c2f.webp"
+    ],
+    "avenue_lamp.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/avenue_lamp.glb"
+    ],
+    "azalea_bush.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/azalea_bush.glb"
+    ],
+    "ball_cart.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ball_cart.glb"
+    ],
+    "bball_hoop.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bball_hoop.glb"
+    ],
+    "bike_rack.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bike_rack.glb"
+    ],
+    "bistro_chair.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bistro_chair.glb"
+    ],
+    "bistro_table.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bistro_table.glb"
+    ],
+    "bus_shelter.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bus_shelter.glb"
+    ],
+    "campus_banner.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/campus_banner.glb"
+    ],
+    "campus_bench.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/campus_bench.glb"
+    ],
+    "campus_map.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/campus_map.glb"
+    ],
+    "city_bicycle.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/city_bicycle.glb"
+    ],
+    "city_taxi.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/city_taxi.glb"
+    ],
+    "delivery_moped.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/delivery_moped.glb"
+    ],
+    "dumpster.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/dumpster.glb"
+    ],
+    "floodlight_mast.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/floodlight_mast.glb"
+    ],
+    "flower_bed.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/flower_bed.glb"
+    ],
+    "flower_planter.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/flower_planter.glb"
+    ],
+    "hand_cart.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/hand_cart.glb"
+    ],
+    "hanging_plant.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/hanging_plant.glb"
+    ],
+    "hero_cat.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/hero_cat.glb"
+    ],
+    "kei_van.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/kei_van.glb"
+    ],
+    "koi_fish.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/koi_fish.glb"
+    ],
+    "match_goal.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/match_goal.glb"
+    ],
+    "menu_board.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/menu_board.glb"
+    ],
+    "mods/index.json": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/index.json"
+    ],
+    "pf_suburban_resident.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/pf_suburban_resident.glb"
+    ],
+    "potted_olive.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/potted_olive.glb"
+    ],
+    "potted_shrub.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/potted_shrub.glb"
+    ],
+    "produce_basket.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/produce_basket.glb"
+    ],
+    "ramen_stall.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ramen_stall.glb"
+    ],
+    "red_postbox.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/red_postbox.glb"
+    ],
+    "rooftop_tank.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/rooftop_tank.glb"
+    ],
+    "sandwich_sign.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/sandwich_sign.glb"
+    ],
+    "scoreboard.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/scoreboard.glb"
+    ],
+    "street_bin.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/street_bin.glb"
+    ],
+    "street_lamp.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/street_lamp.glb"
+    ],
+    "sub_bench.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/sub_bench.glb"
+    ],
+    "traffic_mirror.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/traffic_mirror.glb"
+    ],
+    "vending_machine.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/vending_machine.glb"
+    ],
+    "watering_can.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/watering_can.glb"
+    ],
+    "wheelbarrow.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wheelbarrow.glb"
+    ],
+    "wood_bucket.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wood_bucket.glb"
+    ],
+    "wooden_bench.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wooden_bench.glb"
+    ],
+    "wooden_crate.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wooden_crate.glb"
+    ]
   }
 }
