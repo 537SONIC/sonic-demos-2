@@ -902,6 +902,167 @@
     "assets/pixel-palette.json": [
       "demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json"
     ],
+    "https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-e3fd19ac/": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-e3fd19ac/mods/index.json"
+    ],
+    "assets/music/alley-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/alley-day.mp3"
+    ],
+    "assets/music/alley-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/alley-eve.mp3"
+    ],
+    "assets/music/campus-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/campus-day.mp3"
+    ],
+    "assets/music/campus-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/campus-eve.mp3"
+    ],
+    "assets/music/city-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/city-day.mp3"
+    ],
+    "assets/music/city-night.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/city-night.mp3"
+    ],
+    "assets/music/fair-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/fair-day.mp3"
+    ],
+    "assets/music/fair-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/fair-eve.mp3"
+    ],
+    "assets/music/field-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/field-day.mp3"
+    ],
+    "assets/music/field-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/field-eve.mp3"
+    ],
+    "assets/music/lantern-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/lantern-eve.mp3"
+    ],
+    "assets/music/lantern-night.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/lantern-night.mp3"
+    ],
+    "assets/music/pond-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/pond-day.mp3"
+    ],
+    "assets/music/pond-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/pond-eve.mp3"
+    ],
+    "assets/music/resort-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/resort-day.mp3"
+    ],
+    "assets/music/resort-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/resort-eve.mp3"
+    ],
+    "assets/music/rice-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/rice-day.mp3"
+    ],
+    "assets/music/rice-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/rice-eve.mp3"
+    ],
+    "assets/music/roofs-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/roofs-day.mp3"
+    ],
+    "assets/music/roofs-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/roofs-eve.mp3"
+    ],
+    "assets/music/roofs-night.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/roofs-night.mp3"
+    ],
+    "assets/music/savanna-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/savanna-day.mp3"
+    ],
+    "assets/music/savanna-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/savanna-eve.mp3"
+    ],
+    "assets/music/zoo-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/zoo-day.mp3"
+    ],
+    "assets/music/zoo-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/zoo-eve.mp3"
+    ]
+  },
+  "rooftop-ramble-endless-20261227/v4/index.html": {
+    "assets/sky/clouds.webp": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/clouds-7eb91c2f.webp"
+    ],
+    "assets/gentle/celli.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/celli-87f6a36d.mp3"
+    ],
+    "assets/gentle/chimes.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/chimes-b3fdc2cf.mp3"
+    ],
+    "assets/gentle/guitar.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/guitar-4d0565fe.mp3"
+    ],
+    "assets/gentle/harp.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/harp-1310927a.mp3"
+    ],
+    "assets/gentle/piano.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/piano-cdff7c59.mp3"
+    ],
+    "assets/gentle/vibes.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/vibes-78a346c9.mp3"
+    ],
+    "assets/gentle/vibesbow.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/vibesbow-1ddff181.mp3"
+    ],
+    "assets/gentle/violas.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/violas-52a8530c.mp3"
+    ],
+    "assets/gentle/violins.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/violins-6e495568.mp3"
+    ],
+    "assets/real/breeze.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/breeze-19aa8bef.mp3"
+    ],
+    "assets/real/brook.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/brook-e3dc9dcc.mp3"
+    ],
+    "assets/real/children.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/children-ff203c35.mp3"
+    ],
+    "assets/real/cicada.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/cicada-871b4c9e.mp3"
+    ],
+    "assets/real/crickets.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/crickets-fe2aad77.mp3"
+    ],
+    "assets/real/crowd.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/crowd-a9f6c5f9.mp3"
+    ],
+    "assets/real/dawn.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/dawn-c8009f3b.mp3"
+    ],
+    "assets/real/frogs.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/frogs-dff6c54c.mp3"
+    ],
+    "assets/real/night.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/night-faad7847.mp3"
+    ],
+    "assets/real/patter.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/patter-7040453f.mp3"
+    ],
+    "assets/real/purr.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/purr-bdb21cc8.mp3"
+    ],
+    "assets/real/rain.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/rain-f0d6ef72.mp3"
+    ],
+    "assets/real/small.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/small-e7aa2832.mp3"
+    ],
+    "assets/real/surf.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/surf-ccc4a490.mp3"
+    ],
+    "assets/real/town.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/town-a6213996.mp3"
+    ],
+    "assets/real/wind.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/wind-b7cb4c2c.mp3"
+    ],
+    "assets/pixel-palette.json": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json"
+    ],
     "https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/": [
       "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/index.json"
     ]
@@ -2431,6 +2592,167 @@
       "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/index.json"
     ]
   },
+  "arcade-20261227/games/RAMBLE5/index.html": {
+    "assets/sky/clouds.webp": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/clouds-7eb91c2f.webp"
+    ],
+    "assets/gentle/celli.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/celli-87f6a36d.mp3"
+    ],
+    "assets/gentle/chimes.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/chimes-b3fdc2cf.mp3"
+    ],
+    "assets/gentle/guitar.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/guitar-4d0565fe.mp3"
+    ],
+    "assets/gentle/harp.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/harp-1310927a.mp3"
+    ],
+    "assets/gentle/piano.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/piano-cdff7c59.mp3"
+    ],
+    "assets/gentle/vibes.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/vibes-78a346c9.mp3"
+    ],
+    "assets/gentle/vibesbow.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/vibesbow-1ddff181.mp3"
+    ],
+    "assets/gentle/violas.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/violas-52a8530c.mp3"
+    ],
+    "assets/gentle/violins.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/violins-6e495568.mp3"
+    ],
+    "assets/real/breeze.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/breeze-19aa8bef.mp3"
+    ],
+    "assets/real/brook.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/brook-e3dc9dcc.mp3"
+    ],
+    "assets/real/children.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/children-ff203c35.mp3"
+    ],
+    "assets/real/cicada.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/cicada-871b4c9e.mp3"
+    ],
+    "assets/real/crickets.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/crickets-fe2aad77.mp3"
+    ],
+    "assets/real/crowd.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/crowd-a9f6c5f9.mp3"
+    ],
+    "assets/real/dawn.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/dawn-c8009f3b.mp3"
+    ],
+    "assets/real/frogs.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/frogs-dff6c54c.mp3"
+    ],
+    "assets/real/night.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/night-faad7847.mp3"
+    ],
+    "assets/real/patter.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/patter-7040453f.mp3"
+    ],
+    "assets/real/purr.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/purr-bdb21cc8.mp3"
+    ],
+    "assets/real/rain.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/rain-f0d6ef72.mp3"
+    ],
+    "assets/real/small.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/small-e7aa2832.mp3"
+    ],
+    "assets/real/surf.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/surf-ccc4a490.mp3"
+    ],
+    "assets/real/town.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/town-a6213996.mp3"
+    ],
+    "assets/real/wind.mp3": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/wind-b7cb4c2c.mp3"
+    ],
+    "assets/pixel-palette.json": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json"
+    ],
+    "https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-e3fd19ac/": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-e3fd19ac/mods/index.json"
+    ],
+    "assets/music/alley-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/alley-day.mp3"
+    ],
+    "assets/music/alley-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/alley-eve.mp3"
+    ],
+    "assets/music/campus-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/campus-day.mp3"
+    ],
+    "assets/music/campus-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/campus-eve.mp3"
+    ],
+    "assets/music/city-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/city-day.mp3"
+    ],
+    "assets/music/city-night.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/city-night.mp3"
+    ],
+    "assets/music/fair-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/fair-day.mp3"
+    ],
+    "assets/music/fair-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/fair-eve.mp3"
+    ],
+    "assets/music/field-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/field-day.mp3"
+    ],
+    "assets/music/field-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/field-eve.mp3"
+    ],
+    "assets/music/lantern-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/lantern-eve.mp3"
+    ],
+    "assets/music/lantern-night.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/lantern-night.mp3"
+    ],
+    "assets/music/pond-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/pond-day.mp3"
+    ],
+    "assets/music/pond-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/pond-eve.mp3"
+    ],
+    "assets/music/resort-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/resort-day.mp3"
+    ],
+    "assets/music/resort-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/resort-eve.mp3"
+    ],
+    "assets/music/rice-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/rice-day.mp3"
+    ],
+    "assets/music/rice-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/rice-eve.mp3"
+    ],
+    "assets/music/roofs-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/roofs-day.mp3"
+    ],
+    "assets/music/roofs-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/roofs-eve.mp3"
+    ],
+    "assets/music/roofs-night.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/roofs-night.mp3"
+    ],
+    "assets/music/savanna-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/savanna-day.mp3"
+    ],
+    "assets/music/savanna-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/savanna-eve.mp3"
+    ],
+    "assets/music/zoo-day.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/zoo-day.mp3"
+    ],
+    "assets/music/zoo-eve.mp3": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/assets/music/zoo-eve.mp3"
+    ]
+  },
   "rooftop-ramble-endless-20261227/tape-276c07ac72.js": {
     "ac_unit.glb": [
       "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ac_unit.glb"
@@ -2578,6 +2900,152 @@
     ]
   },
   "rooftop-ramble-endless-20261227/tape-56fc88ec9a.js": {
+    "ac_unit.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ac_unit.glb"
+    ],
+    "assets/pixel-palette.json": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json"
+    ],
+    "assets/sky/clouds.webp": [
+      "demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/clouds-7eb91c2f.webp"
+    ],
+    "avenue_lamp.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/avenue_lamp.glb"
+    ],
+    "azalea_bush.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/azalea_bush.glb"
+    ],
+    "ball_cart.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ball_cart.glb"
+    ],
+    "bball_hoop.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bball_hoop.glb"
+    ],
+    "bike_rack.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bike_rack.glb"
+    ],
+    "bistro_chair.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bistro_chair.glb"
+    ],
+    "bistro_table.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bistro_table.glb"
+    ],
+    "bus_shelter.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/bus_shelter.glb"
+    ],
+    "campus_banner.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/campus_banner.glb"
+    ],
+    "campus_bench.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/campus_bench.glb"
+    ],
+    "campus_map.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/campus_map.glb"
+    ],
+    "city_bicycle.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/city_bicycle.glb"
+    ],
+    "city_taxi.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/city_taxi.glb"
+    ],
+    "delivery_moped.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/delivery_moped.glb"
+    ],
+    "dumpster.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/dumpster.glb"
+    ],
+    "floodlight_mast.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/floodlight_mast.glb"
+    ],
+    "flower_bed.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/flower_bed.glb"
+    ],
+    "flower_planter.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/flower_planter.glb"
+    ],
+    "hand_cart.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/hand_cart.glb"
+    ],
+    "hanging_plant.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/hanging_plant.glb"
+    ],
+    "hero_cat.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/hero_cat.glb"
+    ],
+    "kei_van.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/kei_van.glb"
+    ],
+    "koi_fish.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/koi_fish.glb"
+    ],
+    "match_goal.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/match_goal.glb"
+    ],
+    "menu_board.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/menu_board.glb"
+    ],
+    "mods/index.json": [
+      "demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/index.json"
+    ],
+    "pf_suburban_resident.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/pf_suburban_resident.glb"
+    ],
+    "potted_olive.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/potted_olive.glb"
+    ],
+    "potted_shrub.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/potted_shrub.glb"
+    ],
+    "produce_basket.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/produce_basket.glb"
+    ],
+    "ramen_stall.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ramen_stall.glb"
+    ],
+    "red_postbox.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/red_postbox.glb"
+    ],
+    "rooftop_tank.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/rooftop_tank.glb"
+    ],
+    "sandwich_sign.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/sandwich_sign.glb"
+    ],
+    "scoreboard.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/scoreboard.glb"
+    ],
+    "street_bin.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/street_bin.glb"
+    ],
+    "street_lamp.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/street_lamp.glb"
+    ],
+    "sub_bench.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/sub_bench.glb"
+    ],
+    "traffic_mirror.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/traffic_mirror.glb"
+    ],
+    "vending_machine.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/vending_machine.glb"
+    ],
+    "watering_can.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/watering_can.glb"
+    ],
+    "wheelbarrow.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wheelbarrow.glb"
+    ],
+    "wood_bucket.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wood_bucket.glb"
+    ],
+    "wooden_bench.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wooden_bench.glb"
+    ],
+    "wooden_crate.glb": [
+      "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/wooden_crate.glb"
+    ]
+  },
+  "rooftop-ramble-endless-20261227/tape-aab03ce44c.js": {
     "ac_unit.glb": [
       "demo.537sonic.cc/orange-situation-20261218/files-v10.0/glb/ac_unit.glb"
     ],
