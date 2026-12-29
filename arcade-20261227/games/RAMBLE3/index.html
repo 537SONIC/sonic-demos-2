@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-store="rooftop_ramble_endless_v1" data-args="map=wujin&tape=1&title=off&look=pixel">
+<head>
+  <script src="https://demo2.537sonic.cc/arcade-20261227/src/bridge14.js"></script>
+  <script defer src="https://demo2.537sonic.cc/arcade-20261227/games/G19/hand.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="兩隻小貓往前走，前面的街區不斷生成，走過的路不再回來。" />
+  <meta name="theme-color" content="#0b0d28" />
+  <title>屋脊漫遊・無限延伸版</title>
+  <style>
+    @font-face { font-family: 'Fusion Pixel'; src: url('https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/fusion-pixel-7cb5e05e.woff2') format('woff2'); font-display: block; }
+    html, body { margin: 0; height: 100%; background: #0b0d28; overflow: hidden; overscroll-behavior: none; }
+    body.still { cursor: none; }
+    #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+
+    /* --p: one pixel of the font. Nothing here is thinner than that, and nothing stands between two pixels. */
+    #tape { --p: 2px; --ink: #2b1d18; --paper: #fff4df; --lamp: #ffd46a; --cat: #f0933c; position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden;
+      font: 400 calc(12 * var(--p)) / 1.5 'Fusion Pixel', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; -webkit-font-smoothing: none; font-smooth: never; color: var(--paper); user-select: none; -webkit-user-select: none; }
+    #tape button { font: inherit; color: inherit; }
+    #tape .pic { width: calc(var(--w) * var(--p)); height: calc(var(--h) * var(--p)); image-rendering: pixelated; flex: none; }
+    #tape .title, #tape .line, #tape .tune, #tape .hint, #tape .say { position: absolute; visibility: hidden;
+      text-shadow: var(--p) 0 var(--ink), calc(-1 * var(--p)) 0 var(--ink), 0 var(--p) var(--ink), 0 calc(-1 * var(--p)) var(--ink), var(--p) var(--p) var(--ink), calc(-1 * var(--p)) var(--p) var(--ink), var(--p) calc(-1 * var(--p)) var(--ink), calc(-1 * var(--p)) calc(-1 * var(--p)) var(--ink), 0 calc(2 * var(--p)) var(--ink); }
+    #tape .on { visibility: visible; }
+    #tape .off { visibility: visible; animation: go 0.36s steps(4) forwards; }
+    @keyframes go { to { opacity: 0; visibility: hidden; } }
+    @keyframes write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+
+    #tape .title { left: calc(16 * var(--p)); bottom: calc(15 * var(--p)); display: flex; flex-direction: column; align-items: flex-start; }
+    #tape .title > * { white-space: nowrap; }
+    #tape .title.on > * { animation: write calc(var(--n) * 0.035s) steps(var(--n)) var(--d) both; }
+    #tape .title b { font-size: 2em; font-weight: 400; line-height: 1.3; letter-spacing: calc(1 * var(--p)); }
+    #tape .when { display: flex; align-items: center; gap: calc(5 * var(--p)); color: var(--lamp); margin-top: calc(2 * var(--p)); }
+
+    #tape .line { left: calc(16 * var(--p)); right: calc(16 * var(--p)); bottom: calc(15 * var(--p)); display: flex; align-items: flex-start; gap: calc(6 * var(--p)); max-width: calc(400 * var(--p)); }
+    #tape .line .pic { margin-top: calc(3 * var(--p)); }
+    #tape .tune { right: calc(16 * var(--p)); top: calc(12 * var(--p)); display: flex; align-items: center; gap: calc(5 * var(--p)); color: var(--lamp); }
+    #tape .hint { left: 0; right: 0; top: calc(12 * var(--p)); text-align: center; }
+
+    #tape .bar { position: absolute; right: calc(10 * var(--p)); bottom: calc(10 * var(--p)); display: flex; visibility: hidden; opacity: 0; transition: opacity 0.2s steps(3), visibility 0s 0.2s; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 var(--p) var(--ink), 0 calc(3 * var(--p)) 0 var(--ink); pointer-events: auto; }
+    #tape.up .bar { visibility: visible; opacity: 1; transition: opacity 0.2s steps(3); }
+    #tape.up .title, #tape.up .line { margin-bottom: calc(26 * var(--p)); }
+    #tape .bar button { appearance: none; border: 0; border-radius: 0; margin: 0; padding: calc(2 * var(--p)) calc(6 * var(--p)); background: none; cursor: pointer; white-space: nowrap; box-shadow: inset calc(-1 * var(--p)) 0 0 #e2cfa8; }
+    #tape .bar button:last-child { box-shadow: none; }
+    #tape .bar button:hover { background: #ffe2a6; }
+    #tape .bar button:focus-visible, #tape .shut:focus-visible { outline: var(--p) solid #2f5fb0; outline-offset: calc(-2 * var(--p)); }
+    #tape .bar button[aria-pressed='true'] { background: var(--cat); }
+    #tape .bar .gap { width: calc(2 * var(--p)); background: var(--ink); }
+    #tape .bar .snd { display: flex; align-items: center; justify-content: center; min-width: calc(23 * var(--p)); }
+    #tape .say { right: calc(12 * var(--p)); bottom: calc(38 * var(--p)); }
+    #tape .say.on { visibility: visible; }
+
+    #tape .book { position: absolute; top: calc(14 * var(--p)); right: calc(12 * var(--p)); bottom: calc(44 * var(--p)); width: min(calc(254 * var(--p)), 100% - 24 * var(--p)); display: flex; flex-direction: column; background: #fbeed3; color: #3a2a22; pointer-events: auto; box-shadow: 0 0 0 calc(2 * var(--p)) #7a4a2c, 0 0 0 calc(3 * var(--p)) var(--ink), calc(3 * var(--p)) calc(6 * var(--p)) 0 calc(1 * var(--p)) rgba(24, 14, 12, 0.55); }
+    #tape .book[hidden] { display: none; }
+    #tape .book header { display: flex; align-items: baseline; gap: calc(8 * var(--p)); padding: calc(6 * var(--p)) calc(8 * var(--p)) calc(4 * var(--p)) calc(16 * var(--p)); border-bottom: var(--p) solid #7a4a2c; }
+    #tape .book h2, #tape .book h3, #tape .book p { margin: 0; font-size: 1em; font-weight: 400; }
+    #tape .book small { font-size: 1em; color: #a0693c; }
+    #tape .shut { appearance: none; margin-left: auto; border: 0; background: none; cursor: pointer; padding: 0 calc(6 * var(--p)); }
+    #tape .shut:hover { background: #f0d59c; }
+    #tape .pages { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: calc(6 * var(--p)) calc(12 * var(--p)) calc(8 * var(--p)) calc(16 * var(--p)); outline: none; scrollbar-width: thin; scrollbar-color: #c98d55 transparent; user-select: text; -webkit-user-select: text; background: linear-gradient(90deg, transparent calc(9 * var(--p)), #e9b7a0 calc(9 * var(--p)) calc(10 * var(--p)), transparent calc(10 * var(--p))) local; }
+    #tape .book h3 { display: flex; justify-content: space-between; color: #b4531f; margin-top: calc(8 * var(--p)); }
+    #tape .book article:first-child h3 { margin-top: 0; }
+    #tape .book p { line-height: 1.55; margin-top: calc(3 * var(--p)); text-wrap: pretty; }
+    #tape .book p.soft { color: #a08a72; }
+    #tape .book footer { padding: calc(3 * var(--p)) calc(16 * var(--p)) calc(5 * var(--p)); color: #a0693c; border-top: var(--p) solid #e2cfa8; }
+
+    /* upright screens: the strip goes over the whole width, and the captions stand above it */
+    #tape.tall .bar { left: calc(8 * var(--p)); right: calc(8 * var(--p)); }
+    #tape.tall .bar button { flex: 1; padding-inline: 0; }
+    #tape.tall .title, #tape.tall .line { bottom: calc(44 * var(--p)); margin-bottom: 0; }
+    #tape.tall .book { left: calc(8 * var(--p)); right: calc(8 * var(--p)); width: auto; top: 30%; }
+    @media (prefers-reduced-motion: reduce) { #tape .title.on > * { animation: none; } }
+  </style>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/" />
+  <link rel="license" href="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/THIRD-PARTY.txt" />
+  <style>
+    .arcadePilot #tape :is(.hint, .bar, .say, .tune) { display: none !important; }
+    #tape .bar { max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; }
+    #tape .bar button { min-height: 32px; }
+    #tape .bar button[data-pace] { color: #9e411f; }
+  </style>
+  <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/fusion-pixel-7cb5e05e.woff2" />
+  <link rel="preload" as="image" crossorigin="anonymous" href="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/kittens.png" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/letters.woff2" />
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/index.json" />
+  <link rel="preload" as="fetch" crossorigin="anonymous" href="https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/mods/wuji/common.town" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <script data-sprites="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/kittens.png" data-letters="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/letters.woff2">
+/**
+ * The curtain of the tape: what one sees while the world is being laid out. Two kittens walk along a ridge at night, the town goes by behind them,
+ * and the moon grows from new to full: when it is full the picture falls apart into squares and the world stands behind it.
+ *
+ * It stands alone, before and outside the big program (which takes a while to arrive): no imports, everything in pixels, painted in a worker so that
+ * the two walk on evenly while the main thread builds. The program talks to it through window.__CURTAIN__:
+ *   set(part, what)    how much of the way is done (0 … 1), and what is being done (LINES)
+ *   open()             done: gives a promise that resolves when the last square is gone
+ *   fail()             it cannot be done
+ * data-sprites and data-letters on the script element: the kittens (48 × 32 each, 11 steps, orange above white) and the pixel letters.
+ */
+(() => {
+  const me = document.currentScript, { sprites, letters } = me.dataset;
+  const LINES = { lamps: '正在點燈', things: '正在搬家具進場', cats: '叫兩隻貓起床', tiles: '正在鋪瓦片', people: '請路人就位', paint: '正在調顏料', go: '出發', fail: '載入失敗，請重新整理頁面' };
+
+  /** Everything that is drawn. Runs in the worker (or here, where a browser has no canvas for workers): only plain numbers, nothing from outside. */
+  const painter = (port) => {
+    const INK = 0xff1f120e, hex = (h) => (0xff000000 | ((h & 255) << 16) | (h & 0xff00) | (h >> 16)) >>> 0, BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+    const SKY = [0x0b0d28, 0x10143a, 0x181d4e, 0x232a63, 0x343874, 0x4d4680, 0x6c5587, 0x8f6585, 0xb67a80, 0xd9957a].map(hex), FALL = 0.95; let ctx = null, W = 0, H = 0, px = null, img = null, back = null, cats = null, t = 0, last = 0, part = 0, goal = 0, moon = 0, open = -1, words = [], stars = [], far = [], near = [], things = [], walk = 0, over = false, seed = 7;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }, dot = (x, y, c) => { if (x >= 0 && y >= 0 && x < W && y < H) px[y * W + x] = c; };
+    const box = (x, y, w, h, c) => { const x0 = Math.max(0, x), x1 = Math.min(W, x + w), y0 = Math.max(0, y), y1 = Math.min(H, y + h); for (let j = y0; j < y1; j++) px.fill(c, j * W + x0, j * W + x1); };
+    const ground = () => H - 46; // the line on which the two walk
+    /** The sky does not change, so it is painted once. */
+    const paper = () => {
+      back = new Uint32Array(W * H); const low = ground() + 4, n = SKY.length - 1; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = Math.min(n, Math.pow(Math.min(1, y / low), 1.35) * n), i = Math.floor(v); back[y * W + x] = SKY[Math.min(n, i + ((v - i) * 64 > BAYER[(y & 7) * 8 + (x & 7)] + 0.5 ? 1 : 0))]; }
+      seed = 11; stars = Array.from({ length: Math.round((W * low) / 620) }, () => ({ x: Math.floor(rnd() * W), y: Math.floor(Math.pow(rnd(), 1.4) * low * 0.8), k: rnd() * 9, big: rnd() < 0.12 }));
+      // two rows of houses, each as long as it needs to be before it repeats
+      const row = (span, lo, hi, w0, w1) => { const out = []; let x = 0; while (x < span) { const w = Math.round(w0 + rnd() * (w1 - w0)), h = Math.round(lo + rnd() * (hi - lo)), kind = Math.floor(rnd() * 5), win = []; for (let j = 5; j < h - 3; j += 6) for (let i = 3; i < w - 4; i += 5) if (rnd() < 0.3) win.push([i, j, rnd() < 0.2 ? 1 + rnd() * 6 : 0]); out.push({ x, w, h, kind, win }); x += w + (rnd() < 0.25 ? Math.round(rnd() * 7) : 0); } out.span = x; return out; };
+      far = row(W + 60, 16, 46, 12, 30); near = row(W + 90, 12, 34, 18, 40); seed = 23; const span = Math.max(560, W + 120), kinds = ['chimney', 'aerial', 'tank', 'plant', 'skylight', 'lantern', 'bird', 'chimney']; things = []; let x = 60; while (x < span - 30) { things.push({ x, kind: kinds[Math.floor(rnd() * kinds.length)] }); x += 62 + Math.floor(rnd() * 64); } things.span = span;
+    };
+    const houses = (row, shift, wall, roof, lit, base) => {
+      const s = Math.floor(shift) % row.span; for (const b of row) for (let x = b.x - s; x < W; x += row.span) { if (x + b.w < 0) continue; const y = base - b.h; box(x, y, b.w, b.h + 60, wall);
+        if (b.kind < 2) for (let i = 0; i < 6; i++) box(x - 1 + i, y - i, b.w + 2 - 2 * i, 1, roof); else if (b.kind === 2) { box(x + 3, y - 5, 6, 5, roof); box(x + 2, y - 6, 8, 1, roof); } else if (b.kind === 3) { box(x + b.w - 6, y - 9, 1, 9, roof); box(x + b.w - 8, y - 8, 5, 1, roof); box(x + b.w - 7, y - 6, 3, 1, roof); } else box(x, y - 1, b.w, 1, roof);
+        for (const [i, j, blink] of b.win) if (!blink || Math.sin(t * 0.5 + blink * 9) > -0.3) box(x + i, y + j, 2, 3, lit); }
+    };
+    const T = { a: hex(0x2b2340), b: hex(0x3a2f52), c: hex(0x4b3c62), d: hex(0x66506f), e: hex(0x8a6a78), lamp: hex(0xffc45e), warm: hex(0xff8f4a), leaf: hex(0x3f5a4a), leaf2: hex(0x5c7a55), pot: hex(0x8a4a3a), sky: hex(0x7fa6c8) };
+    const thing = (k, x, y) => {
+      if (k === 'chimney') { box(x, y - 21, 13, 22, T.b); box(x, y - 21, 3, 22, T.c); box(x - 2, y - 24, 17, 4, T.c); box(x - 2, y - 24, 17, 1, T.d); for (let i = 0; i < 5; i++) { const q = (t * 0.42 + i / 5) % 1, s = 1 + Math.round(q * 4); if (q > 0.04) box(x + 5 - Math.round(q * 15 + Math.sin(q * 9 + i) * 2), y - 26 - Math.round(q * 32), s, s, q < 0.55 ? T.e : T.d); } }
+      else if (k === 'aerial') { box(x + 5, y - 32, 1, 33, T.d); for (let i = 0; i < 4; i++) box(x + i, y - 31 + i * 3, 11 - 2 * i, 1, T.e); }
+      else if (k === 'tank') { box(x + 2, y - 5, 2, 6, T.b); box(x + 13, y - 5, 2, 6, T.b); box(x, y - 23, 17, 18, T.c); box(x, y - 23, 5, 18, T.d); box(x + 1, y - 25, 15, 2, T.d); box(x, y - 17, 17, 1, T.b); box(x, y - 11, 17, 1, T.b); }
+      else if (k === 'plant') { box(x + 3, y - 6, 9, 7, T.pot); box(x + 2, y - 7, 11, 2, T.warm); for (const [i, j, r] of [[2, 13, 4], [7, 17, 5], [12, 12, 4]]) for (let q = -r; q <= r; q++) { const w = Math.round(Math.sqrt(r * r - q * q)); box(x + i - w, y - j + q, 2 * w + 1, 1, q < 0 ? T.leaf2 : T.leaf); } }
+      else if (k === 'skylight') { for (let i = 0; i < 9; i++) box(x - i + 9, y - 9 + i, 3 + 2 * i, 1, T.c); box(x + 2, y - 4, 16, 4, T.lamp); box(x + 9, y - 4, 1, 4, T.c); }
+      else if (k === 'lantern') { box(x, y - 30, 1, 31, T.c); box(x, y - 30, 11, 1, T.c); const q = Math.round(Math.sin(t * 1.7 + x * 0.02) * 1); box(x + 9 + q, y - 29, 1, 3, T.c); box(x + 6 + q, y - 26, 7, 8, T.warm); box(x + 7 + q, y - 25, 3, 6, T.lamp); box(x + 7 + q, y - 27, 5, 1, T.b); box(x + 7 + q, y - 18, 5, 1, T.b); }
+      else { const nod = Math.sin(t * 3 + x) > 0.6 ? 1 : 0; box(x + 2, y - 5, 7, 4, T.d); box(x, y - 4, 3, 1, T.d); box(x + 8, y - 8 + nod, 3, 4, T.d); box(x + 11, y - 7 + nod, 2, 1, T.lamp); dot(x + 9, y - 7 + nod, INK); box(x + 4, y - 1, 1, 2, T.warm); box(x + 6, y - 1, 1, 2, T.warm); }
+    };
+    /** Round tiles in rows; the ridge itself is a line of caps. */
+    const roof = (shift) => {
+      const y0 = ground() + 1, s = Math.floor(shift); for (let y = y0 + 5; y < H; y++) { const r = Math.floor((y - y0 - 5) / 9), j = (y - y0 - 5) % 9; for (let x = 0; x < W; x++) { const i = (x + s + (r & 1) * 6 + 12000) % 12; px[y * W + x] = j === 0 ? INK : i === 0 ? T.a : j > 6 && (i < 3 || i > 10) ? T.a : i < 4 ? T.c : i < 9 ? T.b : T.a; } }
+      for (let x = 0; x < W; x++) { const i = (x + s) % 16; box(x, y0, 1, 5, i === 0 ? INK : i < 5 ? T.d : i < 12 ? T.c : T.b); if (i) dot(x, y0, i < 12 ? T.e : T.c); dot(x, y0 + 5, INK); }
+    };
+    const kitten = (row, step, x, y) => { if (!cats) return; const sx = step * 48, sy = row * 32; for (let j = 0; j < 32; j++) for (let i = 0; i < 48; i++) { const c = cats.data[(sy + j) * cats.w + sx + i]; if (c >>> 24 > 127) dot(x + i, y - 31 + j, c); } };
+    const full = (x0, y0, r) => { // the lit side grows from the right, as it does in the evenings on this side of the world
+      const c = Math.cos(Math.PI * moon), lit = hex(0xfff2cf), dim = hex(0xe9d3a4), dark = hex(0x20265a); for (let y = -r; y <= r; y++) { const w = Math.sqrt((r + 0.4) ** 2 - y * y); for (let x = -Math.floor(w); x <= Math.floor(w); x++) { const on = x > c * w - 0.2, spot = (x + 4) ** 2 + (y + 3) ** 2 < 9 || (x - 4) ** 2 + (y - 4) ** 2 < 5 || (x - 2) ** 2 + (y + 7) ** 2 < 3; dot(x0 + x, y0 + y, on ? (spot ? dim : lit) : dark); } }
+      if (moon > 0.985) for (let a = 0; a < 40; a++) { const q = (a / 40) * Math.PI * 2, R = r + 4 + (a % 2) * 2; if ((a + Math.floor(t * 5)) % 4 === 0) dot(Math.round(x0 + Math.cos(q) * R), Math.round(y0 + Math.sin(q) * R), dim); }
+    };
+    const write = (m, x, y, c, k = 1, edge = INK) => { if (!m) return; const put = (dx, dy, col) => { for (let j = 0; j < m.h; j++) for (let i = 0; i < m.w; i++) if (m.bits[j * m.w + i]) box(x + i * k + dx, y + j * k + dy, k, k, col); }; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [k, k]]) put(dx, dy, edge); put(0, 0, c); };
+    const say = {}; // the texts, as bits, made where letters can be drawn
+    const digits = (n, right, y) => { const M = [...`${n}%`].map((c) => say[c]); let x = right; for (const m of M.reverse()) { if (!m) return; x -= m.w; write(m, x, y, hex(0xffe9bd)); } };
+    const frame = (now) => {
+      if (over) return; const dt = Math.min(0.1, last ? (now - last) / 1000 : 0.016); last = now; if (ctx && W) {
+        t += dt; walk += dt * 24; const go = goal - part; part = Math.min(goal, part + Math.max(go * dt * 2.6, go > 0 ? dt * 0.03 : 0)); if (open >= 0) part = Math.min(1, part + dt * 2.2); moon = part;
+        const s = walk * 2.1; px.set(back); for (const q of stars) { const on = Math.sin(t * 1.3 + q.k * 7) > -0.55; if (on) { const c = q.big ? hex(0xfff6dd) : hex(0x9aa2d8); dot(q.x, q.y, c); if (q.big && Math.sin(t * 2.1 + q.k) > 0.2) { const g = hex(0x6d74b8); dot(q.x - 1, q.y, g); dot(q.x + 1, q.y, g); dot(q.x, q.y - 1, g); dot(q.x, q.y + 1, g); } } }
+        const tall = H > W, y = ground(); full(tall ? W - 34 : W - 46, tall ? 34 : 38, 14); houses(far, s * 0.1, hex(0x2a2858), hex(0x343166), hex(0xd9a06a), y + 2); houses(near, s * 0.26, hex(0x1b1a3e), hex(0x26234c), hex(0xffc768), y + 6);
+        const c = Math.floor(s) % things.span; for (const q of things) for (const x of [q.x - c, q.x - c + things.span]) if (x > -30 && x < W + 30) thing(q.kind, x, y + 1); roof(s);
+        const x = Math.round(W * (tall ? 0.42 : 0.44)); kitten(1, (Math.floor(walk) + 4) % 11, x - 62 + Math.round(Math.sin(t * 0.7) * 3), y + 1); kitten(0, Math.floor(walk) % 11, x + Math.round(Math.sin(t * 0.43) * 2), y + 1);
+        if (say.title) { write(say.title, tall ? 14 : 20, tall ? 62 : 20, hex(0xfff4df), 3); write(say.under, tall ? 16 : 22, tall ? 104 : 62, hex(0xffc768)); } if (words.length) write(say[words[0]], 12, H - 19, hex(0xfff4df)); digits(Math.min(100, Math.floor(part * 100 + 0.001)), W - 12, H - 19);
+        let end = false; if (open >= 0 && part > 0.995) { open += dt; const n = Math.max(0, (open - 0.35) / FALL) * 65; if (n > 0) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (BAYER[((j >> 1) & 7) * 8 + ((i >> 1) & 7)] < n) px[j * W + i] = 0; end = n >= 64; }
+        ctx.putImageData(img, 0, 0); if (end) { over = true; port.send({ gone: true }); return; }
+      }
+      port.next(frame);
+    };
+    port.on((m) => {
+      if (m.canvas) ctx = m.canvas.getContext('2d'); if (m.cats) cats = m.cats; if (m.say) Object.assign(say, m.say); if (m.words) words = [m.words]; if (m.part !== undefined) goal = Math.max(goal, Math.min(1, m.part)); if (m.open) { goal = 1; open = 0; }
+      if (m.size) { [W, H] = m.size; ctx.canvas.width = W; ctx.canvas.height = H; img = ctx.createImageData(W, H); px = new Uint32Array(img.data.buffer); paper(); }
+    });
+    port.next(frame);
+  };
+
+  // ------------------------------------------------------------------------------------------------ on the page
+  const canvas = document.createElement('canvas'); canvas.id = 'curtain'; canvas.setAttribute('role', 'progressbar'); canvas.setAttribute('aria-label', '屋脊漫遊，載入中'); canvas.style.cssText = 'position:fixed;left:0;top:0;z-index:50;image-rendering:pixelated;touch-action:none'; document.body.append(canvas);
+  const size = () => { const r = window.devicePixelRatio || 1, w = Math.max(1, innerWidth * r), h = Math.max(1, innerHeight * r), k = Math.max(1, Math.round((w >= h ? h : w) / 180)), W = Math.ceil(w / k), H = Math.ceil(h / k); canvas.style.width = `${(W * k) / r}px`; canvas.style.height = `${(H * k) / r}px`; return [W, H]; };
+  let send, gone = null, left = false; const heard = (m) => { if (m.gone && !left) { left = true; window.removeEventListener('resize', fit); canvas.remove(); worker?.terminate(); gone?.(); } }; let worker = null;
+  try { const off = canvas.transferControlToOffscreen(); worker = new Worker(URL.createObjectURL(new Blob([`(${painter})({ send: (m) => postMessage(m), on: (f) => { onmessage = (e) => f(e.data); }, next: (f) => (self.requestAnimationFrame ? requestAnimationFrame(f) : setTimeout(() => f(performance.now()), 16)) })`], { type: 'text/javascript' }))); worker.onmessage = (e) => heard(e.data); send = (m, over) => worker.postMessage(m, over || []); send({ canvas: off, size: size() }, [off]); } catch { // an older browser: it is painted here, and stands still while the world is built
+    let to = null; painter({ send: heard, on: (f) => { to = f; }, next: (f) => requestAnimationFrame(f) }); send = (m) => to(m); send({ canvas, size: size() });
+  }
+  const fit = () => send({ size: size() }); window.addEventListener('resize', fit);
+  new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.crossOrigin = 'anonymous'; i.src = sprites; }).then((i) => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); send({ cats: { w: i.width, h: i.height, data: new Uint32Array(x.getImageData(0, 0, i.width, i.height).data.buffer.slice(0)) } }); }).catch(() => {}); // without the sheet they are simply not there yet
+
+  // Letters are drawn here, once each, and sent as bits: whole pixels, no soft edges
+  const face = new FontFace('CurtainPixel', `url("${letters}")`), made = new Set(), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const bits = (text) => { const c = pen.canvas; pen.font = '12px CurtainPixel'; const w = Math.max(1, Math.ceil(pen.measureText(text).width)); c.width = w; c.height = 15; pen.font = '12px CurtainPixel'; pen.textBaseline = 'alphabetic'; pen.fillStyle = '#fff'; pen.fillText(text, 0, 12); const d = pen.getImageData(0, 0, w, 15).data, out = new Uint8Array(w * 15); for (let i = 0; i < out.length; i++) out[i] = d[i * 4 + 3] > 127 ? 1 : 0; return { w, h: 15, bits: out }; };
+  const ready = face.load().then((f) => { document.fonts.add(f); const say = { title: bits('屋脊漫遊'), under: bits('無限延伸版') }; for (const c of '0123456789%') say[c] = bits(c); send({ say }); });
+  const now = { part: 0, words: '' }; let first = 0; const tell = (part, what) => { const words = LINES[what]; now.part = Math.max(now.part, part ?? 0); send({ part: now.part }); if (words && words !== now.words) { now.words = words; ready.then(() => { if (!made.has(words)) { made.add(words); send({ say: { [words]: bits(words) } }); } if (now.words === words) send({ words }); }).catch(() => {}); } };
+  window.__CURTAIN__ = { set: tell, fail: () => { clearInterval(first); tell(now.part, 'fail'); }, open: () => new Promise((ok) => { if (left) { ok(); return; } gone = ok; clearInterval(first); send({ open: true }); setTimeout(() => heard({ gone: true }), 6000); }), get gone() { return left; } };
+  tell(0, 'lamps'); first = setInterval(() => { if (now.part < 0.12) send({ part: (now.part += 0.004) }); }, 250); // the program itself is still on its way
+})();
+</script>
+  <script src="https://demo2.537sonic.cc/shared/town-models-v1.js" data-game="roof" crossorigin="anonymous" integrity="sha384-KObwneXjrl1IhTzW2Sif01IHC8GUvE7dDlIiH6ug7pi8Jb2zUHmK77zduTmt/eQj" onerror="globalThis.__CURTAIN__?.fail()"></script>
+  <script>globalThis.__FILES__ = new URL("https://demo3.537sonic.cc/rooftop-ramble-endless-20261227/files-dbbcb10d/", document.baseURI).href; globalThis.__THERE__ = { "assets/sky/clouds.webp": new URL("https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/shared/clouds-7eb91c2f.webp", document.baseURI).href, "assets/pixel-palette.json": new URL("https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/files-b9e8cdb8/assets/pixel-palette.json", document.baseURI).href };</script>
+  <script defer src="https://demo2.537sonic.cc/rooftop-ramble-endless-20261227/tape-b99fd6f5df.js" crossorigin="anonymous" integrity="sha384-CfKaBUVOdSTe0Iiz9bGIxJmSPTpRFXjCPvzTBz4XH5GG9SUmU7jnaWGVoDXc4CYh" onerror="globalThis.__CURTAIN__?.fail()"></script>
+</body>
+</html>
