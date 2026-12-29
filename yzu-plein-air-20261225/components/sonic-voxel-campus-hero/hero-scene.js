@@ -3,10 +3,15 @@ import { connectLiveActors } from './engine/live-actors.js';
 import {SIZES,makeBody,sizeHitBox,nearAvatar,headroom} from './engine/walker-body.js';
 import {installSky} from './oil/sky.js';
 import {dressActor} from './oil/actors.js';
+import {attachNaturalGrass} from './v9/nature-grass.js';
+import {paintMaterials} from './oil/pigment.js';
+import {attachDrift} from './v9/drift.js';
+import {attachPresentation} from './v9/presentation.js';
+import {attachAtmosphere} from './v9/atmosphere.js';
 import {staticPass} from './v9/static-pass.js';
 // 2026-12-24 · 元智公用版 9 · 兩頁共用雙精度場景與 8.1 機位。
 import {createExplorer} from './v9/explore.js';
-import {fromMetres} from './engine/campus-map.js';
+import {fromMetres,pointInPolygon} from './engine/campus-map.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { mapPoint } from './engine/campus-map.js';
@@ -757,6 +762,7 @@ function updateEnvironment(delta) {
   if (environmentTimer > 0 && Math.abs(diff) < .01) return;
   environmentTimer = .12;
   const light = lightingAt(THREE, displayedHours);
+  atmosphere.tuneLight(light,displayedHours,weatherNow);
   const overcast = Math.max(weatherNow.cloud - .3, 0) / .7;
   const gloom = Math.min(1, overcast * .55 + weatherNow.rain * .35 + weatherNow.fog * .3);
   hemi.color.copy(light.hemiSky);
@@ -836,7 +842,11 @@ function resize() {
   camera.updateProjectionMatrix();
 }
 
-const renderCampus=staticPass(renderer,scene,camera,campus,controls);
+const natureGrass=attachNaturalGrass({scene,campus,camera,controls,sun,reducedMotion,softwareGraphics,paintMaterials});
+const atmosphere=attachAtmosphere({campus,sky,camera,controls,softwareGraphics,painted:true});
+const drift=attachDrift({scene,campus,camera,controls,pointInPolygon,reducedMotion,softwareGraphics,paintMaterials});
+const presentation=attachPresentation({campus,renderer,camera,controls,reducedMotion});
+const renderCampus=staticPass(renderer,scene,camera,campus,controls,atmosphere);
 campus.v9.renderPainting=renderCampus;
 let readyPosted = false, resizePending = false;
 function animate() {
@@ -899,6 +909,10 @@ function animate() {
   const paintingOnly = document.documentElement.classList.contains('on-easel');
   for(const s of signs)s.object.visible=!paintingOnly;
   if(paintingOnly)campus.tags.visible=false;
+  natureGrass.update({quality:quality.level,delta:ambientDelta,weather:weatherNow,walker:walker.position,walking:walking||characterDragActive,hours:displayedHours});
+  atmosphere.update({hours:displayedHours,weather:weatherNow,quality:quality.level,fogColor:scene.fog.color});
+  drift.update({quality:quality.level,delta:ambientDelta,weather:weatherNow,hours:displayedHours});
+  presentation.update({quality:quality.level,view:explorer.current});
   renderCampus();
   monitorPerformance();
   if (!readyPosted) {
@@ -1011,9 +1025,11 @@ canvas.addEventListener('webglcontextlost', (event) => {
 await campus.ready;
 explorer = createExplorer({camera,controls,renderer,canvas,scene,campus,status,viewSelect,flyTo,params,
   stop(){tween=null;setFollowing(false);}});
-if (params.has('debug')) window.__SONIC_CAMPUS__ = { trafficSnapshot:liveActors.snapshot, signs, signDisplay, explorer, THREE, scene, camera, controls, walker, renderer, crowd, families, sky, flyTo, VIEWS, quality, music, canWalkTo, graph, insideBuilding, nav, campus, collisionSystem, buildingFootprints };
+if (params.has('debug')) window.__SONIC_CAMPUS__ = { presentation, drift, atmosphere, natureGrass, trafficSnapshot:liveActors.snapshot, signs, signDisplay, explorer, THREE, scene, camera, controls, walker, renderer, crowd, families, sky, flyTo, VIEWS, quality, music, canWalkTo, graph, insideBuilding, nav, campus, collisionSystem, buildingFootprints };
 renderViewOptions();
 setAutomaticMotion(moving);
 resize();
 if(params.has("view"))explorer.choose(params.get("view"));
+presentation.restorePose(explorer);
+presentation.bindVersionLinks(explorer,()=>quality.level);
 animate();

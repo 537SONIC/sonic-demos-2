@@ -9,6 +9,7 @@ import {horizon} from './horizon.js';
 import {prepareSpatial} from './spatial.js';
 import {prepareLighting} from './lighting.js';
 import {repair} from './repair.js';
+import {prepareNaturalCanopies} from './nature-canopy.js';
 /**
  * Shared public scene. The local coordinate system is in metres, relative to
  * the roundabout. Do not apply a building's GLB translation a second time.
@@ -58,6 +59,7 @@ function release(state) {
     if (o.isInstancedMesh) o.dispose();
   });
   if(state.lake){state.lake.geometry.dispose();state.lake.material.dispose();}
+  state.nature?.dispose();
   state.night?.dispose();
   for (const m of state.materials) m?.dispose();
   for (const t of state.textures) t?.dispose();
@@ -166,6 +168,27 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
   const night=new THREE.Group();night.name='校內 · 夜景';night.userData.pondReflectable=true;
   let profile=nightProfile(12);
   let current=empty(), active=null, disposed=false;
+  let natureEnabled=new URLSearchParams(location.search).get('nature')!=='off',natureRevision=0,natureSurface=true;
+  const natureButton=document.createElement('button');
+  natureButton.id='nature-toggle';natureButton.type='button';natureButton.hidden=true;natureButton.tabIndex=-1;
+  natureButton.setAttribute('aria-label','切換校內自然景觀');
+  (document.querySelector('.hud-native')??document.body).append(natureButton);
+  function syncNature(){
+    natureButton.setAttribute('aria-pressed',String(natureEnabled));
+    document.documentElement.dataset.nature=natureEnabled?'on':'off';
+    if(current.nature)root.userData.nature={...current.nature.report,enabled:natureEnabled,surfaceEnabled:natureEnabled&&natureSurface};
+    root.userData.natureRevision=++natureRevision;
+  }
+  function setNature(next){
+    next=Boolean(next);if(next===natureEnabled)return;
+    natureEnabled=next;current.nature?.apply(next);syncNature();
+  }
+  function setNatureSurface(next){
+    next=Boolean(next);if(next===natureSurface)return;
+    natureSurface=next;current.nature?.setSurface(next);syncNature();
+  }
+  natureButton.addEventListener('click',()=>setNature(!natureEnabled));
+  syncNature();
   // 每個版本僅組裝一次，鏡頭距離不參與版本、繪製範圍或實例數量的選擇。
   async function prepare(quality, signal) {
     const stage=empty();
@@ -216,6 +239,7 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
       partitionGround(stage);
       prepareSpatial(stage,THREE);
       prepareLighting(stage);
+      stage.nature=prepareNaturalCanopies(stage,natureEnabled,natureSurface);
       paintMaterials([...stage.materials,stage.lake.material]);
       // The former schematic landscape is part of the original model. Only the
       // aligned test layer hides those outside-only placeholders, without editing
@@ -235,6 +259,7 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
       root.updateMatrixWorld(true);
       const old=current;
       current=stage;
+      current.nature.apply(natureEnabled);current.nature.setSurface(natureSurface);syncNature();
       // These transforms are fixed in the source, including the repairs.
       for(const g of stage.groups)g.traverse(o=>{if(o.matrixAutoUpdate)o.updateMatrix();o.matrixAutoUpdate=false});
       release(old);
@@ -264,7 +289,7 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
   function dispose(){
     disposed=true;
     active?.controller.abort();
-    exterior.dispose();
+    exterior.dispose();natureButton.remove();
     root.clear();root.removeFromParent();
     water.clear();water.removeFromParent();
     night.clear();night.removeFromParent();
@@ -274,6 +299,7 @@ export function createCampus({showFuture=true, onProgress=null}={}) {
     setNight(hours,kind){profile=nightProfile(hours,kind);current.night?.update(profile);exterior.setNight(profile);},
     updateExterior(camera,target){if(current.quality)exterior.update?.(camera,target);},
     updateWater(delta){waterClock.value+=Math.max(0,delta);},
+    setNature,setNatureSurface,get natureEnabled(){return natureEnabled},get natureSurface(){return natureSurface},
     get detailed(){return !!current.quality},
     get quality(){return current.quality},
     get future(){return current.future},get loading(){return active?.quality||null}};
