@@ -1,3 +1,13 @@
+## 2027-01-02｜《橘勢不妙》第 52 卷改讀固定網址，新增第 57 卷 v10.2
+
+`arcade-20261227/cards/vol-52.js` 改讀 `https://demo.537sonic.cc/orange-situation-20261218/v10.1.1/`，內容仍是 v10.1.1。新增的 `vol-57.js` 讀取 `https://demo.537sonic.cc/orange-situation-20261218/` 的 v10.2，由主站 `arcade/data.js` 登錄之後，才會出現在 537 PLAY 與 537 TV。
+
+雲圖與草地資料這次改放在 Demo 1 的 `files-v10.1.1/clouds.webp` 與 `files-v10.1.1/lawns.json`，兩卷共用。537 PLAY 只把登錄過的檔案交給遊戲，因此主站 `arcade/data.js` 的第 52 卷與第 57 卷都要列出這兩個檔案。漏列時遊戲仍然可以玩，但是天空沒有雲，草地也不會立起來。
+
+第 57 卷在玩家接手之後，會顯示遊戲自己的操作提示，例如「用手指推左邊的搖桿，大橘就會走路」。其他卷的做法不變。
+
+這些檔案只記錄原作網址、檔案摘要，以及要替換的位置，播放時才向原作讀取整頁。原作換版時，摘要與位置都要重新產生，並且要先讓舊版有固定網址。
+
 ## 2026-12-29｜《橘勢不妙》第 24 卷改讀固定網址，新增第 52 卷 v10.1
 
 `arcade-20261227/cards/vol-24.js` 改讀 `https://demo.537sonic.cc/orange-situation-20261218/v10.0.3/`，內容仍是 v10.0.3。新增的 `vol-52.js` 讀取 `https://demo.537sonic.cc/orange-situation-20261218/` 的 v10.1，等主網址換成 v10.1，並由主站 `arcade/data.js` 登錄之後，才會出現在 537 PLAY 與 537 TV。
